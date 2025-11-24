@@ -390,7 +390,15 @@ Through some trial and error, we find that these need to be shifted to base 16, 
 1. [lastwordsbeforearchichoice](https://gchq.github.io/CyberChef/#recipe=Remove_whitespace(true,true,true,true,true,false)Substitute('abcdefghio','1234567890')To_Base(16)From_Hex('Auto')&input=YSBnIGQgYSBmIGEgbyBhIGggZSBpIGUgYyBnIGcgYyBoIGcgaSBjIGIgYiBoIGMgZyBiIGUgaCBjIGYgYyBvIGEgYiBpIGMgZiBkIGggaCBjIGQgYiBiIGMgYSBnIGIgZCBhIGkgbyBiIGIgZyBiIGUgYSBkIGUgZCBkIGU)
 2. [thispassword](https://gchq.github.io/CyberChef/#recipe=Remove_whitespace(true,true,true,true,true,false)Substitute('abcdefghio','1234567890')To_Base(16)From_Hex('Auto')&input=IGMgZiBvIGIgZiBkIGggZyBkIG8gYiBkIGcgbyBvIGkgaSBnIGQgbyBjIGQgYSBvIG8gZiBpIGQgaA)
 
-### AES Blob
-The following follows the same formatting as previous openssl base64-encoded AES blobs that we encounted in previous stages
+### AES Blob - ⚠️ NÃO RESOLVIDO
+The following follows the same formatting as previous openssl base64-encoded AES blobs that we encounted in previous stages. **However, the correct password to decrypt this blob is still unknown.**
+
 > U 2 F s d G V k X 1 8 6 t Y U 0 h V J B X X U n B U O 7 C 0 + X 4 K U W n W k C v o Z S x b R D 3 w N s G W V H e f v d r d 9 z
 > Q v X 0 t 8 v 3 j P B 4 o k p s p x e b R i 6 s E 1 B M l 5 H I 8 R k u + K e j U q T v d W O X 6 n Q j S p e p X w G u N / j J
+
+**100+ password combinations have been tested without success. See SOLUCAO_PENDENTE.md for details.**
+
+To test your own password theories, use the provided script:
+```bash
+./test_password.sh "your_password_here"
+```
