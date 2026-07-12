@@ -1,4 +1,4 @@
-# Reproducible SalPhaseIon breakthrough: `AFFECT THIS B` -> `HILL ONE / ASK H'S KEY` -> `SPACE` -> `COMPS`
+# Reproducible SalPhaseIon breakthrough: `AFFECT THIS B` -> `HILL ONE / ASK H'S KEY` -> `SPACE` -> `COMPS` -> `WITVEEN`
 
 ## Status first
 
@@ -267,13 +267,60 @@ The raw component values in hexadecimal are:
 
 This exact `3 + 29 = 32`, hence 16 pairs, may be the first concrete structural match for the Architect text's "SIXTEEN ENCRYPTIONS". Applying `JKKG` to those 16 pairs is natural, but the tested A0/A1/raw, direction, pair-order, and inverse variants have not produced the target or coherent SalPhaseIon plaintext.
 
-A recursive variant is also worth recording, but is not yet proved: map the composite T5 cells back to their T23 output columns, then retain their nonzero blue/yellow components. The 23-color stream produces exactly another T5:
+A recursive variant is also worth recording: map the composite T5 cells back to their T23 output columns, then retain their nonzero blue/yellow components. Removing the one zero produces exactly another T5:
 
 ```text
 CVWWHKNJJCJNVZK
 ```
 
-The original 24-color genesis cycle produces only 14 symbols here, so this recursion favors the 23-color stream. I do not yet have a readable next control from the recursive T5.
+The original 24-color genesis cycle produces only 14 symbols here, so this recursion favors the 23-color stream.
+
+## 9. Preserve the zero: the eight component pairs form 4x4 and yield `WITVEEN`
+
+Instead of dropping the zero, preserve both the blue and yellow entry for each of the eight composite T5 cells. Their source columns and raw ordered pairs are:
+
+```text
+T5 composite IDs = 4, 6, 8, 9, 10, 12, 14, 15
+T23 columns       = 16, 9, 7, 6, 5, 3, 1, 0
+B/Y pairs         = [3,0] [22,23] [23,8] [37,14]
+                    [10,10] [29,10] [40,22] [52,37]
+```
+
+Rendering those values as A1 symbols while retaining the genuine zero gives 16 slots:
+
+```text
+C_VWWHKNJJCJNVZK
+```
+
+The natural 4x4 layout is:
+
+```text
+C _ V W
+W H K N
+J J C J
+N V Z K
+```
+
+This creates exactly seven NW-SE diagonals. In the top-right to bottom-left order, their strings and A0 sums are:
+
+```text
+W | VN | _KJ | CHCK | WJZ | JV | N
+
+22, 34, 19, 21, 56, 30, 13
+ W,  I,  T,  V,  E,  E,  N
+```
+
+Therefore the next exact output under this convention is:
+
+```text
+WITVEEN
+```
+
+I enumerated the full bounded orbit: all eight D4 rotations/reflections, rows, columns, both diagonal families, forward/reverse order, and A0/A1 input/output conventions. They produce 32 unique strings; `WITVEEN` is the only clear word or proper name.
+
+This is a strong structural signal because it simultaneously uses `COMPS`, the 16 component slots, `matrixsumlist`, and the Architect's "seven intertwined passwords." It is not yet a solved instruction. It still depends on the 23-color cycling hypothesis, row-major 4x4 placement, A0-to-A0 summation, and one canonical diagonal direction.
+
+Direct, case-normalized, and SHA-256 forms of `WITVEEN` do not match the prize public key and did not decrypt the official SalPhaseIon blob. The immediate frontier is determining whether the seven diagonal strings above are the intended seven passwords and how the page's `sha256 ans too` instruction combines them.
 
 ## Exact negative results
 
@@ -301,8 +348,8 @@ I therefore kept this route anchored only to bytes in the public repository, the
 
 **Structurally, much closer than before. Cryptographically, not solved.**
 
-`AFFECTTHISB`, `HILLONE`, `ASKHSKEY`, `SPACE`, and `COMPS` are consecutive exact signals, and the 15-letter stages match the creator's explicit five-row hint. That makes coincidence very unlikely and puts the solve on an authentic route.
+`AFFECTTHISB`, `HILLONE`, `ASKHSKEY`, `SPACE`, `COMPS`, and now the uniquely language-like `WITVEEN` are consecutive structural signals, and the 15-letter stages match the creator's explicit five-row hint. That makes coincidence very unlikely and puts the solve on an authentic route.
 
-The unresolved step is now narrow enough to state clearly: determine the intended meaning of `COMPS` and the intended use of the 32 component entries / 16 pairs (possibly with `JKKG`), then verify the result against the full public key above. Until that verification succeeds, no candidate should be called the private key.
+The unresolved step is now narrower: determine the intended use of `WITVEEN` and of the seven diagonal strings `W | VN | _KJ | CHCK | WJZ | JV | N`, while separately testing the 32 full components / 16 pairs with `JKKG`. Every result must be verified against the full public key above. Until that succeeds, no candidate should be called the private key.
 
-If anyone can reproduce this chain and obtain a next exact instruction after `COMPS`, please post the complete transform, indexing convention, and target-public-key check--not only a vanity-prefix score or valid PKCS#7 byte.
+If anyone can reproduce `WITVEEN` and obtain the next exact instruction, please post the complete transform, indexing convention, and target-public-key check--not only a vanity-prefix score or valid PKCS#7 byte.
