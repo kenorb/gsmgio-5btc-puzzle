@@ -180,7 +180,41 @@ last step; and "you only need the last number of pi" (2024-11-29) is an
 untested numeric anchor — π's last digit(s) as an index/operand on the
 verified constructions is a fresh, cheap family.
 
-## 8. §2 elaboration — the builder-tool fingerprint, two tools ruled out (2026-12-10)
+## 9. §6 replay batch 1 + the remaining §7 families (2026-12-10)
+
+**§6 replay, first batch**: the filter bug is identified concretely —
+`printable_ratio > 0.85` / `is_printable(0.9)` gates in 242 clone scripts +
+20 kit scripts, rejecting exactly the high-entropy plaintext shape the real
+openings produce (Chain1/Chain2 are ~38% printable). First batch: the
+generation patterns of `massive_test.py` / `smart_test.py` / `test_cosmic.py`
+re-implemented without the filter — matrix-quote list (~60 quotes) × 5 case/
+space/initials variants × sha256 forms; the 11 decoded elements ×
+single/pairs(90)/triples(60); the 7-token sequence; the phase passwords; the
+XOR-digest forms of all 1/2/3-subsets of the 7 tokens. **812 candidates × 3
+blobs × 2 KDFs → 20 valid paddings (accident rate) → 280 reading pairs → 0
+matches.** Note: `test_cosmic.py`'s embedded cosmic blob is a corrupted
+transcription (`X18/gbcl…` vs the real `X18tP2/gbcl…`) — scripts using it
+test garbage ciphertext. Remaining batches: the other ~12 first-batch
+scripts, then the wider 242-script set, staged.
+
+**§7 remaining families**: the creator's rules as non-textual readings —
+zeroing chars at prime positions (0/1-based) on obj256/faed/S91; zeroing
+every 15th/9th/24th char; keeping every 15th/9th; the coloured cells' bits
+as integers (**finding: all 15 blue cells carry bit 1 and all 9 yellow cells
+carry bit 0 — the colours' signal is their positions, not their bit values**);
+the 172 non-coloured spiral bits; the obj256 halves XOR/concat; the 149-digit
+string zeroed at primes. **64 pairs → 0 matches.**
+
+**π family**: 216 candidates (π digit strings at the puzzle-significant
+lengths, last-digit readings, the hex expansion `243F6A88…`, phrase forms,
+position-anchored digits as indices) → 0 matches; no π substring exists in
+any opened plaintext.
+
+**chain4 battery**: 564 pairs (35 blocks + header + block-pair XORs with
+±1/×2/÷2/sha256 transforms) → 0 matches — closes the gap left in §4's
+battery.
+
+## 10. §2 elaboration — the builder-tool fingerprint, two tools ruled out (2026-12-10)
 
 The lead's fingerprint (from `leads.md` lead 4): the builder tool's Bifid
 takes **no period parameter** — it always uses the full message length,
@@ -203,7 +237,7 @@ rumkin.com, codesandciphers.org.uk (The Black Chamber), practicalcryptography
 identification itself still needs the private research note the leads file
 cites; without it, the survey proceeds tool by tool.
 
-## 9. Ledger rows to add (catalog clone is read-only; recorded here)
+## 11. Ledger rows to add (catalog clone is read-only; recorded here)
 
 1. Both 80-byte locks open under the MD5 chain (§3) — passwords recorded;
    plaintexts 79 bytes each, high-entropy, chained.
