@@ -237,7 +237,30 @@ creator's own compiled hint files:
   lead); **`696783482-puzzle-1.txt`** — the troll artifact ("Blob 2:
   wasteyourfreetime" is a troll password).
 
-## 10. §6 replay batch 1 + the remaining §7 families (2026-12-10)
+## 10. The creator's 2026 statements — derived tests (2026-12-10)
+
+The long tail's creator statements (§5's 2026 rows) mapped to tests:
+
+| Statement (2026) | Test / action | Status |
+|---|---|---|
+| "AI can't see this tiny nudge it needs to progress" (2026-11) | the invisible-channel sweep: zero-width/bidi/tag unicode, whitespace stego, CRLF patterns, comments, ids/data-attrs, favicons — across all archived captures | **done: all clean** — the archives have no invisible channel; the nudge is not in the pages' text layer |
+| "42" (2026-11) + "in your prime" (2026-07) + the π hint | the 2026 numeric family: 42 as operand/index/42nd-char/42nd-prime on obj256/faed/S91; "tinynudge" phrases | **done: 82 pairs, 0 matches** |
+| "I only need to look at the address. If any of you reaches the next phase, the prize is taken in no-time" (2026-02) | monitor the prize address: creator moves = deposits/withdrawals he makes; distinguish from the OP_RETURN-twins spam | standing watch |
+| "if bip360 is going to be a thing. I have to come up with something" (2026-06/07) | the quantum deadline: the prize's pubkey is exposed (P2PKH); watch for a creator migration tx to quantum-safe outputs — a funds move is the creator acting, not a solve | standing watch |
+| "I have a hidden laptop which I haven't touched in years. On that thing… is the actual answer" (2026-06/07) | no test — it asserts the puzzle is self-contained (the artifacts suffice; the laptop is his backup). Consistent with "no internet needed" | working assumption |
+| "it's hidden in a room with a hidden door" (2026-07, drunk) | the door vocabulary (the Keymaker's "one door / another door / all doors") — reinforces the third door as the answer's location | = lead 1 |
+| "Some of you, can find me. Quite a few in this chat, already met me" (2026-06/07) | real-world trace (Rotterdam/NL, meetups) — not a puzzle test; out of scope | skipped (privacy) |
+
+The "tiny nudge" reading: the creator watches AI attempts and withholds a
+nudge they can't parse. The archives' text layer is clean, so the nudge (if
+on-page) is in a modality text pipelines miss — the rendered page, an image
+detail (the banknote's `2/13`), the audio, or the conditional serving of the
+bunny-hunter comments (present on the live 2026 fetches, absent from every
+Wayback capture and the 2024-03-28 save — the INDEX's key finding). The
+conditional-serving test (varied headers/UA/language against the live site)
+was not possible — the domain is parked.
+
+## 11. §6 replay batch 1 + the remaining §7 families (2026-12-10)
 
 **§6 replay, first batch**: the filter bug is identified concretely —
 `printable_ratio > 0.85` / `is_printable(0.9)` gates in 242 clone scripts +
@@ -284,7 +307,7 @@ matches.** The remaining first-batch scripts are covered by other ledgers:
 FINDINGS), `anomaly_dbbi`/`blue_net` (loginwashere's ledger). The wider
 242-script set remains staged for later batches.
 
-## 11. The colour layer is the URL's LSB stream — the yellow/blue numerology debunked (2026-12-10)
+## 12. The colour layer is the URL's LSB stream — the yellow/blue numerology debunked (2026-12-10)
 
 The messages65 claim ("cell color == URL char LSB") **verifies, and it
 discredits the yellow/blue-primes family**: all 24 coloured cells sit at
@@ -320,7 +343,7 @@ Verified with the position-mod-8 check (24/24 at ≡7 mod 8) and the LSB
 equality; the claim's origin is messages65 ("cell color == URL char LSB",
 reported as a verified datum).
 
-## 12. §2 elaboration — the builder-tool fingerprint, survey results (2026-12-10)
+## 13. §2 elaboration — the builder-tool fingerprint, survey results (2026-12-10)
 
 The lead's fingerprint (from `leads.md` lead 4): the builder tool's Bifid
 takes **no period parameter** — it always uses the full message length,
@@ -343,7 +366,7 @@ Square, Polybius, Bifid, Playfair, Beaufort, Porta) also exceeds the
 fingerprint remains unmatched in the surveyed set; the identification still
 needs the private research note the leads file cites.
 
-## 13. Ledger rows to add (catalog clone is read-only; recorded here)
+## 14. Ledger rows to add (catalog clone is read-only; recorded here)
 
 1. Both 80-byte locks open under the MD5 chain (§3) — passwords recorded;
    plaintexts 79 bytes each, high-entropy, chained.
