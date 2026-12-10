@@ -206,7 +206,7 @@ same format as `puzzle.png`) is the **second layer** the chat theorized
 Verified with `scripts/verify_claims.py census` + the grid diff above; the
 pixel dump and the nest grid are in `_telegram/…/_files/`.
 
-## 12. The `_files/` deep-dive — hint compilations and artifact analysis (2026-12-10)
+## 9. The `_files/` deep-dive — hint compilations and artifact analysis (2026-12-10)
 
 The export's file dump (429 files, indexed in `_files/INDEX.md`) carries the
 creator's own compiled hint files:
@@ -237,7 +237,7 @@ creator's own compiled hint files:
   lead); **`696783482-puzzle-1.txt`** — the troll artifact ("Blob 2:
   wasteyourfreetime" is a troll password).
 
-## 13. §6 replay batch 1 + the remaining §7 families (2026-12-10)
+## 10. §6 replay batch 1 + the remaining §7 families (2026-12-10)
 
 **§6 replay, first batch**: the filter bug is identified concretely —
 `printable_ratio > 0.85` / `is_printable(0.9)` gates in 242 clone scripts +
@@ -284,7 +284,43 @@ matches.** The remaining first-batch scripts are covered by other ledgers:
 FINDINGS), `anomaly_dbbi`/`blue_net` (loginwashere's ledger). The wider
 242-script set remains staged for later batches.
 
-## 10. §2 elaboration — the builder-tool fingerprint, survey results (2026-12-10)
+## 11. The colour layer is the URL's LSB stream — the yellow/blue numerology debunked (2026-12-10)
+
+The messages65 claim ("cell color == URL char LSB") **verifies, and it
+discredits the yellow/blue-primes family**: all 24 coloured cells sit at
+spiral positions **≡ 7 mod 8** — exactly the LSB position of each 8-bit
+character in the URL's spiral encoding — and their colours (B=1/Y=0) spell
+the URL's 24 character-LSBs **exactly** (24/24):
+
+```
+URL chars:      g  s  m  g  .  i  o  /  t  h  e  s  e  e  d  i  s  p  l  a  n  t  e  d
+char LSBs:      1  1  1  1  0  1  1  1  0  0  1  1  1  1  0  1  1  0  0  1  0  0  1  0
+colour bits:    B  B  B  Y  B  B  B  Y  Y  B  B  B  B  Y  B  B  Y  Y  B  Y  Y  B  Y  B
+```
+
+**Blue count 15 = the URL's 15 odd-parity chars; yellow count 9 = the 9
+even-parity chars.** The colour layer carries **zero information beyond the
+phase-1 URL** — it is a redundant, designer-placed marker of the LSB
+positions (a self-documenting hint about the grid's encoding), not an
+independent channel.
+
+**Consequence:** the yellow/blue-primes numerology operates on URL-determined
+data. BESCLLC's counts (9/15 → 17/41 → the Decentraland coordinates) and
+AppleLamps' prime sums (484/479 → the zero-5 yin-yang balance) are functions
+of the URL text plus a prime assignment — fitted readings of a redundant
+encoding, not independent clues. The 479=479 "yin-yang balance" is a
+numerical property of the URL's own LSB pattern. The creator's 2023 hint
+(`yellow blue primes matrix sumlist …`) reads, under this light, as a
+description of the puzzle's own structure (the colours mark the LSBs; the
+primes/sums are the next construction), not a pointer to new data. The
+"2 hours max once yingyang is reached" statement then implies yin-yang is a
+phase beyond this numerology, not the balance itself.
+
+Verified with the position-mod-8 check (24/24 at ≡7 mod 8) and the LSB
+equality; the claim's origin is messages65 ("cell color == URL char LSB",
+reported as a verified datum).
+
+## 12. §2 elaboration — the builder-tool fingerprint, survey results (2026-12-10)
 
 The lead's fingerprint (from `leads.md` lead 4): the builder tool's Bifid
 takes **no period parameter** — it always uses the full message length,
@@ -307,7 +343,7 @@ Square, Polybius, Bifid, Playfair, Beaufort, Porta) also exceeds the
 fingerprint remains unmatched in the surveyed set; the identification still
 needs the private research note the leads file cites.
 
-## 11. Ledger rows to add (catalog clone is read-only; recorded here)
+## 13. Ledger rows to add (catalog clone is read-only; recorded here)
 
 1. Both 80-byte locks open under the MD5 chain (§3) — passwords recorded;
    plaintexts 79 bytes each, high-entropy, chained.
