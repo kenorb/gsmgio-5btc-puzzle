@@ -28167,7 +28167,7 @@ selector or a codec-matched registered null that yields a stable payload.
 
 **Question:** the reproducible Telegram view now extends through
 `ChatExport_2026-08-30` (id 70186,
-[GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE](../doc/GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE.md)),
+[GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE](../../doc/GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE.md)),
 past Phase 247's `INDEXED_SOLVER_MAX_ID = 67263` cutoff. Phase 247 already
 checked ids 67269-68343 (952 messages, via `ChatExport_2026-08-09 (1)`) but
 only against `G-ARCH-001`'s three lanes; ids 68344-70186 (1,564 messages) are
@@ -28231,7 +28231,7 @@ full 67269-70186 span and to `G-YIN-001`/`G-ESC-001`/`G-MSL-001`/
 (synthetic self-test plus a `real_corpus_self_test()` asserting the exact
 frozen real-corpus counts below); `tools/gsmg/test_phase458_new_window_creator_sweep.py`;
 `tools/gsmg/phase458_result.json`; full report:
-[doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md](../doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md).
+[doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md](../../doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md).
 
 **Reopen condition:** a future export extending past id 70186 with a
 creator-authored message, creator media, or a creator reply matching any of
@@ -28253,7 +28253,7 @@ not interpretable as evidence against specialization.
 **Disposition:** `protocol_invalid_token_boundary_confound`; no inference, no
 gap change. Raw artifacts are retained. Phase 460 independently freezes and
 executes the token-first correction. Full correction report:
-[doc/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md](../doc/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md).
+[doc/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md](../../doc/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md).
 
 <!-- audit_doc_override: GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md -->
 ## Phase 460 -- boundary-safe dual-stream calibration: small, null-common specialization advantage (2026-08-30)
@@ -28279,7 +28279,7 @@ null/held-out admission gate does not pass and remains deferred absent new
 primary evidence plus a new authenticated prediction. `G-ESC-001` and
 `G-YIN-001` remain parked; no pair, role, decoder, consumer, plaintext,
 password, or oracle result is promoted. Full report:
-[doc/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md](../doc/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md).
+[doc/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md](../../doc/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md).
 <!-- audit_doc_override: GSMG_ROSE_PRIME_CLOSED_CYCLE_AUDIT.md -->
 ## Phase 461 -- rotated-prime orientation and `THEFLOWER` closed-loop checkpoint: unique in the frozen family, not a selected consumer (2026-09-01)
 
@@ -29814,7 +29814,7 @@ observed null range, and its decode contains no recognizable English words.
 orders, all 36 pairs) and calibrated (3/3 nulls outscore the real winner).
 First application of the unrestricted-order transposition technique class
 to DBBI, closing the asymmetry
-[GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX](../doc/GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX.md)
+[GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX](../../doc/GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX.md)
 flagged. Does not resolve `G-YIN-001` or `G-MSL-001`; removes one specific
 technique-class gap only. Width 13 (`13! ~= 6.2e9` orders; ~100 CPU-days
 for the cheap stage alone at this search's measured rate) remains open,

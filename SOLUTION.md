@@ -1,5 +1,10 @@
 # GSMG.IO 5 BTC Puzzle - Complete Solution Guide
 
+> **Nota:** o título diz "Complete Solution Guide", mas este guia cobre as fases 0–3.2 e
+> o acesso ao Salphaseion; a fase final (Cosmic Duality / chave privada) **não está
+> resolvida** — o próprio corpo admite ("Still partially unsolved"). O estado real está
+> em `ENDGAME.md`; o mapa dos forks está em `FORKS.md`.
+
 This document provides a complete solution guide for the GSMG.IO 5 BTC puzzle challenge with working scripts and tools.
 
 ## Overview

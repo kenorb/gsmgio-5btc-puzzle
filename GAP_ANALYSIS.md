@@ -1,5 +1,12 @@
 # GSMG.IO 5 BTC Puzzle - Comprehensive Gap Analysis
 
+> **⚠️ Correção (2026-12-10):** a seção "SalPhaselon 7 Passwords (SOLVED)" abaixo e a
+> "Derived Key" `a795de11…` **não são um resultado**. O teste registrado em
+> `CRACKING_ATTEMPTS.md` mostra que a chave XOR dos sete tokens produz *garbage*, e
+> `ENDGAME.md` §4.C classifica `a795de11`/`818af53d` como ruído de padding. O estado
+> real do endgame está em `ENDGAME.md` (fonte de verdade); o mapa de forks está em
+> `FORKS.md`. O resto do documento é um retrato de dez/2025.
+
 **Analysis Date:** December 2025
 **Current Prize:** 2.5 BTC (was 5 BTC, halved May 2020)
 **Status:** UNSOLVED

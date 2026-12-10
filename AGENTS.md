@@ -23,6 +23,9 @@ em `solver/`, cada um com seus próprios controles.
 4. **`solver/README.md`** — o kit, os oráculos e a taxonomia dos scripts.
 5. **`docs/historico/`** — caderno cronológico antigo e notas datadas. Contém afirmações
    já refutadas ("canônico", "validado", "35 blocos"); só para arqueologia.
+6. **`FORKS.md`** — o mapa da mescla dos forks: o que cada remote trouxe, onde vive e o
+   nível de confiança de cada documento de topo herdado deles (`SOLUTION.md`,
+   `GAP_ANALYSIS.md`, `ANALYSIS.md`, `INDEX.md`, …).
 
 ## Layout
 
@@ -31,6 +34,11 @@ em `solver/`, cada um com seus próprios controles.
 | `README.md` | fases 0–3.2, hint → raciocínio → senha/comando → resultado |
 | `ENDGAME.md` | relatório único do endgame (fonte de verdade do estado) |
 | `AGENTS.md`, `CLAUDE.md` | este guia; o segundo só importa o primeiro |
+| `FORKS.md` | mapa da mescla dos forks: remotes, decisões de resolução e confiança dos documentos de topo |
+| `doc/` | ~200 páginas de auditoria do endgame (`GSMG_*.md`, MOCs, `Brainstorms/`); índice por fase em `doc/GSMG_PHASE_INDEX.md` |
+| `unverified/` | soluções não verificadas (padrão do upstream para PRs de solução) |
+| `results/`, `research/`, `raw/` | probes do Salphaseion do hossein2002426 (TSV, cadeia de leitura, fonte raw) |
+| `bruteforce/`, `wordlists/` | kit de teste de senhas e listas de palavras |
 | `docs/RESEARCH-INDEX.md` | índice dos relatórios de `_work/` |
 | `docs/historico/` | `ENDGAME_cronologico_2026.md`, notas e planos antigos |
 | `solver/` | kit `experiments/claude_endgame_2026_09_02/gsmg_common.py`, `oracles.py`, verificadores, campanhas fechadas |
@@ -104,7 +112,9 @@ Use somente a que corresponde ao trabalho:
    `docs/RESEARCH-INDEX.md`; uma entrada em `ENDGAME.md` **só** se mudar o mapa (fato novo,
    família fechada, correção de oráculo). Negativos são resultado válido e devem ser escritos
    como tal.
-8. **Git:** `origin` é o fork `devjotaduo/gsmgio-5btc-puzzle`; commits em pt-BR
+8. **Git:** `origin` é o repositório canônico `puzzlehunt/gsmgio-5btc-puzzle`; o trabalho
+   agregado dos forks vive na branch `master-kenorb`, com os forks de origem registrados
+   como remotes (mapa e decisões de resolução em `FORKS.md`). Commits em pt-BR
    (conventional commits). Vários agentes trabalham em paralelo: confira `git status` e
    estagie só os próprios hunks; nunca reverta trabalho alheio não commitado. Nunca use
    `git stash` puro: a pilha é compartilhada entre worktrees; use commit WIP.

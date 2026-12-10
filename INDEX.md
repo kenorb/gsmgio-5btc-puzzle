@@ -1,5 +1,10 @@
 # 📚 Índice de Documentação - Puzzle GSMG.IO 5 BTC
 
+> **⚠️ Desatualizado (nov/2025):** este índice é do início da pesquisa e aponta para a
+> ordem de leitura daquela fase. A ordem atual está em `AGENTS.md` ("Leia nesta ordem"):
+> comece por `ENDGAME.md`. Os arquivos listados continuam como registro histórico;
+> o mapa dos forks está em `FORKS.md`.
+
 Bem-vindo à documentação completa do puzzle! Comece aqui:
 
 ## 🎯 Leitura Rápida (5 minutos)
