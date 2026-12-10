@@ -182,6 +182,14 @@ Applying this digest directly as the AES-256-CBC password for the 64-byte blob i
 - Binary: 100110001001
 - Various formats: comma-separated, space-separated, concatenated
 
+#### Original 14×14 Matrix Statistics
+Statistics of the phase-1 puzzle matrix itself (merged from `ANALISE_E_PROXIMOS_PASSOS.md`, Nov 2025 — distinct from the SalPhaselon letter-grid sums above):
+
+- Row sums: 6, 10, 8, 7, 6, 6, 5, 4, 9, 9, 7, 8, 7, 9
+- Column sums: 8, 10, 8, 10, 8, 7, 3, 6, 7, 5, 9, 6, 6, 8
+- Total: 101 · main diagonal: 7 · anti-diagonal: 8
+- Tested as AES passwords without success: the row-sum concatenation `610876654997879`, the column-sum concatenation `8108108736759668`, the SalPhaseIon access hash `89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32` itself, and `GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`
+
 #### Previous Phase Passwords
 - All passwords from phases 1-3.2.1
 - SHA256 hashes used in previous phases

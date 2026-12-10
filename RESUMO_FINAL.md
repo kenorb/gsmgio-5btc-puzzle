@@ -38,7 +38,7 @@ Criei 4 documentos detalhados + 1 script:
 | Arquivo | Descrição |
 |---------|-----------|
 | `SOLUCAO_PENDENTE.md` | Documentação completa de todas as tentativas e status |
-| `ANALISE_E_PROXIMOS_PASSOS.md` | Análise técnica e próximas direções |
+| `ANALYSIS.md` | Technical analysis and next directions (absorbed the old ANALISE_E_PROXIMOS_PASSOS.md) |
 | `RECOMENDACOES.md` | Guia prático para continuar a resolução |
 | `RESUMO_FINAL.md` | Este arquivo - resumo executivo |
 | `test_password.sh` | Script para testar novas senhas facilmente |
@@ -194,7 +194,7 @@ Consegui levar o puzzle até ~90% de completude, decodificando com sucesso vári
 /workspace/
 ├── README.md                      # ← Atualizado com status atual
 ├── SOLUCAO_PENDENTE.md           # ← Documentação completa
-├── ANALISE_E_PROXIMOS_PASSOS.md  # ← Análise técnica
+├── ANALYSIS.md              # ← Technical analysis (absorbed ANALISE_E_PROXIMOS_PASSOS.md)
 ├── RECOMENDACOES.md              # ← Guia prático
 ├── RESUMO_FINAL.md               # ← Este arquivo
 ├── test_password.sh              # ← Script de teste

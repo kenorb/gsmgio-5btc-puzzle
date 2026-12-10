@@ -23,7 +23,7 @@ Bem-vindo à documentação completa do puzzle! Comece aqui:
 ### Para Continuar a Resolução:
 3. **RECOMENDACOES.md** - Guia prático de próximos passos
 4. **SOLUCAO_PENDENTE.md** - Lista completa de testes realizados
-5. **ANALISE_E_PROXIMOS_PASSOS.md** - Análise técnica detalhada
+5. **ANALYSIS.md** - Detailed technical analysis (absorbed the old ANALISE_E_PROXIMOS_PASSOS.md, merged 2026-12-10)
 
 ### Ferramentas:
 6. **test_password.sh** - Script para testar senhas

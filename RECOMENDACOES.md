@@ -92,7 +92,7 @@ Use este script para testar qualquer nova teoria de senha rapidamente.
 - `salphaselon_aes.txt` - Blob AES do SalPhaselon
 - `cosmic_duality_aes.txt` - Blob AES do Cosmic Duality
 - `SOLUCAO_PENDENTE.md` - Documentação completa dos testes
-- `ANALISE_E_PROXIMOS_PASSOS.md` - Análise detalhada
+- `ANALYSIS.md` - Detailed analysis (absorbed the old ANALISE_E_PROXIMOS_PASSOS.md)
 
 ## 💡 Teorias Não Testadas Ainda
 
