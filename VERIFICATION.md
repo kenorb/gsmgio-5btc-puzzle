@@ -206,7 +206,38 @@ same format as `puzzle.png`) is the **second layer** the chat theorized
 Verified with `scripts/verify_claims.py census` + the grid diff above; the
 pixel dump and the nest grid are in `_telegram/…/_files/`.
 
-## 9. §6 replay batch 1 + the remaining §7 families (2026-12-10)
+## 12. The `_files/` deep-dive — hint compilations and artifact analysis (2026-12-10)
+
+The export's file dump (429 files, indexed in `_files/INDEX.md`) carries the
+creator's own compiled hint files:
+
+- **`canihaveallhint.txt`** (Denis Golovkin's compilation of Jrk's one-line
+  replies) — confirms **"I think I'll be going for ASCII 127"** is
+  creator-attested (correcting §7's table), with the full text of the
+  zeroed-out hint ("…that is definitely an aspect which is required to
+  proceed. Furthermore, along the way, some characters need to be 'zeroed
+  out'"), the π hint ("You only need the last number of pi and it might get
+  you somewhere"), and "At least higher than sqrt(-1)".
+- **`Jrk_Bgrt_Groupchat_History.txt`** (Sycorax's complete creator history,
+  2019→) — the provenance table's primary source, plus: **"First or zero"
+  (2020-05-21)** — the creator flagging the 1-vs-0 indexing ambiguity right
+  after the poem re-post ("answer is there"); "who knows what you'll find
+  after opening the 2nd door. The price is in half, but what does it mean";
+  the red-rose/black-rose exchange (the phase 3.2.1 "which flower" source).
+- **`3.3.1.txt`** — the Architect transcript with the film's original lines
+  interleaved (a comparison document for the phase 3.2.1 text).
+- **`moretest.py`** — the letters→primes mapping (a→2 … i→23, o→47); tested
+  as a prime-digit reading of S570/S91/obj256: 36 pairs, 0 matches.
+- **`puzzle.xcf`** — Ash's GIMP layered edit of `puzzle.png` (Nov 2024);
+  **`blueyellow.cpp`** — barrystyle's bit arrays of the yellow/blue cells;
+  **`tune_91.midi`** — the S91-as-melody lead (S570's non-melodic verdict,
+  AppleLamps v54, does not automatically extend to S91); **`4E`/`4E.zlib`/
+  `5B.zlib`** — unexamined binary/zlib blobs; **`found.txt`** — 150,000
+  vanity-address candidates for 1GSMG1 (a solver's demonstration, not a
+  lead); **`696783482-puzzle-1.txt`** — the troll artifact ("Blob 2:
+  wasteyourfreetime" is a troll password).
+
+## 13. §6 replay batch 1 + the remaining §7 families (2026-12-10)
 
 **§6 replay, first batch**: the filter bug is identified concretely —
 `printable_ratio > 0.85` / `is_printable(0.9)` gates in 242 clone scripts +
