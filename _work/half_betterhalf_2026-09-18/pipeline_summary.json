@@ -1,0 +1,33 @@
+{
+ "roadmap": "yellowblueprimes -> matrixsumlist -> lastwords -> yinyang (encadeado)",
+ "controle": {
+  "par_completo_dispara": true,
+  "acerto_isolado_registrado": true,
+  "regressao_do_bug_da_PR6": "coberta"
+ },
+ "pipelines_testados": 144,
+ "leituras_faed": [
+  "faed/int10",
+  "faed/sha",
+  "faed_rev/int10",
+  "faed_rev/sha",
+  "faed_xor_meias/int10",
+  "faed_xor_meias/sha",
+  "faed_h1/int10",
+  "faed_h1/sha",
+  "faed_h2/int10",
+  "faed_h2/sha"
+ ],
+ "criterio": "regra 1: TODO acerto isolado é registrado; o par é classificação adicional",
+ "hits_isolados": [],
+ "hits_par": [],
+ "limites_declarados": [
+  "o lado faed é FIXO: as 10 leituras não passam pelas transformações do roadmap",
+  "yinyang aqui NÃO mistura bytes dos dois campos; só reúne os alvos reconhecidos",
+  "lastwords entra como as LETRAS do rótulo, não como as palavras que ele referencia",
+  "não testa abertura AES das saídas dos pipelines, só o oráculo de chave",
+  "a correspondência dbbi->um alvo e faed->o outro é ASSUNÇÃO, não instrução demonstrada",
+  "ENDGAME §6: #39237 situa yin-yang na fase SEGUINTE à abertura AES; aqui ele entra antes"
+ ],
+ "script_sha256": "06097ad85e2c1a1baacda5872372bf754ec49b54cb00208e455c7672aeefb34d"
+}

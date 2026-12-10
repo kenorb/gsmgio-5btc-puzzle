@@ -50,6 +50,7 @@ Said another way: it would be bad puzzle design to require a solver to modify or
 
 - [Summary](#summary)
 - [Tools](#tools)
+- [Estado do endgame — relatório único](ENDGAME.md) | [Índice dos experimentos](docs/RESEARCH-INDEX.md)
 - Walkthrough
   1. [Phase 0](#phase-0---the-bunny-image) | [Notebook](./phase0.ipynb)
   2. [Phase 1](#phase-1---the-warning) | [Notebook](./phase1.ipynb)
