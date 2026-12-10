@@ -96,7 +96,7 @@ unsupported while the prize key is absent. The open question is now sharper:
 *if* the creator built this chain, the final combine is un-found; *if* a
 solver built it, it is the most elaborate red herring in the puzzle's history.
 
-## 6. The OP_RETURN campaign — full message list recovered, tested negative
+## 5. The OP_RETURN campaign — full message list recovered, tested negative
 
 The checkpoint wallet (one pubkey per key, `03b9ebca…`/`02d80a63…`) ran a
 coordinated announcement campaign across both addresses (2026-02-11 →
@@ -121,6 +121,27 @@ command"). **Tested**: 160 message-key candidates (sha256 of each message in
 addresses — **0 matches**. The funding tx (`4535394e…`) comes from the
 regular wallet `1C6x3iCWSRaSmUteEia2d7BbzZRYnYcjYe`, not the creator's vanity
 wallet — the campaign is solver-side end to end.
+
+## 6. Wayback recon of the SalPhaseIon page (2026-12-10)
+
+Fetched the earliest 200 capture (2023-06-01, the page pre-parking) via the
+CDX API. Findings:
+
+- **No creator HTML comments** — the only 3 comments are Wayback's own
+  toolbar noise. No hidden markup hints.
+- The page is two textareas: (0) the letter stream, 2,149 chars — with the
+  small blob **embedded in its own single-character token run**; (1) the
+  **cosmic blob in plain base64** (`U2FsdGVkX18tP2/g…`, salt
+  `2d3f6fe06dc950e6`) — published directly, not hidden.
+- **The small blob's authoritative transcription is verified from the page
+  itself**: the token run (starting at token 895) spells the blob as single
+  characters with the 40-char `abba`-marker run inside it; removing the
+  marker, the first 128 chars match `salphaselon_blob.txt` exactly. The
+  circulating `KeJUq`/`Kejuq` variants are corruptions; `KejUq` is correct.
+- Capture digests show the page's content evolution: 2023-06 (`PIS4DL63…`),
+  2023-11, 2024-11, 2025-10/11 (`SEC427LC…`), 2026-04, then 2026-09 onward
+  a stable digest (`MPBQUT3K…`, ~3.3 KB) — the parking page, confirming
+  gsmg.io is dead.
 
 ## 7. Ledger rows to add (catalog clone is read-only; recorded here)
 
