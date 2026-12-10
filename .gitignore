@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
 # Python
 __pycache__/
 *.py[cod]
@@ -44,36 +41,23 @@ Thumbs.db
 *.bak
 *.log
 phase*.txt
-=======
 bruteforce/combinaciones.txt
 /vic cipher
 /bruteforce/resultados
->>>>>>> sebasa/master
-bruteforce/combinaciones.txt
-/vic cipher
-/bruteforce/resultados
-=======
-ChatExport/
->>>>>>> halbgott29a/findings-update-2026-11
-ChatExport/
-=======
 # Export do Telegram (~27 MB) — fonte de consulta, não versionar
 result.json
-
 # Monitor local do Telegram (tg_monitor.py) — sessão, credenciais e estado
 # NUNCA versionar: a sessão é login autenticado da sua conta.
 .tg_session*
 .tg_state.json
 tg_digest.md
 .env
-
 # Solver — saidas de execucao, logs e caches (nao versionar)
 solver/out/
 solver/*.log
 solver/quadgram.pkl
 solver/__pycache__/
 solver/out_run.log
-
 # exports do Telegram e dumps grandes (sessão 2026-09-08)
 ChatExport_*/
 _work/tg_export_*.json
@@ -82,7 +66,6 @@ _work/gsmg_live_2026-09/*.ttf
 _work/gsmg_live_2026-09/body_puzzle
 _work/screencast_frames/
 _work/mindmap_*.png
-
 # Decentraland (recuperado do catalyst; mp3=HASHTHETEXT, cena decorativa)
 _work/decentraland/*.mp3
 _work/decentraland/*.wav
@@ -90,14 +73,12 @@ _work/decentraland/*.png
 _work/decentraland/bin__game.js
 _work/decentraland/resp_*
 _work/decentraland/dep_*
-
 # Ambientes e preferências locais (arquivos já versionados não são removidos).
 /puzzle-env/
 /.venv/
 /.ruff_cache/
 /.pytest_cache/
 **/__pycache__/
-*.py[cod]
 /node_modules/
 /.codex/
 /.agents/
@@ -124,7 +105,6 @@ _work/decentraland/dep_*
 !/.claude/skills/proof-certificate/
 !/.claude/skills/proof-certificate/**
 /skills-lock.json
-
 # Bancada de pesquisa: publicar relatórios e checkpoints compactos.
 # Saídas volumosas, corpus, downloads e extratos de conversa ficam no disco.
 /_work/**/*
@@ -135,7 +115,6 @@ _work/decentraland/dep_*
 !/_work/**/controls.json
 !/_work/**/final_qa.json
 !/_work/**/independent_verification.json
-
 # Estes checkpoints contêm enumerações grandes; os relatórios resumem os dados.
 /_work/checkerboard_exact_mask_2026-09-16/controls.json
 /_work/dbbi_columnar_2026-09-16/spec.json
@@ -146,23 +125,41 @@ _work/decentraland/dep_*
 /_work/utf8_decimal_2026-09-16/two_symbols/summary.json
 # Contém candidatos aleatórios, inclusive um padrão semelhante a credencial.
 /_work/ambiguous_checkerboard_2026-09-15/general_english/summary.json
-
 # Dados públicos pequenos necessários à reprodução da rodada dos títulos.
 !/_work/prime_geometry_2026-09-11/inputs.json
 !/_work/archive/endgame/*.html
 !/_work/title_position_masks_2026-09-16/transforms.json
 !/_work/title_position_masks_2026-09-16/padding.json
-
 # Material histórico/importado; os relatórios próprios apontam suas fontes.
 /_work/public_recheck_2026-09-16/unverified_*.md
 /_work/session_2026-09-11/github_*_body.md
-
 # Triagem preliminar das diagonais fica local; preservar a execução final.
 /_work/diagonal_sum_constraints_2026-09-17/**
 /_work/diagonal_sum_inverse_2026-09-17/*.json
 !/_work/diagonal_sum_inverse_2026-09-17/final_qa.json
 !/_work/diagonal_sum_inverse_2026-09-17/final/cases.jsonl
-
 # Monitor de pistas (solver/monitor_pistas.py): digests, corpos alterados e estado ficam locais
 /_work/monitor_pistas/
->>>>>>> devjotaduo/master
+*.pyc
+# Runtime checkpoints: lock sentinels are transient; keep the JSONL data itself.
+tools/gsmg/*.jsonl.lock
+# Phase 478 generated candidate corpora. These are reproducible from the
+# committed locks/scripts but are far too large for ordinary Git hosting
+# (raw capture ~630 MiB; annotated manifest ~1.7 GiB). Their hashes remain
+# recorded in the Phase 478 audit/lock/checksum artifacts.
+tools/gsmg/phase478_raw_capture.jsonl
+tools/gsmg/phase478_manifest.jsonl
+# Obsidian: keep shared vault config, ignore personal workspace/UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/*.log
+# Large external asset: funded/used-address Bloom filter copied from
+# ../key-seeker/db/addresses.hash160.bloom (BLMCACHE v1 format). Not
+# reproducible from anything else in this repo -- see binary_key_material_backfill.py.
+db/*.bloom
+# Scratch/build working directory: compiled CUDA binaries and rolling-search
+# checkpoint .npz files, all reproducible from the committed phase484* scripts
+# and their binary sources. Far too large and too transient for Git hosting.
+_work/
+ChatExport/

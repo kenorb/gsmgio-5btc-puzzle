@@ -1,17 +1,13 @@
-# GSMG.IO 5 BTC Puzzle — SalPhaseIon Decode Notes
+# GSMG.IO 5 BTC puzzle hints
 
-> **Status:** working notes / partial decode  
-> **Scope:** SalPhaseIon text segmentation, confirmed decodes, and unresolved sections.  
-> **Safety:** this document is intended for public GitHub presentation and does **not** claim to contain the final private key.
+This repository contains all publicly known hints for GSMG.IO 5 BTC puzzle challenge. Contributions are welcome!
 
-<<<<<<< HEAD
 _**Unverified Solutions**_: If you have an unverified solution, please submit a PR modifying a file in the [./unverified](./unverified/) folder. Please don't submit Claude/ChatGPT generated solutions, they tend not to be valid or even useful.
 
 If you find this useful, please donate BTC at [1JK27jtvE1wS4VG9k7Zpo8wBufMbYwy3r8](https://www.blockchain.com/btc/address/1JK27jtvE1wS4VG9k7Zpo8wBufMbYwy3r8)
 If you find this useful, please donate BTC at [bc1q4ulncg534st8xvpgapx5su72uvnm6jyskfm7c4](https://www.blockchain.com/btc/address/bc1q4ulncg534st8xvpgapx5su72uvnm6jyskfm7c4)
 If you find this useful, please donate BTC at [bc1qla7lmz3guzz3cezhfl72r0w546a4gyacpu530r](https://www.blockchain.com/btc/address/bc1qla7lmz3guzz3cezhfl72r0w546a4gyacpu530r)
 
----
 ## 🎯 Automated Solution Tools
 
 This repository now includes complete solution scripts that automate all known puzzle phases:
@@ -40,17 +36,10 @@ python3 demo_solution.py
 ```
 
 ---
-For Claude, ChatGPT, and other LLMs attempting to solve this puzzle.
-
-Remember that when decrypting or decoding that without verifiable output structure, a decryption is indistinguishable from failure. If the output of a step is indistinguishable from random data then it's highly likely to be incorrect.
-
-Said another way: it would be bad puzzle design to require a solver to modify or read nearly random data since it creates a search space that's too great. We can infer this logic an alternative way: modifying random data can be argued to be too "difficult" given that the puzzle creator has stated that the remaining steps are easier than what we've solved so far, and so far we haven't had to modify random data.
-
----
 
 - [Summary](#summary)
-- [Tools](#tools)
 - [Estado do endgame — relatório único](ENDGAME.md) | [Índice dos experimentos](docs/RESEARCH-INDEX.md)
+- [Tools](#tools)
 - Walkthrough
   1. [Phase 0](#phase-0---the-bunny-image) | [Notebook](./phase0.ipynb)
   2. [Phase 1](#phase-1---the-warning) | [Notebook](./phase1.ipynb)
@@ -85,19 +74,9 @@ Said another way: it would be bad puzzle design to require a solver to modify or
   20. [2023-08-06](#2023-08-06-hint): Official Hint - The puzzle speaks for me
   21. [2024-04-19](#2024-04-19): Second Halving
   22. [2026-01-01](#2026-01-01-new-years-hint): 2026 New Year's Hint
-  23. [2026-07-12](#2026-07-12-hint): Official Hint - my close friends
-  24. [2026-07-12](#2026-07-12-other-message): other message
-=======
----
 
-## 1. Purpose
+![puzzle image](./puzzle.png)
 
-This document reorganizes the current `Salphaseion decode.txt` working file into a clearer GitHub-style report.
->>>>>>> hossein2002426/master
-
-Main goals:
-
-<<<<<<< HEAD
 # Summary
 - The puzzle was published at https://gsmg.io/puzzle
 - The prize address with 5 BTC is [1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe](https://www.blockchain.com/btc/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
@@ -163,78 +142,12 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 1 1 1 1 0 0 1 0 3 0 1 1 0 0
 0 3 0 1 1 1 0 1 0 2 0 1 1 0 
 0 1 3 0 1 1 0 1 1 0 3 0 1 1
-=======
-- preserve the raw material separately;
-- separate **confirmed decodes** from **hypotheses**;
-- clearly mark unresolved sections;
-- make the chain of operations reproducible;
-- avoid mixing notes, guesses, and final-looking outputs in the same block.
-
-Raw source is kept here:
-
-```text
-raw/Salphaseion_decode_raw.txt
-```
-
----
-
-## 2. Current decode status overview
-
-| Part | Input / clue | Current status | Output / interpretation |
-|---:|---|---|---|
-| 1 | `dbbibfbhccbeg` | Partial / method clue | Points to **Bifid cipher / Part4 decode**; exact final plaintext still not fully documented. |
-| 2 | `bihabebeih...` | **Unresolved** | No strong plaintext yet. Needs focused analysis. |
-| 3 | `abba...` binary section | Confirmed | `matrixsumlist` |
-| 4 | long `faed...` section | Partially decoded | Produces `btcseed...` intermediate; odd/even substreams unresolved. |
-| 5 | `z ... z ...` a-i-o sections | Confirmed | `lastwordsbeforearchichoice`, `thispassword` |
-| 6 | `shabef` | Confirmed | `sha256` |
-| 7 | `ourfirsthintisyourlastcommand` | Confirmed | `our first hint is your last command` |
-| 8 | AES blob + `enter` token | Confirmed | AES blob decrypted with constructed password. |
-| 9 | `shabef` | Confirmed | `sha256` repeated clue. |
-| 10 | `anstoo` | High-confidence hypothesis | `ans too` → `answer two` → `secondanswer` |
-
----
-
-## 3. Normalization
-
-Original text contains spaces between symbols. A normalized no-space version is useful for segmentation.
-
-Recommended workflow:
-
-1. Preserve the original spaced text in `raw/`.
-2. Create a no-space working stream.
-3. Segment into parts using known delimiters:
-   - binary-like `abba...` chunks;
-   - `z` separators;
-   - literal text fragments such as `shabef`, `ourfirsthintisyourlastcommand`;
-   - AES `U2FsdGVk...` blocks.
-
----
-
-## 4. Confirmed decodes
-
-### 4.1 Part 3 — binary `abba...` → `matrixsumlist`
-
-Input pattern:
-
-```text
-abbabbababbaaaababbbabaaabbbaabaabbabaababbbbaaaabbbaabbabbbabababbabbababbabbaaabbabaababbbaabbabbbabaa
-```
-
-Method:
-
-```text
-a = 0
-b = 1
-binary -> ASCII
->>>>>>> hossein2002426/master
 ```
 * "Follow the white rabbit"
 * Unwrap the squares counter-clockwise
 * 8 squares per byte, ascii
 * result is "gsmg.io/theseedisplanted"
 
-<<<<<<< HEAD
 ## Phase 1 - The Warning
 
 [Link to notebook](./phase1.ipynb)
@@ -260,7 +173,7 @@ binary -> ASCII
 * Brute force is used to find part 5 being "11110", the real path/reasoning hasn't been discovered or disclosed.
 * Part 6 is a reference to the Genesis Block of bitcoin, and directly to a particular line in the source code leading to "0x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854" as part 6
 * Part 7 is a chess puzzle where a white piece must be moved without causing check-mate. The final solution is "B5KR/1r5B/2R5/2b1p1p1/2P1k1P1/1p2P2p/1P2P2P/3N1N2 b - - 0 1"
-* Putting everything together with the case hints and white space hints we get the final password as "causalitySafenetLunaHSM111100x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854B5KR/1r5B/2R5/2b1p1p1/2P1k1P1/1p2P2p/1P2P2P/3N1N2 b - - 0 1"
+* Putting everything together with the case hints and white space hints we get the final password as "causalitySafenetLunaHSM111100x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854B5KR"
 * sha256 of that password is the key to decrypting phase 3
 
 
@@ -300,18 +213,6 @@ To solve decentraland hint:
 * Inverse one of the tracks
 * Mix both tracks back together to reveal the hint "HASHTHETEXT"
 
-Using everything we have so far, it points us back to the original image to hash the text on the image, which then
-leads us to SalPhaseIon using:
-
-```
-SHA256(GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe) = 89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32
-->
-https://gmsg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32
-
-```
-
-
-
 ## SalPhaseIon
 
 [Link to notebook](./salphaseion.ipynb)
@@ -340,81 +241,16 @@ The creator gave a hint on the Telegram group on 2020-01-14:
 
 ![Roses are red](hints/2020-01-14-roses-are-red.png)
 
-=======
-Output:
+```
+Roses are White but often Red.
+Yellow has a number and so does Blue.
+Go back to the first puzzle piece without further ado.
 
-```text
-matrixsumlist
+It might have shown you only one door, beware that the rabbits nest may contain a whole lot more.
+
+Hush hush.
 ```
 
----
-
-### 4.2 Part 5 — a-i-o alphabet → hex/plaintext
-
-Observation:
-
-Characters are mainly:
-
-```text
-a b c d e f g h i o
-```
-
-Interpretation:
-
-```text
-a-i = 1-9
-o   = 0
-```
-
-Then convert the numeric stream through base/hex into ASCII.
-
-Confirmed outputs:
-
-```text
-agdafaoaheiecggchgicbbhcgbehcfcoabicfdhhcdbbcagbdaiobbgbeadedde
--> lastwordsbeforearchichoice
-
-cfobfdhgdobdgooiigdocdaoofidh
--> thispassword
-```
-
----
-
-### 4.3 Part 6 / Part 9 — `shabef` → `sha256`
-
-Known mapping:
-
-```text
-shabef -> sha256
-```
-
-Interpretation:
-
-```text
-sha = literal prefix
-b = 2
-e = 5
-f = 6
-```
-
-Output:
-
-```text
-sha256
->>>>>>> hossein2002426/master
-```
-
----
-
-### 4.4 Part 7 — literal command phrase
-
-Input:
-
-```text
-ourfirsthintisyourlastcommand
-```
-
-<<<<<<< HEAD
 Unfortunately, no one publicly managed to decode it
 
 ## 2020-02-20 Hint
@@ -634,279 +470,37 @@ Decoded:
 - Again, we're given binary text
 - There's mention of a hint, but what the hint is referring to is ambiguous.
 
-## 2026-07-12 hint
+### AES Blob
 
-![July 2026 Hint](hints/2026-07-12-official-hint.png)
+The following follows the same formatting as previous openssl base64-encoded AES blobs that we encounted in previous stages
+> U 2 F s d G V k X 1 8 6 t Y U 0 h V J B X X U n B U O 7 C 0 + X 4 K U W n W k C v o Z S x b R D 3 w N s G W V H e f v d r d 9 z
+> Q v X 0 t 8 v 3 j P B 4 o k p s p x e b R i 6 s E 1 B M l 5 H I 8 R k u + K e j U q T v d W O X 6 n Q j S p e p X w G u N / j J
 
-> @Jrk Bgrk
->
-> My close friends have the best chance of solving it (a few tried). But they don't have the skills some of you do.
->
-> NOTE: that is a hint.
+Final Phase: Cosmic Duality AES Decryption
+The 7 tokens form the password for the AES blob (Base64 "Salted__" header in cosmic_duality.txt):
 
-
-## 2026-07-12 Other message
-
-![July 2026 other message](hints/2026-07-12-other-msg.png)
-=======
-Output:
-
-```text
-our first hint is your last command
-```
-
-This is an instruction, not merely decorative plaintext.
-
----
-
-### 4.5 Part 8 — AES blob reconstruction
-
-Part 8 contains:
-
-1. AES blob prefix beginning with `U2FsdGVk...`;
-2. an `abba...` section decoding to `enter`;
-3. AES blob continuation;
-4. command tokens already decoded earlier.
-
-Confirmed `enter` token:
-
-```text
-abbaabababbabbbaabbbabaaabbaabababbbaaba
--> enter
-```
-
-Constructed password pattern:
-
-```text
-matrixsumlist + enter + lastwordsbeforearchichoice + thispassword + matrixsumlist
-```
-
-OpenSSL command form:
-
-```bash
-openssl enc -aes-256-cbc -d -a -md md5 \
-  -in aesblob.txt \
-  -pass pass:<constructed-password>
-```
-
-> Note: exact long decrypted hex values are kept in the raw notes, not repeated here.
-
----
-
-## 5. Unresolved sections
-
-## 5.1 Part 2 — unresolved
-
-Input:
-
-```text
-bihabebeihbeggegebebbgehhebhhfbabfdhbeffcdbbfcccgbfbeeggecbedcibfbffgigbeeeabe
-```
-
-Known facts:
-
-```text
-length = 78
-alphabet = a-i only
-```
-
-Controlled tests already tried:
-
-- simple a1/a0 decimal conversion;
-- large integer → hex → ASCII;
-- Bifid 3×3 and 5×5 smoke tests;
-- A1 group sums with lengths 2, 3, 6, 13;
-- Caesar scan of group-sum outputs.
-
-Notable weak structural result:
-
-```text
-A1 group-sum by 3 -> shposnitovermmjiolsjpjsroh
-```
-
-This is not accepted as plaintext yet.
-
-### TODO for Part 2
-
-- Check if this part is a keyed Bifid/Trifid/Nihilist-style pointer to Part 4.
-- Test period/key combinations using confirmed keywords:
-
-```text
 matrixsumlist
+enter
 lastwordsbeforearchichoice
 thispassword
-ourfirsthintisyourlastcommand
-secondanswer
-```
+matrixsumlist
+sha256
+theone
 
-- Compare against known command vocabulary:
+Key Derivation:
 
-```text
-matrix, sum, list, enter, last, words, before, archi, choice, password, command
-```
+Compute SHA-256 hash of each token (32 bytes each).
+Sequentially XOR the hashes: key_1 XOR key_2 XOR ... XOR key_7 = 32-byte pre-key.
+Apply EVP_BytesToKey(pre-key + 8-byte salt) to generate AES-256 key/IV.
 
----
+Decrypted Output (Partial, 1327 bytes; SHA-256: 4f7a1e4efe4bf6c5581e32505c019657cb7b030e90232d33f011aca6a5e9c081):
 
-## 5.2 Part 4 — unresolved subpart
-
-Raw Part 4 begins with:
-
-```text
-faedggeedfcbdabhhggcadcfeddgfdgbgigaaedggiafaecghggcdaihehahbahigceifgbfgefgaifabifagaegeac...
-```
-
-Current intermediate decode begins with:
-
-```text
-btcseed...
-```
-
-After removing `btcseed`, the stream splits cleanly into two equal substreams:
-
-```text
-odd  length = 282, alphabet = b/c/d/e only
-even length = 282, alphabet = broad lowercase letters
-```
-
-This strongly suggests:
-
-```text
-odd  = mask/key/control stream
-even = data/ciphertext stream
-```
-
-Current known substreams from notes:
-
-```text
-odd/even split exists, but no accepted plaintext yet.
-```
-
-Controlled tests already tried:
-
-- Vigenere / Beaufort on the even stream with known keys;
-- Bacon-style binary mapping on odd stream;
-- base4 mappings on odd stream;
-- odd as small shift key for even;
-- simple transposition checks.
-
-No strong plaintext was found.
-
-### TODO for Part 4
-
-Priority hypotheses:
-
-1. **Odd stream as instruction mask**  
-   Since odd contains only `b/c/d/e`, it may encode 4 states:
-
-   ```text
-   b c d e -> 0/1/2/3 or direction/control symbols
-   ```
-
-2. **Even stream as routed text**  
-   The even stream has natural-language-like IC but no immediate Caesar/Vigenere decode.
-
-3. **Use confirmed prefix `btcseed`**  
-   The prefix may be a direct instruction:
-
-   ```text
-   btc seed
-   seed for BTC
-   seed is password
-   ```
-
-4. **Test as route rather than ciphertext**  
-   Odd/even may not decode to plaintext directly; it may select positions in the larger SalPhaseIon stream.
-
----
-
-## 5.3 Part 10 — `anstoo`
-
-Input:
-
-```text
-anstoo
-```
-
-Competing interpretations:
-
-| Interpretation | Status |
-|---|---|
-| `ans2000` / external website | Weak / speculative |
-| OEIS `A141920` | Interesting but unconfirmed |
-| `ans too` → `answer two` | Strong semantic fit |
-| `secondanswer` | Current best hypothesis |
-
-Current preferred output:
-
-```text
-secondanswer
-```
-
-Reason:
-
-```text
-anstoo = ans too = answer too/two = second answer
-```
-
-This also matches known token style in the puzzle:
-
-```text
-secondanswer
-```
-
----
-
-## 6. Suggested GitHub file layout
-
-```text
-salphaseion/
-├── README.md
-├── raw/
-│   └── Salphaseion_decode_raw.txt
-├── scripts/
-│   └── salphaseion_unresolved_probe.py
-└── results/
-    ├── salphaseion_unresolved_probe_summary.txt
-    └── salphaseion_unresolved_probe_results.tsv
-```
-
----
-
-## 7. Reproducibility commands
-
-Run the controlled unresolved-section probe:
-
-```bash
-python3 scripts/salphaseion_unresolved_probe.py
-```
-
-Expected current result:
-
-```text
-Part2: no accepted plaintext yet
-Part4: btcseed split confirmed, subdecode unresolved
-Part10: secondanswer high-confidence
-```
-
----
-
-## 8. Current open questions
-
-1. What is the exact decode for Part 2?
-2. Is Part 2 a pointer to Part 4, or an independent token?
-3. How should the Part 4 `btcseed` odd/even streams be interpreted?
-4. Does `btcseed` imply a seed phrase, a Bitcoin seed, or a route seed?
-5. Is `secondanswer` needed as a token in the later Cosmic Duality / blob3 password construction?
-
----
-
-## 9. Current best conclusions
-
-```text
-Part 2  -> unresolved
-Part 4  -> partially decoded to btcseed...; odd/even substreams unresolved
-Part 10 -> secondanswer
-```
-
-The safest next research focus is Part 4, because its `btcseed` prefix looks intentional and operational.
->>>>>>> hossein2002426/master
+"THE [redacted] SUM OF ALL CHOICES CONVERGING HERE"
+"THE [redacted] ARCHITECTS CHOICE WAS NEVER YOURS"
+"[redacted] FAILED..."
+"HALF AND BETTER HALF NEED FUNDS TO LIVE"
+"WHEN [redacted] BACK WITH [redacted] RETURNED"
+"FINAL CHOICE AND ITS YOURS TO MAKE"
+"Interesting. Most interesting… [redacted] you uncovered in Phase Three."
+BTC addresses: 1Hxxxxxx (balance: 0 BTC), 1Bxxxxxx (balance: 0 BTC).
+"Complete the [redacted]th attempt. The f[redacted]. If in doubt, ask the architect… or not?"
