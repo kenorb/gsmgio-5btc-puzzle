@@ -143,7 +143,67 @@ CDX API. Findings:
   a stable digest (`MPBQUT3K…`, ~3.3 KB) — the parking page, confirming
   gsmg.io is dead.
 
-## 7. Ledger rows to add (catalog clone is read-only; recorded here)
+## 7. Hint provenance — the #104 questions, answered from the merged corpus
+
+The merged fork material (FINDINGS.md's dated admin-message corpus + the
+hints/ screenshots) settles most of #104's provenance questions:
+
+| Hint | Provenance | Date |
+|---|---|---|
+| "Yellow has a number and so does Blue" (the poem) | Telegram screenshot (`hints/2020-01-14-roses-are-red.png`) | 2020-01-14 |
+| Decentraland `-41,-17` | screenshot (`hints/2020-02-20-decentraland.jpg`) | 2020-02-20 |
+| "You are at the prime part already"; primes required | admin messages | 2021-03 |
+| "some characters need to be 'zeroed out'" | admin message | 2021-12-26 |
+| "another door" | screenshot (`hints/2021-12-02-another-door-hint.png`) | 2021-12-02 |
+| "prime numbers very important to get any further" | screenshot (`hints/2023-01-09-prime-number.png`) | 2023-01-09 |
+| the token vocabulary `yellow blue primes matrix sumlist last words before archichoice yinyang` | **official** binary hint (`hints/2023-02-23.png`) | 2023-02-23 |
+| "once you hit a 'ying yang', you'll be able to solve it the same day" | admin message | 2023-08-06 |
+| answer format: "Regular Bitcoin Private key" | admin message | 2024-01-26 |
+| "one microstep further and it is solved the same day. You only need the last number of pi" | admin message | 2024-11-29 |
+| "My close friends have the best chance… NOTE: that is a hint"; **"The 5 btc was never the actual prize."** | screenshots (`hints/2026-07-12-*`) | 2026-07-12 |
+| the internet is not required | admin message | 2023-11-24 |
+| the solver finds an "encrypted" private key and "will find a way to decrypt it" | admin message | 2021-08-11 |
+
+Not creator-attested anywhere in the corpus: **"ASCII-127"** and **"esrever"
+as a creator hint** — `esrever` appears in the chat transcript only as a
+solver observation about the Architect message's tail ("HOPE YOURE THE ONE
+[ESREVER]" — the message's own end marks itself for reversal), and as the
+explained image-URL mechanic. The 2023-02-23 official hint supplies the
+**step order**: yellow/blue → primes → matrix sumlist → last words before
+archichoice → yin yang — which the AppleLamps construction (§2) follows
+exactly.
+
+Two creator statements re-weight everything: **"The 5 btc was never the
+actual prize"** (2026-07-12) is consistent with the solver-checkpoint
+discovery (half/better-half keys that move funds) and with the interpretive
+last step; and "you only need the last number of pi" (2024-11-29) is an
+untested numeric anchor — π's last digit(s) as an index/operand on the
+verified constructions is a fresh, cheap family.
+
+## 8. §2 elaboration — the builder-tool fingerprint, two tools ruled out (2026-12-10)
+
+The lead's fingerprint (from `leads.md` lead 4): the builder tool's Bifid
+takes **no period parameter** — it always uses the full message length,
+which is the convention verified on the puzzle's own Bifid step (period 570
+on S570, reproduced in `VERIFICATION.md` §3's reconstruction). The test is
+cheap per tool: fetch the tool's page/JS, grep for a period parameter.
+
+| Tool | Bifid period? | Verdict |
+|---|---|---|
+| `ciphertools.co.uk` (the community's Beaufort step) | **YES** — `BifidPeriod` user-settable field in its JS bundle (`index-C5mKWe9z.js`) | **ruled out** on the fingerprint |
+| `dcode.fr/bifid-cipher` (the community's VIC step) | **YES** — `period` input, default value 5 | **ruled out** |
+
+Cipher-tools' menu (15 ciphers from its meta keywords: Caesar, Vigenere,
+Substitution, Transposition, Amsco, Hill, Affine, Rail Fence, Cadenus, Four
+Square, Polybius, Bifid, Playfair, Beaufort, Porta) also exceeds the
+"fewer than a dozen" bound from the private research. Remaining survey
+candidates for the no-period Bifid fingerprint: cryptii.com, boxentriq,
+rumkin.com, codesandciphers.org.uk (The Black Chamber), practicalcryptography
+— each checkable in minutes with the same fetch-and-grep method. The
+identification itself still needs the private research note the leads file
+cites; without it, the survey proceeds tool by tool.
+
+## 9. Ledger rows to add (catalog clone is read-only; recorded here)
 
 1. Both 80-byte locks open under the MD5 chain (§3) — passwords recorded;
    plaintexts 79 bytes each, high-entropy, chained.
