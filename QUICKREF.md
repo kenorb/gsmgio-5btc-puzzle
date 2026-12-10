@@ -5,25 +5,25 @@
 ### Main Solver
 Generates all passwords and hashes for each phase:
 ```bash
-python3 solve_puzzle.py
+python3 scripts/solve_puzzle.py
 ```
 
 ### Cipher Tools
 Tests Beaufort cipher, VIC cipher, and hex decoding:
 ```bash
-python3 cipher_tools.py
+python3 scripts/cipher_tools.py
 ```
 
 ### Decryption Helper
 Generates OpenSSL commands for decrypting puzzle phases:
 ```bash
-./decrypt_phases.sh
+./scripts/decrypt_phases.sh
 ```
 
 ### Complete Demonstration
 Shows a comprehensive walkthrough of all solutions:
 ```bash
-python3 demo_solution.py
+python3 scripts/demo_solution.py
 ```
 
 ## Key Hashes

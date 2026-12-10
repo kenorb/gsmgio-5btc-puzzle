@@ -45,7 +45,7 @@ em `solver/`, cada um com seus próprios controles.
 | `_work/<experimento>_<data>/` | relatório + execução final (o `.gitignore` deixa entrar `*.md` e alguns `summary/spec/controls/final_qa.json`) |
 | `_work/archive/`, `_work/gsmg_live_2026-09/` | capturas do site (Wayback e site revivido), imagens originais |
 | `result.json`, `ChatExport_*/` | exports do Telegram do grupo "GSMG Puzzle Solvers" — **locais, nunca commitar**; ver "Dados locais" |
-| `tg_monitor.py` | monitor local do grupo (telethon; credenciais fora do repo) |
+| `scripts/tg_monitor.py` | monitor local do grupo (telethon; credenciais fora do repo) |
 | `tools/codex_pair.py` | chamada do Codex CLI com limites fixos (ver "Trabalho em dupla") |
 
 **Dados locais.** `result.json` (até 2026-07-08) e `.codex/` existem só no checkout principal

@@ -18,6 +18,6 @@ Notes only for Claude Code:
 - To read new group messages without an export: Telegram Desktop via computer-use, search
   "GSMG Puzzle Solvers", filter "From: Jrk".
 - Daily watch routine (app scheduled task, id `gsmg-monitor-pistas`, 08:10 local):
-  runs `solver/monitor_pistas.py` (site diff + Telegram via `tg_monitor.py` if configured),
+  runs `solver/monitor_pistas.py` (site diff + Telegram via `scripts/tg_monitor.py` if configured),
   reads the group/Reddit and writes `_work/monitor_pistas/relatorio_<date>.md`.
   Reports only; does not commit.

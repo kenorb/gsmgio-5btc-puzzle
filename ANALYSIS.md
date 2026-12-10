@@ -498,15 +498,15 @@ The first encoded string doesn't decode cleanly using the same method:
 ### Test Scripts Created
 
 All test scripts are available in the repository:
-- `test_passwords.sh` - Bash script testing 500+ passwords
-- `smart_test.py` - Python script with readability validation
-- `comprehensive_test.py` - Based on clue analysis
-- `advanced_decrypt.py` - PBKDF2 and direct key/IV testing
-- `analyze_grid.py` - Letter grid sum analysis
-- `beaufort_test.py` - Cipher testing
-- `massive_test.py` - 764 unique passwords
-- `final_test.py` - Permutations and combinations
-- `test_cosmic.py` - Cosmic Duality blob testing
+- `scripts/test_passwords.sh` - Bash script testing 500+ passwords
+- `scripts/smart_test.py` - Python script with readability validation
+- `scripts/comprehensive_test.py` - Based on clue analysis
+- `scripts/advanced_decrypt.py` - PBKDF2 and direct key/IV testing
+- `scripts/analyze_grid.py` - Letter grid sum analysis
+- `scripts/beaufort_test.py` - Cipher testing
+- `scripts/massive_test.py` - 764 unique passwords
+- `scripts/final_test.py` - Permutations and combinations
+- `scripts/test_cosmic.py` - Cosmic Duality blob testing
 
 ## Sources
 - [puzzlehunt/gsmgio-5btc-puzzle GitHub](https://github.com/puzzlehunt/gsmgio-5btc-puzzle)

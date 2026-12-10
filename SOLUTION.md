@@ -18,7 +18,7 @@ The GSMG.IO 5 BTC puzzle is a multi-phase cryptographic challenge with a prize o
 
 This repository now includes automated solution tools:
 
-### 1. `solve_puzzle.py` - Python Solver Script
+### 1. `scripts/solve_puzzle.py` - Python Solver Script
 A comprehensive Python script that implements all the decryption logic:
 - Phase 1: Binary matrix decoding
 - Phase 2: Causality password generation
@@ -29,15 +29,15 @@ A comprehensive Python script that implements all the decryption logic:
 
 **Usage:**
 ```bash
-python3 solve_puzzle.py
+python3 scripts/solve_puzzle.py
 ```
 
-### 2. `decrypt_phases.sh` - Bash Decryption Helper
+### 2. `scripts/decrypt_phases.sh` - Bash Decryption Helper
 A bash script that generates the OpenSSL commands needed to decrypt each phase:
 
 **Usage:**
 ```bash
-./decrypt_phases.sh
+./scripts/decrypt_phases.sh
 ```
 
 ## Complete Solution Walkthrough
@@ -51,7 +51,7 @@ A bash script that generates the OpenSSL commands needed to decrypt each phase:
 2. Convert 8-bit sequences to ASCII characters
 3. Result: `gsmg.io/theseedisplanted`
 
-**Automated**: Run `solve_puzzle.py` to decode automatically
+**Automated**: Run `scripts/solve_puzzle.py` to decode automatically
 
 ### Phase 2: The Warning
 **Challenge**: https://gsmg.io/theseedisplanted  
@@ -165,17 +165,17 @@ The puzzle is documented up to Phase 3.2 with partial solutions for Salphaseion.
 
 1. **Run the solver**:
    ```bash
-   python3 solve_puzzle.py
+   python3 scripts/solve_puzzle.py
    ```
 
 2. **Generate decryption commands**:
    ```bash
-   ./decrypt_phases.sh
+   ./scripts/decrypt_phases.sh
    ```
 
 3. **Create encrypted phase files** (if you have the encrypted content from the website):
    - Save encrypted content to `phase2.txt`, `phase3.txt`, `phase3.2.txt`
-   - Run the OpenSSL commands from `decrypt_phases.sh`
+   - Run the OpenSSL commands from `scripts/decrypt_phases.sh`
 
 ## Notes
 
