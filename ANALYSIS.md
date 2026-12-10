@@ -163,6 +163,14 @@ Applying this digest directly as the AES-256-CBC password for the 64-byte blob i
 
 ### Passwords Tested (500+ combinations)
 
+An earlier parallel session (rutherles, 2026-11-24, ~100 combinations — the old
+`RESUMO_FINAL.md`/`SOLUCAO_PENDENTE.md`/`RECOMENDACOES.md`/`INDEX.md`, consolidated here
+and dropped on 2026-12-10) tested the same families below at smaller scale, plus these
+combination passwords, all failed: `matrixsumlistHASHTHETEXT`,
+`HASHTHETEXTmatrixsumlist`, `enterHASHTHETEXT`, and the 2/3/4-word permutations of
+`enter`/`matrixsumlist`/`lastwordsbeforearchichoice`/`thispassword` (with and without
+separator characters).
+
 #### Matrix Theme
 - All major dialogue quotes from The Matrix trilogy
 - Architect's exact final words: "she is going to die and there is nothing that you can do to stop it"

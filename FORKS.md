@@ -25,7 +25,7 @@ surveyed forks stay registered as remotes to preserve provenance:
 | `hossein2002426` | merged | Salphaseion probes (`results/`, `research/`, `scripts/`); their README rewrite was preserved as `salphaseion-decode-notes-hossein.md` |
 | `sebasa` | merged | Salphaseion decoding info, `spectogram.png`, `follow_the_white_rabbit.png`, `bruteforce/` kit |
 | `consigcody94` | merged | verified-chain research doc; `GAP_ANALYSIS.md` came from one of its `claude/` branches |
-| `rutherlesprojetos-bit` | merged | password tests; the November 2025 batch of Portuguese docs (`INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md` — the last one merged into `ANALYSIS.md` and dropped on 2026-12-10) |
+| `rutherlesprojetos-bit` | merged | password tests; the November 2025 batch of Portuguese docs (`RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`, `INDEX.md`) |
 | `nathansenn`, `loureed691`, `hethsnow`, `Bradferd247`, `giorgos3215` | contained | their content already arrived via the merges above (`CRACKING_ATTEMPTS.md` came from a nathansenn `claude/` branch; `SOLUTION.md`/`QUICKREF.md` from a loureed691 `copilot/` branch); no separate merge was needed |
 | `tanonen`, `Sazapz`, `Botchendal777`, `deramatamara-lab` | not merged | no relevant new content (junk forks) |
 
@@ -59,7 +59,7 @@ surveyed forks stay registered as remotes to preserve provenance:
 | `CRACKING_ATTEMPTS.md` | nathansenn via agent (Nov 2025) | negative-results record — valid as history |
 | `GAP_ANALYSIS.md` | consigcody94 via agent (Dec 2025) | **contains a refuted claim** ("7 passwords SOLVED"); see the warning at its top |
 | `SOLUTION.md`, `QUICKREF.md` | loureed691 via copilot (Jan 2026) | covers phases 0–3.2 only; the "Complete Solution Guide" title overclaims — see the note at its top |
-| `INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md` | rutherles (original author), Nov 2025 | record of the research's early phase; `INDEX.md` points at the old reading order. (`ANALISE_E_PROXIMOS_PASSOS.md` from the same batch was merged into `ANALYSIS.md` — its unique content, the original 14×14 matrix statistics — and dropped on 2026-12-10) |
+| ~~`INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`~~ | rutherles (original author), Nov 2025 | the whole early-phase Portuguese doc set was **consolidated and dropped** on 2026-12-10: `ANALISE_E_PROXIMOS_PASSOS.md`'s unique content (the original 14×14 matrix statistics) and the batch's unlisted password negatives (HASHTHETEXT combinations, small permutation sets) were merged into `ANALYSIS.md`; everything else was already covered there or in `CRACKING_ATTEMPTS.md`. Recoverable from git history if needed |
 
 ## Directories brought in or expanded by the forks
 

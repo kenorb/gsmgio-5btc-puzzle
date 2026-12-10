@@ -25,7 +25,7 @@ em `solver/`, cada um com seus próprios controles.
    já refutadas ("canônico", "validado", "35 blocos"); só para arqueologia.
 6. **`FORKS.md`** — the map of the fork merge: what each remote brought, where it lives,
    and the trust level of each top-level document inherited from them (`SOLUTION.md`,
-   `GAP_ANALYSIS.md`, `ANALYSIS.md`, `INDEX.md`, …).
+   `GAP_ANALYSIS.md`, `ANALYSIS.md`, …).
 
 ## Layout
 
