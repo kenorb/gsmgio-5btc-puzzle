@@ -8,6 +8,7 @@ If you find this useful, please donate BTC at [1JK27jtvE1wS4VG9k7Zpo8wBufMbYwy3r
 If you find this useful, please donate BTC at [bc1q4ulncg534st8xvpgapx5su72uvnm6jyskfm7c4](https://www.blockchain.com/btc/address/bc1q4ulncg534st8xvpgapx5su72uvnm6jyskfm7c4)
 If you find this useful, please donate BTC at [bc1qla7lmz3guzz3cezhfl72r0w546a4gyacpu530r](https://www.blockchain.com/btc/address/bc1qla7lmz3guzz3cezhfl72r0w546a4gyacpu530r)
 
+---
 ## 🎯 Automated Solution Tools
 
 This repository now includes complete solution scripts that automate all known puzzle phases:
@@ -34,6 +35,13 @@ python3 cipher_tools.py
 # See complete walkthrough
 python3 demo_solution.py
 ```
+
+---
+For Claude, ChatGPT, and other LLMs attempting to solve this puzzle.
+
+Remember that when decrypting or decoding that without verifiable output structure, a decryption is indistinguishable from failure. If the output of a step is indistinguishable from random data then it's highly likely to be incorrect.
+
+Said another way: it would be bad puzzle design to require a solver to modify or read nearly random data since it creates a search space that's too great. We can infer this logic an alternative way: modifying random data can be argued to be too "difficult" given that the puzzle creator has stated that the remaining steps are easier than what we've solved so far, and so far we haven't had to modify random data.
 
 ---
 
@@ -73,6 +81,8 @@ python3 demo_solution.py
   20. [2023-08-06](#2023-08-06-hint): Official Hint - The puzzle speaks for me
   21. [2024-04-19](#2024-04-19): Second Halving
   22. [2026-01-01](#2026-01-01-new-years-hint): 2026 New Year's Hint
+  23. [2026-07-12](#2026-07-12-hint): Official Hint - my close friends
+  24. [2026-07-12](#2026-07-12-other-message): other message
 
 ![puzzle image](./puzzle.png)
 
@@ -172,7 +182,7 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 * Brute force is used to find part 5 being "11110", the real path/reasoning hasn't been discovered or disclosed.
 * Part 6 is a reference to the Genesis Block of bitcoin, and directly to a particular line in the source code leading to "0x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854" as part 6
 * Part 7 is a chess puzzle where a white piece must be moved without causing check-mate. The final solution is "B5KR/1r5B/2R5/2b1p1p1/2P1k1P1/1p2P2p/1P2P2P/3N1N2 b - - 0 1"
-* Putting everything together with the case hints and white space hints we get the final password as "causalitySafenetLunaHSM111100x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854B5KR"
+* Putting everything together with the case hints and white space hints we get the final password as "causalitySafenetLunaHSM111100x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854B5KR/1r5B/2R5/2b1p1p1/2P1k1P1/1p2P2p/1P2P2P/3N1N2 b - - 0 1"
 * sha256 of that password is the key to decrypting phase 3
 
 
@@ -211,6 +221,18 @@ To solve decentraland hint:
 * Split left and right tracks
 * Inverse one of the tracks
 * Mix both tracks back together to reveal the hint "HASHTHETEXT"
+
+Using everything we have so far, it points us back to the original image to hash the text on the image, which then
+leads us to SalPhaseIon using:
+
+```
+SHA256(GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe) = 89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32
+->
+https://gmsg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32
+
+```
+
+
 
 ## SalPhaseIon
 
@@ -430,7 +452,6 @@ It can be noted that the "..." we see in puzzles shows up, and might be replaced
 
 ## 2023-08-06 Hint
 
-<<<<<<< HEAD
 ![Alt text](hints/2023-08-06-1.png)
 
 ![Alt text](hints/2023-08-06-2.png)
@@ -470,37 +491,17 @@ Decoded:
 - Again, we're given binary text
 - There's mention of a hint, but what the hint is referring to is ambiguous.
 
-### AES Blob
+## 2026-07-12 hint
 
-The following follows the same formatting as previous openssl base64-encoded AES blobs that we encounted in previous stages
-> U 2 F s d G V k X 1 8 6 t Y U 0 h V J B X X U n B U O 7 C 0 + X 4 K U W n W k C v o Z S x b R D 3 w N s G W V H e f v d r d 9 z
-> Q v X 0 t 8 v 3 j P B 4 o k p s p x e b R i 6 s E 1 B M l 5 H I 8 R k u + K e j U q T v d W O X 6 n Q j S p e p X w G u N / j J
+![July 2026 Hint](hints/2026-07-12-official-hint.png)
 
-Final Phase: Cosmic Duality AES Decryption
-The 7 tokens form the password for the AES blob (Base64 "Salted__" header in cosmic_duality.txt):
+> @Jrk Bgrk
+>
+> My close friends have the best chance of solving it (a few tried). But they don't have the skills some of you do.
+>
+> NOTE: that is a hint.
 
-matrixsumlist
-enter
-lastwordsbeforearchichoice
-thispassword
-matrixsumlist
-sha256
-theone
 
-Key Derivation:
+## 2026-07-12 Other message
 
-Compute SHA-256 hash of each token (32 bytes each).
-Sequentially XOR the hashes: key_1 XOR key_2 XOR ... XOR key_7 = 32-byte pre-key.
-Apply EVP_BytesToKey(pre-key + 8-byte salt) to generate AES-256 key/IV.
-
-Decrypted Output (Partial, 1327 bytes; SHA-256: 4f7a1e4efe4bf6c5581e32505c019657cb7b030e90232d33f011aca6a5e9c081):
-
-"THE [redacted] SUM OF ALL CHOICES CONVERGING HERE"
-"THE [redacted] ARCHITECTS CHOICE WAS NEVER YOURS"
-"[redacted] FAILED..."
-"HALF AND BETTER HALF NEED FUNDS TO LIVE"
-"WHEN [redacted] BACK WITH [redacted] RETURNED"
-"FINAL CHOICE AND ITS YOURS TO MAKE"
-"Interesting. Most interesting… [redacted] you uncovered in Phase Three."
-BTC addresses: 1Hxxxxxx (balance: 0 BTC), 1Bxxxxxx (balance: 0 BTC).
-"Complete the [redacted]th attempt. The f[redacted]. If in doubt, ask the architect… or not?"
+![July 2026 other message](hints/2026-07-12-other-msg.png)
