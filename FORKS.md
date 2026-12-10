@@ -1,73 +1,75 @@
-# FORKS.md — mapa da mescla dos forks
+# FORKS.md — map of the fork merge
 
-Este repositório começou como o arquivo público de hints do puzzle GSMG.IO 5 BTC
-(`puzzlehunt/gsmgio-5btc-puzzle`). Em 2026-12-10 foi feito um levantamento dos forks
-públicos e os nove forks com conteúdo útil foram mesclados na branch local
-**`master-kenorb`** (o agregador do kenorb, que já estava 48 commits à frente do
-upstream). Este documento registra o que cada fork trouxe, onde o material vive agora
-e o nível de confiança de cada documento de topo herdado das mesclas.
+This repository began as the public hints archive for the GSMG.IO 5 BTC puzzle
+(`puzzlehunt/gsmgio-5btc-puzzle`). On 2026-12-10 a survey of the public forks was done
+and the nine forks with useful content were merged into the local branch
+**`master-kenorb`** (kenorb's aggregator, which was already 48 commits ahead of
+upstream). This document records what each fork brought, where the material lives now,
+and the trust level of each top-level document inherited from the merges.
 
-**A fonte de verdade do estado do puzzle continua sendo `ENDGAME.md`.** Nenhum
-documento listado aqui substitui o oráculo duro de lá.
+**The source of truth for the puzzle's state remains `ENDGAME.md`.** No document listed
+here overrides the hard oracle defined there.
 
 ## Remotes
 
-`origin` aponta para o repositório canônico `puzzlehunt/gsmgio-5btc-puzzle`. Os forks
-levantados ficam registrados como remotes para preservar a proveniência:
+`origin` points at the canonical repository `puzzlehunt/gsmgio-5btc-puzzle`. The
+surveyed forks stay registered as remotes to preserve provenance:
 
-| Remote | Destino na mescla | O que trouxe |
+| Remote | Merge disposition | What it brought |
 |---|---|---|
-| `loginwashere` | mesclado | ledger de negativos numerados por fase (nov/2026), `scripts/` |
-| `BESCLLC` | mesclado | alegação yellow/blue-primes `(-41,-17)` (**não verificada**); os arquivos de `solver/` que colidiam com os locais ficaram em `solver/bescllc/` |
-| `devjotaduo` | mesclado | 145 commits, incl. a observação de que 23/16/7 vêm do roteiro de *Matrix Reloaded* |
-| `halbgott29a` | mesclado | `findings-update-2026-11` — achados de sessão, validação do oráculo, negativos |
-| `Naddiseo` | mesclado | hints de 2026-07-12, `unverified/11110.md`, `ANALYSIS.md`, `MISSING_INFO.md`, `reports/` |
-| `hossein2002426` | mesclado | probes do Salphaseion (`results/`, `research/`, `scripts/`); a reescrita do README dele foi preservada como `salphaseion-decode-notes-hossein.md` |
-| `sebasa` | mesclado | informações de decodificação do Salphaseion, `spectogram.png`, `follow_the_white_rabbit.png`, kit `bruteforce/` |
-| `consigcody94` | mesclado | documento de pesquisa da cadeia verificada; `GAP_ANALYSIS.md` veio de uma branch `claude/` dele |
-| `rutherlesprojetos-bit` | mesclado | testes de senha; a leva de documentos em português de nov/2025 (`INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`) |
-| `nathansenn`, `loureed691`, `hethsnow`, `Bradferd247`, `giorgos3215` | contidos | o conteúdo deles já entrava pelos merges acima (`CRACKING_ATTEMPTS.md` veio de uma branch `claude/` do nathansenn; `SOLUTION.md`/`QUICKREF.md` de uma branch `copilot/` do loureed691); nenhum merge separado era necessário |
-| `tanonen`, `Sazapz`, `Botchendal777`, `deramatamara-lab` | não mesclados | sem conteúdo novo relevante (junk forks) |
+| `loginwashere` | merged | phase-numbered negative-results ledger (Nov 2026), `scripts/` |
+| `BESCLLC` | merged | yellow/blue-primes claim `(-41,-17)` (**unverified**); its `solver/` files that collided with the local ones were kept under `solver/bescllc/` |
+| `devjotaduo` | merged | 145 commits, incl. the observation that 23/16/7 come from the *Matrix Reloaded* script |
+| `halbgott29a` | merged | `findings-update-2026-11` — session findings, oracle validation, negatives |
+| `Naddiseo` | merged | 2026-07-12 hints, `unverified/11110.md`, `ANALYSIS.md`, `MISSING_INFO.md`, `reports/` |
+| `hossein2002426` | merged | Salphaseion probes (`results/`, `research/`, `scripts/`); their README rewrite was preserved as `salphaseion-decode-notes-hossein.md` |
+| `sebasa` | merged | Salphaseion decoding info, `spectogram.png`, `follow_the_white_rabbit.png`, `bruteforce/` kit |
+| `consigcody94` | merged | verified-chain research doc; `GAP_ANALYSIS.md` came from one of its `claude/` branches |
+| `rutherlesprojetos-bit` | merged | password tests; the November 2025 batch of Portuguese docs (`INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`) |
+| `nathansenn`, `loureed691`, `hethsnow`, `Bradferd247`, `giorgos3215` | contained | their content already arrived via the merges above (`CRACKING_ATTEMPTS.md` came from a nathansenn `claude/` branch; `SOLUTION.md`/`QUICKREF.md` from a loureed691 `copilot/` branch); no separate merge was needed |
+| `tanonen`, `Sazapz`, `Botchendal777`, `deramatamara-lab` | not merged | no relevant new content (junk forks) |
 
-## Decisões de resolução
+## Resolution decisions
 
-- **Descartado na resolução:** a alegação do README de que o XOR dos sete tokens
+- **Dropped in resolution:** the README claim that the XOR of the seven tokens
   (`matrixsumlist`, `enter`, `lastwordsbeforearchichoice`, `thispassword`,
-  `yourlastcommand`, `secondanswer`) "decifrava" o Cosmic Duality com a chave derivada
-  `a795de11…`. É acidente de padding: `CRACKING_ATTEMPTS.md` registra o mesmo teste
-  como *garbage* e `ENDGAME.md` §4.C classifica `a795de11`/`818af53d` como ruído.
-  A alegação sobrevive apenas como registro refutado em `GAP_ANALYSIS.md` (que a
-  apresenta como "SOLVED" — ver o aviso no topo desse arquivo).
-- **Restaurado:** as exclusões de imagens de hint que dois forks fizeram (`hints/`
-  permanece completo).
-- **Preservado com atribuição:** a reescrita do README do hossein2002426 virou
-  `salphaseion-decode-notes-hossein.md` em vez de substituir o README agregador.
-- **Sem colisão:** onde os arquivos de um fork colidiam com os locais (`solver/` do
-  BESCLLC), o material do fork ficou em um subdiretório próprio (`solver/bescllc/`).
+  `yourlastcommand`, `secondanswer`) "decrypted" Cosmic Duality with the derived key
+  `a795de11…`. It is a padding accident: `CRACKING_ATTEMPTS.md` records the same test
+  as *garbage*, and `ENDGAME.md` §4.C classifies `a795de11`/`818af53d` as noise. The
+  claim survives only as a refuted record in `GAP_ANALYSIS.md` (which presents it as
+  "SOLVED" — see the warning at the top of that file).
+- **Restored:** the hint-image deletions two forks made (`hints/` remains complete).
+  The follow-up cleanup also restored `puzzle.png` (the challenge's own grid/rabbit/QR
+  image) and its README reference, which kenorb's text-inlining commit had removed.
+- **Preserved with attribution:** hossein2002426's README rewrite became
+  `salphaseion-decode-notes-hossein.md` instead of replacing the aggregator README.
+- **No collisions:** where a fork's files collided with local ones (BESCLLC's
+  `solver/`), the fork's material was kept in its own subdirectory
+  (`solver/bescllc/`).
 
-## Nível de confiança dos documentos de topo
+## Trust level of the top-level documents
 
-| Documento | Origem | Estado |
+| Document | Origin | State |
 |---|---|---|
-| `README.md` | kenorb (agregador; arquivo de hints do upstream) | atual — fases 0–3.2 |
-| `ENDGAME.md` | kenorb | **fonte de verdade** do endgame |
-| `FINDINGS.md` | kenorb (sessões 1–3, nov/2026) | negativos reproduzidos, atual |
-| `AGENTS.md`, `CLAUDE.md` | kenorb | guia de trabalho, atual |
-| `ANALYSIS.md`, `MISSING_INFO.md` | Naddiseo (dez/2025) | retrato datado; saldo/estado da época |
-| `CRACKING_ATTEMPTS.md` | nathansenn via agente (nov/2025) | registro de negativos — válido como histórico |
-| `GAP_ANALYSIS.md` | consigc94 via agente (dez/2025) | **contém alegação refutada** ("7 passwords SOLVED"); ver aviso no topo |
-| `SOLUTION.md`, `QUICKREF.md` | loureed691 via copilot (jan/2026) | cobre só as fases 0–3.2; o título "Complete Solution Guide" exagera — ver aviso no topo |
-| `INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md` | rutherles (autor original), nov/2025 | histórico do início da pesquisa; o `INDEX.md` aponta para a ordem de leitura antiga |
+| `README.md` | kenorb (aggregator; upstream hints archive) | current — phases 0–3.2 |
+| `ENDGAME.md` | kenorb | **source of truth** for the endgame |
+| `FINDINGS.md` | kenorb (sessions 1–3, Nov 2026) | reproduced negatives, current |
+| `AGENTS.md`, `CLAUDE.md` | kenorb | working guide, current |
+| `ANALYSIS.md`, `MISSING_INFO.md` | Naddiseo (Dec 2025) | dated snapshot; balance/state of the time |
+| `CRACKING_ATTEMPTS.md` | nathansenn via agent (Nov 2025) | negative-results record — valid as history |
+| `GAP_ANALYSIS.md` | consigcody94 via agent (Dec 2025) | **contains a refuted claim** ("7 passwords SOLVED"); see the warning at its top |
+| `SOLUTION.md`, `QUICKREF.md` | loureed691 via copilot (Jan 2026) | covers phases 0–3.2 only; the "Complete Solution Guide" title overclaims — see the note at its top |
+| `INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md` | rutherles (original author), Nov 2025 | record of the research's early phase; `INDEX.md` points at the old reading order |
 
-## Diretórios trazidos ou expandido pelos forks
+## Directories brought in or expanded by the forks
 
-| Diretório | Origem | Conteúdo |
+| Directory | Origin | Contents |
 |---|---|---|
-| `results/`, `research/`, `scripts/` (parte) | hossein2002426 | probes do Salphaseion: TSV de resultados, cadeia de leitura verificada (o próprio documento nega ser chave privada), scripts de reprodução |
-| `bruteforce/` | rutherles/sebasa | kit de teste de senhas (`web_brute.py`, wordlist, segredos de fase) |
-| `reports/` | Naddiseo | `puzzle_simulation.html` gerado por `scripts/puzzle_simulation.py` |
-| `raw/` | hossein2002426 | `Salphaseion_decode_raw.txt` (fonte das notas de decodificação) |
-| `unverified/` | upstream + Naddiseo | soluções não verificadas, no padrão do upstream |
-| `wordlists/` | kenorb | listas de palavras (`bip39/`, `gsmg/`, `matrix/`) |
-| `doc/` | kenorb | ~200 páginas de auditoria do endgame (`GSMG_*.md`, MOCs, `Brainstorms/`); índice por fase em `doc/GSMG_PHASE_INDEX.md` |
-| `solver/bescllc/` | BESCLLC | os arquivos de `solver/` do fork, preservados sem colidir |
+| `results/`, `research/`, part of `scripts/` | hossein2002426 | Salphaseion probes: results TSV, verified reading chain (the document itself disclaims being a private key), reproduction scripts |
+| `bruteforce/` | rutherles/sebasa | password-testing kit (`web_brute.py`, wordlist, phase secrets) |
+| `reports/` | Naddiseo | `puzzle_simulation.html`, generated by `scripts/puzzle_simulation.py` |
+| `raw/` | hossein2002426 | `Salphaseion_decode_raw.txt` (source of the decode notes) |
+| `unverified/` | upstream + Naddiseo | unverified solutions, per the upstream convention |
+| `wordlists/` | kenorb | wordlists (`bip39/`, `gsmg/`, `matrix/`) |
+| `doc/` | kenorb | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `doc/GSMG_PHASE_INDEX.md` |
+| `solver/bescllc/` | BESCLLC | the fork's `solver/` files, preserved without colliding |

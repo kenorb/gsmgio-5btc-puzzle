@@ -75,6 +75,8 @@ python3 demo_solution.py
   21. [2024-04-19](#2024-04-19): Second Halving
   22. [2026-01-01](#2026-01-01-new-years-hint): 2026 New Year's Hint
 
+![puzzle image](./puzzle.png)
+
 # Summary
 - The puzzle was published at https://gsmg.io/puzzle
 - The prize address with 5 BTC is [1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe](https://www.blockchain.com/btc/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
