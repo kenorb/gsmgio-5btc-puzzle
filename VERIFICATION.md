@@ -180,6 +180,32 @@ last step; and "you only need the last number of pi" (2024-11-29) is an
 untested numeric anchor — π's last digit(s) as an index/operand on the
 verified constructions is a fresh, cheap family.
 
+## 8. The two-grid structure — the rabbit overlay decoded (2026-12-10)
+
+`follow_the_white_rabbit.png` (350×350 = **14×14 grid of 25-px cells**, the
+same format as `puzzle.png`) is the **second layer** the chat theorized
+("colors and url can be created separately", transcript #81900):
+
+- Cell census: K86 / W85 / **B15 / Y9** (the same colour signal as
+  `puzzle.png`) + **one off-white cell (254,254,254) at (7,4)**.
+- The spiral decode (down-first, K/B=1, W/Y=0) gives the **same URL**
+  (`gsmg.io/theseedisplanted`) — but the tail differs: **`0000` here vs
+  `0100` in puzzle.png**.
+- The grids differ in exactly **2 cells**: (7,6) — puzzle.png BLACK →
+  rabbit.png WHITE (the rabbit drawing covers it), and (7,4) — WHITE →
+  off-white (the marker).
+- **The rabbit block (2×2 at rows 6–7 × cols 6–7) sits exactly on the URL's
+  four dropped tail bits** — spiral positions 192–195. The poem's "the
+  rabbit's nest may contain a whole lot more" is literal: the nest is ON the
+  tail bits the URL decode drops.
+- **The off-white marker at (7,4)**: row-major position 102 (0-based) /
+  **103 (1-based)** — the **103×103 bitmap dimension of the cosmic
+  plaintext's matrix step**. The marker cross-references the cosmic
+  construction. Also a1z26: (7,4) → G,D; spiral position 163/164.
+
+Verified with `scripts/verify_claims.py census` + the grid diff above; the
+pixel dump and the nest grid are in `_telegram/…/_files/`.
+
 ## 9. §6 replay batch 1 + the remaining §7 families (2026-12-10)
 
 **§6 replay, first batch**: the filter bug is identified concretely —
@@ -214,7 +240,20 @@ any opened plaintext.
 ±1/×2/÷2/sha256 transforms) → 0 matches — closes the gap left in §4's
 battery.
 
-## 10. §2 elaboration — the builder-tool fingerprint, two tools ruled out (2026-12-10)
+**§6 replay, batch 2** (same day): the remaining first-batch scripts'
+generation patterns — `advanced_decrypt` (decoded elements + first hints +
+known phase hashes + `fourfirsthintisyourlastcommand`, with md5/sha256/sha1
+KDFs), `comprehensive_test` (FIRST_HINTS × LAST_COMMANDS cross-product,
+MATRIX_SUMS, decoded combos), `final_test` (DECODED permutations of 2/3),
+`beaufort_test` (the Issue #65 strings, the 23/16/7 forms, the cosmic AES
+key as password), `analyze_grid` (sum passwords). **431 candidates × 3 blobs
+× 2 KDFs → 7 valid paddings (accident rate) → 98 reading pairs → 0
+matches.** The remaining first-batch scripts are covered by other ledgers:
+`joint_attack` (halbgott29a's own negative), the enxame scans (the swarm's
+FINDINGS), `anomaly_dbbi`/`blue_net` (loginwashere's ledger). The wider
+242-script set remains staged for later batches.
+
+## 10. §2 elaboration — the builder-tool fingerprint, survey results (2026-12-10)
 
 The lead's fingerprint (from `leads.md` lead 4): the builder tool's Bifid
 takes **no period parameter** — it always uses the full message length,
@@ -226,16 +265,16 @@ cheap per tool: fetch the tool's page/JS, grep for a period parameter.
 |---|---|---|
 | `ciphertools.co.uk` (the community's Beaufort step) | **YES** — `BifidPeriod` user-settable field in its JS bundle (`index-C5mKWe9z.js`) | **ruled out** on the fingerprint |
 | `dcode.fr/bifid-cipher` (the community's VIC step) | **YES** — `period` input, default value 5 | **ruled out** |
+| `boxentriq.com/code-breaking/bifid-cipher` | **YES** — `periodInput` field | **ruled out** |
+| `rumkin.com` | no Bifid tool at the path | absent |
+| `cryptii.com/pipes/bifid-cipher` | inconclusive — params load via JS | unresolved |
 
 Cipher-tools' menu (15 ciphers from its meta keywords: Caesar, Vigenere,
 Substitution, Transposition, Amsco, Hill, Affine, Rail Fence, Cadenus, Four
 Square, Polybius, Bifid, Playfair, Beaufort, Porta) also exceeds the
-"fewer than a dozen" bound from the private research. Remaining survey
-candidates for the no-period Bifid fingerprint: cryptii.com, boxentriq,
-rumkin.com, codesandciphers.org.uk (The Black Chamber), practicalcryptography
-— each checkable in minutes with the same fetch-and-grep method. The
-identification itself still needs the private research note the leads file
-cites; without it, the survey proceeds tool by tool.
+"fewer than a dozen" bound from the private research. The no-period
+fingerprint remains unmatched in the surveyed set; the identification still
+needs the private research note the leads file cites.
 
 ## 11. Ledger rows to add (catalog clone is read-only; recorded here)
 
