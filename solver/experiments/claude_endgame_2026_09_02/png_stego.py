@@ -4,13 +4,13 @@ Hipótese: as PNGs carregam canal oculto (alfa / planos LSB / sub-pixel / IDAT /
 extraído, produz texto, senha (sha256 -> blobs) ou privkey (-> endereço-prêmio).
 """
 import sys, os, struct, zlib, hashlib, math, re, json, itertools, collections
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from PIL import Image
 import numpy as np
 
-ARCH = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\archive"
+ARCH = r"_work\archive"
 LOG = os.path.join(SP, "png_stego.jsonl")
 PART2 = len(sys.argv) > 1 and sys.argv[1] in ("part2", "part3")
 if not PART2: open(LOG, "w").close()

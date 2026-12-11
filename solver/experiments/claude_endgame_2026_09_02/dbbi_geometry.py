@@ -9,7 +9,7 @@ pares, dbbi +- faed mod 9) e dbbi nas 24 posicoes primas <-> 24 cores.
 Oraculos duros: G.try_password_all / G.priv_hit / G.scan_priv. Triagem: english_score.
 """
 import sys, os, json, itertools, random, hashlib
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = os.path.join(SP, "dbbi_geometry.jsonl")

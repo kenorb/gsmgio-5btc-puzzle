@@ -7,10 +7,10 @@ SEMÂNTICO (≥85% ASCII imprimível, ou contendo WIF/hex64/BIP39). Padding PKCS
 ruído (1/256). Legibilidade (quadgramas) é só triagem.
 
 ## Ambiente
-- Python: `C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe` (tem pycryptodome, ecdsa, base58, mnemonic, bip_utils, coincurve, PIL).
-- Kit: `import sys; sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"); import gsmg_common as G`
+- Python: `python` (tem pycryptodome, ecdsa, base58, mnemonic, bip_utils, coincurve, PIL).
+- Kit: `import sys; sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02"); import gsmg_common as G`
   (rode `python gsmg_common.py` uma vez: self-test reproduz BTCSEED, o z-method, a espiral, o checkerboard da fase 3.2.2).
-- Escreva seu script em `<scratchpad>/<sua_familia>.py`, log JSONL em `<scratchpad>/<sua_familia>.jsonl`. Repo (leitura): `C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle` (README.md = todas as fases; ENDGAME.md = 2000 linhas de negativos; `solver/` = scripts antigos; `result.json` = export Telegram 27 MB, só grep).
+- Escreva seu script em `<scratchpad>/<sua_familia>.py`, log JSONL em `<scratchpad>/<sua_familia>.jsonl`. Repo (leitura): `.` (README.md = todas as fases; ENDGAME.md = 2000 linhas de negativos; `solver/` = scripts antigos; `result.json` = export Telegram 27 MB, só grep).
 - API do kit: `G.DBBI, G.FAED, G.TOKENS, G.BLOBS{SMALL,COSMIC,TAIL32}, G.MATRIX_IMG/MATRIX_README, G.SPIRAL, G.COLORED, G.BLUE_IDX, G.YELLOW_IDX, G.row_sums/col_sums, G.digits(s), G.z_method(digs), G.aes_try(pw, blob) -> [(kdf, plaintext)], G.try_password_all(pw) -> (hard, soft), G.aes_rawkey(key32, blob, iv), G.semantic(p), G.priv_hit(b32), G.scan_priv(buf), G.phrase_priv(phrase), G.bifid(text, alphabet, period, n, mode), G.CANON, G.keyed_alphabet(phrase), G.bif_full(), G.checkerboard_decode(digs, alphabet, escapes, universe), G.english_score(t), G.word_hits(t), G.jsonl(path, obj)`.
 
 ## A página (verbatim, byte-verificada contra o site vivo) — ordem de leitura

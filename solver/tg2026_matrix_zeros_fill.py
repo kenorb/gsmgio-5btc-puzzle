@@ -1,7 +1,7 @@
 # Hipotese: "zeroed out" = os 1s da matriz viram digito 0 e os 91 zeros dos 192 bits da URL recebem os 91 digitos do dbbi (a=1..9);
 # o numero decimal de 192 digitos passa pelo z-method da pagina (dec -> hex -> ascii). Variantes de ordem/base/polaridade/matriz.
 import sys, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 D = G.DBBI
 orders = {"spiral": G.SPIRAL, "row": [(r, c) for r in range(14) for c in range(14)],

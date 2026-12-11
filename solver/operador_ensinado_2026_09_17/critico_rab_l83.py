@@ -33,7 +33,7 @@ CONTROLE ESTRUTURAL: assert de que as 5 selecoes de cor reproduzem BITS[83]/BITS
 """
 import sys, os, json, time, random, statistics, hashlib
 
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, r"solver\experiments\claude_endgame_2026_09_02"))
 sys.path.insert(0, os.path.join(REPO, r"solver\operador_ensinado_2026_09_17"))
 import gsmg_common as G

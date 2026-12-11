@@ -12,7 +12,7 @@ const OLD = path.join(root, '_work', 'ebcdic_decimal_2026-09-16', 'codepoints');
 const ENC = path.join(root, '_work', 'ebcdic_decimal_2026-09-16', 'encoding.json');
 const NEW = path.join(root, '_work', 'lacunas_2026-09-18', 'ebcdic_codepoints_inverso');
 // encoding.json é dado local: só existe no checkout principal
-const REAL = 'C:/Users/ruthe/Desktop/puzzle/gsmgio-5btc-puzzle/_work/ebcdic_decimal_2026-09-16/encoding.json';
+const REAL = '_work/ebcdic_decimal_2026-09-16/encoding.json';
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const orig = {read: fs.readFileSync, write: fs.writeFileSync, mkdir: fs.mkdirSync};
 

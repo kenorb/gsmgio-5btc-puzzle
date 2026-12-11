@@ -2,7 +2,7 @@
 """Nulo empirico da permutation_search2: MESMAS familias (rota dupla / colunar dupla / metades mistas)
 aplicadas a faed EMBARALHADO. Se o max |z| do faed real nao superar o do embaralhado, a hipotese cai."""
 import sys, json, numpy as np
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G, permutation_search as PS, permutation_search2 as P2
 P2.LOG = SP + r"\permutation_search2.jsonl"; PS.LOG = P2.LOG

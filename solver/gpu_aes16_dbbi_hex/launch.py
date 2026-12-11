@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PY = r"C:\Users\ruthe\AppData\Local\Programs\Python\Python312\python.exe"
+PY = r"python"  # the main checkout\'s Python 3.12 (the only one with the deps)
 LOG = os.path.join(HERE, "scan.log")
 
 

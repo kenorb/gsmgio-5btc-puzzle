@@ -13,7 +13,7 @@ Oráculo rápido: só o último bloco (padding PKCS7) via 1 AES-ECB; padding vá
 e roda o oráculo semântico + varredura de privkey.
 """
 import sys, re, io, hashlib, itertools, json, time
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from Crypto.Cipher import AES
 
@@ -95,4 +95,4 @@ for p in sorted(pads, key=lambda x: -x[3])[:12]: print("  pad", p)
 json.dump({"family": "looking_forward_password", "n_cands": len(cands), "n_tests": n_tests,
            "pads": len(pads), "expected_pads": n_tests / 256, "hard": hard[:20],
            "top_pads": sorted(pads, key=lambda x: -x[3])[:20]},
-          open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\looking_forward_password.json", "w"), indent=1)
+          open(r"_work\looking_forward_password.json", "w"), indent=1)

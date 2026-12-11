@@ -35,7 +35,7 @@ sys.path.insert(0, str(ORACULO_DUPLO))
 import gsmg_common as G  # noqa: E402
 from oracle import ORDER, cp273_inverse_view, decoded_candidates  # noqa: E402  (auditados em §3.12–3.13)
 
-MAIN = Path(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle")  # dados locais (AGENTS.md)
+MAIN = Path(r".")  # dados locais (AGENTS.md)
 OE = MAIN / "_work" / "operador_ensinado_2026-09-17"
 RETRO_LOG = OE / "orquestrador" / "retro_dois_alvos.log"
 V4_RES = OE / "orquestrador" / "v4_resultado.json"

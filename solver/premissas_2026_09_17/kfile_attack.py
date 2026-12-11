@@ -8,10 +8,10 @@ Semantica verificada com openssl 3.5.7 real (ctl/semantics.py):
   '\r' sozinho NAO termina linha.
 """
 import sys, os, re, hashlib, json, struct, time, base64
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from coincurve import PublicKey
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 OUT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(OUT, "soft_hits.jsonl")
 TGT = bytes.fromhex(G.TARGET_PUBKEY_HEX)

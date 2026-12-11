@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Bateria rapida de codificacoes diretas de dbbi/faed (oraculo duro + triagem ASCII)."""
 import sys, hashlib, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver")
+sys.path.insert(0, r"solver")
 import oracles as O, dsl
 src=O.sources(); dbbi,faed=src["dbbi"],src["faed"]
 D=lambda s,base1=True: [ord(c)-96 if base1 else ord(c)-97 for c in s]
@@ -67,7 +67,7 @@ for nm,s in (("dbbi",dbbi),("faed",faed),("faed_np",faed[4:])):
         report(f"{nm} keep@prime(b{base}) dec->bytes", num_to_bytes(int("".join(map(str,z)))))
         report(f"{nm} keep@prime(b{base}) letters", "".join(s[i] for i in range(len(s)) if is_prime(i+base)).encode())
 # textarea hashes as passphrases
-sal_line=[l for l in open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md",encoding="utf-8").read().splitlines() if l.startswith("> d b b i")][0][2:]
+sal_line=[l for l in open(r".\README.md",encoding="utf-8").read().splitlines() if l.startswith("> d b b i")][0][2:]
 sal_line=sal_line.replace("*","")
 texts={"salphaseion_spaced":sal_line,"salphaseion_nospace":sal_line.replace(" ",""),
        "dbbi":dbbi,"faed":faed,"dbbi_faed":dbbi+faed,"DBBI":dbbi.upper(),"FAED":faed.upper()}

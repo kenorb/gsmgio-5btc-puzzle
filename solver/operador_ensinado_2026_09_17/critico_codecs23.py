@@ -34,7 +34,7 @@ Uso: python critico_codecs23.py
 import sys, os, json, time, random, hashlib, itertools, base64
 from collections import Counter
 
-ROOT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+ROOT = r"."
 sys.path.insert(0, os.path.join(ROOT, r"solver\experiments\claude_endgame_2026_09_02"))
 import gsmg_common as G
 from Crypto.Cipher import AES

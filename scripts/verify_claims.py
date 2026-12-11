@@ -4,10 +4,10 @@
 Subcommands (default: all):
   census    colour census of puzzle.png + spiral decode (BESCLLC counts)
   bifid     reconstruct the Bifid output, the 256-symbol object, the 29 dropped letters
-  yinyang   AppleLamps' five arithmetic claims (spiral colour sequence, 484/479,
+  yinyang   the five arithmetic claims (spiral colour sequence, 484/479,
             zero-5 balance, Architect offset 479 = PRIVATEKEY, Fresco, XOR)
   pi        the "last number of pi" family (needs `derived/salphaseion_parts.json`
-            from AppleLamps-puzle, or any JSON with S570)
+            from derived/salphaseion_parts.json, or any JSON with S570)
   opreturn  the solver OP_RETURN message battery
 
 See VERIFICATION.md §1, §2, §7, §9 for the recorded results.

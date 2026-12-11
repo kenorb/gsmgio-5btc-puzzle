@@ -37,7 +37,7 @@ import scan  # noqa: E402  (recoletar, processar, triar e controles da frente la
 from coincurve import PublicKey  # noqa: E402
 
 G = scan.G
-ORFAO = Path(r"C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle"
+ORFAO = Path(r"C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle"
              r"\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad")
 OUT = REPO / "_work" / "enxame_2026-09-18" / "orfaos_temp"
 FAMILIAS = ("A:premissa_cifra", "rerun_ext", "infrared", "unicode_yinyang", "kfile_first_line",

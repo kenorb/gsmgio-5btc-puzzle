@@ -6,7 +6,7 @@
 (4) bateria de aleatoriedade do residuo (chi2, serial, bigramas) vs embaralhamentos."""
 import sys, os, json, random, math, itertools
 from collections import Counter
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(HERE, "critic4.jsonl")

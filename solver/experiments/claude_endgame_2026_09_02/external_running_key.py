@@ -16,7 +16,7 @@ import gsmg_common as G
 rng = np.random.default_rng(42)
 LOG = os.path.join(SCR, "external_running_key.jsonl"); open(LOG, "w").close()
 
-txt = io.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\cosmic_duality.txt", encoding="utf-8", errors="ignore").read()
+txt = io.open(r"_work\cosmic_duality.txt", encoding="utf-8", errors="ignore").read()
 LET = np.array([ord(c) - 96 for c in txt.lower() if "a" <= c <= "z"], dtype=np.int64)
 print("letras do livro:", len(LET))
 FD = np.array(G.digits(G.FAED), dtype=np.int64)
@@ -84,7 +84,7 @@ def scan(cvec_by_cfg, label, topk=150, chunk=20000):
 
 t0 = time.time()
 # ---- controle: inglês (monólogo do Arquiteto) → checkerboard 3.2.2 → + chave do livro no offset 12345 (m10a, add)
-README = io.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+README = io.open(r".\README.md", encoding="utf-8").read()
 arch = re.search(r"NOW TO RETURN TO THE SOURCE[^\n]*", README)
 eng = re.sub(r"[^A-Z]", "", (arch.group() if arch else "NOWTORETURNTOTHESOURCECODES" * 30).upper())
 try:

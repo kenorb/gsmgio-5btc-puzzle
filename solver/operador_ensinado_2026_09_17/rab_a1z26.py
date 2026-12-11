@@ -41,12 +41,12 @@ reporta taxa de padding observada vs 1/256 e z por sub-familia (blob x kdf).
 Saida: _work/operador_ensinado_2026-09-17/rab_a1z26/{hits,soft,resumo}.jsonl|json
 """
 import sys, os, json, time, random, hashlib, base64, statistics
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from Crypto.Cipher import AES
 from Crypto.Hash import MD5, SHA256
 
-OUT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\rab_a1z26"
+OUT = r"_work\operador_ensinado_2026-09-17\rab_a1z26"
 os.makedirs(OUT, exist_ok=True)
 
 # --------------------------------------------------------------- entradas nomeadas

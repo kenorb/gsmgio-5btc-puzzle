@@ -246,7 +246,7 @@ def L3():
     stop_at("We won't.", "before_we_wont")
     stops["end"] = len(lw)
     # texto do puzzle (3.2.1): antes de SELECT
-    p32 = re.search(r"YOUR LIFE IS THE SUM.*?CIAO BELLA O", open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read(), re.S).group(0)
+    p32 = re.search(r"YOUR LIFE IS THE SUM.*?CIAO BELLA O", open(r".\README.md", encoding="utf-8").read(), re.S).group(0)
     pw32 = [w.lower().replace("'", "") for w in re.findall(r"[A-Za-z0-9']+", p32)]
     i_sel = pw32.index("select")
     sources = [("film", lw, stops), ("p32", pw32, {"before_select": i_sel, "end": len(pw32),

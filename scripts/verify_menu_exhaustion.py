@@ -14,7 +14,7 @@ Targets: both 80-byte locks + the cosmic blob (as OpenSSL passwords, both
 KDFs) and the 11 puzzle-owned addresses (as raw keys / sha256 keys).
 
 Usage: python3 verify_menu_exhaustion.py [parts.json]
-  parts.json = AppleLamps-puzle/derived/salphaseion_parts.json (default path
+  parts.json = derived/salphaseion_parts.json (default path
   tried relative to the crypto-puzzles root).
 """
 import base64, hashlib, itertools, json, os, re, string, sys
@@ -360,7 +360,7 @@ def playfair(text, key):
 # ---------- the run ----------
 def main():
     HERE = os.path.dirname(os.path.abspath(__file__))
-    parts_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "AppleLamps-puzle", "derived", "salphaseion_parts.json")
+    parts_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "derived", "salphaseion_parts.json")
     parts = json.load(open(parts_path))
     objp = os.path.join(HERE, "..", "wordlists", "gsmg", "obj256.txt")
     obj = open(objp).read().strip() if os.path.exists(objp) else None

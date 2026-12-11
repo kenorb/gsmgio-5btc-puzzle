@@ -6,7 +6,7 @@ Tudo aqui é determinístico. Importa o kit G (gsmg_common) para pegar DBBI,
 os blobs e o oráculo AES de referência.
 """
 import sys
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G  # noqa: E402
 
 HEXDIGITS = "0123456789abcdef"

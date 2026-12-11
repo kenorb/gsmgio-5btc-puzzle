@@ -8,7 +8,7 @@ e testa cada um como: senha crua, sha256hex, SHA256HEX, double-sha (2 formas), d
 (EVP MD5+SHA256) nos 3 blobs; e sha256 como chave -K crua com 4 IVs; e como privkey.
 """
 import sys, os, re, hashlib, itertools, base64, json, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from Crypto.Cipher import AES
@@ -16,8 +16,8 @@ LOG = os.path.join(SP, "hashthetext.jsonl")
 open(LOG, "w").close()
 G.jsonl(LOG, {"hypothesis": "senha = sha256(texto visivel picky) das paginas (endgame + fases 1-3.2), "
               "ordens de leitura e separadores; formas raw/sha/SHA/double/digest + -K cru; blobs SMALL/COSMIC/TAIL32"})
-README = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
-PAGE = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\archive\endgame\endgame_20230601222752.html", encoding="utf-8").read()
+README = open(r".\README.md", encoding="utf-8").read()
+PAGE = open(r"_work\archive\endgame\endgame_20230601222752.html", encoding="utf-8").read()
 
 # ------------------------------------------------------------------ textos-fonte
 ta = re.findall(r"<textarea[^>]*>(.*?)</textarea>", PAGE, re.S)

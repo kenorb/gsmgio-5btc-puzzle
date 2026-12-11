@@ -6,11 +6,11 @@ latin-1, glifos cp866/cp437, linhas dos plaintexts, ciphertexts, textareas HTML,
 Tambem sha256(cand) como privkey (brainwallet) e cand de 32 B como privkey.
 Controle positivo: fases 2 e 3.2 abrem no MESMO pipeline. Nulo: 20k senhas aleatorias -> taxa de padding."""
 import sys, os, re, json, hashlib, base64, pickle, random, itertools, collections, time
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 OUT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(OUT, "f4_passwords.jsonl"); open(LOG, "w").close()
-D = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\gsmg_live_2026-09"
+D = r"_work\gsmg_live_2026-09"
 
 # ---------- controle positivo: fase 2/3.2 abrem no pipeline try_password_all
 def parse(b64):
@@ -33,7 +33,7 @@ P32 = open(os.path.join(OUT, "fase32_plain.bin"), "rb").read()
 L32 = P32.split(b"\r\n"); SEG = L32[4]; assert len(SEG) == 1539
 J = json.load(open(os.path.join(OUT, "f2_segment.json")))
 PT, LETTERS = J["pt"], J["letters"]
-readme = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+readme = open(r".\README.md", encoding="utf-8").read()
 i3 = readme.index("YOUR LIFE IS THE SUM"); RT = readme[i3:readme.index("```", i3)].strip()
 CB = "INCASEYOUMANAGETOCRACKTHISTHEPRIVATEKEYSBELONGTOHALFANDBETTERHALFANDTHEYALSONEEDFUNDSTOLIVE"
 CB_SP = "IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE"

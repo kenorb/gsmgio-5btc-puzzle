@@ -21,14 +21,14 @@ Este teste dispensa nulo: P(falso positivo) por chave ~ 2^-160 por h160.
 import sys, os, re, json, time, hashlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 import gsmg_common as G
 import oraculo_dois_alvos as O2
 from coincurve import PublicKey
 sys.set_int_max_str_digits(0)
 
-RAIZ = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+RAIZ = r"."
 W = os.path.join(RAIZ, "_work", "operador_ensinado_2026-09-17")
 SRC_AG = os.path.join(RAIZ, "solver", "operador_ensinado_2026_09_17", "familia2_lastwords.py")
 SRC_CR = os.path.join(RAIZ, "solver", "operador_ensinado_2026_09_17", "critico_familia2.py")

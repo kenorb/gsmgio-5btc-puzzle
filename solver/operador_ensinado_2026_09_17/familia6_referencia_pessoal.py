@@ -41,10 +41,10 @@ MESMO pipeline. Reporta taxa de padding observada vs 1/256 e z por sub-familia.
 """
 import sys, os, json, time, random, hashlib, itertools, collections
 
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 
-OUT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\familia6_referencia_pessoal"
+OUT = r"_work\operador_ensinado_2026-09-17\familia6_referencia_pessoal"
 os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "familia6.jsonl")
 PAD = os.path.join(OUT, "paddings.jsonl")   # todo plaintext com padding valido, em hex

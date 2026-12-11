@@ -4,7 +4,7 @@
 oraculo = a propria regra do lead (x / x+sufixo em primos logicos 1- e 0-based) — faed nunca segmenta no nulo (ag.2),
 logo qualquer segmentacao completa seria decisiva. Controle positivo: planta um faed sintetico com marcadores."""
 import sys, os, json, random
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from critic4 import segment, SCHEMES, L9, PR

@@ -10,7 +10,7 @@ AES aberto com semantica (G.try_password_all). Resto e triagem (quadgramas / hea
 """
 import sys, os, json, time, heapq, hashlib, re
 from collections import Counter
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 import coincurve

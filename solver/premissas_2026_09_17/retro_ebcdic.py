@@ -1,7 +1,7 @@
 # Critico: aplica a assinatura EBCDIC (agente 5) + nested_blob + printable>=0.85 a TODO plain_hex
 # gravado pelos agentes 1, 2, 3 e 4. Zero e resultado valido.
 import sys, json, glob, os, collections
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 HIGH_AZ = {bytes([ord(c)]).decode("cp273").encode("latin-1")[0] for c in "abcdefghijklmnopqrstuvwxyz"}
 HIGH_AZ = {v for v in HIGH_AZ if v >= 0x80}; assert len(HIGH_AZ) == 17

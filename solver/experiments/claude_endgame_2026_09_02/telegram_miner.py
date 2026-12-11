@@ -10,10 +10,10 @@ passaporte, sobra da fase 2 X2SH4Y0QB15) é a senha EVP de SMALL/COSMIC/TAIL32
 ou, via sha256, a chave privada do prêmio.
 """
 import sys, hashlib, time
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 
-LOG = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02\telegram_miner.jsonl"
+LOG = r"solver\experiments\claude_endgame_2026_09_02\telegram_miner.jsonl"
 open(LOG, "w").close()
 G.jsonl(LOG, {"family": "telegram_miner", "hypothesis": __doc__.strip()})
 

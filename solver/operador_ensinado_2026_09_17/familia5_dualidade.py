@@ -38,13 +38,13 @@ Uso: python familia5_dualidade.py
 """
 import sys, os, json, time, random, base64, itertools, statistics
 
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from Crypto.Cipher import AES
 from Crypto.Hash import MD5, SHA256
 
-OUT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\familia5_dualidade"
+OUT = r"_work\operador_ensinado_2026-09-17\familia5_dualidade"
 os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "familia5_dualidade.jsonl")
 TARGETS = ("SMALL", "COSMIC", "TAIL32")

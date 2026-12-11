@@ -8,7 +8,7 @@ import sys, re, hashlib, json
 sys.path.insert(0, ".")
 import gsmg_common as G
 N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
-txt = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+txt = open(r".\README.md", encoding="utf-8").read()
 phr = set()
 # frases dos blocos de texto do README (exclui base64/hex longos)
 for block in re.findall(r"```(?:text)?\n(.*?)```", txt, re.S):

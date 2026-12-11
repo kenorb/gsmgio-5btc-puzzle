@@ -31,7 +31,7 @@ Isso foi identificado em execução e não altera os candidatos examinados.
 nem permite retomar um contrato v1 como se fosse a mesma versão.
 
 ```powershell
-& 'C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe' solver/multiagente_2026_09_18/scan_delta.py --corpus _work/multiagente_2026-09-18/recovered/corpus.sqlite --out _work/multiagente_2026-09-18/scan_recovered --mode both --workers 16 --batch-windows 100000 --targets 1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe 17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa
+& 'python' solver/multiagente_2026_09_18/scan_delta.py --corpus _work/multiagente_2026-09-18/recovered/corpus.sqlite --out _work/multiagente_2026-09-18/scan_recovered --mode both --workers 16 --batch-windows 100000 --targets 1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe 17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa
 ```
 
 `--workers` pode mudar em uma retomada; corpus, código, tamanho dos lotes, modo

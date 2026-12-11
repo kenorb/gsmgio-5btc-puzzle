@@ -9,14 +9,14 @@ privkey. Se nenhuma comparação supera o nulo (≈ n/9 acertos, LCS ≈ log10(|
 gera a privkey, a hipótese é refutada para este espaço.
 """
 import sys, json, math, itertools, hashlib, random
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 import numpy as np
 from scipy.stats import pearsonr, spearmanr
 import mpmath, base58
 from coincurve import PublicKey
 
-LOG = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02\computed_lists.jsonl"
+LOG = r"solver\experiments\claude_endgame_2026_09_02\computed_lists.jsonl"
 open(LOG, "w").close()
 def log(o): G.jsonl(LOG, o)
 log({"hypothesis": __doc__.strip()})

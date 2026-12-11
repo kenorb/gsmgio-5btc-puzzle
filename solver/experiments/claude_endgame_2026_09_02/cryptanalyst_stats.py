@@ -15,7 +15,7 @@ Se nenhuma assinatura for significativa (z<3 vs 300 embaralhamentos), o modelo m
 estrutura serial" (numero/keystream/OTP), o que refuta Bifid-570 real e checkerboard direto.
 """
 import sys, math, random, json, collections, itertools
-SCR = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SCR = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SCR)
 import gsmg_common as G
 LOG = SCR + r"\cryptanalyst_stats.jsonl"

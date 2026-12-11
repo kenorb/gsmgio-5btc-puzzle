@@ -1,38 +1,37 @@
-# AGENTS.md — guia único para quem trabalha neste repositório
+# AGENTS.md — the single guide for anyone working in this repository
 
-Vale para Claude Code, Codex e humanos. `CLAUDE.md` importa este arquivo e acrescenta notas só do Claude.
-Responda e documente em português do Brasil.
+Applies to Claude Code, Codex and humans. `CLAUDE.md` imports this file and adds Claude-only notes. Respond and document in Brazilian Portuguese.
 
-## O que é
+## What this is
 
-Arquivo público de hints e pesquisa do **GSMG.IO 5 BTC puzzle** (https://gsmg.io/puzzle).
-As fases 0 a 3.2 estão resolvidas e documentadas no `README.md`. A fase final
-(**SalPhaseIon / Cosmic Duality**) **não está resolvida**: o prêmio segue intacto em
-`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` (~1,256 BTC; o criador reduz a cada halving).
-Não é um projeto de software: não há build, lint nem testes. Há scripts de pesquisa
-em `solver/`, cada um com seus próprios controles.
+A public hints-and-research file for the **GSMG.IO 5 BTC puzzle** (https://gsmg.io/puzzle).
+Phases 0 through 3.2 are solved and documented in `README.md`. The final phase
+(**SalPhaseIon / Cosmic Duality**) is **unsolved**: the prize remains intact at
+`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` (~1.256 BTC; the creator halves it at every halving).
+This is not a software project: there is no build, lint or tests. There are research
+scripts in `solver/`, each with its own controls.
 
-## Leia nesta ordem
+## Read in this order
 
-1. **`ENDGAME.md`** — o relatório único do endgame: dados verbatim, hints do criador,
-   fatos provados, **tabela do que já foi refutado**, o único lead estrutural aberto e as
-   regras de trabalho. Nenhuma hipótese nova sem conferir a tabela.
-2. **`README.md`** — solução das fases 0–3.2, transcrições verbatim das páginas.
-3. **`docs/RESEARCH-INDEX.md`** — índice dos relatórios de experimento
-   (`_work/<experimento>/RELATORIO.md`), cada um com a cobertura exata do seu negativo.
-4. **`solver/README.md`** — o kit, os oráculos e a taxonomia dos scripts.
-5. **`docs/historico/`** — caderno cronológico antigo e notas datadas. Contém afirmações
-   já refutadas ("canônico", "validado", "35 blocos"); só para arqueologia.
+1. **`ENDGAME.md`** — the single endgame report: verbatim data, creator hints,
+   proven facts, **the table of what has already been refuted**, the only open structural
+   lead, and the working rules. No new hypothesis without checking the table.
+2. **`README.md`** — the phase 0–3.2 solution, verbatim page transcriptions.
+3. **`docs/RESEARCH-INDEX.md`** — the index of the experiment reports
+   (`_work/<experiment>/RELATORIO.md`), each with its negative's exact coverage.
+4. **`solver/README.md`** — the kit, the oracles and the script taxonomy.
+5. **`docs/historico/`** — the old chronological notebook and dated notes. Contains claims
+   already refuted ("canonical", "validated", "35 blocks"); for archaeology only.
 6. **`FORKS.md`** — the map of the fork merge: what each remote brought, where it lives,
    and the trust level of each top-level document inherited from them (`SOLUTION.md`,
    `GAP_ANALYSIS.md`, `ANALYSIS.md`, …).
 
 ## Layout
 
-| Caminho | Conteúdo |
+| Path | Contents |
 |---|---|
-| `README.md` | fases 0–3.2, hint → raciocínio → senha/comando → resultado |
-| `ENDGAME.md` | relatório único do endgame (fonte de verdade do estado) |
+| `README.md` | phases 0–3.2: hint → reasoning → password/command → result |
+| `ENDGAME.md` | the single endgame report (the state's source of truth) |
 | `AGENTS.md`, `CLAUDE.md` | this guide; the second only imports the first |
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
 | `doc/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `doc/GSMG_PHASE_INDEX.md` |
@@ -40,78 +39,75 @@ em `solver/`, cada um com seus próprios controles.
 | `results/`, `research/`, `raw/` | hossein2002426's Salphaseion probes (TSV, reading chain, raw source) |
 | `bruteforce/`, `wordlists/` | password-testing kit and wordlists |
 | `docs/RESEARCH-INDEX.md` | index of the `_work/` reports |
-| `docs/historico/` | `ENDGAME_cronologico_2026.md`, notas e planos antigos |
-| `solver/` | kit `experiments/claude_endgame_2026_09_02/gsmg_common.py`, `oracles.py`, verificadores, campanhas fechadas |
-| `_work/<experimento>_<data>/` | relatório + execução final (o `.gitignore` deixa entrar `*.md` e alguns `summary/spec/controls/final_qa.json`) |
-| `_work/archive/`, `_work/gsmg_live_2026-09/` | capturas do site (Wayback e site revivido), imagens originais |
-| `result.json`, `ChatExport_*/` | exports do Telegram do grupo "GSMG Puzzle Solvers" — **locais, nunca commitar**; ver "Dados locais" |
-| `scripts/tg_monitor.py` | monitor local do grupo (telethon; credenciais fora do repo) |
-| `tools/codex_pair.py` | chamada do Codex CLI com limites fixos (ver "Trabalho em dupla") |
+| `docs/historico/` | `ENDGAME_cronologico_2026.md`, old notes and plans |
+| `solver/` | the kit `experiments/claude_endgame_2026_09_02/gsmg_common.py`, `oracles.py`, verifiers, closed campaigns |
+| `_work/<experiment>_<date>/` | report + final run (the `.gitignore` lets `*.md` and some `summary/spec/controls/final_qa.json` in) |
+| `_work/archive/`, `_work/gsmg_live_2026-09/` | site captures (Wayback and the revived site), original images |
+| `result.json`, `ChatExport_*/` | Telegram exports of the "GSMG Puzzle Solvers" group — **local, never commit**; see "Local data" |
+| `scripts/tg_monitor.py` | local group monitor (telethon; credentials outside the repo) |
+| `tools/codex_pair.py` | Codex CLI invocation with fixed limits (see "Paired work") |
 
-**Dados locais.** `result.json` (até 2026-07-08) e `.codex/` existem só no checkout principal
-`C:/Users/ruthe/Desktop/puzzle/gsmgio-5btc-puzzle`; numa worktree, use esse caminho absoluto
-(`solver/scorer.py` já faz isso, e os caches `.pkl` se recriam em qualquer cópia). Os exports íntegros posteriores estão em
-`C:/Users/ruthe/Downloads/Telegram Desktop/ChatExport_2026-09-08/` (2025-09-01 → 2026-09-08) e
-`ChatExport_2026-09-17/` (04/09 → 17/09); a cópia de 09-08 no checkout principal está truncada.
+**Local data.** `result.json` (up to 2026-07-08) and `.codex/` exist only on the main
+checkout (the owner's machine); in a worktree, use that checkout's absolute path
+(`solver/scorer.py` already does, and the `.pkl` caches rebuild in any copy). The later
+intact exports live in the owner's Downloads folder: the 2026-09-08 export (2025-09-01 →
+2026-09-08) and the 2026-09-17 export (04/09 → 17/09); the 09-08 copy on the main checkout
+is truncated.
 
-## Skills versionadas
+## Versioned skills
 
-A cópia canônica de cada skill é `.agents/skills/<nome>/SKILL.md` (o Codex lê daí);
-`.claude/skills/<nome>/SKILL.md` é espelho **idêntico byte a byte** (o Claude Code lê daí; sem
-symlink neste clone). Edite a canônica, copie para o espelho e confira com
-`git diff --no-index .agents/skills/<nome>/SKILL.md .claude/skills/<nome>/SKILL.md` (saída vazia).
-Skill nova só entra no git com a exceção correspondente no `.gitignore`, nos dois diretórios.
-Use somente a que corresponde ao trabalho:
+The canonical copy of each skill is `.agents/skills/<name>/SKILL.md` (Codex reads from there);
+`.claude/skills/<name>/SKILL.md` is a **byte-identical** mirror (Claude Code reads from there; no
+symlink in this clone). Edit the canonical, copy to the mirror and check with
+`git diff --no-index .agents/skills/<name>/SKILL.md .claude/skills/<name>/SKILL.md` (empty output).
+A new skill only enters git with the matching `.gitignore` exception, in both directories.
+Use only the one matching the work:
 
-| Skill | Quando usar |
+| Skill | When to use |
 |---|---|
-| `research-swarm` | uma questão aberta exige hipóteses concorrentes e síntese de evidências |
-| `related-problem-ladder` | é preciso testar um mecanismo em uma instância menor antes de ampliar a campanha |
-| `proof-certificate` | uma alegação precisa de verificação independente ou prova formal antes de ser tratada como fato |
-| `solve-phase` (só Claude) | reproduzir o padrão sha256 → AES de uma fase; o Codex roda `.claude/skills/solve-phase/solve.sh` direto |
+| `research-swarm` | an open question calls for competing hypotheses and evidence synthesis |
+| `related-problem-ladder` | a mechanism needs testing on a smaller instance before scaling the campaign |
+| `proof-certificate` | a claim needs independent verification or a formal proof before being treated as fact |
+| `solve-phase` (Claude only) | reproduce a phase's sha256 → AES pattern; Codex runs `.claude/skills/solve-phase/solve.sh` directly |
 
-## Regras de ouro
+## Golden rules
 
-1. **Só o oráculo duro declara solução:** uma privkey de 32 B cujo h160 (pubkey comprimida ou
-   não) bate com `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` (pubkey `04f4d1bb…bf33559`) ou com
-   `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa` (destino dos halvings; condição de prêmio não
-   confirmada, `ENDGAME.md` §3.11), ou um blob AES aberto cujo plaintext leva adiante como nas
-   fases: um blob aninhado que por sua vez abre, uma chave que bate com um dos alvos, ou texto
-   que descreve o próximo passo e é lido igual pelo `openssl` CLI e por uma segunda
-   implementação. Os sinais semânticos (≥ 85 % ASCII, WIF/hex64 plausível, blob openssl aninhado
-   `Salted__`, assinatura EBCDIC cp273 como o plaintext da fase 3.2) marcam **candidato**, e o
-   `hard` de `G.try_password_all` significa candidato. Candidato só vira solução pelo certificado
-   de `proof-certificate`. **Padding PKCS7 válido
-   sozinho é ruído (1/255 em escala).** Checksum BIP39 válido não é solução. Escore de inglês é
-   triagem, nunca prova.
-2. **KDF:** `openssl enc -aes-256-cbc -pass pass:<senha>` com EVP_BytesToKey **SHA256**
-   (openssl ≥ 1.1.0). Os blobs autenticados das fases 2, 3 e 3.2 abrem **só** assim; MD5 é
-   controle secundário. `G.try_password_all` testa os dois por padrão (`kdf="both"`); o
-   relatório declara quais foram cobertos. O cabeçalho `Salted__` prova `-pass`/`-k`, não a cifra.
-3. **Antes de codar:** escreva a hipótese em prosa, finita e falsificável; confira a tabela
-   de famílias refutadas em `ENDGAME.md`; rode um controle positivo (fase 2 abre com
-   `sha256hex("causality")`; o checkerboard reproduz a 3.2.2); rode um nulo casado (≥ 100
-   embaralhamentos preservando contagens; N/A justificado em prova determinística). Para
-   escores de texto use `solver/primos_2026_09_17/clean_scorer.py`: o `solver/scorer.py`
-   aprendeu os quadgramas do próprio `dbbi` e infla leituras ricas em a–i. **Campanhas novas** são
-   bem-vindas: insumo novo do criador, lacuna de cobertura reproduzida (como `ENDGAME.md`
-   §3.13) ou família ausente da tabela são motivos fortes para abrir uma nova frente;
-   hipóteses criativas e combinações não testadas também seguem convidadas. A condição de
-   parada é a do `spec.json` da campanha.
-4. **Teto de complexidade:** o criador montou o puzzle em "couple hours" com ferramentas
-   online (sha256, openssl, CyberChef, dcode). Hipóteses alinhadas ao ferramental simples
-   tendem a render mais rápido; abordagens criativas e camadas não óbvias seguem
-   bem-vindas.
-5. **Registre todo padding válido com o plaintext em hex** (`G.try_password_all` já faz)
-   para varredura retroativa quando o oráculo melhorar.
-6. **Nunca perseguir a identidade real de ninguém.** "Close friends have the best chance"
-   é um hint sobre o tipo de resposta, não um convite.
-7. **Ao encerrar uma campanha:** `_work/<nome>_<data>/RELATORIO.md` (hipótese, cobertura
-   exata, controles, nulo, resultado, o que ficou de fora); scripts reproduzíveis em
-   `solver/` (o `.gitignore` bloqueia scripts dentro de `_work/`); linha em
-   `docs/RESEARCH-INDEX.md`; uma entrada em `ENDGAME.md` **só** se mudar o mapa (fato novo,
-   família fechada, correção de oráculo). Negativos são resultado válido e devem ser escritos
-   como tal.
+1. **Only the hard oracle declares a solution:** a 32-byte privkey whose h160 (compressed or
+   uncompressed pubkey) matches `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` (pubkey `04f4d1bb…bf33559`) or
+   `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa` (the halvings' destination; prize condition unconfirmed,
+   `ENDGAME.md` §3.11), or an AES blob opened whose plaintext carries forward as in the phases: a
+   nested blob that in turn opens, a key matching one of the targets, or text describing the next
+   step and read identically by the `openssl` CLI and a second implementation. The semantic signals
+   (≥ 85 % ASCII, plausible WIF/hex64, a nested openssl `Salted__` blob, an EBCDIC cp273 signature
+   like the phase-3.2 plaintext) mark a **candidate**, and the `hard` of `G.try_password_all` means
+   candidate. A candidate only becomes a solution through the `proof-certificate` certificate.
+   **Valid PKCS7 padding alone is noise (1/255 at scale).** A valid BIP39 checksum is not a
+   solution. An English score is triage, never proof.
+2. **KDF:** `openssl enc -aes-256-cbc -pass pass:<password>` with EVP_BytesToKey **SHA256**
+   (openssl ≥ 1.1.0). The authenticated blobs of phases 2, 3 and 3.2 open **only** this way; MD5 is
+   a secondary control. `G.try_password_all` tests both by default (`kdf="both"`); the report
+   states which were covered. The `Salted__` header proves `-pass`/`-k`, not the cipher.
+3. **Before coding:** write the hypothesis in prose, finite and falsifiable; check the refuted
+   families table in `ENDGAME.md`; run a positive control (phase 2 opens with
+   `sha256hex("causality")`; the checkerboard reproduces 3.2.2); run a matched null (≥ 100
+   shuffles preserving counts; N/A justified in a deterministic proof). For text scores use
+   `solver/primos_2026_09_17/clean_scorer.py`: the `solver/scorer.py` learned the quadgrams from
+   `dbbi` itself and inflates readings rich in a–i. **New campaigns** are welcome: new creator
+   input, a reproduced coverage gap (like `ENDGAME.md` §3.13) or a family missing from the table
+   are strong reasons to open one; creative hypotheses and untested combinations are also welcome.
+   The stopping condition is the campaign's `spec.json`.
+4. **Complexity ceiling:** the creator built the puzzle in "couple hours" with online tools
+   (sha256, openssl, CyberChef, dcode). Hypotheses aligned with the simple tooling tend to pay
+   off faster; creative approaches and non-obvious layers remain welcome.
+5. **Record every valid padding with the plaintext in hex** (`G.try_password_all` already does)
+   for retroactive sweeping when the oracle improves.
+6. **Never pursue anyone's real identity.** "Close friends have the best chance" is a hint about
+   the type of answer, not an invitation.
+7. **When closing a campaign:** `_work/<name>_<date>/RELATORIO.md` (hypothesis, exact coverage,
+   controls, null, result, what was left out); reproducible scripts in `solver/` (the `.gitignore`
+   blocks scripts inside `_work/`); a row in `docs/RESEARCH-INDEX.md`; an entry in `ENDGAME.md`
+   **only** if it changes the map (new fact, closed family, an oracle correction). Negatives are
+   a valid result and must be written as such.
 8. **Git:** `origin` is the canonical repository `puzzlehunt/gsmgio-5btc-puzzle`; the
    aggregated fork work lives on the `master-kenorb` branch, with the source forks kept
    registered as remotes (map and resolution decisions in `FORKS.md`). Commits in pt-BR
@@ -119,125 +115,144 @@ Use somente a que corresponde ao trabalho:
    only your own hunks; never revert someone else's uncommitted work. Never use plain
    `git stash`: the stack is shared between worktrees; use a WIP commit.
 
-## Modo de investigação em enxame
+## The repository is standalone
 
-Use este modo para uma pergunta aberta que tenha mais de uma hipótese razoável;
-não o use para repetir campanhas fechadas ou inflar uma enumeração sem premissa.
+This repository is standalone: **every path a script or document uses resolves inside the
+repository root.** Nothing is referenced by a fixed path outside it — no sibling repositories,
+no hosting workspace, no user directories, no absolute paths.
 
-1. **Contrato antes de paralelizar.** Registre em `_work/<campanha>_<data>/spec.json` a
-   pergunta, oráculo de sucesso, hipótese, contra-hipótese, fontes, parâmetros, controle
-   positivo, nulo, condição de parada e o dono de cada arquivo. Divida as frentes por
-   mecanismos independentes, não por fatias arbitrárias da mesma busca.
-2. **Tese contra construção.** Quando aplicável, uma frente procura uma regularidade ou
-   invariante; outra busca uma construção que a viole. As duas precisam atacar a mesma
-   alegação e declarar o que as refutaria. Não force esse par quando não houver uma
-   antítese concreta.
-3. **Problema-ponte antes da campanha cara.** Se a operação ainda for incerta, resolva
-   primeiro uma instância menor que preserve o mecanismo. Um degrau só é útil quando
-   diferencia hipóteses, calibra o oráculo ou elimina um parâmetro. Resultado no degrau
-   não é solução do puzzle.
-4. **Troca de achados em formato verificável.** Cada frente publica em
-   `_work/<campanha>_<data>/<frente>/FINDINGS.md`: fato observado, inferência, fontes ou
-   hashes, cobertura, controles, limite e próxima pergunta. Não repasse conclusão sem
-   evidência reproduzível, nem material sensível/volumoso fora das regras de Git.
-5. **Síntese com conjuntos exatos.** Antes de combinar resultados, compare bytes,
-   senhas, parâmetros e alvos; declare sobreposição e não some tentativas duplicadas.
-   O sintetizador separa o que foi provado do que só ganhou prioridade.
-6. **Certificado antes de declarar vitória.** Uma suposta chave ou abertura passa por
-   implementação independente. Uma cobertura finita precisa de hashes, checkpoints e
-   reconciliação. Para uma afirmação matemática geral, formalize em Lean ou outro
-   verificador quando o modelo estiver definido e a ferramenta disponível; a prova formal
-   não substitui validar a modelagem do puzzle.
-7. **Organização e propriedade.** Scripts reproduzíveis ficam em `solver/<campanha>/<frente>/`;
-   relatório e execução final em `_work/<campanha>_<data>/`. Cada frente escreve só nos
-   próprios diretórios. O coordenador é dono de `spec.json` e `RELATORIO.md` e propõe no
-   relatório o delta para o índice e para `ENDGAME.md`. Quem integra o PR em `master` aplica e
-   reconcilia esse delta, e só esse papel edita esses dois arquivos globais. Para alterações
-   concorrentes do mesmo módulo, use worktrees separados ou serialize a edição. A campanha
-   encerra com `RELATORIO.md`, linha no índice e delta de `ENDGAME.md` apenas se o mapa mudou.
+- **External material enters as a copy.** If a script needs a file that lives outside, the
+  file is copied to the appropriate place inside the repository and the script switches to
+  the root-relative path. The copy is committed together with the script that uses it.
+- **The run convention is the repository root.** The scripts' relative paths assume it;
+  sibling-module imports resolve through the script's own directory.
+- **The pre-commit check is mandatory:** a sweep for paths that escape the root — workspace
+  prefixes, sibling paths, absolute paths, home — in scripts and in prose. The commit only
+  passes clean; anything dirty gets cleaned first.
+- **The prose follows the same rule:** cited material must be in the repository; the
+  provenance of external copies describes the origin without leaving a usable path.
+- **Other tools' internal notation stays out** of the notes: what counts is the general
+  description of what was tested, not a specific tool's syntax.
 
-Não há meta fixa de agentes, horas ou tentativas. Escale apenas até cobrir as hipóteses
-independentes declaradas; o critério é qualidade de evidência, não volume de execução.
+## Swarm investigation mode
 
-## Trabalho em dupla (Claude Code ↔ Codex CLI)
+Use this mode for an open question with more than one reasonable hypothesis;
+do not use it to repeat closed campaigns or inflate an enumeration without a premise.
 
-1. **Escrita paralela exige branch/worktree própria** (`claude/<campanha>`, `codex/<campanha>`).
-   Chamadas só de leitura podem rodar na worktree do coordenador. `master` só recebe merge por
-   PR; antes de mergear, traga o `master` para a branch.
-2. **Um coordenador por campanha**: quem escreveu o `spec.json` é dono dele e do `RELATORIO.md`.
-   O outro agente devolve achados e escreve só em `solver/<campanha>/<frente>/` e
-   `_work/<campanha>_<data>/<frente>/`. Índice e `ENDGAME.md` ficam com quem integra o PR
-   (enxame, item 7).
-3. **Claude chama o Codex** por `python tools/codex_pair.py --prompt-file p.txt [--schema s.json]`.
-   Por padrão o wrapper usa `gpt-6-astra` com effort max, `-s read-only` e `approval_policy=never`.
-   Ele ignora a config global, para não carregar MCPs alheios, e mantém
-   `windows.sandbox="elevated"`, sem o qual o Codex não consegue ler arquivos. No Windows ele
-   chama `node codex.js` direto, sem passar pelo `cmd.exe`. O prompt vai pelo stdin. Cada
-   execução tem pasta nova em `_work/codex_pair/<carimbo>_<uuid>/`, fora do git, com
-   `response.json`, `events.jsonl`, `stderr.txt` e `meta.json`. O `response.json` é conferido
-   contra o schema pelo `jsonschema`, e o `meta.json` guarda `thread_id`, exit code, duração, HEAD
-   e erro. O timeout encerra a árvore de processos. `--write` exige `--cwd` com o diretório da
-   frente (ou a worktree do Codex) e aceita `--add-dir` para os diretórios extras dela.
-4. **Retomada** só com `--resume <thread_id>` em formato UUID. Nunca use `--last`, que pode pegar
-   a sessão de outra frente. Uma trava por thread recusa duas chamadas simultâneas à mesma
-   sessão. Revisão independente começa em thread nova.
-5. **No prompt ao Codex, cite o caminho da skill**, por exemplo "siga
-   `.agents/skills/proof-certificate/SKILL.md`". O catálogo global dele estoura o orçamento de
-   contexto e descarta as descrições, então a escolha automática pela descrição não é confiável.
-6. **Codex chama o Claude** só quando o Codex coordena e roda fora do `codex_pair`. O comando é
+1. **Contract before parallelizing.** Record in `_work/<campaign>_<date>/spec.json` the
+   question, the success oracle, hypotheses, counter-hypothesis, sources, parameters, positive
+   control, null, stopping condition and the owner of each file. Split the fronts by
+   independent mechanisms, not by arbitrary slices of the same search.
+2. **Thesis against construction.** Where applicable, one front looks for a regularity or
+   invariant; another looks for a construction that violates it. Both must attack the same
+   claim and state what would refute them. Do not force the pair when there is no concrete
+   antithesis.
+3. **The bridge problem before the expensive campaign.** If the operation is still uncertain,
+   first solve a smaller instance that preserves the mechanism. A step is only useful when it
+   differentiates hypotheses, calibrates the oracle or eliminates a parameter. A step's result
+   is not the puzzle's solution.
+4. **Exchange findings in verifiable form.** Each front publishes in
+   `_work/<campaign>_<date>/<front>/FINDINGS.md`: the observed fact, the inference, sources or
+   hashes, coverage, controls, limits and the next question. Do not pass along a conclusion
+   without reproducible evidence, nor sensitive/bulky material outside the Git rules.
+5. **Synthesis with exact sets.** Before combining results, compare bytes, passwords,
+   parameters and targets; state overlap and do not silently drop duplicate attempts. The
+   synthesizer separates what was proven from what merely gained priority.
+6. **Certificate before declaring victory.** A supposed key or opening goes through an
+   independent implementation. A finite coverage needs hashes, checkpoints and reconciliation.
+   For a general mathematical claim, formalize in Lean or another verifier when the model is
+   defined and the tool available; the formal proof does not replace validating the puzzle
+   modeling.
+7. **Organization and ownership.** Reproducible scripts live in `solver/<campaign>/<front>/`;
+   the report and the final run in `_work/<campaign>_<date>/`. Each front writes only in its
+   own directories. The coordinator owns `spec.json` and `RELATORIO.md` and proposes in the
+   report the delta for the index and for `ENDGAME.md`. Whoever integrates the PR into
+   `master` applies and reconciles that delta, and only that role edits those two global
+   files. For concurrent changes to the same module, use separate worktrees or serialize the
+   editing. The campaign closes with `RELATORIO.md`, an index row and an `ENDGAME.md` delta
+   only if the map changed.
+
+There is no fixed quota of agents, hours or attempts. Scale only until the declared
+independent hypotheses are covered; the criterion is evidence quality, not execution volume.
+
+## Paired work (Claude Code ↔ Codex CLI)
+
+1. **Parallel writing requires an own branch/worktree** (`claude/<campaign>`, `codex/<campaign>`).
+   Read-only calls may run on the coordinator's worktree. `master` only receives merges via
+   PR; before merging, bring `master` into the branch.
+2. **One coordinator per campaign**: whoever wrote the `spec.json` owns it and the
+   `RELATORIO.md`. The other agent returns findings and writes only in
+   `solver/<campaign>/<front>/` and `_work/<campaign>_<date>/<front>/`. The index and
+   `ENDGAME.md` belong to whoever integrates the PR (swarm, item 7).
+3. **Claude calls Codex** via `python tools/codex_pair.py --prompt-file p.txt [--schema s.json]`.
+   By default the wrapper uses `gpt-6-astra` with effort max, `-s read-only` and
+   `approval_policy=never`. It ignores the global config, so as not to load foreign MCPs, and keeps
+   `windows.sandbox="elevated"`, without which Codex cannot read files. On Windows it
+   calls `node codex.js` directly, without going through `cmd.exe`. The prompt goes over stdin. Each
+   run gets a fresh folder in `_work/codex_pair/<stamp>_<uuid>/`, outside git, with
+   `response.json`, `events.jsonl`, `stderr.txt` and `meta.json`. The `response.json` is checked
+   against the schema by `jsonschema`, and `meta.json` stores `thread_id`, exit code, duration, HEAD
+   and error. The timeout kills the process tree. `--write` requires `--cwd` with the front's
+   directory (or Codex's worktree) and accepts `--add-dir` for its extra directories.
+4. **Resumption** only with `--resume <thread_id>` in UUID form. Never use `--last`, which may pick
+   another front's session. A per-thread lock refuses two simultaneous calls to the same
+   session. Independent review starts on a new thread.
+5. **In the prompt to Codex, cite the skill's path**, e.g. "follow
+   `.agents/skills/proof-certificate/SKILL.md`". Its global catalog blows the context
+   budget and drops the descriptions, so the description-based automatic choice is not reliable.
+6. **Codex calls Claude** only when Codex coordinates and runs outside `codex_pair`. The command is
    `claude -p --permission-mode plan --allowedTools "Read,Grep,Glob" --output-format json
-   "<prompt>" > _work/<campanha>_<data>/<frente>/claude_<carimbo>.json`. O modo plan impede
-   edições e, com ele, a autorização global de commit, PR e merge do `~/.claude/CLAUDE.md`.
-7. **O que se troca é evidência**: fatos, inferências, comandos, artefatos, cobertura e limites,
-   no formato de `FINDINGS.md`. A resposta de um agente é insumo; o coordenador reproduz o que
-   for decisivo antes de publicar. Transcrições ficam locais; o que se publica vai no relatório.
+   "<prompt>" > _work/<campaign>_<date>/<front>/claude_<stamp>.json`. The plan mode blocks
+   edits and, with it, the global commit/PR/merge authorization from `~/.claude/CLAUDE.md`.
+7. **What is exchanged is evidence**: facts, inferences, commands, artifacts, coverage and limits,
+   in the `FINDINGS.md` format. An agent's response is input; the coordinator reproduces whatever
+   is decisive before publishing. Transcripts stay local; what gets published goes in the report.
 
-## Ambiente
+## Environment
 
-- **Python:** `C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe`
-  (pycryptodome, coincurve, ecdsa, base58, mnemonic, bip_utils, numpy, PIL, pyopencl,
-  opencv-python-headless). Outros interpretadores não têm as dependências.
-- **Processos e disco:** o C: vive quase cheio, e o pagefile cresce nele sob pressão de RAM. Em
-  18/09, com 20 workers em seis frentes, chegou a 41,6 GB e zerou o disco. Some no máximo 12
-  processos entre todas as frentes paralelas, contando os revisores.
-- **Node 24** para os `.cjs`; **Go 1.26** para `solver/mitm16_dbbi_hex/` e
-  `solver/prize_nonce_bsgs/`; **GPU** RTX 5060 Laptop (OpenCL via driver; sem nvcc/MSVC).
+- **Python:** the main checkout's Python 3.12 install (the only interpreter with the
+  dependencies: pycryptodome, coincurve, ecdsa, base58, mnemonic, bip_utils, numpy, PIL,
+  pyopencl, opencv-python-headless).
+- **Processes and disk:** the C: drive lives nearly full, and the pagefile grows on it under RAM
+  pressure. On 09/18, with 20 workers across six fronts, it reached 41.6 GB and zeroed the disk.
+  Add at most 12 processes across all parallel fronts, counting the reviewers.
+- **Node 24** for the `.cjs`; **Go 1.26** for `solver/mitm16_dbbi_hex/` and
+  `solver/prize_nonce_bsgs/`; **GPU** RTX 5060 Laptop (OpenCL via driver; no nvcc/MSVC).
 - **Kit:** `import sys; sys.path.insert(0, r"…\solver\experiments\claude_endgame_2026_09_02"); import gsmg_common as G`
   → `G.DBBI`, `G.FAED`, `G.BLOBS{SMALL,COSMIC,TAIL32}`, `G.MATRIX_README`, `G.SPIRAL`,
   `G.COLORED`, `G.aes_try`, `G.try_password_all`, `G.semantic`, `G.nested_blob`,
   `G.ebcdic_sig`, `G.priv_hit`, `G.fast_priv_scan`, `G.checkerboard_decode/encode`,
-  `G.bifid`, `G.z_method`. `python gsmg_common.py` roda o self-test. O kit resolve `solver/`
-  pela própria localização, então numa worktree usa os oráculos da worktree. Scripts
-  históricos em `solver/` ainda importam o kit por caminho absoluto do checkout principal. Numa
-  campanha nova, importe pelo caminho relativo ao script e registre commit e hash do kit no
-  relatório.
-- **Codex:** `.codex/config.toml` e `.codex/agents/telegram-digger.toml` são locais (ignorados)
-  e só existem no checkout principal. Numa worktree, o subagente `telegram_digger` do Codex não
-  está registrado. Para ele carregar, o Codex precisa rodar no checkout principal com a config
-  global (`codex_pair.py --cwd <checkout principal> --user-config`), o que também traz os MCPs
-  globais e `web_search`. Sem isso, use o `telegram-digger` do Claude. O agente pesquisa o
-  export sem despejá-lo no contexto. O suplemento global `~/.codex/AGENTS.md` (ECC) descreve projetos de software:
-  aqui não há `docs/CODEX-NAVIGATION-GUIDE.md`, pipeline, TDD nem indexação a rodar.
+  `G.bifid`, `G.z_method`. `python gsmg_common.py` runs the self-test. The kit resolves `solver/`
+  by its own location, so in a worktree it uses the worktree's oracles. Historical scripts in
+  `solver/` still import the kit by the main checkout's absolute path. In a new campaign,
+  import by the script-relative path and record the kit's commit and hash in the report.
+- **Codex:** `.codex/config.toml` and `.codex/agents/telegram-digger.toml` are local (ignored)
+  and only exist on the main checkout. In a worktree, Codex's `telegram_digger` subagent is not
+  registered. For it to load, Codex must run on the main checkout with the global config
+  (`codex_pair.py --cwd <main checkout> --user-config`), which also brings the global MCPs and
+  `web_search`. Without that, use Claude's `telegram-digger`. The agent searches the
+  web without dumping it into context. The global `~/.codex/AGENTS.md` (ECC) describes software projects:
+  there is no `docs/CODEX-NAVIGATION-GUIDE.md` here, no pipeline, no TDD, no index to run.
 
-## Como o puzzle se resolve (padrão das fases 0–3.2)
+## How the puzzle solves (the phase 0–3.2 pattern)
 
-1. Um hint (imagem, texto, referência a Matrix, Alice, genesis block, xadrez, HSM…) revela
-   palavras-chave.
-2. As palavras são concatenadas numa ordem específica, com caixa e espaços preservados
-   (o README anota `/(aBa, connected enf)`), e passadas por **SHA256**; o hex é a senha.
-3. O texto da etapa seguinte é **AES-256-CBC em base64** (`U2FsdGVk…`), aberto com
+1. A hint (an image, text, a Matrix/Alice/genesis-block/chess/HSM reference…) reveals
+   keywords.
+2. The words are concatenated in a specific order, with case and spaces preserved
+   (the README notes `/(aBa, connected enf)`), and passed through **SHA256**; the hex is the password.
+3. The next stage's text is **AES-256-CBC in base64** (`U2FsdGVk…`), opened with
    `openssl enc -aes-256-cbc -d -a -pass pass:<sha256>`.
 
-Fase 3.2 acrescentou Beaufort (chave `THEMATRIXHASYOU`), EBCDIC 1141 e um straddling
-checkerboard (VIC). A página final ensina dois decodificadores (a/b → binário → ASCII;
-a–i,o → decimal → hex → ASCII) e deixa `dbbi` e `faed` sem decodificação conhecida.
+Phase 3.2 added Beaufort (key `THEMATRIXHASYOU`), EBCDIC 1141 and a straddling
+checkerboard (VIC). The final page teaches two decoders (a/b → binary → ASCII;
+a–i,o → decimal → hex → ASCII) and leaves `dbbi` and `faed` without a known decoding.
 
-## Estado em uma frase
+## The state in one sentence
 
-O único fato estrutural novo é o encaixe reproduzido de marcadores `b`/`be` nas posições
-lógicas primas de `dbbi`. Que o autor o construiu assim (o passo `yellowblueprimes`) é
-inferência com evidência estatística forte. O resíduo é compatível com i.i.d. e as
-operações enumeradas sobre ele deram zero, o que não exclui informação codificada.
-**Hipóteses criativas, métodos novos e combinações não testadas seguem convidados**;
-insumo novo do criador ou lacuna de cobertura reproduzida são motivos fortes para abrir
-frente; ver `ENDGAME.md` §6.
+The only new structural fact is the reproduced fitting of the `b`/`be` markers into the
+prime logical positions of `dbbi`. That the author built it that way (the `yellowblueprimes`
+step) is inference with strong statistical evidence. The residue is compatible with i.i.d. and
+the enumerated operations over it gave zero, which does not rule out encoded information.
+**Creative hypotheses, new methods and untested combinations remain invited**;
+new creator input or a reproduced coverage gap are strong reasons to open
+a front; see `ENDGAME.md` §6.

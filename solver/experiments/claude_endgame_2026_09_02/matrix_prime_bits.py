@@ -10,7 +10,7 @@ Parte C: (7,6)/(7,4) e 163/193 como cortes/rotações/remoções em dbbi/faed; s
 Oráculo duro: G.priv_hit / G.semantic em saída AES. Decoders textuais: G.semantic_text.
 """
 import sys, json, os, time, hashlib
-SCR = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SCR = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SCR)
 import gsmg_common as G
 from PIL import Image
@@ -201,7 +201,7 @@ for lab, idxs in (("colored_primes", pc), ("blue_primes", [i for i in pc if G.CO
 G.jsonl(LOG, {"stage": "A+mask done", "n": N, "cand": CAND, "t": round(time.time() - t0, 1)})
 
 # ------------------------------------------------------------------ PARTE B: canais da imagem
-im = Image.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\archive\follow_the_white_rabbit.png").convert("RGB")
+im = Image.open(r"_work\archive\follow_the_white_rabbit.png").convert("RGB")
 px = im.load()
 from collections import Counter
 RGB = [[Counter(px[x, y] for y in range(r * 25, r * 25 + 25) for x in range(c * 25, c * 25 + 25)).most_common(1)[0][0]

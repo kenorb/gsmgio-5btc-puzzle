@@ -14,7 +14,7 @@ from __future__ import annotations
 import gzip, json, math, os, collections
 from math import comb
 
-W = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17"
+W = r"_work\operador_ensinado_2026-09-17"
 AG, OUT = os.path.join(W, "familia3_entrelacamento"), os.path.join(W, "critico_sete_final")
 N_AES, PADS = 109_296_000, 428_706
 P = sum(256.0 ** -j for j in range(1, 17))

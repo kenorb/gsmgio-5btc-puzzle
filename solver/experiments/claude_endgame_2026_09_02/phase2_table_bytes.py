@@ -12,7 +12,7 @@ partes da senha da fase 3, (d) alfabetos keyed das frases da fase 2 em variantes
 Oraculo duro: G.semantic em saida AES / G.priv_hit-fast_priv_scan. Texto: G.semantic_text (soft).
 """
 import sys, os, re, json, time, itertools, random, math
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 import base64

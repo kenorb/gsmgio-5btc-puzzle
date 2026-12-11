@@ -36,14 +36,14 @@ Saida: _work/operador_ensinado_2026-09-17/critico_rab/{rescan.json, ext_hits.jso
 """
 import sys, os, json, time, random, hashlib, statistics, importlib.util
 from multiprocessing import Pool
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver")
 import gsmg_common as G
 import oracles as O
 from Crypto.Cipher import AES
 from Crypto.Hash import MD5, SHA256
 
-BASE = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+BASE = r"."
 OUT = os.path.join(BASE, r"_work\operador_ensinado_2026-09-17\critico_rab")
 AGENTE_LOG = os.path.join(BASE, r"_work\operador_ensinado_2026-09-17\rab_a1z26\soft_padding.jsonl")
 os.makedirs(OUT, exist_ok=True)

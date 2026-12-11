@@ -6,7 +6,7 @@ representação dos campos, não apenas novas palavras como senhas.
 
 ## Uso da skill solicitada
 
-Foi lida `C:/Users/ruthe/.agents/skills/find-skills/SKILL.md`, consultado o
+Foi lida `.agents/skills/find-skills/SKILL.md`, consultado o
 [catálogo](https://skills.sh/) e executado `npx --yes skills find cryptanalysis`.
 A busca retornou `yaklang/hack-skills@classical-cipher-analysis` com cerca de
 3 mil instalações. O [repositório de origem](https://github.com/yaklang/hack-skills)

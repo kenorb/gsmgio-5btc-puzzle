@@ -16,7 +16,7 @@ multinomial, com CONTROLE POSITIVO (texto ingles codificado por quadrado 9x9 key
 pares ASCII/mod26, empacotamento mod-16 em nibbles, quadrados 9x9 keyed por mais 4 frases.
 """
 import sys, os, random, itertools, json, time, math
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 import yinyang_interleave_pass1 as P          # motor do passe 1 (controles ja provados)

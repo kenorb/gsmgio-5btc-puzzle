@@ -36,7 +36,7 @@ fast_priv_scan em toda janela de 32 B nas DUAS ordens de byte (o kit so varre a 
 """
 import sys, os, re, json, time, random, hashlib
 
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 import gsmg_common as G
 from Crypto.Cipher import AES
@@ -45,7 +45,7 @@ from Crypto.Util.strxor import strxor
 from coincurve import PublicKey
 sys.set_int_max_str_digits(0)
 
-RAIZ = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+RAIZ = r"."
 MISC = os.path.join(RAIZ, "ChatExport_2026-09-08", "files", "MISC.txt")
 LOG_AGENTE = os.path.join(RAIZ, "_work", "operador_ensinado_2026-09-17",
                           "familia2_lastwords", "run.jsonl")

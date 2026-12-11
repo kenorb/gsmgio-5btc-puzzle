@@ -6,7 +6,7 @@ ou chave crua -K/-iv. Testa ~2-4k senhas-núcleo × 3 blobs (SMALL/COSMIC/TAIL32
 Oráculo duro: G.semantic(plaintext AES) ou sha256(pw) -> privkey do prêmio. Padding válido = soft.
 """
 import sys, os, json, time, hashlib, base64, itertools, re
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from Crypto.Cipher import AES

@@ -9,7 +9,7 @@ Hipotese: dbbi/faed nao tem 'o', logo nao decodificam direto; alguns simbolos de
 privkey. Leitura inversa: inserir zeros nas posicoes primas; blocos de comprimento primo.
 """
 import sys, hashlib, itertools, json, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 

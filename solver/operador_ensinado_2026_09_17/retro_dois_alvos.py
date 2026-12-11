@@ -10,7 +10,7 @@ ja registrado no repositorio, nas duas ordens de byte, contra os DOIS h160.
 import os, re, json, glob, sys, hashlib
 from multiprocessing import Pool
 import base58
-ROOT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+ROOT = r"."
 H160 = {base58.b58decode_check(a)[1:].hex(): a for a in
         ("1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe", "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa")}
 HEXK = ("hex", "plain_hex", "plaintext_hex", "pt_hex")

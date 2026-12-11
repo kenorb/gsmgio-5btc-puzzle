@@ -21,7 +21,7 @@ import argparse, gzip, hashlib, itertools, json, math, os, sys, time
 from multiprocessing import Pool
 # ponytail: numpy so e usado no stage `dedup`; importar no topo faz os 18 workers de TODOS os
 # stages carregarem a DLL e estoura o arquivo de paginacao do Windows. Import local.
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, "solver", "experiments", "claude_endgame_2026_09_02"))
 import gsmg_common as G  # noqa: E402
 from Crypto.Cipher import AES  # noqa: E402

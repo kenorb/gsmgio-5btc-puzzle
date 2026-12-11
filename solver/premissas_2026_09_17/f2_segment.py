@@ -4,7 +4,7 @@ Hipotese: bytes = latin1(cp273/1141.decode(ascii_letras)). Verifica mapa, alfabe
 simbolo fora do conjunto, Beaufort independente com THEMATRIXHASYOU, comparacao com README (glifos cp866 e
 string de letras), e diff LETRA-a-LETRA contra o roteiro do filme."""
 import sys, os, re, json, collections, difflib, hashlib
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 OUT = os.path.dirname(os.path.abspath(__file__))
 p = open(os.path.join(OUT, "fase32_plain.bin"), "rb").read()
@@ -35,7 +35,7 @@ print("distintos no segmento:", len(cnt), "=", sorted(hex(b) for b in cnt))
 letters = "".join(inv[b] for b in seg)
 print("letras[:60] =", letters[:60])
 # compara com string de letras do README
-readme = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+readme = open(r".\README.md", encoding="utf-8").read()
 i = readme.index("The first blob (")
 rl = [l for l in readme[i:].splitlines() if re.fullmatch(r"[a-z]{100,}", l.strip())][0].strip()
 print("README letras: len", len(rl), "igual ao meu decode:", rl == letters)

@@ -11,7 +11,7 @@ tokens abrem SMALL/COSMIC/TAIL32 (KDF SHA256) ou geram a privkey (brainwallet).
 """
 import sys, os, re, json, math, time, random, pickle, unicodedata, hashlib
 from collections import Counter
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = os.path.join(SP, "dutch_german_scorer.jsonl")

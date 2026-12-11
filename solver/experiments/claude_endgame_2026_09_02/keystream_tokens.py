@@ -6,7 +6,7 @@ POST: keystream mod 26 (A-Z) / mod 25 (CANON25) sobre bif_full / REST(563) / can
 Modos: vig_add, vig_sub, beaufort, autokey_pt, autokey_ct, prog_i, prog_blk; rotacoes; direcao reversa.
 """
 import sys, json, time, hashlib
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 

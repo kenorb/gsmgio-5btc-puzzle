@@ -9,13 +9,13 @@ com as duas serializações de chave pública. A fase final segue sem solução.
 ## Isolamento da investigação
 
 Esta investigação foi movida para a worktree
-`C:/Users/ruthe/Desktop/puzzle/gsmgio-5btc-puzzle-oraculo-duplo`, na branch
+`.-oraculo-duplo`, na branch
 `codex/oraculo-duplo`, criada de `15db4e1` em 17/09/2026.
 O módulo implementado está em `solver/oraculo_duplo_2026_09_17/oracle.py`.
 Os dois arquivos migrados tiveram seus hashes SHA256 conferidos.
 
 O corpus histórico ignorado pelo Git continua em
-`C:/Users/ruthe/Desktop/puzzle/gsmgio-5btc-puzzle`; foi acessado somente
+`.`; foi acessado somente
 para leitura. Novos scripts, checkpoints e resultados desta investigação
 foram gravados nesta worktree. As pastas `operador_ensinado` na origem
 pertencem a outros trabalhos e foram preservadas.

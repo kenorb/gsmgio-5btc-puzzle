@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import retro_dois_alvos as R
 
-ROOT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17"
+ROOT = r"_work\operador_ensinado_2026-09-17"
 OUT = os.path.join(ROOT, "orquestrador")
 HEXK = ("hex", "plain_hex", "plaintext_hex", "pt_hex")
 

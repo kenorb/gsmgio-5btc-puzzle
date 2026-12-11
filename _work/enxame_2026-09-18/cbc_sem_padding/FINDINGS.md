@@ -51,7 +51,7 @@ Fechar a metade binária: um oráculo raw32 exaustivo sobre o COSMIC inteiro (ja
 
 ### Reprodução independente
 
-Scripts e saídas em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_cbc_sem_padding\ (indep_A.py/.json, indep_B.py/.json, indep_B_um_bloco.jsonl, ctl_B.py/.json).
+Scripts e saídas em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_cbc_sem_padding\ (indep_A.py/.json, indep_B.py/.json, indep_B_um_bloco.jsonl, ctl_B.py/.json).
 
 (1) Parte A refeita inteira, sem amostragem (indep_A.py). O EVP é meu (hashlib) e o AES-CBC sem unpad vem da biblioteca cryptography. Os operandos foram autenticados abrindo os blobs reais das fases 2, 3 e 3.2 (os três abriram). Os alvos saem do base58 dos endereços, não de O.TARGET_H160S. O TAIL32 foi conferido dentro do plaintext real da fase 3.2. O SMALL veio da constante do kit (só aparece em oracles.py). Resultados: lens [53,9,227,62,15,24,59]; 5.040 materiais; 10.080 senhas; manifesto c484239757d5aec47479ed18698a9ee7531ace61229f86e8ebf2fa017162b311, que confere com o da especificação; 40.320 decifrações; 3.951.360 janelas raw32 BE/LE; 0 escalares inválidos (nenhuma exceção engolida); 0 hits; 0 no superconjunto semântico (printable ≥ 0,85, Salted__/U2FsdGVk, hex64 e WIF sem filtro). Paddings: 150, idênticos registro a registro a parteA_paddings.jsonl (0 só meus, 0 só da frente). Das janelas, 2.424 foram sorteadas e refeitas com python-ecdsa em vez de coincurve: 2.424 de 2.424 h160 comprimido e não comprimido iguais.
 

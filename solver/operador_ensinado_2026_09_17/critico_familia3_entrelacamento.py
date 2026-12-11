@@ -69,7 +69,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, "solver", "experiments", "claude_endgame_2026_09_02"))
 import gsmg_common as G  # noqa: E402
 from Crypto.Cipher import AES  # noqa: E402

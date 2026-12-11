@@ -38,7 +38,7 @@ Uso:   python sintese_verificacao.py [--workers N] [--so V1,V2,V3,V4]
 import sys, os, json, time, gzip, glob, hashlib, itertools, collections, math, argparse
 from multiprocessing import Pool
 
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, r"solver\experiments\claude_endgame_2026_09_02"))
 import gsmg_common as G
 from Crypto.Cipher import AES

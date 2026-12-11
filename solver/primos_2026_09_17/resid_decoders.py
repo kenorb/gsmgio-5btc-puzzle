@@ -10,7 +10,7 @@ Cada saida textual: english_score + nulo casado (200 embaralhamentos que preserv
 As melhores saidas viram senha (crua/sha256) nos 3 blobs + sha256(texto) como privkey.
 """
 import sys, os, json, random, hashlib, itertools, statistics, time
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 # scorer DESCONTAMINADO (ver clean_scorer.py): o scorer original aprendeu quadgramas do dbbi e de sopas de
 # letras postadas no Telegram (DIFH=-5,1; leitura identidade do residuo z=6,9 na 1a rodada = artefato).

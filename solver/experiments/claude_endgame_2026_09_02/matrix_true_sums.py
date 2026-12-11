@@ -8,7 +8,7 @@ sobre BIF; keystream sobre dbbi; transposicao colunar (14 col) de faed/dbbi; sen
 Oraculo duro: G.try_password_all / G.priv_hit. Padding sem semantica = soft.
 """
 import sys, itertools, json, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = SP + r"\matrix_true_sums.jsonl"

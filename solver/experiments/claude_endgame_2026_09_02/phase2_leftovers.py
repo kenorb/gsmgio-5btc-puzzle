@@ -12,7 +12,7 @@ keyed pelas palavras da fase 2 (swordfish/phish/twofish/klingon/thales/mcafee/..
 Oraculo duro: G.semantic em saida AES / G.priv_hit. Saidas textuais: G.semantic_text (soft).
 """
 import sys, itertools, time, json
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 import base64

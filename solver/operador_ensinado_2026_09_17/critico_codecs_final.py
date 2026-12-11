@@ -25,7 +25,7 @@ Uso: python critico_codecs_final.py
 import sys, os, json, time, math, hashlib, base64, random
 from collections import Counter
 
-ROOT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+ROOT = r"."
 sys.path.insert(0, os.path.join(ROOT, r"solver\experiments\claude_endgame_2026_09_02"))
 sys.path.insert(0, os.path.join(ROOT, r"solver\primos_2026_09_17"))
 import gsmg_common as G

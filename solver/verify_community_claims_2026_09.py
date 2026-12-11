@@ -5,7 +5,7 @@ do repositorio original puzzlehunt/gsmgio-5btc-puzzle, contra os dados autentico
 oraculo duro (pubkey on-chain do premio).
 
 Rodar a partir da raiz do repositorio:
-    C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe solver/verify_community_claims_2026_09.py
+    python solver/verify_community_claims_2026_09.py
 
 Resultado (2026-09-17): as tres alegacoes caem. Detalhes em
 _work/frontier_2026-09-17/RELATORIO.md

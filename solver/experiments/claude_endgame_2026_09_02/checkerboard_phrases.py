@@ -8,7 +8,7 @@ e 2 escapes (ou o layout 3.2.2: universo 0-9 com i->0). Se verdadeiro, o decode 
 score de ingles > -4.5 e sha256(plaintext) abre SMALL/COSMIC/TAIL32 ou e' a privkey.
 """
 import sys, json, hashlib, itertools, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = SP + r"\checkerboard_phrases.jsonl"

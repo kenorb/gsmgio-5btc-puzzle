@@ -4,7 +4,7 @@
 
 **Fatos estruturais que decidem "mover ou ficar":**
 - `solver/oracles.py` (`ROOT = dirname(dirname(__file__))` → lê `README.md`) e `solver/scorer.py` (mesmo `ROOT` → `result.json`; grava `quadgram.pkl` ao lado, ignorado) **precisam estar exatamente em `solver/<arquivo>.py`**.
-- `solver/experiments/claude_endgame_2026_09_02/gsmg_common.py` tem `SOLVER = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver"` **absoluto** (linha 9) e 45 scripts fora do diretório fazem `sys.path.insert(0, r"C:\...\solver\experiments\claude_endgame_2026_09_02")` **absoluto**; os 77 `.py` do snapshot usam `SP/SCR = dirname(__file__)` ou o mesmo absoluto. Mover o kit = quebrar ~120 scripts.
+- `solver/experiments/claude_endgame_2026_09_02/gsmg_common.py` tem `SOLVER = r"solver"` **absoluto** (linha 9) e 45 scripts fora do diretório fazem `sys.path.insert(0, r"C:\...\solver\experiments\claude_endgame_2026_09_02")` **absoluto**; os 77 `.py` do snapshot usam `SP/SCR = dirname(__file__)` ou o mesmo absoluto. Mover o kit = quebrar ~120 scripts.
 - Todos os 110 `.py` da raiz importam vizinhos por nome de módulo após `sys.path.insert(0, dirname(__file__))`; 25 gravam em `_work/<nome>.jsonl` via `dirname(dirname(__file__))` (assumem profundidade 1).
 - 179/182 `.cjs` resolvem a raiz como `path.resolve(__dirname, '..')`, 94 leem `_work/prime_geometry_2026-09-11/inputs.json`, todos leem/gravam em `_work/<campanha>_<data>/`, e 47 são `require('./x.cjs')` por irmãos (`decimal_keystream_constraints.cjs` é hub de 45; `zero_decimal_constraints.cjs` de 16). O guia Codex (`HEAD:docs/CODEX-NAVIGATION-GUIDE.md`) diz explicitamente: *"Muitos scripts possuem caminhos fixos para `_work/`; não mova uma campanha apenas para limpar a raiz."*
 - **Não há jsonl/log/pkl rastreado em `solver/`.** `solver/out/`, `quadgram.pkl` e as saídas do snapshot estão ignorados (`.gitignore` do snapshot: `*`, `!*.py`, `!*.md`). O único arquivo de saída versionado é `solver/gpu_aes16_dbbi_hex/validate_result.json` (1.311 B).
@@ -51,7 +51,7 @@ Proveniência (commit de adição): 264 arquivos (169 `.cjs` + 92 `.py` + docs) 
 | Arquivo | Tipo | Bytes | Motivo |
 |---|---|---|---|
 | `solver/gpu_aes16_dbbi_hex/validate_result.json` | LOG/SAÍDA (único no `solver/`) | 1.311 | resultado da validação do kernel (controles A/B ok, 44–51 M/s, `lancado: false`). É evidência do gate; **preferível mover para `_work/`** a apagar |
-| `solver/experiments/claude_endgame_2026_09_02/patch_round2.py` | OBSOLETO (quebrado) | 9.364 | edita in-place um `.js` de workflow em `C:\Users\ruthe\.claude\projects\...\75ecc5a7...\workflows\scripts\` que não existe no repo |
+| `solver/experiments/claude_endgame_2026_09_02/patch_round2.py` | OBSOLETO (quebrado) | 9.364 | edita in-place um `.js` de workflow em `...\75ecc5a7...\workflows\scripts\` que não existe no repo |
 | `solver/experiments/claude_endgame_2026_09_02/patch3x3.py` | OBSOLETO (patcher já aplicado) | 6.500 | reescreve `bifid3x3_exhaustive.py` via `str.replace`; re-rodar corrompe o script |
 | `solver/experiments/claude_endgame_2026_09_02/patch_dgs.py` | OBSOLETO (patcher já aplicado) | 4.667 | idem sobre `dutch_german_scorer.py` |
 | `solver/experiments/claude_endgame_2026_09_02/bench3.py` | OBSOLETO (benchmark) | 1.150 | `exec()` de metade do fonte de `bifid3x3_exhaustive.py` só para medir tempo |

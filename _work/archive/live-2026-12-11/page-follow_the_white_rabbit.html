@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<title>GSMG | GSMG</title>
+<link rel=icon href=/img/favicon.png>
+<meta name=robots content="noindex, nofollow">
+<meta name=description content=GSMG>
+<meta name=viewport content="width=device-width, initial-scale=1">
+
+<!-- 
+    Message__: "66 75 6E 64 73 40 67 73 6D 67 2E 69 6F",
+    Address__: "",
+    Signature: "H3SWD18mRLJwsl/zSRumFYeBZE1vZgqF4Fv2NlRhDppKawUJfRqEaX1Z36EWIEXzbcSh8A7T6L8rWYhOU71Aw8w="
+-->
+
+<style>@font-face{font-family:v;src:url("/font/vt323-regular.ttf")}@keyframes f{0%{opacity:0}}body,main{margin:0;background:#020403;overflow:hidden}main{position:relative;height:100svh}main>*,:after{position:absolute;pointer-events:none;inset:0}canvas{width:100%;height:100%;animation:f 13s}section{animation:f 40s}main:after{content:"";mix-blend-mode:screen;background:repeating-linear-gradient(#0000 0 3px,rgb(116 166 255/.01225) 5px)}section{inset:calc(50% + min(3.822vw,4.224svh)) 0 auto;margin:auto;width:min(216px,100% - 48px);padding:8px 12px 12px;font:17px/1 v,monospace;text-align:center;user-select:none;color:#8ba492;background:radial-gradient(#020403ed 35%,#020403bd 65%,#0000)}header{font-size:max(18px,min(2.235vw,2.471svh,24px));letter-spacing:.08em;color:#a3bfab}article,dl{margin:6px 0 0}p,dd{margin:0}p{color:#d0ead5;font-size:26px;white-space:nowrap;text-shadow:0 0 12px #4cff7040}dl{display:grid;grid:auto-flow/1fr auto;gap:3px 16px;padding-top:8px;border-top:2px solid #8ba49240;letter-spacing:.04em;text-align:left}dd{color:#b5d1bb;text-align:end}@media(max-height:450px){section{padding:4px 12px;font-size:14px}article{margin-top:4px}p{font-size:22px}dl{row-gap:2px;padding-top:5px}}</style>
+<main><canvas id=b></canvas><section><header>Confirmed Balance</header><article id=f></article></section></main>
+<script>const a=b.getContext("2d"),{min:m,max:g,round:k}=Math;if(a)fetch("adr").then(r=>r.ok&&r.text()).then(q=>{if(q.length!==73)return;with(a)setInterval(()=>{const d=m(devicePixelRatio,2),W=b.width=b.clientWidth*d|0,H=b.height=b.clientHeight*d|0,w=m(W*.95,H*1.05),F=performance.now()/8&65535;textAlign="center";textBaseline="middle";for(let z=85;z>2;z-=2){const Q=z==3,N=z==85,p=w/(Q?85:z),x=p*(Q?15.5/66:41/27),y=H/2+p*(Q?-6:15.5),R=Q?66:28,A=Q&&x<1.7*d;font=g(d*(Q?1.25:2),Q?x*1.4:m(d*18,p*.675))+"px monospace";fillStyle=Q?"#a3bfab":"#4cff70";if(A)clearRect(W/2-35*x,y-35*x,70*x,70*x);for(let t=0;t<R;t+=A?2:1)for(let v=0,D=t%27;v<(Q?R:25);v+=A?2:Q|N|!D?1:24){let I=Q?33*(v>>1)+(t>>1):15*t+8*z*!D,S=q.charCodeAt(I/15|0)-19968;if(Q?S>>14-I%15&1:N&t>7&t<20&v>8&v<22)continue;S+=F+18*v-4*z+t;globalAlpha=Q?A?.35:1:.075+(~S&255)**3/(D*(N|v)?4e7:2e7);if(A){let X=W/2+(t-33)*x,Y=y+(v-33)*x;fillRect(k(X),k(Y),k(X+2*x)-k(X),k(Y+2*x)-k(Y))}else fillText(S*S>>13&1,W/2+(t+.5-R/2)*x,y+(Q?(v-32.5)*x:-v*17/12*p))};if(Q){lineWidth=d;strokeStyle=shadowColor="#8ba49224";shadowBlur=4;strokeRect(W/2-35*x,y-35*x,70*x,70*x)}}},40)});let l=()=>fetch("btc").then(r=>r.ok&&r.text()).catch(()=>0).then(t=>setTimeout(l,5e3,f.style.opacity=t?(f.innerHTML=t,1):.4));l();</script>

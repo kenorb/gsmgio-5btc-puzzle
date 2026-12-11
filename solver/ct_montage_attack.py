@@ -24,7 +24,7 @@ Registro lossless por sobrevivente: D_hex (ECB-decrypt dos 5 blocos) + iv_hex; q
 montagem seq se reconstrói por P_k = D[seq[k]] XOR (iv se k==0 senão C[seq[k-1]]).
 """
 import sys, os, io, json, time, hashlib, itertools, pickle, random, math
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 HERE = os.path.dirname(os.path.abspath(__file__))
 from Crypto.Cipher import AES

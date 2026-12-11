@@ -25,7 +25,7 @@ AQUI = Path(__file__).resolve().parent
 REPO = AQUI.parents[1]
 sys.path.insert(0, str(REPO / "solver" / "primos_2026_09_17"))
 import clean_scorer  # noqa: E402
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver")
+sys.path.insert(0, r"solver")
 import scorer as S0  # noqa: E402
 
 OUT = REPO / "_work" / "residuo_como_somas_2026-09-18"

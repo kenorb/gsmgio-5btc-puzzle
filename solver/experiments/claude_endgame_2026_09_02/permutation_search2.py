@@ -21,7 +21,7 @@ Fitness reusado de permutation_search (mi1 lag-1 e IoC de digrafos vs nulo de em
 """
 import sys, time, json
 import numpy as np
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 import permutation_search as PS   # reuso: mi1/ioc2/Null/inv/apply/grid_reads/columnar/decode_seq

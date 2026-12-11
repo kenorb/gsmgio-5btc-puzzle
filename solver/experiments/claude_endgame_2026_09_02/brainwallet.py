@@ -21,7 +21,7 @@ from Crypto.Cipher import AES
 from Crypto.Hash import MD5, SHA256
 
 LOG = os.path.join(HERE, "brainwallet.jsonl")
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 N_ORDER = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 
 # ------------------------------------------------------------------ oraculo rapido

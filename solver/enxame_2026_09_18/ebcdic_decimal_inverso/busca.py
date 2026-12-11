@@ -29,7 +29,7 @@ sys.path.insert(0, str(AQUI.parent))
 import comum as C  # noqa: E402
 G = C.G
 
-MAIN = Path(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle")  # dados locais (AGENTS.md)
+MAIN = Path(r".")  # a raiz do repositório (dados locais: ver AGENTS.md)
 CJS_ANTIGO = MAIN / "solver" / "ebcdic_decimal.cjs"
 OPENSSL = Path(r"C:\Program Files\Git\usr\bin\openssl.exe")
 OUT = REPO / "_work" / "enxame_2026-09-18" / "ebcdic_decimal_inverso"

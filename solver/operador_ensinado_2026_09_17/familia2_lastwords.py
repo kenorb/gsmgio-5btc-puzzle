@@ -44,7 +44,7 @@ arquivo local so tem o trecho final), composicoes de 2+ frases entre si, e o bra
 """
 import sys, os, re, json, time, random, hashlib
 
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 import gsmg_common as G
 from Crypto.Cipher import AES
@@ -52,7 +52,7 @@ from Crypto.Hash import MD5, SHA256
 from Crypto.Util.strxor import strxor
 sys.set_int_max_str_digits(0)
 
-RAIZ = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+RAIZ = r"."
 TRANS = os.path.join(RAIZ, "_work", "operador_ensinado_2026-09-17", "TRANSCRIPT_ARQUITETO.txt")
 OUT = os.path.join(RAIZ, "_work", "operador_ensinado_2026-09-17", "familia2_lastwords")
 os.makedirs(OUT, exist_ok=True)

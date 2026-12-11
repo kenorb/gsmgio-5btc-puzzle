@@ -6,7 +6,7 @@ from pathlib import Path
 from itertools import permutations, combinations
 import hashlib, string, re, csv
 
-src=Path('/home/user/uploads/Salphaseion decode.txt').read_text(errors='ignore')
+src=Path('_work/salphaseion_decode.txt').read_text(errors='ignore')
 P2='bihabebeihbeggegebebbgehhebhhfbabfdhbeffcdbbfcccgbfbeeggecbedcibfbffgigbeeeabe'
 # Extract Part4 decoded intermediate beginning with btcseed.
 start=src.find('btcseed')
@@ -119,11 +119,11 @@ rows.append({'part':'P10','test':'semantic_ans_too','score':999,'sha8':hashlib.s
 
 # sort by score, write TSV and summary
 rows_sorted=sorted(rows,key=lambda r:(-int(r['score']),r['part'],r['test']))
-out='/home/user/salphaseion_unresolved_probe_results.tsv'
+out='salphaseion_unresolved_probe_results.tsv'
 with open(out,'w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=['part','test','score','sha8','preview'],delimiter='\t')
     w.writeheader(); w.writerows(rows_sorted)
-summary='/home/user/salphaseion_unresolved_probe_summary.txt'
+summary='salphaseion_unresolved_probe_summary.txt'
 with open(summary,'w') as f:
     f.write('SalPhaseIon unresolved parts probe summary\n')
     f.write(f'Part2 len={len(P2)}; notable group property: L3 A1 sums -> {next(r["preview"] for r in rows if r["part"]=="P2" and r["test"]=="A1_group_sum_L3")}\n')

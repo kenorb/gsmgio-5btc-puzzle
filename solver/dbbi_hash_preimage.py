@@ -84,7 +84,7 @@ def matrix_bits():
     """14x14, black/blue=1, white/yellow=0, a partir do rabbit puzzle.xlsx se existir; senao README."""
     import glob
     grid=None
-    xlsx=r"C:/Users/ruthe/Downloads/Telegram Desktop/ChatExport_2026-09-08/files/rabbit puzzle.xlsx"
+    xlsx=r"Telegram Desktop/ChatExport_2026-09-08/files/rabbit puzzle.xlsx"
     if os.path.exists(xlsx):
         import openpyxl
         wb=openpyxl.load_workbook(xlsx, data_only=True)

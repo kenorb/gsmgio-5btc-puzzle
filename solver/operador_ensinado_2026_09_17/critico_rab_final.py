@@ -31,7 +31,7 @@ Uso:   python critico_rab_final.py [--demo] [--n-nulo N]
 import sys, os, json, time, math, hashlib, random, statistics, builtins, re
 from multiprocessing import Pool
 
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 SOLV = os.path.join(REPO, r"solver\operador_ensinado_2026_09_17")
 WORK = os.path.join(REPO, r"_work\operador_ensinado_2026-09-17")
 OUT = os.path.join(WORK, "critico_rab_final")

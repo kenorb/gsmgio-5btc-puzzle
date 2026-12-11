@@ -16,7 +16,7 @@ Oraculo: G.priv_hit / semantic / nested_blob (via try_password_all-equivalente).
 valido vai para o jsonl com plain_hex. Nulo: paddings esperados = n_aes/255 (CBC).
 """
 import sys, os, json, time, math, hashlib, itertools, unicodedata, base64
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 import gsmg_common as G
 from Crypto.Cipher import AES

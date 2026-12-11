@@ -14,7 +14,7 @@ integralmente no repertório de sete bits. Nenhum processo ficou em execução.
 ## Fontes novas e atribuição
 
 O diretório fornecido resolve para
-`C:\Users\ruthe\Downloads\Telegram Desktop\ChatExport_2026-09-17`.
+`Telegram Desktop\ChatExport_2026-09-17`.
 Seu `result.json` contém **1.209 mensagens**, de 04/09/2026 00:07:20 a
 17/09/2026 13:40:30, nos horários do export. Não há mensagem do identificador
 do criador `user9815232` nesse intervalo. São discussões da comunidade,

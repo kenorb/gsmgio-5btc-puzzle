@@ -14,7 +14,7 @@ chave de 2 residuos e a hipotese morre por medida, nao por varredura.
 """
 import sys, json, time, math, random, hashlib, collections, itertools
 import numpy as np
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = SP + r"\checkerboard_keystream_lowres.jsonl"

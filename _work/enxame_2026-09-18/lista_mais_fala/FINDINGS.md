@@ -144,7 +144,7 @@ Fora isso, a única variação da I3 com prior compatível com a regra 4 seria u
 
 ### Reprodução independente
 
-Script próprio em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_lista_mais_fala\indep.py, com resultado em indep_resultado.json e openssl_amostra.py na mesma pasta. O script não importa o kit, o comum.py, o reinsert_primes nem o critico_familia2 para decidir nada; o kit só entra para comparar bytes de blobs e alvos.
+Script próprio em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_lista_mais_fala\indep.py, com resultado em indep_resultado.json e openssl_amostra.py na mesma pasta. O script não importa o kit, o comum.py, o reinsert_primes nem o critico_familia2 para decidir nada; o kit só entra para comparar bytes de blobs e alvos.
 
 (1) Enumeração recodificada. Li o DBBI do README e recodifiquei a segmentação por primos b/be como busca em largura, os modos ambos/b/be, todos os retângulos, as somas diretas e reversas e as serializações concat e csv. Deu 270 bases, idênticas às isoladas de reinsert_primes_v2/materials.jsonl. Recodifiquei o parser da cena sobre MISC.txt (sha256 223d7f76…5ac7 conferido): são 830 palavras, com 'choice' nos índices 180, 184, 347, 356 e 733. Saem 300 janelas e 233 strings F; o sha256 do núcleo ordenado dá ba03b9f5…8b3d, igual ao da especificação. Os grupos disjuntos batem com a frente (62.910 / 62.910 / 125.820 / 222.480, total 474.120). As 206 F novas se dividem em 103 com apóstrofo ASCII e 103 sem apóstrofo.
 

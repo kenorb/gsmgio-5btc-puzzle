@@ -143,7 +143,7 @@ No checkout principal: 7.279 linhas partidas em 62 arquivos com chave hex, e 772
 
 ### Reprodução independente
 
-Scripts e saídas do revisor estão em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_orfaos_temp\. Arquivos: inventario.py, aes_check.py, ecc_check.py, visoes_check.py, raw32_indep.py, brainwallet_check.py, sobreposicao_e_splitlines.py, outros_dirs.py e fluxo_c.py, com os respectivos .json. O corpus_ab.txt (154 MB) foi apagado e o inventario.py o regenera em 15 s.
+Scripts e saídas do revisor estão em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_orfaos_temp\. Arquivos: inventario.py, aes_check.py, ecc_check.py, visoes_check.py, raw32_indep.py, brainwallet_check.py, sobreposicao_e_splitlines.py, outros_dirs.py e fluxo_c.py, com os respectivos .json. O corpus_ab.txt (154 MB) foi apagado e o inventario.py o regenera em 15 s.
 
 1) Manifesto. Recalculei o sha256 de todos os 258 arquivos das 7 famílias. Os 107 arquivos *.json* conferem um a um com o prep.json, e o sha256 do manifesto dá fbb6f486…d733, igual ao declarado. Também conferem os hashes de orfaos.py (04f2b012), scan.py (c1c264e4), gsmg_common (3810cbaf), oracles.py (d0d74079), oracle.py (1b927716), marcadores.py (89ac0605), da fonte histórica fast_priv_scan de 9062dc7 (104a0944, linhas 233–245), de summary, controls, prep e candidates.
 

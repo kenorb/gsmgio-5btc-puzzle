@@ -15,7 +15,7 @@ colunas, bustrofédon, diagonais, mais reverso, complemento de bits e ordem de b
 Controle positivo: a travessia conhecida TEM de reproduzir `gsmg.io/theseedisplanted`.
 """
 import sys, json, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 
 N = 14
@@ -105,4 +105,4 @@ print(f"\nleituras 100% imprimíveis: {len(full)}")
 for r in full: print(f"   {r[1]} {r[2]} inv={int(r[3])} msb={int(r[4])} cauda={r[6]}  {r[5]!r}")
 json.dump([{"printable": r[0], "matrix": r[1], "traversal": r[2], "inv": r[3], "msb": r[4],
             "text": r[5], "tail": r[6]} for r in results[:60]],
-          open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\second_door_traversals.json", "w"), indent=1)
+          open(r"_work\second_door_traversals.json", "w"), indent=1)

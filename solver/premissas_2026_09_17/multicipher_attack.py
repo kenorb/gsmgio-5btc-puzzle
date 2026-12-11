@@ -30,7 +30,7 @@ NENHUMA outra cifra/KDF. Nulo: senhas aleatórias no mesmo pipeline => taxa de p
 máximo esperado de |z| e de printable.
 """
 import sys, os, json, time, hashlib, pickle, random, math, re, base64, subprocess
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPUS = os.path.join(os.path.dirname(HERE), "montagem_ct", "corpus.pkl")

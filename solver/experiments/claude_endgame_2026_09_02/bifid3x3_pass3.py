@@ -38,7 +38,7 @@ def decodes(out, how):
     return best, pr
 
 # controle positivo: checkerboard real (fase 3.2.2) sobre o texto do Arquiteto
-readme = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+readme = open(r".\README.md", encoding="utf-8").read()
 i0 = readme.index("NOW TO RETURN TO THE SOURCE CODES")
 ARCH = re.sub("[^A-Z]", "", readme[i0:i0 + 2500].upper().replace("J", "I"))
 def cb_encode(pt, alphabet, escapes):

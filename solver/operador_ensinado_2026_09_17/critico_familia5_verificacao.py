@@ -23,14 +23,14 @@ Uso: python critico_familia5_verificacao.py
 """
 import sys, os, json, time, math, hashlib, multiprocessing as mp
 
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
-FAM5 = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\operador_ensinado_2026_09_17"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
+FAM5 = r"solver\operador_ensinado_2026_09_17"
 sys.path.insert(0, SP)
 sys.path.insert(0, FAM5)
 import gsmg_common as G
 
-OUT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\critico_familia5"
-LOG_AGENTE = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\familia5_dualidade\familia5_dualidade.jsonl"
+OUT = r"_work\operador_ensinado_2026-09-17\critico_familia5"
+LOG_AGENTE = r"_work\operador_ensinado_2026-09-17\familia5_dualidade\familia5_dualidade.jsonl"
 LOG_CRITICO = os.path.join(OUT, "critico_familia5.jsonl")
 LOG = os.path.join(OUT, "verificacao.jsonl")
 TGT_PUB = bytes.fromhex(G.TARGET_PUBKEY_HEX)

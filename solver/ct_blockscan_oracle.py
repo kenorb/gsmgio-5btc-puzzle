@@ -14,7 +14,7 @@ no ultimo bloco e IV = EVP)."""
 import sys, os, json, time, hashlib, pickle, random, collections, base64
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = os.path.join(os.path.dirname(HERE), "montagem_ct")
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 from Crypto.Cipher import AES
 import gsmg_common as G
 SALTS = {"S": G.BLOBS["SMALL"][0], "T": G.BLOBS["TAIL32"][0]}

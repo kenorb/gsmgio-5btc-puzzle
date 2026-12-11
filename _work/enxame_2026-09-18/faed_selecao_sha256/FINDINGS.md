@@ -131,7 +131,7 @@ do braço AES.
 
 ### Reprodução independente
 
-Todos os scripts estão em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_faed_selecao_sha256\ (gerador_indep.py, recontagem_cryptography.py, amostra_openssl.py, privkeys_semantica.py, ramo_antigo_indep.py, ponte_indep.py, encadeamento.py). Nenhum arquivo da frente foi editado.
+Todos os scripts estão em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_faed_selecao_sha256\ (gerador_indep.py, recontagem_cryptography.py, amostra_openssl.py, privkeys_semantica.py, ramo_antigo_indep.py, ponte_indep.py, encadeamento.py). Nenhum arquivo da frente foi editado.
 
 (1) Hashes: todos os sha256 citados conferem com os arquivos em disco (select_bits.py 2178925e…, teste.py 7c0bc672…, recontagem.py 95f1ceae…, comum.py 0bea9880…, kit 3810cbaf…, paddings.jsonl 231d7bea…, summary 346c8a7c…, controls 62c51dc1…, recontagem.json 53c5cba7…). O select_bits do checkout principal (243146c4…) é idêntico byte a byte ao da worktree depois de CRLF→LF. O log histórico select_bits.jsonl tem SUMMARY 512.996, SUMMARY2 652.435 e SUMMARY3 1.845.998. A fase3 vem de um script ausente e os rótulos dela (sym±…/shahex|plain|hexpw) são das formas antigas. O log está intocado (mtime 2026-09-02), e nenhum arquivo versionado da worktree foi modificado.
 

@@ -11,7 +11,7 @@ o texto inteiro, cada bloco separado por CRLFCRLF, cada linha, cada sentença, o
 sufixos cumulativos, e as concatenações encadeadas entre fases.
 """
 import sys, re, hashlib, itertools, json
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from Crypto.Cipher import AES
 
@@ -87,4 +87,4 @@ print(f"RESULTADO: {n} testes AES; paddings {len(pads)} (esperado {n/256:.1f}); 
 for p in sorted(pads, key=lambda x: -x[2])[:8]: print("  pad", p)
 json.dump({"family": "exact_plaintext_tail32", "n_materials": len(mats), "n_forms": len(forms),
            "n_aes": n, "pads": len(pads), "expected": n / 256, "hard": hard},
-          open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\exact_plaintext_tail32.json", "w"), indent=1)
+          open(r"_work\exact_plaintext_tail32.json", "w"), indent=1)

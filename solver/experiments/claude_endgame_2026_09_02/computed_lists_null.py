@@ -7,10 +7,10 @@ uniforme 1..9) e comparamos com o máximo REAL observado nas 9.968 comparações
 esperado do nulo para ~10^4 comparações, a família está refutada sem ambiguidade.
 """
 import sys, json, math
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import numpy as np, gsmg_common as G
 
-LOG = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02\computed_lists.jsonl"
+LOG = r"solver\experiments\claude_endgame_2026_09_02\computed_lists.jsonl"
 rng = np.random.default_rng(12345)
 D1 = np.array(G.digits(G.DBBI)); F1 = np.array(G.digits(G.FAED))
 

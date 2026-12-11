@@ -2,7 +2,7 @@
 """Familia yinyang_interleave: metades do faed (A=faed[:285], B=faed[285:]) e outros pares de canais
 combinados por INTERCALACAO / CONCATENACAO de digitos (nao aritmetica modular, ja fechada)."""
 import sys, os, random, itertools, json, time, math
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = os.path.join(SP, "yinyang_interleave.jsonl")

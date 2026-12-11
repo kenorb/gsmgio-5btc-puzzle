@@ -4,7 +4,7 @@ Gera o config.json do MITM `main.go`: pesos W_t (mod n) por token do dbbi para 4
 dos 64 dígitos hex, a pubkey do prêmio e um controle plantado (bijeção aleatória → chave → pubkey).
 
 Uso (da raiz do repositório):
-    C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe solver/mitm16_dbbi_hex/make_config.py <dir_saida>
+    python solver/mitm16_dbbi_hex/make_config.py <dir_saida>
     cd <dir_saida> && go build -o mitm16.exe C:/.../solver/mitm16_dbbi_hex && ./mitm16.exe -control && ./mitm16.exe
 """
 import json, os, random, sys

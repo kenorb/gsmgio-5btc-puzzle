@@ -187,7 +187,7 @@ def cb_encode(pt, alphabet, escapes):
     for c in pt:
         if c in m: out += m[c]
     return out
-readme = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+readme = open(r".\README.md", encoding="utf-8").read()
 i0 = readme.index("NOW TO RETURN TO THE SOURCE CODES")
 ARCH = re.sub("[^A-Z]", "", readme[i0:i0 + 2500].upper().replace("J", "I"))   # ingles real (score -4.08)
 CTRL_STRONG = "".join(chr(96 + d) for d in cb_encode(ARCH, G.CANON, (1, 4)))[:570]      # checkerboard real (1-9)

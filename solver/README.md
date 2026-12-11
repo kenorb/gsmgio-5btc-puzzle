@@ -8,8 +8,7 @@ uma solução. Leia o relatório da campanha (`_work/<nome>/RELATORIO.md`, índi
 
 ## Regras de execução
 
-- Python: `C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe` (único com as
-  dependências). Node 24 para `.cjs`. Go 1.26 para os dois módulos Go.
+- Python: o interpretador 3.12 do checkout principal (único com as dependências). Node 24 para `.cjs`. Go 1.26 para os dois módulos Go.
 - Raiz do repositório como diretório de trabalho, salvo indicação no docstring. Muitos scripts
   gravam em `_work/<campanha>/` por caminho fixo: **não mova campanhas nem renomeie pastas**.
 - Nunca execute a pasta em lote: há buscas de horas e scripts que sobrescrevem evidências.

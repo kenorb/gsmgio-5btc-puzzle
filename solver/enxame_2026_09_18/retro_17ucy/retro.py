@@ -35,7 +35,7 @@ from coincurve import PublicKey
 G = C.G
 O = G.O
 SOLVER = G.SOLVER
-PRINCIPAL = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+PRINCIPAL = r"."  # the repository root
 SAIDA = os.path.abspath(os.path.join(SOLVER, "..", "_work", "enxame_2026-09-18", "retro_17ucy"))
 N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 NB = N.to_bytes(32, "big")

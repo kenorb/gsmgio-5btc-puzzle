@@ -8,7 +8,7 @@ So cobre o que hashthetext NAO cobriu: formas binarias dos blobs, CRLF/por-linha
 sufixos de shell sobre tokens E sobre os proprios digests hex, BOM, UTF-16-LE.
 """
 import sys, os, re, hashlib, base64, json, time, itertools
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from Crypto.Cipher import AES
@@ -21,7 +21,7 @@ HYP = ("senha = forma de shell (raw/sha256hex/SHA256HEX/dsha/digest/-K) de: byte
        "mais naturais — cruzado contra SMALL/COSMIC/TAIL32, KDF SHA256 (MD5 de sobra) + priv_hit dos digests.")
 G.jsonl(LOG, {"hypothesis": HYP})
 
-PAGE = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\archive\endgame\endgame_20230601222752.html", encoding="utf-8").read()
+PAGE = open(r"_work\archive\endgame\endgame_20230601222752.html", encoding="utf-8").read()
 TA1, TA2 = re.findall(r"<textarea[^>]*>(.*?)</textarea>", PAGE, re.S)
 ta1_ns = TA1.replace(" ", "")
 assert TA2.replace("\n", "") == "".join(TA2.split()) and len(TA2.split("\n")) == 28

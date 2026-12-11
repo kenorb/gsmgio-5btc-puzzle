@@ -65,7 +65,7 @@ CAVEAT ESTRUTURAL (rebaixa o prior de TODA hipótese de concatenação-senha): a
 
 1) SATURAÇÃO DA LEITURA LITERAL. Conferi com Grep/Read que quase toda leitura literal da página já foi executada. Rótulos e textos da página, como senha ou como sha256, com sufixos de shell (\n, \r\n, \r, espaço, BOM, UTF-16): hashthetext.py, ans_too_ct_text.py, fresh_designer.py, first_hint_sweep/frontier.py e first_hint_literal.py. Permutações de 1 a 3 tokens com separadores "", " " e "\n": hashthetext.py. Segmentos z crus e as metades do SMALL: idem, mais a família 5. "our first hint" como hash da fase 0 ou como hash publicado em 2019: 7,34 M AES. Últimas palavras do Arquiteto: 70.340 senhas. RAB. Reinserção dos primos com duas cláusulas: 1.080 senhas. Rótulos binários 0/1/remoção: 3^9 mapas. Zeros no método z: certificados. Não achei leitura literal de rótulo → senha que continue aberta com prior razoável.
 
-2) CHECAGENS RÁPIDAS NEGATIVAS (feitas por mim, sem campanha). Scripts em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_roteiro\:
+2) CHECAGENS RÁPIDAS NEGATIVAS (feitas por mim, sem campanha). Scripts em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_roteiro\:
  (a) livro.py: somas de linha/coluna da matriz como índices de palavras, contados do fim e do início, antes das 6 ocorrências de "choice" na cena do filme (MISC.txt + TRANSCRIPT_ARQUITETO.txt). Saída ilegível em todas as combinações. Os valores 3–10 só alcançam as últimas 10 palavras e se repetem.
  (b) salto.py: resíduo L84/L83, direto e reverso, como saltos cumulativos em letras e palavras, nos dois sentidos, a partir de cada "choice". Melhor escore limpo −6,28; o nulo de 200 embaralhamentos dá p95 −5,90. Nenhum sinal.
  (c) vazia.py: senhas da tecla Enter ("", "\n", "\r\n", "\r", " " e o sha256hex de cada) nos 3 blobs × 2 KDF: 0 paddings.
@@ -92,7 +92,7 @@ CAVEAT ESTRUTURAL (rebaixa o prior de TODA hipótese de concatenação-senha): a
 
 ### ferramentas
 
-Tudo abaixo foi conferido em 18/09/2026, somente para leitura do repositório. Os rascunhos estão em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_ferramentas\ (morbit_count.py, morbit_ctl.py, quick_residuo.py, grammar_cb.py). Nenhuma campanha AES foi executada.
+Tudo abaixo foi conferido em 18/09/2026, somente para leitura do repositório. Os rascunhos estão em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_ferramentas\ (morbit_count.py, morbit_ctl.py, quick_residuo.py, grammar_cb.py). Nenhuma campanha AES foi executada.
 
 1) INVENTÁRIO DE FERRAMENTAS COM ALFABETO a–i OU 1–9 × COBERTURA.
 - Multitap/T9: testado só em dbbi/faed/metades/pareado (solver/experiments/claude_endgame_2026_09_02/polybius_pairs.py). No resíduo §6 eu rodei multitap com e sem separador: saída sem sentido (GWMTEPWT.KWTQJPJ…). Com T9, a=1 como espaço daria palavras de 9, 18 e 30 letras, o que é inviável.
@@ -164,7 +164,7 @@ Fatos que conferi (somente leitura; o único teste foi uma checagem de 12 brainw
 
 ### auditoria
 
-Tudo o que está abaixo foi conferido em modo somente leitura. Os scripts de conferência ficaram em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_auditoria\ (blobs_audit.py, openssl_audit.py, overlap.py, overlap_all.py, overlap_311.py).
+Tudo o que está abaixo foi conferido em modo somente leitura. Os scripts de conferência ficaram em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_auditoria\ (blobs_audit.py, openssl_audit.py, overlap.py, overlap_all.py, overlap_311.py).
 
 (a) BLOBS: nenhum bug.
 - SMALL e COSMIC foram reconstruídos a partir de 7 capturas HTML: 5 do Wayback em _work/archive/endgame/ (de 20230601 a 20260405), _work/archive/endgame_20230601.html e o body ao vivo _work/gsmg_live_2026-09/body_89727c…. Todos são idênticos byte a byte a G.BLOBS.
@@ -186,7 +186,7 @@ Tudo o que está abaixo foi conferido em modo somente leitura. Os scripts de con
   - o filtro dos modos de fluxo já é conhecido (§3.13).
 
 BUG 1: CORPUS ÓRFÃO EM %TEMP% (reproduzido).
-- Onde está: …\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad\.
+- Onde está: …\Temp\claude\C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad\.
 - O que contém:
   - premissa_cifra/survivors_*.jsonl: 360.074 registros, 424 MB;
   - montagem_ct/survivors_*.jsonl: 797.172 registros com D_hex+iv_hex, 516 MB, mais corpus.pkl;

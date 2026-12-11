@@ -72,12 +72,12 @@ import sys
 import time
 from multiprocessing import Pool
 
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G  # noqa: E402
 from Crypto.Cipher import AES  # noqa: E402
 from Crypto.Hash import MD5, SHA256  # noqa: E402
 
-OUT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\familia3_entrelacamento"
+OUT = r"_work\operador_ensinado_2026-09-17\familia3_entrelacamento"
 
 # ----------------------------------------------------------------- os sete operandos
 P3_PARTES = [

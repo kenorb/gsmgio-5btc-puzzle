@@ -4,9 +4,8 @@
 
 Notes only for Claude Code:
 
-- The project's persistent memory lives in
-  `~/.claude/projects/C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle/memory/`
-  (`MEMORY.md` is the index). It records preferences, environment and the endgame state;
+- The project's persistent memory lives in the Claude projects' memory directory for
+  this project's path, under `~/.claude/projects/` (`MEMORY.md` is the index). It records preferences, environment and the endgame state;
   what is in the repository (`ENDGAME.md`, reports) is not duplicated there.
 - Skill `solve-phase` (`.claude/skills/solve-phase/`): reproduces the sha256 → AES pattern
   of any phase. Agent `telegram-digger` (`.claude/agents/`): searches the Telegram export.

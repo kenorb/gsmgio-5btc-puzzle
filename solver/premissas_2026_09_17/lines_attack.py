@@ -6,10 +6,10 @@ Testa TODA linha (<=1023 B, semantica -pass file:) de: HTML/txt/xml/json/js do s
 blobs base64 das fases (linhas de 64 como no README) e SMALL/TAIL32/COSMIC como aparecem na pagina.
 """
 import sys, os, re, hashlib, json, time, base64
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from coincurve import PublicKey
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 OUT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(OUT, "soft_hits_lines.jsonl"); open(LOG, "w").close()
 TGT = bytes.fromhex(G.TARGET_PUBKEY_HEX)

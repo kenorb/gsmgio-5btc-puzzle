@@ -2,7 +2,7 @@
 """Familia blob_structure: estrutura dos blobs (linha1/linha2 do SMALL, modos/cifras
 alternativos do openssl legado, TAIL32 com textos da fase 3.2, COSMIC = sha256(resposta))."""
 import sys, os, re, json, base64, hashlib, itertools, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from Crypto.Cipher import AES, DES3, Blowfish
@@ -13,7 +13,7 @@ G.jsonl(LOG, {"hypothesis": "enter separa linha1 (blob EVP autonomo, 2 blocos) e
               "ou blob inteiro em cifra/modo legado (aes-128/192, ecb, ctr/ofb/cfb, des3, bf). TAIL32 com textos 3.2; COSMIC com sha256(senha)."})
 
 # ------------------------------------------------------------------ senhas
-README = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+README = open(r".\README.md", encoding="utf-8").read()
 def hashthetext(s): return re.sub(r"[^A-Za-z0-9]", "", s)
 sha = lambda s: hashlib.sha256(s.encode() if isinstance(s, str) else s).hexdigest()
 

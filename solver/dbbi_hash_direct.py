@@ -97,8 +97,8 @@ def consider(cand):
 # vocabulario do criador + grupo + plaintexts
 vocab=set()
 for path in [
-    r"C:/Users/ruthe/Downloads/Telegram Desktop/ChatExport_2026-09-08/files/GSMG_JRK.md",
-    r"C:/Users/ruthe/Desktop/puzzle/gsmgio-5btc-puzzle/_work/looking_forward.txt",
+    r"Telegram Desktop/ChatExport_2026-09-08/files/GSMG_JRK.md",
+    r"_work/looking_forward.txt",
 ]:
     if os.path.exists(path):
         t=open(path,encoding="utf-8",errors="ignore").read().lower()

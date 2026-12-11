@@ -9,7 +9,7 @@ Logo a frase diria: o primeiro hint (aquele hash) E o argumento -pass do seu ult
 Falsificavel: o conjunto de materiais e finito (o hash, a senha que o gera, suas formas e composicoes).
 """
 import sys, hashlib, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 
 P1 = "theflowerblossomsthroughwhatseemstobeaconcretesurface"

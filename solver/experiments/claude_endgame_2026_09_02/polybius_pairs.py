@@ -5,7 +5,7 @@ triplas/trits num cubo 3x3x3 (27 celulas), T9 multi-tap, e leituras numericas de
 Hipotese: alguma leitura direta (sem cifra de chave) de faed/dbbi produz texto/senha/chave.
 """
 import sys, os, re, string, hashlib, itertools, json, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = os.path.join(SP, "polybius_pairs.jsonl")

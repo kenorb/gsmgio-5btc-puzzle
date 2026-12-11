@@ -114,7 +114,7 @@ A lacuna irmã: a leitura por concatenação de códigos decimais de byte, míni
 
 ### Reprodução independente
 
-Scripts em C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_ebcdic_decimal_inverso\: base.py, enum_i1.py, bij.py, old.cjs, casos.json, ctl_hash.py, ctl_diff.py. Nenhum importa busca.py, exceto os dois de hash dos controles. Rodei tudo em primeiro plano com Pool(2).
+Scripts em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_ebcdic_decimal_inverso\: base.py, enum_i1.py, bij.py, old.cjs, casos.json, ctl_hash.py, ctl_diff.py. Nenhum importa busca.py, exceto os dois de hash dos controles. Rodei tudo em primeiro plano com Pool(2).
 
 (1) Manifesto. Recalculei os sha256 e todos batem com o relato: busca.py 9606291b…; comum.py 0bea9880…; kit 3810cbaf… com HEAD 5f12b716…; ebcdic_decimal.cjs b1a14c3c…; encoding.json 91dbd5a1…; inputs.json 2e58c16a…; phase32_plaintext.bin b82afeb8…; sha256(dbbi) 71fe4625… e sha256(faed) 066191b4…; controls.json 5436bc0c…; summary.json 2ce64320…; aceitos.jsonl vazio (e3b0c442…). G.DBBI e G.FAED são iguais ao inputs.json. O dbbi tem 91 letras (a3 b25 c8 d4 e18 f10 g10 h8 i5), o que dá 33.819.184 inteiros, e n0 tem 38 B.
 

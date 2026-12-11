@@ -26,8 +26,8 @@ AQUI = Path(__file__).resolve().parent
 REPO = AQUI.parents[1]
 OUT = REPO / "_work" / "residuo_como_somas_2026-09-18"
 FONTES = [
-    Path(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\ChatExport_2026-09-08\files\MISC.txt"),
-    Path(r"C:\Users\ruthe\AppData\Local\Temp\claude\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle"
+    Path(r".\ChatExport_2026-09-08\files\MISC.txt"),
+    Path(r"C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle"
          r"\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad\marcadores\architect.txt"),
 ]
 R84 = "difhccgihaeeihggegebgehhehhfafdhffcdbfcccgfeggecdcifffgigeeae"

@@ -14,7 +14,7 @@ z-method, checkerboard, senha.
 NAO repete F4 (transposicao keyed por matrixsumlist/rowsum/colsum/espiral-como-chave).
 """
 import sys, hashlib, itertools, json, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 TASK = sys.argv[1] if len(sys.argv) > 1 else "all"

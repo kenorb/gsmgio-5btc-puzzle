@@ -19,7 +19,7 @@ import ast, base64, hashlib, json, os, re, subprocess, sys, tempfile, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(AQUI, "..", "..", ".."))
-PRINCIPAL = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+PRINCIPAL = r"."
 sys.path.insert(0, os.path.join(AQUI, ".."))
 sys.path.insert(0, os.path.join(REPO, "solver", "multiagente_2026_09_18"))
 import comum as C                      # noqa: E402

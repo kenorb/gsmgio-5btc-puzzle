@@ -18,7 +18,7 @@ ignorado pelo Git, como `_work/chaves_descobertas/chaves.txt`.
 Na raiz da worktree `gsmgio-5btc-puzzle-oraculo-duplo`:
 
 ```powershell
-$python = 'C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe'
+$python = 'python'
 & $python solver/oraculo_duplo_2026_09_17/balances.py --keys-file _work/chaves_descobertas/chaves.txt --out _work/chaves_descobertas/saldos.jsonl
 ```
 

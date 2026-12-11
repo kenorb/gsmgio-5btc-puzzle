@@ -12,7 +12,7 @@ das familias nem o hill-climb ultrapassa o que o MESMO procedimento atinge em fa
 """
 import sys, json, math, time, random
 import numpy as np
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = SP + r"\permutation_search.jsonl"

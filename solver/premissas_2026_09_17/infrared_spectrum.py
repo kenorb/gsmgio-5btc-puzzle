@@ -21,7 +21,7 @@ ORDENS de leitura a..i: desc = IR..UV ; asc = UV..IR ; vis_first = R O Y G B I V
 ZERAGEM: none ; both (IR,UV=0) ; ir ; uv
 """
 import sys, os, json, random, hashlib, time, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from Crypto.Cipher import AES
 from Crypto.Hash import MD5, SHA256

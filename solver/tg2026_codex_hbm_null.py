@@ -1,7 +1,7 @@
 # Reproduz a cadeia do Codex (dbbi/faed em primos -> filtro por bits -> base 9 -> bytes -> 23/16/7 -> &8 -> "Hb_m!%D")
 # e mede cada encaixe contra o nulo do PRÓPRIO espaço de variantes que o Codex enumerou.
 import sys, random, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 def primes(n): return [x for x in range(2, n + 1) if all(x % d for d in range(2, int(x ** .5) + 1))]
 def b9(s, rev=False, inv=False):

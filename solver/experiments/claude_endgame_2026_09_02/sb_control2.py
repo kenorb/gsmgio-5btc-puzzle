@@ -1,6 +1,6 @@
 # Controles positivos extras: motores bits-1bit e multibit recuperam alvo plantado.
 import sys, random
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import select_bits as S, gsmg_common as G
 
 priv = G.sha(b"ctl2"); bits = format(int.from_bytes(priv, "big"), "0256b")

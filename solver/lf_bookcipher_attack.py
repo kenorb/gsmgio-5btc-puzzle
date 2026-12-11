@@ -14,10 +14,10 @@ ou a palavra inteira. Cada saída passa por quadgramas com NULO casado (as mesma
 sobre um `faed` embaralhado) e pelos oráculos duros AES/privkey.
 """
 import sys, re, io, random, hashlib
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 
-txt = io.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\looking_forward.txt", encoding="utf-8", errors="ignore").read()
+txt = io.open(r"_work\looking_forward.txt", encoding="utf-8", errors="ignore").read()
 UNIV = {
     "words": [w for w in re.findall(r"[A-Za-z']+", txt)],
     "lines": [l for l in txt.split("\n") if l.strip()],

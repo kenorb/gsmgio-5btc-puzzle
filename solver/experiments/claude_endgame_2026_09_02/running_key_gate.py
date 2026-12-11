@@ -71,7 +71,7 @@ def try_priv(sec, how):
         pass
 
 # ------------------------------------------------------------------ textos do corpus (README, verbatim)
-README = open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+README = open(r".\README.md", encoding="utf-8").read()
 def between(a, b):
     i = README.index(a); j = README.index(b, i) + len(b); return README[i:j]
 TXT = {

@@ -23,11 +23,11 @@ forma sha256hex + EVP-SHA256.
 """
 import sys, os, re, json, hashlib, itertools
 
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 LOG = os.path.join(SP, "pop_culture_exact.jsonl")
 open(LOG, "w").close()
 

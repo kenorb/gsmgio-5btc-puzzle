@@ -5,7 +5,7 @@ import numpy as np
 SCR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, SCR)
 import gsmg_common as G
 rng = np.random.default_rng(7)
-txt = io.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\cosmic_duality.txt", encoding="utf-8", errors="ignore").read()
+txt = io.open(r"_work\cosmic_duality.txt", encoding="utf-8", errors="ignore").read()
 pos = [i for i, c in enumerate(txt.lower()) if "a" <= c <= "z"]
 LET = np.array([ord(txt[i].lower()) - 96 for i in pos], dtype=np.int64)
 FD = np.array(G.digits(G.FAED), dtype=np.int64); N = 570
@@ -32,7 +32,7 @@ a = rekey(c, key[OFF:OFF + N] % n, "beau", n)
 zH, zI, H, pH = gate(a, n, 3000)
 print(f"passer: zH={zH:+.2f} zI={zI:+.2f} H={H:.4f} p_exato(3000 emb)={pH:.4f}")
 # (a) controle: chave certa em stream sintético → magnitude esperada
-README = io.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+README = io.open(r".\README.md", encoding="utf-8").read()
 arch = re.sub(r"[^A-Z]", "", re.search(r"NOW TO RETURN TO THE SOURCE[^\n]*", README).group())
 AL322 = "FUBCDORA.LETHINGKYMVPS.JQZXW"; table = {}
 row0 = AL322.replace(".", "")[:8]; rest = AL322.replace(".", "")[8:]

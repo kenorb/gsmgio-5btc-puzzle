@@ -15,11 +15,11 @@ coelho em leituras linha/coluna/espiral, direto e invertido, como bytes/senha/pr
 """
 import sys, json, hashlib, itertools, random
 import numpy as np
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from PIL import Image
 
-a = np.array(Image.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\archive\Puzzle_full.png").convert("RGB")).astype(int)
+a = np.array(Image.open(r"_work\archive\Puzzle_full.png").convert("RGB")).astype(int)
 SUB = 15
 sub = np.zeros((70, 70), dtype=int)
 for sr in range(70):
@@ -99,4 +99,4 @@ json.dump({"family":"rabbit_nest","counts":{str(i):cnt[sp[i]] for i in sorted(sp
            "orders":{k:"".join(map(str,v)) for k,v in orders.items()},
            "null_p_all_1to9": hit/N, "n_materials":len(mats), "n_forms":len(forms),
            "pads":len(pads), "hard":[str(h)[:200] for h in hard]},
-          open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\rabbit_nest.json","w"), indent=1)
+          open(r"_work\rabbit_nest.json","w"), indent=1)

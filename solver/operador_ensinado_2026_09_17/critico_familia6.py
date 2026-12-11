@@ -37,7 +37,7 @@ concordam em TODO candidato que passa.
 """
 import sys, os, json, time, random, hashlib, itertools, collections, math
 
-REPO = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, r"solver\experiments\claude_endgame_2026_09_02"))
 sys.path.insert(0, os.path.join(REPO, r"solver\operador_ensinado_2026_09_17"))
 import gsmg_common as G

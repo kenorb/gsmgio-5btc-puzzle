@@ -34,15 +34,15 @@ Uso: python critico_familia5.py
 """
 import sys, os, json, time, random, base64, hashlib, itertools, statistics, subprocess, multiprocessing as mp
 
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
-FAM5 = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\operador_ensinado_2026_09_17"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
+FAM5 = r"solver\operador_ensinado_2026_09_17"
 sys.path.insert(0, SP)
 sys.path.insert(0, FAM5)
 import gsmg_common as G
 from Crypto.Cipher import AES
 
-OUT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\critico_familia5"
-FAM5_LOG = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17\familia5_dualidade\familia5_dualidade.jsonl"
+OUT = r"_work\operador_ensinado_2026-09-17\critico_familia5"
+FAM5_LOG = r"_work\operador_ensinado_2026-09-17\familia5_dualidade\familia5_dualidade.jsonl"
 os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "critico_familia5.jsonl")
 TARGETS = ("SMALL", "COSMIC", "TAIL32")

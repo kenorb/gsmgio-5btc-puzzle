@@ -17,7 +17,7 @@ de somas como deslocamento/seleção, materializado em dígitos, z-method e sha2
 Nulo casado: 300 reatribuições aleatórias de 15 azuis entre os 24 primos, mesmo pipeline.
 """
 import sys, random, json, hashlib
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from Crypto.Cipher import AES
 
@@ -128,4 +128,4 @@ for lab, t in real:
 print(f"oráculos: {n_aes} AES, paddings {pads} (esperado {n_aes/256:.1f}), HARD={hard}")
 json.dump({"family": "roadmap_yellowblue_matrixsum", "n_cands": len(real), "n_aes": n_aes,
            "pads": pads, "expected_pads": n_aes / 256, "z": zr, "hard": hard},
-          open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\roadmap_yb_matrixsum.json", "w"), indent=1)
+          open(r"_work\roadmap_yb_matrixsum.json", "w"), indent=1)

@@ -3,7 +3,7 @@
 (letras >= 70% em a-i, ou run de >= 12 letras a-i). O scorer original aprende os quadgramas do
 proprio dbbi (DIFH = -5,1 em vez do piso), o que infla qualquer leitura identidade do residuo."""
 import os, re, math, pickle, sys
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver")
+sys.path.insert(0, r"solver")
 import scorer as S0
 from collections import Counter
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quadgram_clean.pkl")

@@ -36,7 +36,7 @@ adicionar acidentalmente cerca de 74 MB de resultados e material de consulta.
 Use o Python 3.12 documentado pelo projeto:
 
 ```powershell
-& 'C:\Users\ruthe\AppData\Local\Programs\Python\Python312\python.exe' .\solver\experiments\claude_endgame_2026_09_02\<script>.py
+& 'python' .\solver\experiments\claude_endgame_2026_09_02\<script>.py
 ```
 
 Os scripts preservados ainda dependem de `solver/oracles.py` e de outros dados
@@ -46,9 +46,9 @@ foram atualizadas para este diretório.
 ## Proveniência
 
 - Transcript da sessão:
-  `C:\Users\ruthe\.claude\projects\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle\75ecc5a7-abb3-48d5-913f-974737310a51.jsonl`
+  `C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\75ecc5a7-abb3-48d5-913f-974737310a51.jsonl`
 - Memória consolidada:
-  `C:\Users\ruthe\.claude\projects\C--Users-ruthe-Desktop-puzzle-gsmgio-5btc-puzzle\memory\endgame-map-2026-09.md`
+  `C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\memory\endgame-map-2026-09.md`
 
 Nenhum resultado positivo foi encontrado nesta rodada. Consulte `BRIEFING.md`
 antes de repetir uma família de ataque.

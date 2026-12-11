@@ -7,7 +7,7 @@ primos fisicos, compostos), medimos p com nulo casado e, para regras significati
 extraimos residuo + bits e comparamos com a matriz.
 """
 import sys, os, json, random, itertools, time
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 
 OUT = os.path.dirname(os.path.abspath(__file__))

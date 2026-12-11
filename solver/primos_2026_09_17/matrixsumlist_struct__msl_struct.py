@@ -4,7 +4,7 @@ matrixsumlist ESTRUTURAL sobre o resíduo dos marcadores primos (L83/L84).
 Hipóteses A-D (ver JSONL 'hypothesis'). Oráculo: G.try_password_all + privkey (coincurve).
 """
 import sys, os, json, random, hashlib, functools, base64, time
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 from coincurve import PublicKey
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -174,7 +174,7 @@ print("A done", nA, N_PW, SOFT, round(time.time() - t0), flush=True)
 
 # ---------------------------------------------------------------- B
 log(kind="hypothesis", id="B", text="'matrix sum list' = somas de linha/coluna do resíduo (a=1 e a=0) e dos 84/83 tokens (marcadores=0 ou =bit b/be) em TODAS as grades exatas (+1xN, Nx1), direto e reverso; listas -> senhas (5 serializações + sha256), z-method (dec->hex->ASCII), privkey e índices (0/1-based) em textos do puzzle (Arquiteto, 3.2.2, roadmap, dbbi, faed).")
-ARCH = "YOURLIFEISTHESUM" + "".join(c for c in open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+ARCH = "YOURLIFEISTHESUM" + "".join(c for c in open(r".\README.md", encoding="utf-8").read()
                .split("YOUR LIFE IS THE SUM", 1)[1].split("```", 1)[0] if c.isalpha())
 alpha322 = "FUBCDORA.LETHINGKYMVPS.JQZXW"
 P322 = G.checkerboard_decode([int(c) for c in "15165943121972409169171213758951813141543131412428154191312181219433121171617137149110916631213131281491109166131412199114371612126021664313711154112"], alpha322, (1, 4), "0123456789")

@@ -6,7 +6,7 @@ Se quase nenhuma camada de 2-3 residuos consegue empurrar z ate a faixa do faed,
 'faed = checkerboard + camada aditiva de poucos residuos' esta refutada por medida."""
 import sys, json, collections
 import numpy as np
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 LOG = SP + r"\checkerboard_keystream_lowres_diag.jsonl"

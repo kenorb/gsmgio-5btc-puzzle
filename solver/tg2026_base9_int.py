@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 srcs = {"dbbi": G.DBBI, "faed": G.FAED, "dbbi+faed": G.DBBI + G.FAED, "faed+dbbi": G.FAED + G.DBBI,
         "faedA": G.FAED[:285], "faedB": G.FAED[285:]}

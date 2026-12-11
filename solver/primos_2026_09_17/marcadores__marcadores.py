@@ -5,7 +5,7 @@ Familia MARCADORES: o que os 23 marcadores b/be (L84: 16 b + 7 be) e as duas omi
 Hipoteses (prosa no JSONL, ver H1..H4 abaixo). Oraculo duro: G.try_password_all + privkey.
 """
 import sys, os, json, hashlib, itertools, random, time
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 import gsmg_common as G
 from coincurve import PublicKey

@@ -18,7 +18,7 @@ CONTROLE POSITIVO: privkey conhecida plantada nas posicoes primas de um faed sin
 """
 import sys, os, json, time, hashlib, itertools
 
-SCRATCH = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SCRATCH = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SCRATCH)
 import gsmg_common as G
 from coincurve import PublicKey

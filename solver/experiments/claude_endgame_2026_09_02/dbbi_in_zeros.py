@@ -7,7 +7,7 @@ e faz o "zeroed out" + z-method. Cada string → senha/sha256 nos 3 blobs (KDF S
 z-method, Bifid keyed, checkerboard, keystream mod-9, privkey.
 """
 import sys, os, json, base64, hashlib, itertools, time
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 from Crypto.Cipher import AES

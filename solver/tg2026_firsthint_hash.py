@@ -1,5 +1,5 @@
 import sys, hashlib, itertools
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
 H = "5ac407837447fba24ba2802e4d1e9aecb4580aa29fef1088cc387c180b746f75"
 # what is H? try phase-1 candidates

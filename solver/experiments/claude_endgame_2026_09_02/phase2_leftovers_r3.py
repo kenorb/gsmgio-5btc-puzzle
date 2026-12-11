@@ -26,7 +26,7 @@ correta (B=25 com X=N,Y=E) e TODA a familia coordenadas/endereco nunca foram tes
 Oraculo duro: G.semantic em saida AES / G.priv_hit / G.fast_priv_scan. Textual: G.semantic_text.
 """
 import sys, itertools, time, json, re, base64
-SP = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+SP = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, SP)
 import gsmg_common as G
 

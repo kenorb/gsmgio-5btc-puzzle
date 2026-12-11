@@ -72,7 +72,7 @@ def spell(phrase):
     return [x for x in out if x]
 
 t0 = time.time()
-README = io.open(r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\README.md", encoding="utf-8").read()
+README = io.open(r".\README.md", encoding="utf-8").read()
 
 # ---------------------------------------------------------------- R1: últimas palavras antes da escolha
 R1 = [

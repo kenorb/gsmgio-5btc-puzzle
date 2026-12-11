@@ -3,7 +3,7 @@
 distribuicao dos comprimentos de padding (prova do denominador 1/255), contagem por celula
 (blob x KDF x forma) e pt_sha distintos (mede duplicatas de material entre tarefas)."""
 import gzip, json, math, collections, os
-DIR = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\operador_ensinado_2026-09-17"
+DIR = r"_work\operador_ensinado_2026-09-17"
 LEN = {"SMALL": 80, "COSMIC": 1328, "TAIL32": 80}
 pad_hist = collections.Counter(); cel = collections.Counter(); sha = set(); n = 0
 trunc = collections.Counter(); pr_hi = 0; tarefas = set(); tam_mat = collections.Counter()

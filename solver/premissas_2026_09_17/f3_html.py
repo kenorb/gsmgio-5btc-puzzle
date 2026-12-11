@@ -2,9 +2,9 @@
 """Forense byte a byte dos HTMLs vivos (endgame, fase2, theseed, root, robots): nao-ASCII, tabs, trailing ws,
 CRLF/LF, comentarios, atributos/ids, ordem de scripts; e conferencia byte-exata dos blobs/strings contra o kit."""
 import sys, os, re, collections, hashlib, base64
-sys.path.insert(0, r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02")
+sys.path.insert(0, r"solver\experiments\claude_endgame_2026_09_02")
 import gsmg_common as G
-D = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\_work\gsmg_live_2026-09"
+D = r"_work\gsmg_live_2026-09"
 FILES = {"endgame": "body_89727c598b9cd1cf8873f27cb7057f050645ddb6",
          "fase2": "body_choiceisanillusioncreatedbetweenthosewit",
          "theseed": "body_theseedisplanted", "root": "body_gsmg.io_root",

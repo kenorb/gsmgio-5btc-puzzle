@@ -4,7 +4,7 @@ corpus_collect — re-gera o corpus histórico de senhas-base (coletor de tail32
 SEM o teste AES) e grava em corpus.pkl: lista de bytes únicos + contagem por fonte.
 """
 import sys, os, io, re, json, time, itertools, contextlib, pickle
-KIT = r"C:\Users\ruthe\Desktop\puzzle\gsmgio-5btc-puzzle\solver\experiments\claude_endgame_2026_09_02"
+KIT = r"solver\experiments\claude_endgame_2026_09_02"
 sys.path.insert(0, KIT)
 import gsmg_common as G
 import oracles as O

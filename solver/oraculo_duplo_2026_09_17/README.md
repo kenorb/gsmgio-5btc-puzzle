@@ -30,8 +30,8 @@ bytes de origem; não acrescentam janelas raw artificiais.
 Na raiz desta worktree, com o Python indicado pelo AGENTS.md:
 
 ```powershell
-$python = 'C:/Users/ruthe/AppData/Local/Programs/Python/Python312/python.exe'
-$sourceRoot = 'C:/Users/ruthe/Desktop/puzzle/gsmgio-5btc-puzzle'
+$python = 'python'
+$sourceRoot = '.'
 & $python solver/oraculo_duplo_2026_09_17/controls.py --source-root $sourceRoot --out _work/oraculo_duplo_repro/controls.json
 & $python solver/oraculo_duplo_2026_09_17/collect.py --self-test
 & $python solver/oraculo_duplo_2026_09_17/collect.py --source-root $sourceRoot --out _work/oraculo_duplo_repro/corpus
