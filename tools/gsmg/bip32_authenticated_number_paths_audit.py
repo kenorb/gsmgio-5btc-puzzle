@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C1 from doc/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
+"""C1 from docs/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
 Expansion.md: "BIP32 paths from authenticated numbers."
 
 Explicitly speculative wallet semantics -- unlike A1/A2/A3/B1, nothing in

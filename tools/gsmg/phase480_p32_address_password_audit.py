@@ -24,7 +24,7 @@ from phase480_address_novelty_comparator import proposed_preimages  # noqa: E402
 
 
 PHASE = 480
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 480 Closed-System Address Construction Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 480 Closed-System Address Construction Protocol.md"
 COMPARATOR = SCRIPT_DIR / "phase480_address_novelty_comparator.py"
 NOVELTY_RESULT = SCRIPT_DIR / "phase480_address_novelty_result.json"
 DEFAULT_LOCK = SCRIPT_DIR / "phase480_execution_lock.json"

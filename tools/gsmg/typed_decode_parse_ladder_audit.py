@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed 2 from doc/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
+"""Seed 2 from docs/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
 Portfolio.md: "typed decode-and-parse ladder," scoped per the user's exact
 2026-08-20 freeze (quoted in full so a later reader does not have to dig
 through chat history to see what was actually authorized):

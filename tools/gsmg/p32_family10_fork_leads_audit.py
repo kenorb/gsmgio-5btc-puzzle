@@ -2,7 +2,7 @@
 """Candidate family 10 -- fork-surfaced residual leads (2026-08-14).
 
 Executes the four leads from
-doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md's
+docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md's
 "Candidate family 10" section, surfaced by the independently-maintained
 `HosterjackAGV/gsmg-5btc-puzzle` fork's `docs/LOOSE-ENDS.md`. Each lead is a
 source-grounded artifact this project already has authenticated, paired with

@@ -17,7 +17,7 @@ codes under {b,e}/{h,e} (also all 25 types). Using every code type makes a
 base-25/5x5 payload interpretation materially different from treating either
 target as raw base-9 symbols.
 
-Bounded scope, per doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md's "Dual-Quinary
+Bounded scope, per docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md's "Dual-Quinary
 Decomposition" section:
   - three motivated unordered escape hypotheses (dbbi {b,e}; faed {g,i} and
     {h,e}), both escape orders, two board topologies;

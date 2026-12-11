@@ -1,124 +1,124 @@
-# DBBI como chave de transposição de FAED
+# DBBI as a transposition key for FAED
 
-16/09/2026. **Nenhuma senha final encontrada.** Foram examinadas 250.400
-permutações de FAED que não constavam do teste colunar anterior. Nenhuma
-permitiu a conversão do número decimal completo em bytes de sete bits,
-mesmo liberando a escolha de zero por ocorrência para uma letra de FAED.
+16/09/2026. **No final password found.** 250,400 permutations of FAED that
+did not appear in the previous columnar test were examined. None allowed the
+conversion of the full decimal number into seven-bit bytes, even freeing the
+per-occurrence choice of zero for one letter of FAED.
 
-## Hipótese e diferença em relação às buscas anteriores
+## Hypothesis and difference from previous searches
 
-A palavra decodificada `matrixsumlist` e as dimensões `91 = 7×13 = C(14,2)`
-motivam usar DBBI como uma lista ou como valores de uma matriz. Nesta
-experiência, a lista determina a ordem das colunas de uma transposição.
-Depois dessa operação, aplica-se a conversão de número inteiro usada nos
-trechos conhecidos `lastwordsbeforearchichoice` e `thispassword`.
+The decoded word `matrixsumlist` and the dimensions `91 = 7×13 = C(14,2)`
+motivate using DBBI as a list or as values of a matrix. In this
+experiment, the list determines the order of the columns of a transposition.
+After that operation, the integer conversion used in the known excerpts
+`lastwordsbeforearchichoice` and `thispassword` is applied.
 
-O teste anterior de transposição seguido de decimal→bytes usava listas
-da matriz inicial e palavras literais. Já `dbbi_geometry.py` usava listas
-de DBBI com outras decodificações, como Bifid e checkerboard. Nenhuma
-dessas observações confirma que a nova composição seja a cifra pretendida.
+The previous test of transposition followed by decimal→bytes used lists
+from the initial matrix and literal words. Meanwhile, `dbbi_geometry.py` used
+lists from DBBI with other decodings, such as Bifid and checkerboard. None
+of these observations confirms that the new composition is the intended cipher.
 
-## Família declarada antes da execução
+## Family declared before execution
 
-DBBI mantém sua ordem original e o mapa `a=1..i=9`. Cada uma de suas dez
-ocorrências de `g` pode valer 0 ou 7, independentemente: **1.024 máscaras**.
-Não há pista confirmada que escolha `g` em DBBI; essa é uma limitação
-explícita da experiência, não uma conclusão sobre o mapeamento correto.
+DBBI keeps its original order and the map `a=1..i=9`. Each of its ten
+occurrences of `g` may be 0 or 7, independently: **1,024 masks**.
+There is no confirmed clue that chooses `g` in DBBI; that is an explicit
+limitation of the experiment, not a conclusion about the correct mapping.
 
-Para cada máscara, são obtidas oito listas:
+For each mask, eight lists are obtained:
 
-- A própria sequência de 91 valores.
-- Somas das linhas e colunas das grades 13×7 e 7×13, preenchidas por linhas.
-- Somas de linhas e colunas do triângulo superior estrito 14×14, preenchido
-  por linhas, com diagonal e triângulo inferior iguais a zero.
-- Somas por vértice da versão simétrica desse triângulo.
+- The 91-value sequence itself.
+- Sums of the rows and columns of the 13×7 and 7×13 grids, filled by rows.
+- Sums of rows and columns of the strict upper triangle 14×14, filled
+  by rows, with diagonal and lower triangle equal to zero.
+- Sums per vertex of the symmetric version of that triangle.
 
-Cada lista é considerada também na ordem inversa. Os seus elementos
-continuam inteiros: não são concatenados para gerar outra chave decimal.
-As **16.384 construções** se reduzem a **5.694 padrões distintos de ordem
-e igualdade**. Substituir valores por seus postos preserva exatamente a
-ordenação das colunas e todos os empates.
+Each list is also considered in reverse order. Its elements
+remain integers: they are not concatenated to form another decimal key.
+The **16,384 constructions** reduce to **5,694 distinct order
+and equality patterns**. Replacing values by their ranks preserves exactly the
+column ordering and all ties.
 
-Em FAED, são examinadas a transposição colunar incompleta, com empates
-pela esquerda ou direita, e Myszkowski. Incluem-se ordenação crescente ou
-decrescente, operação direta ou inversa e reversões independentes da
-entrada e saída. Nenhum símbolo é descartado e nenhum padding é inserido.
+In FAED, the incomplete columnar transposition is examined, with ties
+broken left or right, and Myszkowski. Ascending or
+descending ordering, direct or inverse operation, and independent reversals of
+input and output are included. No symbol is discarded and no padding is inserted.
 
-Para cada permutação, cada uma das nove letras de FAED é escolhida, por
-vez, como representante adicional de zero. Todas as escolhas por
-ocorrência dessa letra são consideradas. As demais letras conservam seus
-valores de 1 a 9. O número decimal resultante deve ter **todos** os seus
-bytes mínimos em big-endian abaixo de 128. A condição inclui caracteres
-de controle, sendo mais ampla que exigir texto inglês imprimível.
+For each permutation, each of the nine letters of FAED is chosen, one
+at a time, as an additional zero representative. All per-occurrence
+choices of that letter are considered. The remaining letters keep their
+values from 1 to 9. The resulting decimal number must have **all** of its
+minimal big-endian bytes below 128. The condition includes control
+characters, being broader than requiring printable English text.
 
-## Resultado
+## Result
 
-| Medida | Total |
+| Measure | Total |
 |---|---:|
-| Construções de chave | 16.384 |
-| Padrões distintos de chave | 5.694 |
-| Permutações propostas, com repetições | 273.312 |
-| Permutações distintas | 250.400 |
-| Sobreposição com o teste colunar anterior de FAED | 0 |
-| Casos permutação × letra zerável | 2.253.600 |
-| Casos completos | 2.253.600 |
-| Nós de busca | 6.710.826 |
-| Certificados de exclusão | 4.482.213 |
-| Candidatos de bytes de sete bits | 0 |
-| Casos interrompidos | 0 |
+| Key constructions | 16,384 |
+| Distinct key patterns | 5,694 |
+| Proposed permutations, with repetitions | 273,312 |
+| Distinct permutations | 250,400 |
+| Overlap with the previous columnar test of FAED | 0 |
+| Cases permutation × zeroable letter | 2,253,600 |
+| Complete cases | 2,253,600 |
+| Search nodes | 6,710,826 |
+| Exclusion certificates | 4,482,213 |
+| Seven-bit byte candidates | 0 |
+| Interrupted cases | 0 |
 
-Esses números contam modelos e certificados, **não senhas testadas**.
-Como nenhum candidato passou pela condição necessária dos bytes, esta
-rodada fez zero tentativas AES e zero testes de chave privada.
+These numbers count models and certificates, **not tested passwords**.
+Since no candidate passed the necessary byte condition, this
+round made zero AES attempts and zero private-key tests.
 
-## Verificação
+## Verification
 
-O buscador elimina um conjunto de máscaras quando o intervalo numérico
-que as contém não alcança o próximo inteiro com bytes de sete bits.
-O verificador usa outro mecanismo: conta exatamente os inteiros aceitos
-até os dois extremos de cada intervalo e exige diferença zero.
+The searcher rules out a set of masks when the numeric interval
+containing them does not reach the next integer with seven-bit bytes.
+The verifier uses another mechanism: it counts exactly the accepted integers
+up to the two endpoints of each interval and requires a zero difference.
 
-Também confere que os prefixos de máscaras não se sobrepõem e cobrem
-todas as atribuições possíveis. Isso inclui as `2^107` atribuições da
-letra `g` em FAED para cada permutação, sem enumerá-las uma a uma.
+It also checks that mask prefixes do not overlap and cover
+all possible assignments. This includes the `2^107` assignments of the
+letter `g` in FAED for each permutation, without enumerating them one by one.
 
-As listas são reconstruídas por matrizes explícitas e por uma fórmula de
-índice triangular, independentemente das somas incrementais do buscador.
-As permutações são regeneradas ordenando posições da grade, e o conjunto
-completo é comparado com o registro da busca. O programa não importa os
-helpers de cifra nem o teste ASCII do buscador.
+The lists are reconstructed by explicit matrices and by a triangular
+index formula, independently of the searcher's incremental sums.
+The permutations are regenerated by ordering grid positions, and the complete
+set is compared with the search record. The program does not import the
+cipher helpers or the ASCII test of the searcher.
 
-Controles do buscador: exemplos conhecidos das duas cifras, 72 inversões
-e 54 recuperações de mensagens plantadas. O verificador confronta seu
-contador com 65.536 inteiros pequenos e 300 larguras maiores, além dos
-exemplos de transposição. O resultado da conferência está em
+Searcher controls: known examples of the two ciphers, 72 inversions
+and 54 recoveries of planted messages. The verifier confronts its
+counter with 65,536 small integers and 300 larger widths, besides the
+transposition examples. The check result is in
 [verification.json](verification.json).
 
-**Conferência concluída:** todas as 250.400 permutações, os 2.253.600 casos
-e os 4.482.213 certificados foram reproduzidos e conferidos, sem
-divergências. A cobertura das máscaras é completa em todos os casos.
+**Check completed:** all 250,400 permutations, the 2,253,600 cases
+and the 4,482,213 certificates were reproduced and checked, with
+no divergences. The mask coverage is complete in every case.
 
-## Limites e reprodução
+## Limits and reproduction
 
-O resultado exclui somente esta composição com estas listas. Não exclui
-outro alias de zero em DBBI, outro mapeamento de dígitos, outra disposição
-da matriz, chaves arbitrárias, dupla transposição, transformações
-aritméticas adicionais ou uma saída binária que não seja texto de sete
-bits. Em particular, não demonstra que DBBI seja uma chave nem que a
-próxima etapa deva começar com uma transposição.
+The result rules out only this composition with these lists. It does not rule
+out another zero alias in DBBI, another digit mapping, another arrangement
+of the matrix, arbitrary keys, double transposition, additional arithmetic
+transformations, or a binary output that is not seven-bit text. In particular,
+it does not demonstrate that DBBI is a key nor that the
+next step should start with a transposition.
 
 ```powershell
 node solver/dbbi_columnar_decimal.cjs
 node solver/verify_dbbi_columnar_decimal.cjs
 ```
 
-O registro foi compactado sem alterar seus bytes. O verificador aceita
-`models.jsonl` ou, na ausência dele, `models.jsonl.gz`. Uma reprodução da
-busca cria novamente a versão descompactada.
+The record was compressed without altering its bytes. The verifier accepts
+`models.jsonl` or, in its absence, `models.jsonl.gz`. A reproduction of
+the search recreates the uncompressed version.
 
-Artefatos: [especificação e chaves](spec.json), [resumo](summary.json),
-[registro comprimido](models.jsonl.gz), [integridade da compactação](archive.json),
-[candidatos](candidates.json), [oráculos](oracles.json).
+Artifacts: [specification and keys](spec.json), [summary](summary.json),
+[compressed record](models.jsonl.gz), [compression integrity](archive.json),
+[candidates](candidates.json), [oracles](oracles.json).
 
-Programas: [buscador](../../solver/dbbi_columnar_decimal.cjs) e
-[verificador independente](../../solver/verify_dbbi_columnar_decimal.cjs).
+Programs: [searcher](../../solver/dbbi_columnar_decimal.cjs) and
+[independent verifier](../../solver/verify_dbbi_columnar_decimal.cjs).

@@ -1,173 +1,173 @@
-# SalPhaseIon: listas, chaves decimais e alfabetos de nove símbolos
+# SalPhaseIon: lists, decimal keys, and nine-symbol alphabets
 
-Data: 15/09/2026, America/Sao_Paulo.
+Date: 15/09/2026, America/Sao_Paulo.
 
-**Nenhuma senha final ou decifração final foi validada nesta rodada.** Os
-resultados abaixo eliminam modelos explicitamente delimitados. Não provam
-que o puzzle seja impossível nem que as pistas estejam erradas.
+**No final password or final decryption was validated in this round.** The
+results below eliminate explicitly bounded models. They do not prove
+that the puzzle is impossible nor that the clues are wrong.
 
-## Material e critério de confirmação
+## Material and confirmation criterion
 
-Foram usados os campos completos DBBI (91 símbolos) e FAED (570 símbolos), a
-matriz binária 14×14, as posições coloridas originais e os três blobs da
-fronteira: SMALL, TAIL32 e COSMIC. A entrada preservada está em
+The full DBBI (91 symbols) and FAED (570 symbols) fields were used, the
+14×14 binary matrix, the original colored positions, and the three boundary
+blobs: SMALL, TAIL32, and COSMIC. The preserved input is in
 [`inputs.json`](../prime_geometry_2026-09-11/inputs.json).
 
-SHA256 dos campos, sem espaços:
+SHA256 of the fields, without spaces:
 
 - DBBI: `71fe46259e270c113529dfaded4b59c59a9dffd826a7202ab07fc498b6a2c5ca`.
 - FAED: `066191b4aafc114fbca7f0d168382f40129c4ff18490375b689741081d5ef3c2`.
 
-Uma abertura AES precisa fornecer conteúdo coerente com consequência
-verificável, ou uma chave que corresponda à chave pública do prêmio.
-Padding PKCS#7, isoladamente, não confirma senha. Como controle positivo,
-os programas reabrem a fase 3.2 conhecida com EVP_BytesToKey/SHA256.
-O plaintext desse controle tem SHA256
+An AES opening must provide content coherent with a verifiable
+consequence, or a key that matches the prize public key.
+PKCS#7 padding, by itself, does not confirm a password. As a positive control,
+the programs reopen the known phase 3.2 with EVP_BytesToKey/SHA256.
+The plaintext of that control has SHA256
 `b82afeb86f9e50848220f9b64b744b821400308aea273a1c949b9d2d0e408a34`.
 
-## 1. Listas da matriz como chaves decimais periódicas
+## 1. Matrix lists as periodic decimal keys
 
-Hipótese: `a=1..i=9`, com cada ocorrência de `g` podendo valer 0 ou 7;
-aplicar uma chave decimal periódica; interpretar o resultado como um único
-inteiro decimal; convertê-lo em bytes mínimos big-endian, todos menores que
-128. Os campos foram usados na ordem original e inteiramente invertidos.
-O teste permite controles ASCII, sendo mais amplo que texto imprimível.
+Hypothesis: `a=1..i=9`, with each occurrence of `g` possibly 0 or 7;
+apply a periodic decimal key; interpret the result as a single
+decimal integer; convert it to minimal big-endian bytes, all smaller than
+128. The fields were used in the original order and fully reversed.
+The test allows ASCII controls, being broader than printable text.
 
-As 27 listas iniciais incluem somas de linhas/colunas, contagens de cores,
-atribuições dos primos 2/3 às cores em ambas as ordens, valores binários das
-linhas/colunas, pesos primos e posições coloridas. Cada lista recebe duas
-serializações (resíduos módulo 10 ou concatenação decimal), ambas as
-direções e todas as rotações cíclicas. Isso gera 2.012 chaves distintas.
+The 27 initial lists include row/column sums, color counts,
+assignments of the primes 2/3 to the colors in both orders, binary values of the
+rows/columns, prime weights, and colored positions. Each list gets two
+serializations (residues modulo 10 or decimal concatenation), both
+directions, and all cyclic rotations. This generates 2,012 distinct keys.
 
-As três operações dígito a dígito, módulo 10, são `C-K`, `C+K` e `K-C`.
-**24.144 casos completos; nenhum texto de sete bits possível.** Foram
-visitados 43.538 nós e emitidos 33.841 certificados de exclusão por intervalos.
+The three digit-by-digit operations, modulo 10, are `C-K`, `C+K`, and `K-C`.
+**24,144 complete cases; no seven-bit text possible.** 43,538 nodes were
+visited and 33,841 exclusion certificates by intervals were emitted.
 
-Uma segunda família permite os transportes da aritmética inteira: as três
-operações são feitas módulo `10^L`, com `L` igual ao comprimento do campo.
-Ela usa 43 listas e 3.326 chaves, incluindo 16 listas adicionais de cores.
-**39.912 casos completos; nenhum candidato.** Foram visitados 75.444 nós
-e emitidos 57.678 certificados.
+A second family allows the carries of integer arithmetic: the three
+operations are done modulo `10^L`, with `L` equal to the field length.
+It uses 43 lists and 3,326 keys, including 16 additional color lists.
+**39,912 complete cases; no candidate.** 75,444 nodes were visited
+and 57,678 certificates emitted.
 
-Os valores adicionais vêm de duas convenções externas: posição no espectro
-visível (amarelo 3, azul 5) e código de resistores (amarelo 4, azul 6), com
-variantes que substituem os valores pelos primos correspondentes. Fontes:
-[NASA](https://cosmicopia.gsfc.nasa.gov/qa_gp_b.html) e
+The additional values come from two external conventions: position in the visible
+spectrum (yellow 3, blue 5) and resistor code (yellow 4, blue 6), with
+variants that replace the values by the corresponding primes. Sources:
+[NASA](https://cosmicopia.gsfc.nasa.gov/qa_gp_b.html) and
 [Vishay](https://www.vishay.com/docs/49411/resistor_color_code_calculator.pdf).
-**O uso dessas convenções no puzzle é uma hipótese nossa, não uma instrução
-confirmada do criador.**
+**The use of these conventions in the puzzle is our hypothesis, not a confirmed
+instruction from the creator.**
 
-Também foram testadas 1.600 senhas SHA256-hex derivadas das listas coloridas:
-listas isoladas e concatenações explícitas com os campos e duas leituras de
-`lastwordsbeforearchichoice`. As frases são
-`reinsertingtheprimebasicsafterwhichyouwillberequiredto` e
-`sheisgoingtodieandthereisnothingyoucandotostopit`. As pré-imagens e separadores
-exatos estão em [`carry_color/passwords.json`](carry_color/passwords.json).
-Nos três blobs, com KDF SHA256 e MD5: **9.600 tentativas, 31 paddings,
-nenhuma decifração validada**. Nenhuma das 16.816 verificações de escalares
-contra a chave pública encontrou o prêmio.
+Also tested were 1,600 SHA256-hex passwords derived from the color lists:
+isolated lists and explicit concatenations with the fields and two readings of
+`lastwordsbeforearchichoice`. The phrases are
+`reinsertingtheprimebasicsafterwhichyouwillberequiredto` and
+`sheisgoingtodieandthereisnothingyoucandotostopit`. The pre-images and separators
+are in [`carry_color/passwords.json`](carry_color/passwords.json).
+On the three blobs, with KDF SHA256 and MD5: **9,600 attempts, 31 paddings,
+no validated decryption**. None of the 16,816 scalar checks
+against the public key found the prize.
 
-O verificador independente conta os inteiros admissíveis em cada intervalo,
-sem importar o buscador. Confirma os **64.056 casos e 91.519 certificados**,
-a cobertura integral das escolhas de `g`, e as 9.600 tentativas AES com
-remoção manual de PKCS#7. Controles: 65.536 inteiros pequenos e 300 intervalos
-grandes, além dos controles plantados dos buscadores.
-Resultados: [`summary.json`](summary.json),
-[`carry_color/summary.json`](carry_color/summary.json) e
+The independent verifier counts the admissible integers in each interval,
+without importing the searcher. It confirms the **64,056 cases and 91,519 certificates**,
+the full coverage of the choices of `g`, and the 9,600 AES attempts with
+manual PKCS#7 removal. Controls: 65,536 small integers and 300 large intervals,
+besides the planted controls of the searchers.
+Results: [`summary.json`](summary.json),
+[`carry_color/summary.json`](carry_color/summary.json) and
 [`independent_verification.json`](independent_verification.json).
 
-## 2. Todas as chaves decimais de um a seis dígitos
+## 2. All decimal keys of one to six digits
 
-Para FAED, foram esgotadas **todas** as chaves decimais de comprimentos 1 a 6,
-inclusive zeros iniciais, nas duas direções do campo e nas operações
-dígito a dígito `C-K` e `K-C`. A adição é redundante neste espaço completo de
-chaves. Todas as escolhas de `g=0/7` estão cobertas por intervalos.
+For FAED, **all** decimal keys of lengths 1 to 6 were exhausted,
+including leading zeros, in both directions of the field and in the operations
+digit by digit `C-K` and `K-C`. Addition is redundant in this complete key space.
+All choices of `g=0/7` are covered by intervals.
 
-São **4.444.440 combinações de chave/direção/operação**, não 4.444.440
-senhas AES distintas. Resultado: 9.621.640 nós, **zero candidatos e zero
-casos interrompidos**. Os 24 arquivos `.nodes` guardam a contagem por chave;
-seus hashes estão no [resumo](short_keys/summary.json).
-Uma [conferência contábil](short_keys/accounting_check.json) confirmou os
-tamanhos, hashes e somas das contagens de todos os 24 arquivos.
+These are **4,444,440 key/direction/operation combinations**, not 4,444,440
+distinct AES passwords. Result: 9,621,640 nodes, **zero candidates and zero
+interrupted cases**. The 24 `.nodes` files store the count per key;
+their hashes are in the [summary](short_keys/summary.json).
+An [accounting check](short_keys/accounting_check.json) confirmed the
+sizes, hashes, and sums of the counts of all 24 files.
 
-Controles: 240 comparações com o buscador genérico e 12 recuperações de
-mensagens plantadas de 237 bytes. Esta busca não recebeu uma segunda
-enumeração integral independente. Não cobre períodos maiores, outras bases,
-transposições ou codificações que exijam bytes acima de 127.
+Controls: 240 comparisons with the generic searcher and 12 recoveries of
+planted messages of 237 bytes. This search did not receive a second
+independent full enumeration. It does not cover larger periods, other bases,
+transpositions, or encodings that require bytes above 127.
 
-## 3. Morbit e Pollux
+## 3. Morbit and Pollux
 
-O alfabeto `a..i` tem exatamente nove símbolos, como as nove combinações de
-pares usadas por Morbit. Pollux permite que vários símbolos representem
-ponto, traço ou separador. Foram implementadas as regras descritas pela
-American Cryptogram Association:
-[Morbit](https://www.cryptogram.org/downloads/aca.info/ciphers/Morbit.pdf) e
+The alphabet `a..i` has exactly nine symbols, like the nine combinations of
+pairs used by Morbit. Pollux allows several symbols to represent
+dot, dash, or separator. The rules described by the
+American Cryptogram Association were implemented:
+[Morbit](https://www.cryptogram.org/downloads/aca.info/ciphers/Morbit.pdf) and
 [Pollux](https://www.cryptogram.org/downloads/aca.info/ciphers/Pollux.pdf).
-Os exemplos publicados foram reproduzidos como controles positivos.
+The published examples were reproduced as positive controls.
 
-Foram esgotados os `9! = 362.880` mapas Morbit e os `3^9 = 19.683` mapas
-Pollux para ambos os campos, originais e invertidos: **1.530.252 decodificações
-testadas, sem mapas pendentes**. A gramática aceita A–Z, 0–9 e a tabela explícita de pontuação
-preservada no resumo, com separadores entre letras/palavras.
+The `9! = 362,880` Morbit maps and the `3^9 = 19,683` Pollux maps
+were exhausted for both fields, original and reversed: **1,530,252 decodings
+tested, no pending maps**. The grammar accepts A–Z, 0–9, and the explicit punctuation
+table preserved in the summary, with separators between letters/words.
 
-Morbit não produz saída válida em nenhum dos quatro campos/direções.
-Pollux produz 12 saídas sintaticamente válidas, todas em DBBI original;
-nenhuma abre os blobs. Suas variantes diretas e SHA256-hex, com ajustes
-explícitos de caixa/espaços, dão 96 senhas: **576 tentativas AES, cinco
-paddings, nenhuma decifração validada**.
+Morbit produces no valid output in any of the four field/directions.
+Pollux produces 12 syntactically valid outputs, all in original DBBI;
+none opens the blobs. Their direct and SHA256-hex variants, with explicit
+case/space adjustments, give 96 passwords: **576 AES attempts, five
+paddings, no validated decryption**.
 
-Isso exclui as leituras diretas declaradas. Não exclui Morse com uma camada
-adicional de transposição, substituição variável ou outra gramática.
-Resultados: [`morse/summary.json`](../morse_2026-09-15/summary.json) e
+This rules out the declared direct readings. It does not rule out Morse with an
+additional transposition layer, variable substitution, or another grammar.
+Results: [`morse/summary.json`](../morse_2026-09-15/summary.json) and
 [`morse/candidates.json`](../morse_2026-09-15/candidates.json).
 
-## 4. Cada símbolo como 0, 1 ou remoção
+## 4. Each symbol as 0, 1, or removal
 
-Foram esgotados os `3^9` mapas fixos de `a..i` para `0`, `1` ou remoção,
-ambos os campos e suas inversões, ambas as ordens dos bits por unidade,
-ASCII imprimível de 7/8 bits (mais TAB/LF/CR) e Bacon de 5 bits com
-alfabetos de 26 e 24 letras. A única sobra permitida é um sufixo de zeros
-menor que uma unidade. Saídas vazias ou degeneradas também foram retidas.
+The `3^9` fixed maps of `a..i` to `0`, `1`, or removal were exhausted,
+both fields and their inversions, both bit orders per unit,
+printable 7/8-bit ASCII (plus TAB/LF/CR), and 5-bit Bacon with
+26- and 24-letter alphabets. The only allowed leftover is a suffix of zeros
+smaller than one unit. Empty or degenerate outputs were also retained.
 
-Das **629.856 decodificações**, 32.474 passam a gramática, gerando 23.350
-saídas distintas. Suas formas diretas, SHA256-hex e minúsculas produzem
-92.818 senhas: **556.908 tentativas AES, 2.193 paddings, nenhuma abertura
-coerente identificada**. A maior proporção de bytes imprimíveis nas saídas
-aceitas por padding é 58,23%; esse escore não é usado como prova de solução.
-Resultados: [`binary/summary.json`](../binary_partition_2026-09-15/summary.json).
+Of the **629,856 decodings**, 32,474 pass the grammar, generating 23,350
+distinct outputs. Their direct forms, SHA256-hex, and lowercase produce
+92,818 passwords: **556,908 AES attempts, 2,193 paddings, no coherent opening
+identified**. The highest proportion of printable bytes in the outputs
+accepted by padding is 58.23%; that score is not used as proof of a solution.
+Results: [`binary/summary.json`](../binary_partition_2026-09-15/summary.json).
 
-## Verificação independente de Morse, binário e chaves do prêmio
+## Independent verification of Morse, binary, and prize keys
 
-Um segundo programa reenumerou todos os mapas. Para Morse, usa outro
-gerador de permutações e separa cadeias de pontos/traços, em vez do estado
-incremental do buscador. Para as leituras binárias, usa cadeias de bits e
-conversão textual, em vez de acumular valores numericamente.
+A second program re-enumerated all the maps. For Morse, it uses another
+permutation generator and separates dot/dash chains, instead of the incremental
+state of the searcher. For the binary readings, it uses bit chains and
+textual conversion, instead of accumulating values numerically.
 
-Ele confirmou as 1.530.252 tentativas Morse e suas 12 saídas, as 629.856
-tentativas binárias e suas 23.350 saídas distintas. Reexecutou as **557.484
-tentativas AES** dessas duas famílias com remoção manual de PKCS#7,
-confirmando todos os sucessos e fracassos e os bytes das 2.198 saídas com
-padding válido. A conferência decimal separada cobre as outras 9.600
-tentativas e 31 saídas.
+It confirmed the 1,530,252 Morse attempts and their 12 outputs, the 629,856
+binary attempts and their 23,350 distinct outputs. It re-ran the **557,484
+AES attempts** of those two families with manual PKCS#7 removal,
+confirming all the successes and failures and the bytes of the 2,198 outputs with
+valid padding. The separate decimal check covers the other 9,600
+attempts and 31 outputs.
 
-Também foram verificadas as pré-imagens de exatamente 32 bytes, os hashes
-SHA256 candidatos e todas as janelas consecutivas de 32 bytes big-endian
-das 2.198 saídas, além de sequências hexadecimais de 64 caracteres. São
-**1.074.236 verificações de escalares; zero correspondências**. A comparação
-usa a coordenada x da chave pública do prêmio, incluindo a possibilidade de
-escalar negado. O total de verificações não afirma unicidade dos escalares.
-Não foram testadas todas as derivações possíveis de chaves.
+The pre-images of exactly 32 bytes were also verified, the candidate
+SHA256 hashes, and all the consecutive 32-byte big-endian
+windows of the 2,198 outputs, besides 64-character hexadecimal sequences. These are
+**1,074,236 scalar checks; zero matches**. The comparison
+uses the x coordinate of the prize public key, including the possibility of a
+negated scalar. The total of checks does not claim uniqueness of the scalars.
+Not all possible key derivations were tested.
 
-Resultado integral:
+Full result:
 [`independent_verification.json`](../binary_partition_2026-09-15/independent_verification.json).
-Uma inspeção adicional das 2.229 saídas das três famílias encontrou no
-máximo 14 bytes ASCII imprimíveis consecutivos e nenhum dos cabeçalhos
-iniciais testados: OpenSSL `Salted__`, gzip, ZIP, bzip2, XZ, Zstandard, PNG
-ou PDF. Esses testes não excluem todo formato binário possível.
+An additional inspection of the 2,229 outputs of the three families found at
+most 14 consecutive printable ASCII bytes and none of the tested leading
+headers: OpenSSL `Salted__`, gzip, ZIP, bzip2, XZ, Zstandard, PNG
+or PDF. These tests do not rule out every possible binary format.
 
-## Reprodução
+## Reproduction
 
-Na raiz do repositório, com Node.js:
+In the repository root, with Node.js:
 
 ```powershell
 node solver/decimal_keystream_constraints.cjs
@@ -179,18 +179,18 @@ node solver/binary_partition_endgame.cjs
 node solver/verify_morse_binary.cjs
 ```
 
-Os scripts gravam os resultados apenas nos diretórios locais desta rodada.
-Não enviam candidatos a serviços externos nem movimentam fundos.
+The scripts write the results only to the local directories of this round.
+They do not send candidates to external services nor move funds.
 
-## Consequência para a investigação
+## Consequence for the investigation
 
-Foram executadas **567.084 tentativas AES** nas três famílias que produziram
-senhas. Os totais de senhas são distintos dentro de cada família, sem
-afirmação de deduplicação entre famílias. As 2.229 aceitações de padding
-não forneceram uma decifração validada.
+**567,084 AES attempts** were run across the three families that produced
+passwords. The password totals are distinct within each family, with no
+claim of deduplication across families. The 2,229 padding acceptances
+did not provide a validated decryption.
 
-A ligação operacional entre `yellowblueprimes`, `matrixsumlist`, DBBI e FAED
-permanece desconhecida. Os resultados não justificam retomar a antiga cadeia
-binária comunitária como se estivesse autenticada. Ainda falta uma regra
-derivada das pistas que gere uma abertura verificável de SMALL, TAIL32 ou
-COSMIC; esta rodada não fornece a senha nem o resultado final solicitado.
+The operational link between `yellowblueprimes`, `matrixsumlist`, DBBI, and FAED
+remains unknown. The results do not justify resuming the old community binary
+chain as if it were authenticated. Still missing is a rule
+derived from the clues that yields a verifiable opening of SMALL, TAIL32, or
+COSMIC; this round does not provide the password nor the requested final result.

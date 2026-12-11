@@ -4,7 +4,7 @@ fingerprint audit.
 
 Phase 383 (P32 Family 2) closed the on-chain graph negative but pinned exact
 raw bytes for the only two transactions a known GSMG seed address ever
-signs (`doc/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json`,
+signs (`docs/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json`,
 independently cross-source verified there). This phase parses those two raw
 transactions directly (no external library -- both are legacy version-2,
 non-SegWit, P2PKH-only transactions, small enough to hand-parse) and

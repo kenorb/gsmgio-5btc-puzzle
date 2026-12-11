@@ -1,79 +1,78 @@
-# DBBI como produtos internos das linhas ou colunas
+# DBBI as inner products of the rows or columns
 
-16/09/2026. **Nenhuma senha final encontrada.** Foram examinadas duas
-interpretações dos 91 símbolos de DBBI como os `14 × 13 / 2` pares de
-linhas ou colunas da matriz inicial: produtos internos inteiros e seus
-restos módulo 10. As exclusões abaixo têm escopos diferentes.
+16/09/2026. **No final password found.** Two
+interpretations of the 91 symbols of DBBI as the `14 × 13 / 2` pairs of
+rows or columns of the initial matrix were examined: integer inner products and their
+residues modulo 10. The exclusions below have different scopes.
 
-## Modelo comum
+## Common model
 
-Cada uma das cinco categorias recebe um peso fixo: azul, amarelo, preto,
-branco e o quadrado quase branco em `[7,4]`, usando índices a partir de
-zero. Essa última célula corresponde ao índice espiral 163. Tratar o
-quase branco separadamente também inclui atribuir-lhe o peso do branco.
+Each of the five categories receives a fixed weight: blue, yellow, black,
+white, and the almost-white square at `[7,4]`, using zero-based
+indices. That last cell corresponds to spiral index 163. Treating the
+almost-white separately also includes assigning it the weight of white.
 
-Para cada par de linhas `a < b`, calcula-se
-`G[a,b] = soma_k M[a,k] × M[b,k]`. A outra orientação usa as colunas.
-As 14 entradas diagonais, que seriam os produtos de um vetor por ele
-mesmo, ficam fora dos 91 valores.
+For each pair of rows `a < b`, one computes
+`G[a,b] = sum_k M[a,k] × M[b,k]`. The other orientation uses the columns.
+The 14 diagonal entries, which would be the products of a vector by itself, are outside the 91 values.
 
-A codificação admite qualquer bijeção `a..i → 1..9`. Qualquer **uma** das
-letras pode valer zero ou seu dígito, independentemente por ocorrência.
-Não se presume `g=0`, nem a ordem original das letras no alfabeto.
+The encoding admits any bijection `a..i → 1..9`. Any **one** of the
+letters may be zero or its digit, independently per occurrence.
+Neither `g=0` nor the original order of the letters in the alphabet is presumed.
 
-As frequências de DBBI, ordenadas, são:
+The frequencies of DBBI, ordered, are:
 
 ```text
 3, 4, 5, 8, 8, 10, 10, 18, 25
 ```
 
-Se `H[d]` conta os resultados iguais ao dígito `d`, é preciso existir um
-dígito positivo que receba a soma de `H[0]` com sua própria contagem.
-Após essa fusão, as nove contagens precisam coincidir com as de DBBI,
-permitindo permutação. Esse critério permite uma ordem arbitrária dos
-91 pares; ele não depende de escolher uma rota triangular.
+If `H[d]` counts the results equal to the digit `d`, there must exist a
+positive digit that receives the sum of `H[0]` with its own count.
+After that merge, the nine counts must match those of DBBI,
+allowing permutation. This criterion allows an arbitrary order of the
+91 pairs; it does not depend on choosing a triangular route.
 
-## Produtos internos sem redução modular
+## Inner products without modular reduction
 
-Aqui os pesos são quaisquer inteiros **não negativos**. Para cada uma
-das quatro cores comuns, em ambas as orientações, há dois vetores com
-essa mesma cor numa coordenada. O produto interno desse par contém o
-quadrado do peso. Como as outras parcelas não são negativas e o resultado
-precisa ser no máximo 9, cada peso comum fica limitado a `0..3`.
+Here the weights are any **non-negative** integers. For each of
+the four common colors, in both orientations, there are two vectors with
+that same color in one coordinate. The inner product of that
+pair contains the square of the weight. Since the other terms are not negative and the result
+must be at most 9, each common weight is bounded to `0..3`.
 
-O quase branco aparece uma única vez. Se encontra algum peso positivo
-na mesma coordenada de outro vetor, um produto interno é pelo menos seu
-próprio peso; basta considerar `0..9`. Se todos esses outros pesos são
-zero, o quase branco não influencia nenhum dos 91 resultados, e qualquer
-peso maior equivale a zero. **Esse caso inerte não impõe um limite ao
-peso real; apenas permite um representante finito equivalente.**
+The almost-white appears exactly once. If it has any positive
+weight in the same coordinate as another vector, one inner product is at least its
+own weight; it suffices to consider `0..9`. If all those other weights are
+zero, the almost-white does not influence any of the 91 results, and any
+larger weight is equivalent to zero. **This inert case does not impose a bound on the
+actual weight; it only allows a finite equivalent representative.**
 
-Assim, `2 × 4⁴ × 10 = 5.120` casos cobrem todos os pesos permitidos,
-inclusive todos os primos, sem um teto arbitrário de busca.
+Thus, `2 × 4⁴ × 10 = 5,120` cases cover all permitted weights,
+including all primes, without an arbitrary search ceiling.
 
-| Motivo da exclusão | Casos |
+| Reason for exclusion | Cases |
 |---|---:|
-| Algum produto interno maior que 9 | 4.852 |
-| Menos de oito valores positivos distintos | 222 |
-| Frequências incompatíveis com DBBI | 46 |
-| Sobreviventes | **0** |
+| Some inner product greater than 9 | 4,852 |
+| Fewer than eight distinct positive values | 222 |
+| Frequencies incompatible with DBBI | 46 |
+| Survivors | **0** |
 
-Essa exclusão vale mesmo permitindo **qualquer permutação dos 91 pares**.
-As coordenadas que provam os limites dos pesos estão na especificação.
+This exclusion holds even allowing **any permutation of the 91 pairs**.
+The coordinates that prove the weight bounds are in the specification.
 
-## Produtos internos módulo 10
+## Inner products modulo 10
 
-Agora todos os pesos inteiros, positivos ou negativos, se reduzem a
-cinco restos `0..9`. Foram examinados **200.000 casos completos**.
-Os produtos foram calculados por contagens de pares de categorias, sem
-usar os limites da família anterior.
+Now all integer weights, positive or negative, reduce to
+five residues `0..9`. **200,000 complete cases** were examined.
+The products were computed from counts of category pairs, without
+using the bounds of the previous family.
 
-- 58.672 casos têm menos de oito dígitos positivos distintos.
-- 141.324 têm frequências incompatíveis.
-- **Quatro** passam pelo teste das frequências, todos usando colunas.
+- 58,672 cases have fewer than eight distinct positive digits.
+- 141,324 have incompatible frequencies.
+- **Four** pass the frequency test, all using columns.
 
-Na ordem azul, amarelo, preto, branco, quase branco, os quatro vetores
-de restos são:
+In the order blue, yellow, black, white, almost-white, the four residue
+vectors are:
 
 ```text
 [5, 1, 5, 4, 2]
@@ -82,47 +81,46 @@ de restos são:
 [5, 9, 5, 6, 8]
 ```
 
-Em todos eles, `b` seria a letra zerável: 13 de suas 25 ocorrências
-representariam zero. Há quatro bijeções de dígitos para cada vetor.
-Nenhum desses vetores mantém os fundos preto e branco ambos em `0/1`.
+In all of them, `b` would be the zeroable letter: 13 of its 25 occurrences
+would represent zero. There are four digit bijections for each vector.
+None of these vectors keeps both the black and white backgrounds at `0/1`.
 
-Para avaliar a estrutura, cada candidato foi comparado com oito ordens
-dos pares: linhas, colunas, diagonais com afastamento crescente ou
-decrescente, e as quatro sequências invertidas. Admite-se ainda qualquer
-permutação das 14 linhas/colunas.
+To evaluate the structure, each candidate was compared with eight orders
+of the pairs: rows, columns, diagonals with increasing or
+decreasing offset, and the four reversed sequences. Any
+permutation of the 14 rows/columns is also admitted.
 
-Para cada vértice, contamos quantas de suas 13 arestas têm cada letra.
-Uma permutação dos vértices preserva o conjunto dessas assinaturas.
-**Todos os 128 casos possuem uma assinatura com multiplicidade
-incompatível.** São 32 casos distintos após eliminar equivalências de
-relabelagem de dígitos entre os quatro vetores de pesos.
+For each vertex, we counted how many of its 13 edges have each letter.
+A permutation of the vertices preserves the set of these signatures.
+**All 128 cases possess a signature with incompatible
+multiplicity.** There are 32 distinct cases after eliminating
+digit-relabeling equivalences among the four weight vectors.
 
-Isso exclui os quatro candidatos nessas oito rotas, mesmo com qualquer
-permutação dos vértices. **Não os exclui para uma permutação arbitrária e
-independente das 91 arestas.** A compatibilidade das frequências nesse
-modelo mais amplo continua sendo apenas uma coincidência estrutural,
-sem mensagem ou senha produzida.
+This rules out the four candidates on these eight routes, even with any
+permutation of the vertices. **It does not rule them out for an arbitrary and
+independent permutation of the 91 edges.** The frequency compatibility in this
+broader model remains only a structural coincidence,
+with no message or password produced.
 
-## Verificação independente e limites
+## Independent verification and limits
 
-Dois verificadores reconstruíram todos os casos por somas de produtos
-externos das coordenadas, sem importar os buscadores. Conferiram as
-frequências por subtração da contagem de zeros na letra escolhida, em
-vez de fundir contagens dos dígitos. O verificador modular regenerou
-todas as bijeções e cada certificado de assinatura incompatível.
+Two verifiers reconstructed all the cases by sums of outer
+products of the coordinates, without importing the searchers. They checked the
+frequencies by subtracting the count of zeros on the chosen letter, instead of merging digit counts. The modular verifier regenerated
+all the bijections and each incompatible-signature certificate.
 
-Os controles incluem 220 histogramas comparados com permutações
-explícitas; matrizes de resultado conhecido; 520 verificações dos
-limites, incluindo cinco casos inertes; 100 histogramas positivos;
-202 comparações de coeficientes com produtos diretos; permutações
-plantadas de vértices e 16 conjuntos de pesos elevados ou negativos
-equivalentes módulo 10. Todas as conferências passaram.
+The controls include 220 histograms compared with explicit permutations;
+matrices with known results; 520 checks of the
+bounds, including five inert cases; 100 positive histograms;
+202 coefficient comparisons with direct products; planted
+permutations of vertices and 16 sets of elevated or negative
+weights equivalent modulo 10. All the checks passed.
 
-Não houve candidatos a texto, testes AES ou testes de chave privada
-nesta rodada. Os resultados não cobrem outros módulos, valores de
-letras diferentes dos dígitos declarados, várias letras zeráveis,
-vetores derivados de outra matriz ou operações posteriores adicionais.
-A exclusão sem módulo tampouco cobre pesos negativos e cancelamentos.
+There were no text candidates, AES tests, or private-key tests
+in this round. The results do not cover other moduli, values of
+letters other than the declared digits, several zeroable letters,
+vectors derived from another matrix, or additional subsequent operations.
+The exclusion without modulus likewise does not cover negative weights and cancellations.
 
 ```powershell
 node solver/dbbi_gram.cjs
@@ -131,14 +129,14 @@ node solver/dbbi_gram_mod10.cjs
 node solver/verify_dbbi_gram_mod10.cjs
 ```
 
-Sem módulo: [especificação](spec.json), [casos](cases.jsonl.gz),
-[resumo](summary.json), [verificação](verification.json),
-[buscador](../../solver/dbbi_gram.cjs),
-[verificador](../../solver/verify_dbbi_gram.cjs).
+Without modulus: [specification](spec.json), [cases](cases.jsonl.gz),
+[summary](summary.json), [verification](verification.json),
+[searcher](../../solver/dbbi_gram.cjs),
+[verifier](../../solver/verify_dbbi_gram.cjs).
 
-Módulo 10: [especificação](modular_spec.json),
-[casos](modular_cases.jsonl.gz), [sobreviventes de frequências](modular_survivors.json),
-[certificados de estrutura](modular_graph_cases.json),
-[resumo](modular_summary.json), [verificação](modular_verification.json),
-[buscador](../../solver/dbbi_gram_mod10.cjs),
-[verificador](../../solver/verify_dbbi_gram_mod10.cjs).
+Modulo 10: [specification](modular_spec.json),
+[cases](modular_cases.jsonl.gz), [frequency survivors](modular_survivors.json),
+[structure certificates](modular_graph_cases.json),
+[summary](modular_summary.json), [verification](modular_verification.json),
+[searcher](../../solver/dbbi_gram_mod10.cjs),
+[verifier](../../solver/verify_dbbi_gram_mod10.cjs).

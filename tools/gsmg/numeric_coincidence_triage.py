@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brainstorm item 9 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 9):
+"""Brainstorm item 9 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 9):
 a triage tool, not a finding generator.
 
 Takes every creator-confirmed "load-bearing" number already established
@@ -8,7 +8,7 @@ checks pairwise arithmetic relationships (sum, difference, product,
 concatenation, division, modular reduction) plus single-number digit sums,
 purely to produce a ranked shortlist of "this deserves a human look" --
 explicitly NOT to promote any hit without the project's usual null-model
-gate (see `doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md`'s repeated apophenia
+gate (see `docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md`'s repeated apophenia
 corrections, e.g. the "matrixsumlist triangle" and cross-phase "yang"
 debunks). Every number here already has an independent, cited derivation;
 this script only asks whether any of them are *also* related to each other

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 548 -- generator fingerprint of FAED and DBBI.
 
-Protocol: doc/Brainstorms/2026-09-29 - Phase 548 Generator Fingerprint Protocol.md
+Protocol: docs/Brainstorms/2026-09-29 - Phase 548 Generator Fingerprint Protocol.md
 (written before any generator was compared with the real streams).
 
 Simulates concrete nine-symbol producers (checkerboards over English / hex /
@@ -27,7 +27,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from data import DBBI, FAED  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-29 - Phase 548 Generator Fingerprint Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-29 - Phase 548 Generator Fingerprint Protocol.md"
 CORPUS = ROOT / "wordlists/gsmg/cosmic_duality_book_full_text.txt"
 LOCK_PATH = SCRIPT_DIR / "phase548_fingerprint_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase548_fingerprint_result.json"

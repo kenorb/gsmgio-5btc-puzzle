@@ -1,142 +1,141 @@
-# XOR repetido após a conversão decimal
+# XOR repeated after the decimal conversion
 
-15/09/2026, America/Sao_Paulo. **Não foi recuperada a senha final.**
-A rodada excluiu uma camada XOR de período curto sobre FAED no modelo
-declarado abaixo. DBBI exigiu uma verificação adicional; seus dois candidatos
-de sete bits com as chaves fixadas não são texto imprimível e não abrem AES.
+15/09/2026, America/Sao_Paulo. **The final password was not recovered.**
+The round excluded a short-period XOR layer over FAED in the model
+declared below. DBBI required an additional check; its two
+seven-bit candidates with the fixed keys are not printable text and do not open AES.
 
-## Hipótese e condição exata
+## Hypothesis and exact condition
 
-Hipótese: transformar DBBI/FAED em um inteiro decimal com `a=1..i=9`, permitindo
-que um símbolo também signifique zero em cada ocorrência; converter o inteiro
-para bytes mínimos big-endian; aplicar XOR com uma chave repetida para obter
-texto. O uso de XOR é uma hipótese de cifra clássica, não uma instrução
-confirmada pelo criador. O [desafio Cryptopals 6](https://cryptopals.com/sets/1/challenges/6)
-documenta o mecanismo de XOR com chave repetida.
+Hypothesis: turn DBBI/FAED into a decimal integer with `a=1..i=9`, allowing
+a symbol to also mean zero at each occurrence; convert the integer
+into minimal big-endian bytes; apply XOR with a repeated key to obtain
+text. The use of XOR is a classical-cipher hypothesis, not an instruction
+confirmed by the creator. [Cryptopals challenge 6](https://cryptopals.com/sets/1/challenges/6)
+documents the repeated-key XOR mechanism.
 
-Se `P[i] = C[i] XOR K[i mod p]` e todos os bytes de `P` são menores que 128,
-então o bit mais alto de `C[i]` é igual ao de `K[i mod p]`. Portanto:
+If `P[i] = C[i] XOR K[i mod p]` and all bytes of `P` are smaller than 128,
+then the highest bit of `C[i]` equals that of `K[i mod p]`. Therefore:
 
 ```text
 MSB(C[i]) = MSB(C[i+p])
 ```
 
-A condição abrange **qualquer conteúdo da chave**, incluindo bytes não ASCII.
-Não é necessário adivinhar palavras nem enumerar todas as chaves. Passar na
-condição permite construir alguma saída de sete bits, mas não identifica
-texto, chave ou intenção do autor.
+The condition covers **any content of the key**, including non-ASCII bytes.
+There is no need to guess words nor to enumerate all keys. Passing the
+condition allows building some seven-bit output, but it does not identify
+text, key or the author's intent.
 
-O buscador escolhe os zeros por prefixos. Cada prefixo define um intervalo
-decimal contendo todas as continuações. Calcula-se o menor inteiro a partir
-do limite inferior que tem o padrão periódico de bits altos. Se ele ultrapassa
-o limite superior, o ramo inteiro é impossível. O comprimento em bytes é o
-mínimo de cada inteiro, sem remover bytes nem inventar preenchimento.
+The searcher chooses the zeros by prefixes. Each prefix defines a decimal interval
+containing all continuations. The smallest integer from
+the lower bound that has the periodic high-bit pattern is computed. If it exceeds
+the upper bound, the whole branch is impossible. The length in bytes is the
+minimum of each integer, without removing bytes or inventing padding.
 
-## 1. Todas as chaves com períodos de 1 a 32 bytes
+## 1. All keys with periods of 1 to 32 bytes
 
-O limite de 32 bytes foi declarado para cobrir, entre outros tamanhos, uma
-lista de 14 bytes e um digest SHA256 cru. Não é um limite fornecido pelo puzzle.
-Foram examinados os campos completos, na ordem original e com todos os seus
-símbolos invertidos.
+The 32-byte bound was declared to cover, among other sizes, a
+14-byte list and a raw SHA256 digest. It is not a bound provided by the puzzle.
+The complete fields were examined, in the original order and with all their
+symbols reversed.
 
-| Campo | Símbolo que pode ser zero | Casos | Resultado |
+| Field | Symbol that may be zero | Cases | Result |
 |---|---|---:|---|
-| FAED | Qualquer um de `a..i`, isoladamente | 576 | Todos excluídos |
-| DBBI | `g` | 62 para períodos 1–31 | Todos excluídos |
-| DBBI | `g` | 2 para período 32 | 32 máscaras diretas e 16 invertidas compatíveis |
+| FAED | Any one of `a..i`, individually | 576 | All excluded |
+| DBBI | `g` | 62 for periods 1–31 | All excluded |
+| DBBI | `g` | 2 for period 32 | 32 direct and 16 reversed compatible masks |
 
-**Os 640 casos terminaram.** Foram 2.361.112 nós e 1.180.828 certificados.
-Não se afirma que tenham sido executadas fisicamente todas as chaves XOR
-possíveis: a exclusão decorre da condição necessária sobre os bits altos.
+**All 640 cases finished.** There were 2,361,112 nodes and 1,180,828 certificates.
+It is not claimed that all possible XOR keys were physically executed:
+the exclusion follows from the necessary condition on the high bits.
 
-Consequência restrita: **FAED, nessa representação, não produz ASCII por XOR
-com nenhuma chave repetida de até 32 bytes**, qualquer que seja o símbolo
-único zerável. Em particular, não serve um digest SHA256 cru repetido.
-Como o caso de período 1 também é impossível, uma sequência XOR inteiramente
-ASCII, mesmo com bytes diferentes e sem repetição, não resolve FAED: seus
-bits altos seriam todos zero e não alterariam os bits altos do ciphertext.
+Restricted consequence: **FAED, in this representation, produces no ASCII through XOR
+with any repeated key of up to 32 bytes**, whatever the single
+zeroable symbol. In particular, a raw repeated SHA256 digest does not work.
+Since the period-1 case is also impossible, an entirely
+ASCII XOR sequence, even with different bytes and without repetition, does not solve FAED: its
+high bits would all be zero and would not change the high bits of the ciphertext.
 
-O verificador não importa o algoritmo de busca. Ele conta diretamente quantos
-inteiros até `N` têm bits altos periódicos, tratando separadamente cada
-comprimento mínimo em bytes. Confirmou todos os intervalos, a cobertura sem
-sobreposição e todos os candidatos. Para DBBI, também enumerou diretamente
-as 1.024 máscaras nos 64 casos: 65.536 verificações concordantes.
+The verifier does not import the search algorithm. It directly counts how many
+integers up to `N` have periodic high bits, treating each
+minimum length in bytes separately. It confirmed all the intervals, the coverage without
+overlap and all the candidates. For DBBI, it also directly enumerated
+the 1,024 masks in the 64 cases: 65,536 agreeing checks.
 
-Controles: o buscador conferiu 262.144 sucessores por enumeração simples,
-32 conjuntos pequenos por força bruta e recuperou três ciphertexts plantados.
-O verificador passou 262.144 contagens pequenas, 400 intervalos enumerados
-e 1.500 verificações de comprimentos maiores.
+Controls: the searcher checked 262,144 successors by simple enumeration,
+32 small sets by brute force and recovered three planted ciphertexts.
+The verifier passed 262,144 small counts, 400 enumerated intervals
+and 1,500 checks of larger lengths.
 
-Arquivos: [especificação](spec.json), [resumo](summary.json),
-[verificação](verification.json), [48 máscaras compatíveis](witnesses.json).
-Os certificados estão nos 20 arquivos `dbbi-*.json` e `faed-*.json` desta pasta.
+Files: [specification](spec.json), [summary](summary.json),
+[verification](verification.json), [48 compatible masks](witnesses.json).
+The certificates are in the 20 `dbbi-*.json` and `faed-*.json` files of this folder.
 
-## 2. O que sobrevive em DBBI não é uma mensagem
+## 2. What survives in DBBI is not a message
 
-Para cada um dos 48 ciphertexts compatíveis, foram calculados os conjuntos
-de bytes de chave que poderiam produzir alfabetos específicos, coluna por
-coluna do período 32.
+For each of the 48 compatible ciphertexts, the sets
+of key bytes that could produce specific alphabets were computed, column by
+column of the period 32.
 
-| Alfabeto permitido no plaintext | Ciphertexts compatíveis |
+| Allowed alphabet in the plaintext | Compatible ciphertexts |
 |---|---:|
-| Somente `a..z` | 0 |
-| `a..z`, dígitos, espaço, TAB/LF/CR | 0 |
-| Letras maiúsculas/minúsculas, dígitos e esses espaços | 48 |
-| ASCII imprimível e TAB/LF/CR | 48 |
+| Only `a..z` | 0 |
+| `a..z`, digits, space, TAB/LF/CR | 0 |
+| Upper/lowercase letters, digits and those spaces | 48 |
+| Printable ASCII and TAB/LF/CR | 48 |
 
-Logo, uma saída com somente minúsculas e dígitos, como os rótulos vizinhos
-da página, também é impossível nesse modelo. A compatibilidade com um
-alfabeto mais amplo continua sem fornecer a chave ou uma frase.
+Therefore, an output with only lowercase letters and digits, like the neighboring
+labels of the page, is also impossible in this model. Compatibility with a
+wider alphabet still provides neither the key nor a phrase.
 
-Foram reutilizadas **14.042 pré-imagens distintas derivadas das matrizes e
-suas concatenações já registradas**, aplicando SHA256 e usando seus 32 bytes
-crus como chave XOR. Fontes: os candidatos da rodada `prime_geometry`, as
-senhas de `carry_color` e serializações das 43 listas preservadas. Não se
-criou um vocabulário novo de senhas. **674.016 pares chave/ciphertext** não
-produziram saída completa de sete bits.
+**14,042 distinct pre-images derived from the matrices and
+their already recorded concatenations** were reused, applying SHA256 and using their 32 raw bytes
+as the XOR key. Sources: the candidates of the `prime_geometry` round, the
+passwords of `carry_color` and serializations of the 43 preserved lists. No new
+password vocabulary was created. **674,016 key/ciphertext pairs** did not
+produce complete seven-bit output.
 
-Uma conferência independente reconstruiu todas as chaves a partir das fontes,
-calculou cada corpo XOR diretamente, sem o filtro de bits altos, e refez os
-192 testes de alfabeto por interseção de conjuntos.
-Ver [resultados](dbbi_followup.json) e [conferência](dbbi_followup_verification.json).
+An independent check rebuilt all the keys from the sources,
+computed each XOR body directly, without the high-bit filter, and redid the
+192 alphabet tests by set intersection.
+See [results](dbbi_followup.json) and [check](dbbi_followup_verification.json).
 
-## 3. DBBI com qualquer símbolo zerável e as mesmas chaves
+## 3. DBBI with any zeroable symbol and the same keys
 
-O teste anterior restringia DBBI a `g=0/7`. Foi então ampliado para **qualquer
-um dos nove símbolos**, isoladamente, com as mesmas 14.042 chaves SHA256, em
-ambas as direções. O programa usa os bits altos agora fixados pela chave para
-cobrir todas as escolhas de zero.
+The previous test restricted DBBI to `g=0/7`. It was then widened to **any
+one of the nine symbols**, individually, with the same 14,042 SHA256 keys, in
+both directions. The program uses the high bits now fixed by the key to
+cover all the zero choices.
 
-**252.756 casos completos, 588.584 nós, 420.668 certificados, nenhum caso
-parcial.** Surgiram somente dois plaintexts de sete bits, ambos com `b=0/2`,
-na ordem original e com a mesma chave. Nenhum é totalmente imprimível.
-Os resultados diferem apenas no final e contêm vários controles ASCII.
+**252,756 complete cases, 588,584 nodes, 420,668 certificates, no partial case.** Only two seven-bit plaintexts appeared, both with `b=0/2`,
+in the original order and with the same key. Neither is fully printable.
+The results differ only at the end and contain several ASCII controls.
 
-A pré-imagem da chave é `OCSILOTAKOUTEZ`, proveniente de uma extração antiga
-pelas últimas palavras de linhas editoriais do README. A fragilidade dessa
-formatação já foi documentada anteriormente; reutilizar a entrada para este
-teste não autentica sua origem como instrução do puzzle. Os dois corpos XOR
-não são evidência de uma mensagem intencional.
+The key's pre-image is `OCSILOTAKOUTEZ`, coming from an old extraction
+through the last words of the README's editorial lines. The fragility of that
+formatting was documented before; reusing the input for this
+test does not authenticate its origin as an instruction of the puzzle. The two XOR bodies
+are not evidence of an intentional message.
 
-Os corpos foram testados diretamente e como SHA256 hexadecimal: **quatro
-senhas, 24 tentativas AES nos três blobs e nos dois KDFs, zero padding válido**.
-Um verificador separado reconstruiu todos os intervalos, os dois candidatos
-e as decisões AES, desativando o padding automático e verificando PKCS#7
-manualmente. Hashes e janelas de 32 bytes dos plaintexts forneceram dez
-escalares distintos válidos; nenhum corresponde à coordenada x da chave
-pública do prêmio, incluindo sua negação.
+The bodies were tested directly and as hexadecimal SHA256: **four
+passwords, 24 AES attempts against the three blobs and the two KDFs, zero valid padding**.
+A separate verifier rebuilt all the intervals, the two candidates
+and the AES decisions, disabling automatic padding and checking PKCS#7
+manually. Hashes and 32-byte windows of the plaintexts provided ten
+distinct valid scalars; none matches the x coordinate of the prize's
+public key, including its negation.
 
-Controles: 327.680 sucessores, nove ciphertexts plantados, 327.680 contagens
-independentes, 1.500 comprimentos maiores e a fase 3.2 conhecida como controle
-positivo de AES. O caso `g` desta ampliação se sobrepõe à conferência anterior;
-suas contagens não devem ser somadas como buscas disjuntas.
+Controls: 327,680 successors, nine planted ciphertexts, 327,680 independent counts,
+1,500 larger lengths and the known phase 3.2 as the positive
+AES control. The `g` case of this widening overlaps the previous check;
+its counts must not be added as disjoint searches.
 
-Arquivos: [especificação](known_keys/spec.json),
-[resumo](known_keys/summary.json), [certificados](known_keys/cases.jsonl),
-[candidatos completos](known_keys/candidates.json),
-[AES](known_keys/aes.json), [verificação independente](known_keys/verification.json).
+Files: [specification](known_keys/spec.json),
+[summary](known_keys/summary.json), [certificates](known_keys/cases.jsonl),
+[complete candidates](known_keys/candidates.json),
+[AES](known_keys/aes.json), [independent verification](known_keys/verification.json).
 
-## Reprodução e limites
+## Reproduction and limits
 
 ```powershell
 node solver/xor_period_constraints.cjs run
@@ -147,14 +146,14 @@ node solver/xor_knownkey_constraints.cjs
 node solver/verify_xor_knownkeys.cjs
 ```
 
-Não houve abertura de SMALL, TAIL32 ou COSMIC nem recuperação de chave privada.
-A conclusão não cobre múltiplos símbolos simultaneamente zeráveis, outros
-alfabetos numéricos, outras bases, transposição adicional, dados binários ou
-chaves XOR gerais com período maior que 32. Para DBBI com símbolo diferente
-de `g`, foram testadas as 14.042 chaves declaradas; não todas as chaves possíveis.
-As chaves fixas começam no primeiro byte; não se alegam todos os deslocamentos
-ou a leitura dos bytes em ordem inversa.
+There was no opening of SMALL, TAIL32 or COSMIC nor private-key recovery.
+The conclusion does not cover multiple symbols zeroable simultaneously, other
+numeric alphabets, other bases, additional transposition, binary data or
+general XOR keys with period larger than 32. For DBBI with a symbol other
+than `g`, the 14,042 declared keys were tested; not all possible keys.
+The fixed keys start at the first byte; not all offsets are claimed
+nor the reading of the bytes in reverse order.
 
-Essa rodada fecha o uso das listas e dos seus hashes como as chaves XOR
-descritas. Não justifica ampliar o dicionário de palavras nem tratar uma
-saída de sete bits ou um alfabeto compatível como solução.
+This round closes the use of the lists and of their hashes as the XOR keys
+described. It does not justify widening the word dictionary nor treating a
+seven-bit output or a compatible alphabet as a solution.

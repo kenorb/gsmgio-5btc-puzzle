@@ -3,7 +3,7 @@
 continuation brainstorm -- the post-`Z` control/data channel's byte-aligned
 boundary.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`. `decoded[98:]` (`Q472`, 472 characters) splits into 236
 digraphs. Its even-position "control" rail (236 symbols) is drawn from the
 same `{B,C,D,E}` alphabet as the keyed square's upper-left `2x2`:

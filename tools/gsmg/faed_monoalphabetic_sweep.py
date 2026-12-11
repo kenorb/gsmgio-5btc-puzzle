@@ -3,7 +3,7 @@
 a chosen ordered escape pair -- (h,e) by default, generalized (Phase 112) to
 also run under (g,i).
 
-Rationale for (h,e) (see doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md and
+Rationale for (h,e) (see docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md and
 FINDINGS.md Phase 33-41): the reconstructed `574061 -> matrixsumlist
 [23,16,7] -> BOTH/ULTIMATELY/THE -> BUT/HYE` chain, keyed by BUT, orders HYE
 into HEY -- pointing at escape pair (h,e) with h first, not merely the

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 540 pilot: build the history-free dossiers and the frozen prompts.
 
-Only the puzzle's own artifacts are used: page mirrors under doc/html, the
+Only the puzzle's own artifacts are used: page mirrors under docs/html, the
 decrypted texts quoted in README.md, and constants in data.py. No project
 phases, negative results, chat, or creator statements outside the pages.
 """
@@ -20,9 +20,9 @@ from data import DBBI, FAED  # noqa: E402
 ROOT = SCRIPT_DIR.parents[1]
 OUT = ROOT / "_work" / "phase540_pilot"
 PROMPTS = SCRIPT_DIR / "phase540_pilot_prompts.json"
-PAGE_P2 = ROOT / "doc/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html"
-PAGE_FINAL = ROOT / "doc/html/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32.html"
-PAGE_SEED = ROOT / "doc/html/theseedisplanted.html"
+PAGE_P2 = ROOT / "docs/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html"
+PAGE_FINAL = ROOT / "docs/html/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32.html"
+PAGE_SEED = ROOT / "docs/html/theseedisplanted.html"
 
 
 def visible(path):

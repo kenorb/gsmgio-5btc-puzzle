@@ -1,137 +1,137 @@
-# SalPhaseIon: execução da investigação de cores, primos e somas
+# SalPhaseIon: execution of the colors, primes and sums investigation
 
-Data: 11/09/2026. **Nenhuma senha ou chave do prêmio foi encontrada.**
-Os resultados abaixo eliminam hipóteses delimitadas; não eliminam a pista
-`yellowblueprimesmatrixsumlist` nem resolvem a SalPhaseIon.
+Date: 11/09/2026. **No password or key of the prize was found.**
+The results below eliminate bounded hypotheses; they do not eliminate the clue
+`yellowblueprimesmatrixsumlist` nor solve the SalPhaseIon.
 
-## Correção de uma pista aparente
+## Correction of an apparent clue
 
-As **14 últimas palavras das linhas anteriores a `SELECT` no README não são
-14 unidades de texto autenticadas pelo puzzle**.
+The **last 14 words of the lines before `SELECT` in the README are not
+14 units of text authenticated by the puzzle**.
 
-1. A senha conhecida da fase 3.2, com EVP-SHA256, recupera o bloco original.
-2. O segmento de símbolos nesse plaintext tem **1.539 bytes em uma única
-   linha, sem espaços, tabs ou quebras internas**.
-3. Decifrar as 1.539 letras transcritas com Beaufort e `THEMATRIXHASYOU`
-   reproduz exatamente o texto documentado, depois de remover seus espaços,
-   pontuação e quebras de linha.
+1. The known phase 3.2 password, with EVP-SHA256, recovers the original block.
+2. The symbol segment in that plaintext has **1.539 bytes on a single
+   line, without spaces, tabs or internal line breaks**.
+3. Decrypting the 1.539 transcribed letters with Beaufort and `THEMATRIXHASYOU`
+   reproduces exactly the documented text, after removing its spaces,
+   punctuation and line breaks.
 
-Portanto, as quebras apresentadas no README não são preservadas nessa cifra.
-Alinhar seus 14 finais de linha às 14 somas da matriz exige uma hipótese de
-formatação adicional. Isso enfraquece os testes que usavam essa coincidência.
-Não exclui que `lastwordsbeforearchichoice` se refira ao conteúdo dessa fala.
+Therefore, the line breaks presented in the README are not preserved in this cipher.
+Aligning their 14 line ends to the 14 sums of the matrix requires an additional
+formatting hypothesis. This weakens the tests that used that coincidence.
+It does not rule out that `lastwordsbeforearchichoice` refers to the content of that speech.
 
-O final recuperado imediatamente antes de `SELECT` contém:
+The ending recovered immediately before `SELECT` contains:
 `REINSERTINGTHEPRIMEBASICSAFTERWHICHYOUWILLBEREQUIREDTO`.
-Esse trecho é do puzzle, não uma passagem escolhida do livro Cosmic Duality.
+That passage is from the puzzle, not a chosen passage from the book Cosmic Duality.
 
-## Teste A — 91 símbolos como os pares de 14 valores
+## Test A — 91 symbols as the pairs of 14 values
 
-**Pista → hipótese:** `len(dbbi)=91=C(14,2)` e a matriz inicial tem 14 linhas.
-Testei se cada símbolo representa a soma ou a distância absoluta entre dois
-valores atribuídos às linhas, permitindo qualquer ordem dos 14 valores e
-qualquer renomeação bijetiva dos símbolos.
+**Clue → hypothesis:** `len(dbbi)=91=C(14,2)` and the initial matrix has 14 rows.
+I tested whether each symbol represents the sum or the absolute distance between two
+values assigned to the rows, allowing any order of the 14 values and
+any bijective renaming of the symbols.
 
-**Restrição exata:** dois valores iguais necessariamente produzem o mesmo
-padrão de símbolos nas suas combinações com todos os outros valores. Nas oito
-leituras examinadas, `dbbi` não tem nenhum par com essa propriedade. Logo,
-nesse modelo, os 14 valores precisariam ser distintos.
+**Exact constraint:** two equal values necessarily produce the same
+symbol pattern in their combinations with all the other values. In the eight
+readings examined, `dbbi` has no pair with that property. Therefore,
+in this model, the 14 values would have to be distinct.
 
-Com valores distintos, um valor fixo só pode ter um parceiro para uma soma
-fixa, ou no máximo dois para uma distância absoluta fixa na reta real.
-Entretanto, há vértices com **6 ou 8 parceiros do mesmo símbolo**. Isso
-contradiz os dois modelos. O argumento da soma também vale para soma modular
-num grupo, quando os símbolos identificam os resultados sem ambiguidades.
+With distinct values, a fixed value can only have one partner for a fixed
+sum, or at most two for a fixed absolute distance on the real line.
+However, there are vertices with **6 or 8 partners of the same symbol**. This
+contradicts both models. The sum argument also holds for modular sum
+in a group, when the symbols identify the results unambiguously.
 
-**Resultado:** os dois modelos são incompatíveis nas oito ordens de leitura:
-triângulo por linhas, colunas, diagonais crescentes e decrescentes, e suas
-reversões. O resultado independe de quais primos ou números se atribuam às
-cores e da permutação dos 14 valores. Não cobre uma permutação arbitrária das
-91 arestas, codificação não injetiva, transposição posterior ou outra operação.
-Controles com somas reais, distâncias e valores repetidos passaram.
+**Result:** both models are incompatible in the eight reading orders:
+triangle by rows, columns, ascending and descending diagonals, and their
+reversals. The result is independent of which primes or numbers are assigned to the
+colors and of the permutation of the 14 values. It does not cover an arbitrary permutation of the
+91 edges, non-injective encoding, later transposition or another operation.
+Controls with real sums, distances and repeated values passed.
 
-## Teste B — recolocar os primos na geometria das cores
+## Test B — putting the primes back into the color geometry
 
-**Pistas → regra testada:** há 24 células coloridas e 24 primos até 91. Na ordem
-espiral que já decodifica a URL, a célula colorida de ordem `k` recebe o primo
-de ordem `k`, ou o dígito de `dbbi` situado nesse índice primo. Somar linhas e
-colunas fornece a `matrixsumlist`. A igualdade das quantidades motiva a regra;
-não prova que o criador a tenha usado.
+**Clues → tested rule:** there are 24 colored cells and 24 primes up to 91. In the spiral order
+that already decodes the URL, the colored cell of order `k` receives the prime
+of order `k`, or the digit of `dbbi` located at that prime index. Summing rows and
+columns yields the `matrixsumlist`. The equality of the quantities motivates the rule;
+it does not prove that the creator used it.
 
-A diferença em relação aos scripts anteriores é **recolocar os 24 pesos nas
-coordenadas espaciais originais**, antes de somar. As buscas anteriores citadas
-em `PRIORITIES_ANALYSIS.md` selecionavam símbolos por cor/primo e usavam-nos
-principalmente em transposições ou deslocamentos.
+The difference from the previous scripts is **putting the 24 weights back at the
+original spatial coordinates**, before summing. The previous searches cited
+in `PRIORITIES_ANALYSIS.md` selected symbols by color/prime and used them
+mainly in transpositions or shifts.
 
-Espaço fixado no programa:
+Space fixed in the program:
 
-- Primos crescentes ou decrescentes; pesos pelo primo ou por `dbbi` com índices
-  base 0/1 e alfabetos `a=0`/`a=1`.
-- Ambas as cores, somente azul, somente amarelo ou azul menos amarelo.
-- Células sem cor zeradas ou conservando os bits originais.
-- Listas de linhas, colunas e suas duas concatenações; leitura direta e reversa.
-- Listas serializadas; concatenação com as palavras locais anteriores a
-  `SELECT`; seleções em `dbbi`, `faed` e nas palavras da fala local.
-- A leitura pelos 14 finais de linha foi incluída, mas explicitamente marcada
-  como dependente do layout do README. Índices circulares e estritos foram
-  identificados separadamente.
+- Primes ascending or descending; weights by prime or by `dbbi` with base-0/1 indices
+  and alphabets `a=0`/`a=1`.
+- Both colors, only blue, only yellow or blue minus yellow.
+- Uncolored cells zeroed or keeping the original bits.
+- Lists of rows, columns and their two concatenations; forward and reverse reading.
+- Serialized lists; concatenation with the local words before
+  `SELECT`; selections in `dbbi`, `faed` and in the words of the local speech.
+- The reading by the 14 line ends was included, but explicitly marked
+  as dependent on the README layout. Circular and strict indices were
+  identified separately.
 
-Exemplo conferido independentemente: os 24 primos crescentes nas células
-coloridas, com as demais células zeradas, dão:
+Independently checked example: the 24 ascending primes in the colored
+cells, with the remaining cells zeroed, give:
 
 ```text
 linhas:  [24,68,53,71,96,156,106,31,90,114,61,43,42,8]
 colunas: [2,36,81,59,71,96,162,114,43,102,103,47,29,18]
 ```
 
-Também comparei as frequências das listas de pares geradas por essas matrizes
-com as de `dbbi`: soma, distância, produto e produto escalar, sem redução ou
-módulo 9/10. **Nenhuma das 1.920 listas** tem o mesmo espectro de frequências
-`3,4,5,8,8,10,10,18,25`. Elas não podem ser `dbbi` por simples reordenação e
-renomeação bijetiva. Essa condição é necessária, não seria suficiente se
-alguma lista tivesse passado.
+I also compared the frequencies of the pair lists generated by these matrices
+with those of `dbbi`: sum, distance, product and dot product, without reduction or
+modulo 9/10. **None of the 1.920 lists** has the same frequency spectrum
+`3,4,5,8,8,10,10,18,25`. They cannot be `dbbi` by simple reordering and
+bijective renaming. That condition is necessary; it would not be sufficient if
+any list had passed.
 
-## Validação nos blobs originais
+## Validation on the original blobs
 
-| Medida | Resultado |
+| Measure | Result |
 |---|---:|
-| Matrizes construídas | 80 |
-| Listas antes das leituras reversas | 320 |
-| Textos candidatos distintos | 12.226 |
-| Senhas distintas, incluindo SHA256 hexadecimal | 45.064 |
-| Tentativas: 3 blobs × 2 KDFs | 270.384 |
-| Saídas com padding válido | 1.078 |
-| Quantidade esperada de padding aleatório, aproximadamente | 1.060 |
-| Saídas com pelo menos 85% ASCII de texto ou cabeçalho `Salted__` | 0 |
-| Janelas binárias de 32 bytes verificadas contra a chave pública do prêmio | 525.982 |
-| Chaves correspondentes ao prêmio | 0 |
+| Matrices built | 80 |
+| Lists before the reverse readings | 320 |
+| Distinct candidate texts | 12.226 |
+| Distinct passwords, including SHA256 hexadecimal | 45.064 |
+| Attempts: 3 blobs × 2 KDFs | 270.384 |
+| Outputs with valid padding | 1.078 |
+| Expected amount of random padding, approximately | 1.060 |
+| Outputs with at least 85% ASCII text or `Salted__` header | 0 |
+| 32-byte binary windows checked against the prize public key | 525.982 |
+| Keys matching the prize | 0 |
 
-Foram usados **SMALL, TAIL32 e COSMIC originais**, AES-256-CBC e EVP com SHA256
-ou MD5. A calibração recuperou a fase 3.2 conhecida, e 12 controles binários
-cobriram ambos os KDFs e diferentes tamanhos/paddings.
+**SMALL, TAIL32 and COSMIC originals** were used, AES-256-CBC and EVP with SHA256
+or MD5. The calibration recovered the known phase 3.2, and 12 binary
+controls covered both KDFs and different sizes/paddings.
 
-Uma segunda implementação, com PyCryptodome, recalculou e comparou integralmente
-as **1.078 saídas**, sem truncamento. A maior fração de ASCII foi 55,7%.
-Foram examinadas todas as janelas binárias contíguas de 32 bytes em big-endian,
-além de candidatos hexadecimais e WIF; nenhum destes dois formatos textuais
-apareceu. O hash160 da chave pública usada no teste corresponde ao endereço
-do prêmio. Isso não cobre todas as possíveis codificações de uma chave.
+A second implementation, with PyCryptodome, fully recomputed and compared
+the **1.078 outputs**, without truncation. The largest ASCII fraction was 55,7%.
+All contiguous 32-byte binary windows were examined in big-endian,
+besides hexadecimal and WIF candidates; neither of these two textual
+formats appeared. The hash160 of the public key used in the test matches the
+prize address. This does not cover all possible encodings of a key.
 
-## Reprodução e consequência
+## Reproduction and consequence
 
 ```powershell
 node solver/prime_geometry_constraints.cjs
 ```
 
-O programa usa apenas os módulos nativos do Node, lê `inputs.json` e grava
+The program uses only Node's native modules, reads `inputs.json` and writes
 `spec.json`, `lists.json`, `candidates.jsonl`, `graph_constraints.json`,
-`padding_results.jsonl` e `summary.json`. O resumo primário de uma nova execução
-marca a verificação independente de chaves como pendente. O registro separado
-`independent_checks.json` documenta a conferência Python desta sessão.
+`padding_results.jsonl` and `summary.json`. The primary summary of a new run
+marks the independent key check as pending. The separate record
+`independent_checks.json` documents this session's Python verification.
 
-**Decisão:** não ampliar a busca dessa regra de geometria com novas senhas
-arbitrárias. A hipótese dos pares também perde prioridade. A pista de somas
-continua aberta, mas uma próxima regra deve explicar a estrutura de `dbbi`
-e o conteúdo de `lastwordsbeforearchichoice` sem depender das quebras editoriais
-do README. A escolha anterior de trabalhar na SalPhaseIon permanece uma
-prioridade comparativa, e não uma probabilidade numérica de sucesso.
+**Decision:** not to extend the search of this geometry rule with new arbitrary
+passwords. The pairs hypothesis also loses priority. The sums clue
+remains open, but a next rule must explain the structure of `dbbi`
+and the content of `lastwordsbeforearchichoice` without depending on the editorial line breaks
+of the README. The earlier choice of working on the SalPhaseIon remains a
+comparative priority, not a numerical probability of success.

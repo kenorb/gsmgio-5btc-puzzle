@@ -1,17 +1,17 @@
-# Rodada de premissas — 2026-09-17
+# Premises round — 2026-09-17
 
-Scripts das cinco famílias que questionaram premissas do endgame (ver
-`_work/frontier_2026-09-17/REPORT.md`, §4c). Todos usam o kit
-`solver/experiments/claude_endgame_2026_09_02/gsmg_common.py` e o Python312.
+Scripts of the five families that questioned endgame premises (see
+`_work/frontier_2026-09-17/REPORT.md`, §4c). All use the kit
+`solver/experiments/claude_endgame_2026_09_02/gsmg_common.py` and Python312.
 
-| Script | Família | Resultado |
+| Script | Family | Result |
 |---|---|---|
-| `multicipher_attack.py` | 16 cifras/modos do `openssl enc` × corpus de 1,27 M formas | 122 M testes, 0 |
-| `kfile_attack.py`, `lines_attack.py` | senha como 1.ª linha de arquivo (`-kfile`/`-pass file:`), digests, toda linha de texto | 767 k decifrações, 0 |
-| `infrared_spectrum.py` | a–i como cores do espectro (nm/THz) | 11,9 M, 0 |
-| `unicode_yinyang.py` | senhas Unicode (☯, CJK, emojis, UTF-8/16) | 4,5 M AES, 0 |
-| `f2_segment.py`, `f3_html.py`, `f4_passwords.py` | forense de bytes dos plaintexts autênticos e HTMLs | nenhuma anomalia explorável |
-| `retro_ebcdic.py` | varredura retroativa com a assinatura EBCDIC cp273 (crítico) | 431 k plaintexts, 0 |
+| `multicipher_attack.py` | 16 ciphers/modes of `openssl enc` × corpus of 1.27 M forms | 122 M tests, 0 |
+| `kfile_attack.py`, `lines_attack.py` | password as the 1st line of a file (`-kfile`/`-pass file:`), digests, every text line | 767 k decryptions, 0 |
+| `infrared_spectrum.py` | a–i as colors of the spectrum (nm/THz) | 11.9 M, 0 |
+| `unicode_yinyang.py` | Unicode passwords (☯, CJK, emojis, UTF-8/16) | 4.5 M AES, 0 |
+| `f2_segment.py`, `f3_html.py`, `f4_passwords.py` | byte forensics of the authentic plaintexts and HTMLs | no exploitable anomaly |
+| `retro_ebcdic.py` | retroactive sweep with the EBCDIC cp273 signature (critic) | 431 k plaintexts, 0 |
 
-Os caminhos de saída apontam para o scratchpad da sessão original; ajuste `HERE`/`OUT`
-antes de reexecutar. Nenhuma senha final foi encontrada.
+The output paths point to the original session's scratchpad; adjust `HERE`/`OUT`
+before rerunning. No final password was found.

@@ -1,54 +1,54 @@
-# Snapshot Claude — endgame GSMG (2026-09-02)
+# Claude snapshot — GSMG endgame (2026-09-02)
 
-Snapshot recuperado do scratchpad local da sessão Claude
-`75ecc5a7-abb3-48d5-913f-974737310a51` em 2026-09-04.
+Snapshot recovered from the local scratchpad of the Claude session
+`75ecc5a7-abb3-48d5-913f-974737310a51` on 2026-09-04.
 
-O diretório foi mantido plano de propósito: vários experimentos importam
-`gsmg_common.py` e leem corpus, modelos e resultados pelo diretório do próprio
-arquivo. Separar fisicamente esses itens quebraria a reprodução das varreduras.
+The directory was kept flat on purpose: several experiments import
+`gsmg_common.py` and read corpora, models and results from the directory of the
+file itself. Physically separating those items would break the reproduction of the sweeps.
 
-## Comece por aqui
+## Start here
 
-- `BRIEFING.md`: mapa consolidado das hipóteses, controles e famílias fechadas.
-- `gsmg_common.py`: dados canônicos, blobs, KDF/AES, oráculos, scores e cifras.
-- `round3_inline.py`: bateria das leituras R1/R2/R3/R5.
-- `symbol_map_variants.py`: mapas símbolo→valor e controles plantados.
-- `running_key_gate.py`: triagem estatística de running keys.
-- `external_running_key.py` e `erk_followup.py`: OCR de *Cosmic Duality*.
-- `bifid3x3_exhaustive.py`, `bifid3x3_pass2.py` e `bifid3x3_pass3.py`:
-  busca Bifid 3×3 e oráculo rápido de padding.
-- `raising_variants.py`: variantes do parágrafo “Raising the stakes…”.
+- `BRIEFING.md`: consolidated map of the hypotheses, controls and closed families.
+- `gsmg_common.py`: canonical data, blobs, KDF/AES, oracles, scores and ciphers.
+- `round3_inline.py`: battery of the R1/R2/R3/R5 readings.
+- `symbol_map_variants.py`: symbol→value maps and planted controls.
+- `running_key_gate.py`: statistical triage of running keys.
+- `external_running_key.py` and `erk_followup.py`: OCR of *Cosmic Duality*.
+- `bifid3x3_exhaustive.py`, `bifid3x3_pass2.py` and `bifid3x3_pass3.py`:
+  Bifid 3×3 search and fast padding oracle.
+- `raising_variants.py`: variants of the "Raising the stakes…" paragraph.
 
-## Conteúdo preservado
+## Preserved content
 
-- 76 scripts Python, incluindo utilitários, controles e ataques experimentais.
-- 62 arquivos JSONL com resultados completos.
-- corpus e extratos textuais usados pelas buscas.
-- modelos/objetos `.pkl`, relatórios `.json`, logs e imagens diagnósticas.
-- 287 arquivos originais, totalizando 75.061.891 bytes antes deste índice.
+- 76 Python scripts, including utilities, controls and experimental attacks.
+- 62 JSONL files with complete results.
+- corpora and textual extracts used by the searches.
+- `.pkl` models/objects, `.json` reports, logs and diagnostic images.
+- 287 original files, totaling 75,061,891 bytes before this index.
 
-As saídas pesadas continuam presentes localmente, mas o `.gitignore` deste
-diretório deixa versionáveis apenas os scripts e a documentação. Isso evita
-adicionar acidentalmente cerca de 74 MB de resultados e material de consulta.
+The heavy outputs remain present locally, but the `.gitignore` of this
+directory keeps only the scripts and the documentation versioned. This avoids
+accidentally adding about 74 MB of results and reference material.
 
-## Ambiente
+## Environment
 
-Use o Python 3.12 documentado pelo projeto:
+Use the Python 3.12 documented by the project:
 
 ```powershell
 & 'python' .\solver\experiments\claude_endgame_2026_09_02\<script>.py
 ```
 
-Os scripts preservados ainda dependem de `solver/oracles.py` e de outros dados
-do repositório. As referências que apontavam para `%LOCALAPPDATA%\Temp\claude`
-foram atualizadas para este diretório.
+The preserved scripts still depend on `solver/oracles.py` and on other data
+from the repository. The references that pointed to `%LOCALAPPDATA%\Temp\claude`
+were updated to this directory.
 
-## Proveniência
+## Provenance
 
-- Transcript da sessão:
+- Session transcript:
   `C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\75ecc5a7-abb3-48d5-913f-974737310a51.jsonl`
-- Memória consolidada:
+- Consolidated memory:
   `C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\memory\endgame-map-2026-09.md`
 
-Nenhum resultado positivo foi encontrado nesta rodada. Consulte `BRIEFING.md`
-antes de repetir uma família de ataque.
+No positive result was found in this round. Consult `BRIEFING.md`
+before repeating an attack family.

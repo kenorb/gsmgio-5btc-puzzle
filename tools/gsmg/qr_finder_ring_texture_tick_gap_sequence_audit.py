@@ -2,7 +2,7 @@
 """Candidate family -- QR finder-ring texture: row-tick position/gap sequence (2026-08-16).
 
 Executes idea 2 from the "Divergence pass 2" section of
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md.
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md.
 Idea 3 (`qr_finder_ring_texture_intensity_alphabet_audit.py`, FINDINGS.md
 Phase 301) read every ring pixel as a flat symbol sequence; this idea is a
 different derived object -- it isolates just the "tick" rows (rows whose

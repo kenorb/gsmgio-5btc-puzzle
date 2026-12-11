@@ -1,181 +1,181 @@
-# FINDINGS — frente `lista_mais_fala` (hipótese I3 do Codex Astra)
+# FINDINGS — `lista_mais_fala` front (Codex Astra hypothesis I3)
 
-Campanha `enxame_2026-09-18`. Script: `solver/enxame_2026_09_18/lista_mais_fala/lista_mais_fala.py`.
-Saídas: `_work/enxame_2026-09-18/lista_mais_fala/{summary.json, controls.json, paddings.jsonl}`.
+Campaign `enxame_2026-09-18`. Script: `solver/enxame_2026_09_18/lista_mais_fala/lista_mais_fala.py`.
+Outputs: `_work/enxame_2026-09-18/lista_mais_fala/{summary.json, controls.json, paddings.jsonl}`.
 
-## Hipótese
+## Hypothesis
 
-`matrixsumlist → lastwordsbeforearchichoice` pede dois operandos concatenados na ordem da página:
+`matrixsumlist → lastwordsbeforearchichoice` calls for two operands concatenated in page order:
 
-- `b`: uma das 270 listas numéricas isoladas de `reinsert_primes.generate_materials`, com o primo p reinserido nos marcadores de DBBI (L83/L84);
-- `f`: as 1–30 palavras imediatamente antes de uma das 5 ocorrências de "choice" na cena do Arquiteto, coladas sem espaço, com caixa e apóstrofo preservados, mais a forma minúscula.
+- `b`: one of the 270 numeric lists isolated from `reinsert_primes.generate_materials`, with the prime p reinserted into the DBBI markers (L83/L84);
+- `f`: the 1–30 words immediately before one of the 5 occurrences of "choice" in the Architect scene, glued without spaces, with case and apostrophe preserved, plus the lowercase form.
 
-A senha é `sha256hex(UTF8(b+f))`. A hipótese é refutada se nenhuma senha abrir SMALL, COSMIC ou TAIL32 (EVP SHA256 ou MD5) com candidato e se `sha256(b+f)` não for a privkey de um dos dois alvos.
+The password is `sha256hex(UTF8(b+f))`. The hypothesis is refuted if no password opens SMALL, COSMIC or TAIL32 (EVP SHA256 or MD5) with a candidate and if `sha256(b+f)` is not the privkey of one of the two targets.
 
-## Fato observado
+## Observed fact
 
-**Negativo.** Foram 474.120 senhas distintas e 2.844.720 decisões AES, com resultado zero:
+**Negative.** There were 474,120 distinct passwords and 2,844,720 AES decisions, with zero result:
 
-- 0 candidatos: nenhum plaintext semântico, nenhum blob aninhado, nenhum hex64, WIF ou EBCDIC;
-- 0 privkeys embutidas;
-- 0 de 474.120 digests sha256 bateram com `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` ou `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa`.
+- 0 candidates: no semantic plaintext, no nested blob, no hex64, WIF or EBCDIC;
+- 0 embedded privkeys;
+- 0 of 474,120 sha256 digests matched `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` or `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa`.
 
-Houve 11.196 paddings PKCS7 válidos contra 11.155,77 esperados (z = +0,38). O printable máximo foi 0,582.
+There were 11,196 valid PKCS7 paddings against 11,155.77 expected (z = +0.38). The maximum printable was 0.582.
 
-| Grupo | Senhas | AES | Paddings (esp.) | z | Cand. |
+| Group | Passwords | AES | Paddings (exp.) | z | Cand. |
 |---|---:|---:|---:|---:|---:|
-| núcleo I3: sha256hex(b+f), F com U+2019 | 62.910 | 377.460 | 1.460 (1.480,24) | −0,53 | 0 |
-| ext.: raw(b+f) | 62.910 | 377.460 | 1.468 (1.480,24) | −0,32 | 0 |
-| ext.: f+b, sha256hex e raw | 125.820 | 754.920 | 2.986 (2.960,47) | +0,47 | 0 |
-| ext.: F com apóstrofo ASCII ou sem apóstrofo (206 strings novas) × {b+f, f+b} × {sha256hex, raw} | 222.480 | 1.334.880 | 5.282 (5.234,82) | +0,65 | 0 |
-| **total** | **474.120** | **2.844.720** | **11.196 (11.155,77)** | **+0,38** | **0** |
+| I3 core: sha256hex(b+f), F with U+2019 | 62,910 | 377,460 | 1,460 (1,480.24) | −0.53 | 0 |
+| ext.: raw(b+f) | 62,910 | 377,460 | 1,468 (1,480.24) | −0.32 | 0 |
+| ext.: f+b, sha256hex and raw | 125,820 | 754,920 | 2,986 (2,960.47) | +0.47 | 0 |
+| ext.: F with ASCII apostrophe or no apostrophe (206 new strings) × {b+f, f+b} × {sha256hex, raw} | 222,480 | 1,334,880 | 5,282 (5,234.82) | +0.65 | 0 |
+| **total** | **474,120** | **2,844,720** | **11,196 (11,155.77)** | **+0.38** | **0** |
 
-Os grupos são disjuntos: cada grupo só recebeu senhas inéditas em relação aos anteriores.
+The groups are disjoint: each group only received passwords not seen in the previous ones.
 
-A privkey foi testada em 474.120 digests distintos:
+The privkey was tested against 474,120 distinct digests:
 
-- 237.060 `sha256(material)`, iguais a sha256 das senhas raw;
-- 237.060 `sha256(senha sha256hex)`.
+- 237,060 `sha256(material)`, equal to the sha256 of the raw passwords;
+- 237,060 `sha256(sha256hex password)`.
 
-Os dois alvos foram testados com pubkey comprimida e não comprimida.
+Both targets were tested with compressed and uncompressed pubkey.
 
-## Lacuna, reproduzida antes da execução
+## Gap, reproduced before execution
 
-**Pelo código.** Nenhum gerador anterior compõe lista numérica com fala real:
+**By the code.** No previous generator composes a numeric list with real speech:
 
-- `reinsert_primes.py:179` (`compose_materials`) cola a lista só aos rótulos literais `lastwordsbeforearchichoice` e `thispassword`;
-- `reinsert_architect.py:24` usa 2 cláusulas fixas;
-- `critico_familia2.py:206` e `familia2_lastwords.py:209` (`COMPOS`) compõem as falas só com rótulos fixos.
+- `reinsert_primes.py:179` (`compose_materials`) glues the list only to the literal labels `lastwordsbeforearchichoice` and `thispassword`;
+- `reinsert_architect.py:24` uses 2 fixed clauses;
+- `critico_familia2.py:206` and `familia2_lastwords.py:209` (`COMPOS`) compose the speeches only with fixed labels.
 
-**Pelos conjuntos.** A interseção com as senhas e os materiais desta frente deu 0 em todas as fontes:
+**By the sets.** The intersection with the passwords and materials of this front gave 0 in all sources:
 
-- critico_familia2, regerado das próprias definições via `ast`, sem os efeitos de módulo: 55.576 senhas, contagem igual à do resumo em `run.jsonl`;
-- reinsert_primes, todas as composições: 3.240 valores;
-- reinsert_architect: 1.080 senhas;
-- os 14 corpora da auditoria `reinsert_architect_evidence`: 188.142 valores, com sha256 de cada arquivo conferido;
-- 1.610 campos `pw` dos logs de padding de familia2.
+- critico_familia2, re-run from its own definitions via `ast`, without the module effects: 55,576 passwords, count equal to the one in the summary in `run.jsonl`;
+- reinsert_primes, all compositions: 3,240 values;
+- reinsert_architect: 1,080 passwords;
+- the 14 corpora of the `reinsert_architect_evidence` audit: 188,142 values, with the sha256 of each file checked;
+- the 1,610 `pw` fields of the familia2 padding logs.
 
-## Cobertura exata
+## Exact coverage
 
-**B.** São 270 bases:
+**B.** There are 270 bases:
 
-- L83 e L84;
-- modos ambos, só b, só be;
-- todos os retângulos exatos;
-- somas de linhas e colunas, diretas e reversas;
-- serialização concatenada e CSV.
+- L83 and L84;
+- both, only b, only be modes;
+- all exact rectangles;
+- row and column sums, direct and reversed;
+- concatenated and CSV serialization.
 
-As bases batem byte a byte com `reinsert_primes_v2/materials.jsonl`.
+The bases match byte for byte with `reinsert_primes_v2/materials.jsonl`.
 
-**F_núcleo.** São 233 strings distintas, vindas de 300 ocorrências textuais (5 ocorrências de "choice" × 30 janelas × 2 caixas). As ocorrências estão nos índices 180, 184, 347, 356 e 733 de 830 palavras. A cena vem de `cena_completa` sobre MISC.txt, e as palavras seguem o regex do crítico, `[A-Za-z][A-Za-z'’]*`.
+**F_core.** There are 233 distinct strings, coming from 300 textual occurrences (5 occurrences of "choice" × 30 windows × 2 cases). The occurrences are at indices 180, 184, 347, 356 and 733 of 830 words. The scene comes from `cena_completa` over MISC.txt, and the words follow the critic's regex, `[A-Za-z][A-Za-z'’]*`.
 
-O sha256 da concatenação ordenada das 62.910 senhas do núcleo é `ba03b9f52e8466c009a758fe19a953cd60ac662cc39bd0f7f5fd7ffe8af88b3d`, conferido.
+The sha256 of the sorted concatenation of the 62,910 core passwords is `ba03b9f52e8466c009a758fe19a953cd60ac662cc39bd0f7f5fd7ffe8af88b3d`, checked.
 
-**Blobs e KDF.** SMALL, COSMIC e TAIL32 × EVP-SHA256 (primário) e EVP-MD5 (controle).
+**Blobs and KDF.** SMALL, COSMIC and TAIL32 × EVP-SHA256 (primary) and EVP-MD5 (control).
 
-**Plaintexts com padding.** Passaram por `fast_priv_scan` (raw32 direto), `nested_blob` e `semantic`. Todos estão em hex no `paddings.jsonl`, com proveniência: grupo, material, forma, ordem e variante.
+**Plaintexts with padding.** They went through `fast_priv_scan` (raw32 direct), `nested_blob` and `semantic`. All are in hex in `paddings.jsonl`, with provenance: group, material, form, order and variant.
 
-## Controles
+## Controls
 
-Todos passaram:
+All passed:
 
-- **Fase 2:** abre com `sha256hex("causality")` pelo `comum`.
-- **Ponte da fase 3:** o mesmo concatenador aplicado às 7 partes dá `1a57c572…30d5`, que abre PHASE3 só com EVP-SHA256.
-- **openssl CLI 3.5.7:** abre as fases 2 e 3 com `-md sha256`.
-- **Bases:** as 270 são idênticas às salvas na reinserção v2.
-- **Chave sintética plantada:** plantei uma chave num blob cifrado com uma senha do núcleo. `C._um` (o mesmo `try_password_all`) a recuperou em SHA256 e em MD5.
-- **Varredura de privkey:** com o h160 de `sha256(material)` plantado como alvo, a varredura dispara; com outro material, não dispara.
-- **Restauração:** os alvos sintéticos foram removidos no fim; `TARGET_H160S` voltou aos 2 alvos reais.
+- **Phase 2:** opens with `sha256hex("causality")` through `comum`.
+- **Phase 3 bridge:** the same concatenator applied to the 7 parts gives `1a57c572…30d5`, which opens PHASE3 only with EVP-SHA256.
+- **openssl CLI 3.5.7:** opens phases 2 and 3 with `-md sha256`.
+- **Bases:** the 270 are identical to the ones saved in the v2 reinsertion.
+- **Planted synthetic key:** I planted a key in an encrypted blob with a password from the core. `C._um` (the same `try_password_all`) recovered it in SHA256 and in MD5.
+- **Privkey sweep:** with the h160 of `sha256(material)` planted as target, the sweep fires; with another material, it does not fire.
+- **Restoration:** the synthetic targets were removed at the end; `TARGET_H160S` went back to the 2 real targets.
 
-## Nulo
+## Null
 
-A taxa de padding foi comparada com a referência analítica ≈ 1/255: z total = +0,38 e |z| < 0,7 em todos os grupos. A distribuição por blob e KDF é homogênea. Não rodei nulo por embaralhamento: é uma varredura determinística finita, sem escore a comparar.
+The padding rate was compared with the analytical reference ≈ 1/255: total z = +0.38 and |z| < 0.7 in all groups. The distribution by blob and KDF is homogeneous. I did not run a shuffling null: it is a finite deterministic sweep, with no score to compare.
 
-## Inferência
+## Inference
 
-A leitura I3 — lista reinserida seguida de fala real antes de "choice", concatenada e passada por SHA256 — está refutada no recorte declarado. O mesmo vale para as extensões: forma raw, ordem inversa e as duas normalizações de apóstrofo. Os paddings são ruído compatível com 1/255.
+The I3 reading — reinserted list followed by real speech before "choice", concatenated and passed through SHA256 — is refuted in the declared scope. The same goes for the extensions: raw form, reverse order and the two apostrophe normalizations. The paddings are noise compatible with 1/255.
 
-## Fontes e hashes
+## Sources and hashes
 
-- Commit (HEAD e kit): `5f12b716a67763d7cd72aec3447a15c3015bf2d4`
+- Commit (HEAD and kit): `5f12b716a67763d7cd72aec3447a15c3015bf2d4`
 - `gsmg_common.py`: `3810cbaf…1e67`
 - `lista_mais_fala.py`: `44188452…ad59`
 - `comum.py`: `0bea9880…c7a6`
 - `reinsert_primes.py`: `c335e1ae…aa9b`
 - `critico_familia2.py`: `69162e22…2f74`
 - MISC.txt: `223d7f76…5ac7`
-- `paddings.jsonl`: `bf8f1d14…d571` (11.196 linhas, 15,2 MB)
+- `paddings.jsonl`: `bf8f1d14…d571` (11,196 lines, 15.2 MB)
 - `summary.json`: `de859611…6e6e`
 - `controls.json`: `83085f84…1b2b`
 
-Tempo de execução: 138 s com 2 processos.
+Run time: 138 s with 2 processes.
 
-## Limite
+## Limit
 
-- **Fora do recorte:**
-  - separadores e rótulos intermediários (`thispassword`, `yinyang`);
-  - sha256HEX maiúsculo e sha256 duplo como senha;
-  - PBKDF2 e iterações;
-  - janelas com mais de 30 palavras ou depois de "choice";
-  - outras transcrições da cena.
-- **Premissa das bases:** as 270 bases dependem da reinserção do primo p nos marcadores, que é inferência.
-- **Fonte da cena:** MISC.txt não é fonte autenticada do criador. A primeira ocorrência de "choice" no parser cai depois de "I’ll fuckin’ kill you", um artefato da ordem de reconstrução.
-- **Varredura dos plaintexts:** não varri raw32 little-endian nem as visões cp273/UTF-16. Os plaintexts ficaram em hex para varredura retroativa.
-- **Auditoria de lacuna:** compara com geradores regerados e corpora preservados, o que não prova ausência em toda a busca histórica.
+- **Outside the scope:**
+  - separators and intermediate labels (`thispassword`, `yinyang`);
+  - uppercase sha256HEX and double sha256 as password;
+  - PBKDF2 and iterations;
+  - windows with more than 30 words or after "choice";
+  - other transcriptions of the scene.
+- **Bases premise:** the 270 bases depend on the reinsertion of the prime p into the markers, which is an inference.
+- **Scene source:** MISC.txt is not an authenticated creator source. The first occurrence of "choice" in the parser falls after "I’ll fuckin’ kill you", an artifact of the reconstruction order.
+- **Plaintext sweep:** I did not sweep raw32 little-endian nor the cp273/UTF-16 views. The plaintexts stayed in hex for retroactive sweeping.
+- **Gap audit:** compares with re-run generators and preserved corpora, which does not prove absence across the whole historical search.
 
-## Próxima pergunta
+## Next question
 
-Algum dos 11.196 plaintexts de `paddings.jsonl` mostra estrutura nas visões cp273 inversa, cp273 direta ou UTF-16, ou em raw32 little-endian? A frente `lacuna_cp273_utf16` pode rodar sobre esse arquivo com `processar()`.
+Do any of the 11,196 plaintexts of `paddings.jsonl` show structure in the reverse cp273, direct cp273 or UTF-16 views, or in raw32 little-endian? The `lacuna_cp273_utf16` front can run over that file with `processar()`.
 
-Fora isso, a única variação da I3 com prior compatível com a regra 4 seria um separador explícito entre os operandos (espaço ou vírgula, como no CSV da lista). Ela só deve ser testada se houver insumo que a justifique.
+Otherwise, the only I3 variation with prior compatible with rule 4 would be an explicit separator between the operands (space or comma, as in the CSV of the list). It should only be tested if there is input that justifies it.
 
-## Revisão adversarial independente
+## Independent adversarial review
 
-**Veredito do revisor: negativo confirmado.** Onde as correções abaixo divergem do texto acima, valem as correções.
+**Reviewer verdict: negative confirmed.** Where the corrections below diverge from the text above, the corrections prevail.
 
-### Problemas apontados
+### Problems raised
 
-- AMBIENTE (urgente para o coordenador): durante a revisão o disco C: chegou a 0 byte livre (Get-PSDrive C: Free = 0; o rtk falhou com 'Espaço insuficiente no disco'). Os arquivos da frente já estavam gravados e os hashes deles conferem, mas qualquer gravação nova (FINDINGS.md, outras frentes) pode falhar ou sair truncada. Não apaguei nada.
-- Controles descritos como 'pelo mesmo caminho de código da campanha', mas nem todos passam por ele. Só o (a), a fase 2, passa por C.testar → Pool → _um → try_password_all. O plantado (e) chama C._um no processo principal, sem testar, sem Pool e sem o laço de grupos e candidatos do main(). A ponte da fase 3 (b) usa G.aes_try direto e a função concatenar(), que montar() não chama (a enumeração usa b + f direto). A equivalência é semântica, não o mesmo código.
-- Nenhum controle exercita o caminho de registro de candidato do main() (g[c['senha'].encode('latin-1')], a reprodução pelo openssl e candidatos.jsonl). Pela leitura do código o risco é baixo, mas um bug ali passaria despercebido.
-- A homogeneidade por blob e KDF foi afirmada citando só o núcleo. No grupo ext_apostrofo, a célula COSMIC/EVP-SHA256 tem 968 paddings contra 872,47 esperados (z = +3,24), o maior |z| das 24 células. Tudo aponta para ruído: o qui-quadrado global dá 24,93 com 24 células (p ≈ 0,41), e o valor de Bonferroni sobre as 24 células fica em ≈ 0,03. A célula tem 968 senhas distintas, sem duplicatas, espalhadas pelas quatro combinações de forma e ordem (265/253/238/212). Os bytes de padding são compatíveis (964 com pad 1, 4 com pad 2), e minha implementação independente reproduz os mesmos 968. O report deveria declarar isso em vez de omitir.
-- A frase sobre 'I’ll fuckin’ kill you' atribui a posição da 1ª ocorrência de 'choice' a um artefato da reconstrução. Não é: no MISC.txt (bloco 1 '*skipped in puzzle*'), a linha 'TV Neos: … I’ll fuckin’ kill you!' vem imediatamente antes de 'Neo: Choice. The problem is choice.', e o parser só preserva essa ordem do arquivo.
-- A lacuna foi reproduzida só contra os geradores adjacentes auditados (4 scripts, os 14 corpora e 2 logs), mas o texto diz 'nenhum gerador anterior'. Na prática a lacuna é trivialmente verdadeira porque as 270 bases B só existem desde 2026-09-18 (reinsert_primes). O architect_sum_attack.py já cruzava listas de somas com a transcrição do Arquiteto, mas como índices, não como concatenação. Também faltou um controle de sensibilidade da interseção, ou seja, mostrar que o procedimento acusa uma sobreposição conhecida. Para as senhas sha256hex, que são ASCII, o risco de zero espúrio por codificação é nulo; para as formas raw com U+2019, ele não foi testado.
+- ENVIRONMENT (urgent for the coordinator): during the review the C: disk reached 0 bytes free (Get-PSDrive C: Free = 0; the rtk failed with 'Insufficient disk space'). The front's files were already written and their hashes check out, but any new write (FINDINGS.md, other fronts) may fail or come out truncated. I deleted nothing.
+- Controls described as 'through the same code path of the campaign', but not all of them go through it. Only (a), phase 2, goes through C.testar → Pool → _um → try_password_all. The planted one (e) calls C._um in the main process, without testar, without Pool and without the group and candidate loop of main(). The phase 3 bridge (b) uses G.aes_try directly and the concatenar() function, which montar() does not call (the enumeration uses b + f directly). The equivalence is semantic, not the same code.
+- No control exercises the candidate registration path of main() (g[c['senha'].encode('latin-1')], the reproduction through openssl and candidatos.jsonl). From reading the code the risk is low, but a bug there would go unnoticed.
+- The homogeneity by blob and KDF was claimed citing only the core. In the ext_apostrofo group, the COSMIC/EVP-SHA256 cell has 968 paddings against 872.47 expected (z = +3.24), the largest |z| of the 24 cells. Everything points to noise: the global chi-square gives 24.93 with 24 cells (p ≈ 0.41), and the Bonferroni value over the 24 cells is ≈ 0.03. The cell has 968 distinct passwords, no duplicates, spread over the four combinations of form and order (265/253/238/212). The padding bytes are compatible (964 with pad 1, 4 with pad 2), and my independent implementation reproduces the same 968. The report should declare this instead of omitting it.
+- The sentence about 'I’ll fuckin’ kill you' attributes the position of the 1st occurrence of 'choice' to an artifact of the reconstruction. It is not: in MISC.txt (block 1 '*skipped in puzzle*'), the line 'TV Neos: … I’ll fuckin’ kill you!' comes immediately before 'Neo: Choice. The problem is choice.', and the parser only preserves that order from the file.
+- The gap was reproduced only against the audited adjacent generators (4 scripts, the 14 corpora and 2 logs), but the text says 'no previous generator'. In practice the gap is trivially true because the 270 B bases only exist since 2026-09-18 (reinsert_primes). The architect_sum_attack.py already crossed sum lists with the Architect transcription, but as indices, not as concatenation. A sensitivity control of the intersection was also missing, that is, showing that the procedure flags a known overlap. For the sha256hex passwords, which are ASCII, the risk of spurious zero by encoding is nil; for the raw forms with U+2019, it was not tested.
 
-### Reprodução independente
+### Independent reproduction
 
-Script próprio em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_lista_mais_fala\indep.py, com resultado em indep_resultado.json e openssl_amostra.py na mesma pasta. O script não importa o kit, o comum.py, o reinsert_primes nem o critico_familia2 para decidir nada; o kit só entra para comparar bytes de blobs e alvos.
+Own script in C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_lista_mais_fala\indep.py, with result in indep_resultado.json and openssl_amostra.py in the same folder. The script does not import the kit, comum.py, reinsert_primes or critico_familia2 to decide anything; the kit only enters to compare blob and target bytes.
 
-(1) Enumeração recodificada. Li o DBBI do README e recodifiquei a segmentação por primos b/be como busca em largura, os modos ambos/b/be, todos os retângulos, as somas diretas e reversas e as serializações concat e csv. Deu 270 bases, idênticas às isoladas de reinsert_primes_v2/materials.jsonl. Recodifiquei o parser da cena sobre MISC.txt (sha256 223d7f76…5ac7 conferido): são 830 palavras, com 'choice' nos índices 180, 184, 347, 356 e 733. Saem 300 janelas e 233 strings F; o sha256 do núcleo ordenado dá ba03b9f5…8b3d, igual ao da especificação. Os grupos disjuntos batem com a frente (62.910 / 62.910 / 125.820 / 222.480, total 474.120). As 206 F novas se dividem em 103 com apóstrofo ASCII e 103 sem apóstrofo.
+(1) Recoded enumeration. I read the DBBI from the README and recoded the segmentation by b/be primes as a breadth-first search, the both/b/be modes, all rectangles, the direct and reversed sums and the concat and csv serializations. It gave 270 bases, identical to the ones isolated from reinsert_primes_v2/materials.jsonl. I recoded the scene parser over MISC.txt (sha256 223d7f76…5ac7 checked): there are 830 words, with 'choice' at indices 180, 184, 347, 356 and 733. That yields 300 windows and 233 F strings; the sha256 of the sorted core gives ba03b9f5…8b3d, equal to the specification's. The disjoint groups match the front (62,910 / 62,910 / 125,820 / 222,480, total 474,120). The 206 new F strings split into 103 with ASCII apostrophe and 103 without apostrophe.
 
-(2) AES independente, no conjunto INTEIRO e não em amostra. Usei a biblioteca cryptography (não pycryptodome) e EVP_BytesToKey via hashlib. O padding foi checado pelo último bloco, D(C_n) xor C_{n-1}, com decifração CBC completa só nos paddings. Os blobs vieram das fontes: SMALL das linhas salph 6 e 8 do MISC.txt, COSMIC e TAIL32 do README. Foram 2.844.720 decisões em 36 s. Resultado: 11.196 paddings, com o mesmo conjunto (senha, blob, KDF) do paddings.jsonl da frente. Nenhum aparece só de um lado, nenhum hex de plaintext diverge, nenhuma senha está fora do conjunto e nenhum grupo diverge. O jsonl tem 11.196 linhas, chaves únicas e plaintexts únicos. Por grupo: 1.460 / 1.468 / 2.986 / 5.282. Controle positivo pelo mesmo varre_aes: a fase 2 abre com sha256hex('causality') e a fase 3 com 1a57c572…30d5, as duas só em SHA256.
+(2) Independent AES, on the ENTIRE set and not a sample. I used the cryptography library (not pycryptodome) and EVP_BytesToKey via hashlib. The padding was checked through the last block, D(C_n) xor C_{n-1}, with full CBC decryption only on the paddings. The blobs came from the sources: SMALL from the salph lines 6 and 8 of MISC.txt, COSMIC and TAIL32 from the README. There were 2,844,720 decisions in 36 s. Result: 11,196 paddings, with the same set (password, blob, KDF) as the front's paddings.jsonl. None appears on only one side, no plaintext hex diverges, no password is outside the set and no group diverges. The jsonl has 11,196 lines, unique keys and unique plaintexts. Per group: 1,460 / 1,468 / 2,986 / 5,282. Positive control through the same varre_aes: phase 2 opens with sha256hex('causality') and phase 3 with 1a57c572…30d5, both only in SHA256.
 
-(3) openssl CLI 3.5.7 (Git for Windows), com senha por arquivo. 40 paddings sorteados reproduzem o plaintext byte a byte (40/40), e 40 decisões sem padding falham (40/40).
+(3) openssl CLI 3.5.7 (Git for Windows), with password by file. 40 sampled paddings reproduce the plaintext byte for byte (40/40), and 40 decisions without padding fail (40/40).
 
-(4) Triagem semântica própria dos 11.196 plaintexts. Printable máximo 0,582, igual ao relatado. Salted__, U2FsdGVk, hex64 e WIF: zero. ebcdic_sig máximo 0,351. A fração de letras sob cp273 tem máximo 0,747, igual ao máximo de um nulo de bytes aleatórios com os mesmos comprimentos (0,747). Printable em UTF-16 LE/BE: máximo 0,051.
+(4) Own semantic triage of the 11,196 plaintexts. Maximum printable 0.582, equal to the reported one. Salted__, U2FsdGVk, hex64 and WIF: zero. Maximum ebcdic_sig 0.351. The letter fraction under cp273 has maximum 0.747, equal to the maximum of a null of random bytes with the same lengths (0.747). Printable in UTF-16 LE/BE: maximum 0.051.
 
-(5) Privkey. Os endereços foram decodificados por base58check próprio e batem com O.TARGET_H160S; o h160 da pubkey de 1GSMG também confere. Passei os 474.120 digests pelo coincurve, com código meu: 0 hits. Numa amostra de 2.000 digests pelo python-ecdsa, os h160 comprimido e não comprimido coincidem com os do coincurve em 2.000 de 2.000, com 0 hits. O controle plantado do meu scanner detecta o alvo sintético.
+(5) Privkey. The addresses were decoded by own base58check and match O.TARGET_H160S; the h160 of the 1GSMG pubkey also checks out. I passed the 474,120 digests through coincurve, with my own code: 0 hits. On a sample of 2,000 digests through python-ecdsa, the compressed and uncompressed h160s coincide with coincurve's in 2,000 of 2,000, with 0 hits. The planted control of my scanner detects the synthetic target.
 
-(6) Raw32 nos plaintexts com padding, nas DUAS ordens de byte. Varri todos os 7.404 de SMALL e TAIL32 e mais 150 de COSMIC sorteados: 1.099.514 janelas, 0 hits. Isso vai além da ordem direta que a frente varreu.
+(6) Raw32 on the plaintexts with padding, in BOTH byte orders. I swept all 7,404 of SMALL and TAIL32 plus 150 sampled from COSMIC: 1,099,514 windows, 0 hits. This goes beyond the direct order the front swept.
 
-(7) Hashes conferidos: lista_mais_fala.py, comum.py, gsmg_common.py (sem diff contra o HEAD 5f12b716), reinsert_primes.py, critico_familia2.py, MISC.txt, paddings.jsonl, summary.json e controls.json batem com os declarados. Os números de linha citados na evidência da lacuna (reinsert_primes.py:179, reinsert_architect.py:24, critico_familia2.py:206, familia2_lastwords.py:209) conferem.
+(7) Hashes checked: lista_mais_fala.py, comum.py, gsmg_common.py (no diff against HEAD 5f12b716), reinsert_primes.py, critico_familia2.py, MISC.txt, paddings.jsonl, summary.json and controls.json match the declared ones. The line numbers cited in the gap evidence (reinsert_primes.py:179, reinsert_architect.py:24, critico_familia2.py:206, familia2_lastwords.py:209) check out.
 
-Pela leitura do código, não há top-N, filtro nem limite silencioso. O único except engolido é o de segredo inválido no fast_priv_scan, com probabilidade de ~2^-128. As contagens por grupo batem com os itens gerados.
+From reading the code, there is no top-N, filter or silent limit. The only swallowed except is the one for invalid secret in fast_priv_scan, with probability of ~2^-128. The per-group counts match the generated items.
 
-### Correções ao report
+### Corrections to the report
 
-1. Em Limite/'Fonte da cena' (e no item 3 de 'limites'): 'A primeira ocorrência de "choice" no parser cai depois de "I’ll fuckin’ kill you", um artefato da ordem de reconstrução.' → Trocar por: 'As ocorrências 1 e 2 (índices 180 e 184) são falas de Neo ("Choice. The problem is choice."), que no MISC.txt vêm logo após a fala dos TV Neos "…I’ll fuckin’ kill you!" (ordem do próprio arquivo, bloco 1). As ocorrências 3 e 4 (347 e 356) estão no fragmento canônico do Arquiteto "Please As I was saying…", e só a 5 (733) é o "the problem is choice" do Arquiteto. As janelas atravessam fronteiras de fala.'
+1. In Limit/'Scene source' (and in item 3 of 'limits'): 'The first occurrence of "choice" in the parser falls after "I’ll fuckin’ kill you", an artifact of the reconstruction order.' → Replace with: 'Occurrences 1 and 2 (indices 180 and 184) are Neo's lines ("Choice. The problem is choice."), which in MISC.txt come right after the TV Neos line "…I’ll fuckin’ kill you!" (the file's own order, block 1). Occurrences 3 and 4 (347 and 356) are in the Architect's canonical fragment "Please As I was saying…", and only the 5th (733) is the Architect's "the problem is choice". The windows cross speech boundaries.'
 
-2. Em 'controles': 'Todos passaram, pelo mesmo caminho de código da campanha.' → Trocar por: 'Todos passaram. A fase 2 passa pelo mesmo caminho (C.testar → Pool → try_password_all). O plantado usa C._um, o mesmo try_password_all, fora do Pool e do laço de grupos. A ponte da fase 3 usa G.aes_try e concatenar(), que a enumeração não chama (ela usa b + f direto). O openssl CLI é independente por construção. Nenhum controle exercita o registro de candidatos do main().'
+2. In 'controls': 'All passed, through the same code path of the campaign.' → Replace with: 'All passed. Phase 2 goes through the same path (C.testar → Pool → try_password_all). The planted one uses C._um, the same try_password_all, outside the Pool and the group loop. The phase 3 bridge uses G.aes_try and concatenar(), which the enumeration does not call (it uses b + f directly). The openssl CLI is independent by construction. No control exercises the candidate registration of main().'
 
-3. Em Controles/'Ponte da fase 3': 'o mesmo concatenador aplicado às 7 partes dá 1a57c572…30d5' → Trocar por: 'a concatenação sem separador (a mesma operação de b + f, feita por concatenar()) aplicada às 7 partes dá 1a57c572…30d5'.
+3. In Controls/'Phase 3 bridge': 'the same concatenator applied to the 7 parts gives 1a57c572…30d5' → Replace with: 'the concatenation without separator (the same b + f operation, done by concatenar()) applied to the 7 parts gives 1a57c572…30d5'.
 
-4. Em Nulo: 'A distribuição por blob e KDF é homogênea.' (citando só o núcleo) → Acrescentar: 'Das 24 células grupo×blob×KDF, a maior é ext_apostrofo COSMIC/SHA256, com 968 contra 872,47 (z = +3,24). O qui-quadrado global é 24,93 com 24 células (p ≈ 0,41) e o Bonferroni da célula máxima ≈ 0,03. A célula tem 968 senhas distintas, espalhadas por forma e ordem (265/253/238/212), e é reproduzida por implementação independente. É compatível com ruído.'
+4. In Null: 'The distribution by blob and KDF is homogeneous.' (citing only the core) → Add: 'Of the 24 group×blob×KDF cells, the largest is ext_apostrofo COSMIC/SHA256, with 968 against 872.47 (z = +3.24). The global chi-square is 24.93 with 24 cells (p ≈ 0.41) and the Bonferroni of the maximum cell ≈ 0.03. The cell has 968 distinct passwords, spread over form and order (265/253/238/212), and is reproduced by independent implementation. It is compatible with noise.'
 
-5. Em 'Lacuna, reproduzida antes da execução': 'Nenhum gerador anterior compõe lista numérica com fala real' → Trocar por: 'Nenhum dos geradores adjacentes auditados (reinsert_primes, reinsert_architect v1/v2, critico_familia2, familia2_lastwords) compõe lista numérica com fala real. As 270 bases só existem desde 2026-09-18. O architect_sum_attack.py cruzou somas com a transcrição, mas como índices, não por concatenação.'
+5. In 'Gap, reproduced before execution': 'No previous generator composes a numeric list with real speech' → Replace with: 'None of the audited adjacent generators (reinsert_primes, reinsert_architect v1/v2, critico_familia2, familia2_lastwords) composes a numeric list with real speech. The 270 bases only exist since 2026-09-18. The architect_sum_attack.py crossed sums with the transcription, but as indices, not by concatenation.'
 
-6. Em Limite/'Varredura dos plaintexts' e no item 4 de 'limites': acrescentar que a revisão varreu raw32 nas duas ordens em todos os 7.404 plaintexts de SMALL/TAIL32 e em 150 de COSMIC (1.099.514 janelas, 0 hits). A cp273 inversa (máximo igual ao nulo, 0,747) e UTF-16 LE/BE (máximo 0,051) não mostram estrutura. Ficam de fora só o raw32 reverso nos outros 3.642 plaintexts de COSMIC e as visões completas da frente lacuna_cp273_utf16.
+6. In Limit/'Plaintext sweep' and in item 4 of 'limits': add that the review swept raw32 in both orders on all 7,404 plaintexts of SMALL/TAIL32 and on 150 of COSMIC (1,099,514 windows, 0 hits). The reverse cp273 (maximum equal to the null, 0.747) and UTF-16 LE/BE (maximum 0.051) show no structure. Only the reverse raw32 on the other 3,642 plaintexts of COSMIC and the full views of the lacuna_cp273_utf16 front remain outside.
 
-7. Em 'Próxima pergunta': retirar ou rebaixar a sugestão de rodar processar() sobre este paddings.jsonl, já que a revisão respondeu parcialmente (item 6).
+7. In 'Next question': remove or downgrade the suggestion of running processar() over this paddings.jsonl, since the review answered it partially (item 6).
 
-8. (Opcional) Em Fato observado: acrescentar que a reprodução independente, com cryptography e base58 próprio, deu o mesmo conjunto de 11.196 paddings byte a byte e 0 hits nos 474.120 digests.
+8. (Optional) In Observed fact: add that the independent reproduction, with cryptography and own base58, gave the same set of 11,196 paddings byte for byte and 0 hits on the 474,120 digests.

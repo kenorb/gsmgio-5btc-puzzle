@@ -2,7 +2,7 @@
 """Candidate family -- QR finder-ring texture: full intensity-alphabet sequence (2026-08-16).
 
 Executes idea 3 from the "Divergence pass 2" section of
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
 read the ring texture's exact intensity values off as a symbol sequence,
 instead of the collapsed black/white/gray bucketing every mechanism-focused
 idea in this doc used.

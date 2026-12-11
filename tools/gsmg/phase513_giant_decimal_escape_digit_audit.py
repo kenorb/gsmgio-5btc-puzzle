@@ -21,7 +21,7 @@ consistent with each other.
 
 The one cell Phase 273 did not cover is `a0i8` (``a=0 ... i=8``): a
 different, equally-open digit convention this project already tracks
-(`doc/GSMG_PUZZLE.md`'s "four unknowns"), but never combined with the
+(`docs/GSMG_PUZZLE.md`'s "four unknowns"), but never combined with the
 giant-decimal-integer trick specifically -- Phase 318's base-9-bignum
 audit tested `a0i8`/`a1i9` under different arithmetic (each symbol a base-9
 positional digit) and a different exact-match bar (direct secp256k1 key fit

@@ -24,7 +24,7 @@ from data import FAED
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-07 - Phase 484M Powered Bidirectional FAED Real Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-07 - Phase 484M Powered Bidirectional FAED Real Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase484m_execution_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase484m_result.json"
 WIDTHS = (10, 15)

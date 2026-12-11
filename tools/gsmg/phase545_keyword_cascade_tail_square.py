@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 545 -- keyword cascade and tail-derived squares over the project's 91/570 strings.
 
-Protocol: doc/Brainstorms/2026-09-21 - Phase 545 Keyword Cascade and Tail-Derived
+Protocol: docs/Brainstorms/2026-09-21 - Phase 545 Keyword Cascade and Tail-Derived
 Square Protocol.md (written before any cascade output was scored).
 
 Options 4 and 5 of the BTCSEED tail brainstorm, one closed universe:
@@ -40,7 +40,7 @@ from data import DBBI, FAED, VALIDATION_ANSWER  # noqa: E402
 from phase386_btcseed_bifid_faed_decode_audit import build_grid, bifid_decrypt  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-21 - Phase 545 Keyword Cascade and Tail-Derived Square Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-21 - Phase 545 Keyword Cascade and Tail-Derived Square Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase545_cascade_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase545_cascade_result.json"
 

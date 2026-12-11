@@ -4,7 +4,7 @@
 Motivation (2026-07-13): 3.2.2's real riddle sentence ("A fubcd-king & oracle-queen,
 thingky mvps, on a sad board but as wide as the first one seen") does NOT reproduce its
 known-good alphabet when run whole through pad28()'s generic first-occurrence-letter
-dedup (already established in doc/GSMG_PUZZLE.md's 2026-07-03 entry). It only works if
+dedup (already established in docs/GSMG_PUZZLE.md's 2026-07-03 entry). It only works if
 you first drop every non-content word (articles, conjunctions, prepositions, the
 "-king"/"-queen" chess-metaphor suffixes) and concatenate just the four content-bearing
 tokens ("fubcd", "oracle", "thingky", "mvps") before deduping.

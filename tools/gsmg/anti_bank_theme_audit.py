@@ -11,7 +11,7 @@ this day... Give the power back to the little guy"); msg 25493
 (2019-03-28, inside the construction window) states "Printing money is
 changing numbers with a keyboard, so is deleting money(debt)."
 
-Plus two already-catalogued-but-untested candidates from `doc/Brainstorms/
+Plus two already-catalogued-but-untested candidates from `docs/Brainstorms/
 2026-08-15 - GSMG Media and Citation Inventory.md`'s "round 3" section:
 "Proof of Keys" (Trace Mayer's campaign, launched 3 Jan 2019 -- the same
 date as the already-confirmed Times headline this puzzle uses for Phase 3

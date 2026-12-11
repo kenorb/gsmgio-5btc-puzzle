@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B1 from doc/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
+"""B1 from docs/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
 Expansion.md: "take half and better half literally."
 
 Pre-registration (frozen before any real run, per that document's own

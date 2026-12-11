@@ -17,7 +17,7 @@ yields the snapshot's REPOSITORY ROOT, not a `tools/gsmg` subdirectory --
 resolving a repo-relative path against anything else double-joins
 `tools/gsmg` and silently fails to find the file.
 
-See "doc/Brainstorms/2026-09-05 - Phase 478 DBBI Substituted-Digest
+See "docs/Brainstorms/2026-09-05 - Phase 478 DBBI Substituted-Digest
 Matrixsumlist Match Protocol.md" for the full design and the two-lock
 sequencing this module is one step of. This module performs discovery-side
 work only: it never computes a SHA-256 of a candidate or an equality

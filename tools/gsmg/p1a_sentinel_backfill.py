@@ -2,9 +2,9 @@
 """P1A: bounded statistical-gate sentinel backfill.
 
 Executes P1A from
-doc/Brainstorms/2026-08-15 - Passphrase Oracle False-Negative Surface.md,
+docs/Brainstorms/2026-08-15 - Passphrase Oracle False-Negative Surface.md,
 against the manifest built in
-doc/Brainstorms/2026-08-15 - Canonical Sentinel Inventory (P0A).md.
+docs/Brainstorms/2026-08-15 - Canonical Sentinel Inventory (P0A).md.
 
 P0A identified 40 strings/digests, across three of the sixteen fresh
 DBBI/FAED brainstorm models (arithmetic/range coding, continued fractions,

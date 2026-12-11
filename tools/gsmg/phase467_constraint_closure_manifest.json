@@ -2,7 +2,7 @@
   "phase": 467,
   "date": "2026-09-01",
   "protocol": {
-    "path": "doc/Brainstorms/2026-09-01 - Phase 467 Closed-System Constraint Closure Protocol.md",
+    "path": "docs/Brainstorms/2026-09-01 - Phase 467 Closed-System Constraint Closure Protocol.md",
     "sha256": "5885ef22b2e21626696423b6affccc8ae48161aa064ad42a45cda1bc5f57cd72"
   },
   "inputs": [

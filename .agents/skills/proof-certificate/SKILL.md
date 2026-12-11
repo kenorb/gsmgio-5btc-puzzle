@@ -1,53 +1,53 @@
 ---
 name: proof-certificate
-description: "Transforma uma alegação de pesquisa em certificado independente e reproduzível e, quando cabível, em prova formal verificável, distinguindo teorema, cálculo e inferência. Use antes de declarar solução, teorema ou cobertura fechada; não use para resultados exploratórios sem uma afirmação precisa."
+description: "Turns a research claim into an independent, reproducible certificate and, when applicable, into a verifiable formal proof, distinguishing theorem, computation and inference. Use before declaring a solution, theorem or closed coverage; do not use for exploratory results without a precise statement."
 ---
 
-# Certificado de prova
+# Proof certificate
 
-Use quando a investigação chega a uma afirmação que precisa sobreviver à revisão independente:
-uma solução, um contraexemplo, uma busca completa ou uma equivalência matemática.
+Use when the investigation reaches a claim that needs to survive independent review:
+a solution, a counterexample, a complete search or a mathematical equivalence.
 
-## Classe da alegação
+## Class of the claim
 
-Escreva uma frase precisa, com definições, hipóteses, domínio, conclusão e exclusões, e classifique-a:
+Write a precise sentence, with definitions, hypotheses, domain, conclusion and exclusions, and classify it:
 
-- **teorema:** decorre de definições, hipóteses e regras lógicas declaradas;
-- **cálculo exaustivo:** decorre de domínio finito, implementação identificada e cobertura verificável;
-- **inferência empírica:** resume evidência e limites, sem provar universalidade;
-- **solução de puzzle:** exige o oráculo duro da regra 1 de `AGENTS.md` (chave que gera um dos
-  alvos, ou abertura AES que leva adiante e é lida igual por duas implementações).
+- **theorem:** it follows from declared definitions, hypotheses and logical rules;
+- **exhaustive computation:** it follows from a finite domain, an identified implementation and verifiable coverage;
+- **empirical inference:** it summarizes evidence and limits, without proving universality;
+- **puzzle solution:** it requires the hard oracle of rule 1 of `AGENTS.md` (a key that generates one of the
+  targets, or an AES opening that leads forward and is read identically by two implementations).
 
-Diga qual parte é teorema, qual é resultado computacional e qual é inferência. Não mude a classe por
-linguagem persuasiva: estatística, padding válido ou escore de linguagem não se promove a certificado.
-Um candidato do oráculo semântico (ASCII alto, WIF/hex plausível, blob aninhado, assinatura EBCDIC)
-continua candidato até este certificado.
+Say which part is theorem, which is a computational result and which is inference. Do not change the class through
+persuasive language: statistics, valid padding or a language score do not get promoted to certificate.
+A candidate from the semantic oracle (high ASCII, plausible WIF/hex, nested blob, EBCDIC signature)
+remains a candidate until this certificate.
 
-## Verificador e certificado
+## Verifier and certificate
 
-- chave ou plaintext: oráculo independente que reconstrói o endereço ou valida o conteúdo sem
-  depender do gerador, preservando a evidência que permite refazer a verificação sem expor
-  segredos desnecessários;
-- enumeração: entradas imutáveis com hash, particionamento, checkpoints, reconciliação de
-  contagens e reprodução de hits; as faixas cobertas devem formar exatamente o domínio anunciado,
-  sem lacunas nem sobreposições;
-- afirmação matemática geral: prova legível e, quando as definições estiverem maduras, a
-  ferramenta disponível e a alegação justificar o custo, formalização em Lean ou outro assistente.
-  A formalização valida a derivação dentro do modelo, não que o modelo representa o objeto real:
-  ainda é preciso justificar que o modelo formal representa a pergunta real, e registrar essa fronteira.
+- key or plaintext: an independent oracle that reconstructs the address or validates the content without
+  depending on the generator, preserving the evidence that allows redoing the verification without exposing
+  unnecessary secrets;
+- enumeration: immutable hashed inputs, partitioning, checkpoints, reconciliation of
+  counts and reproduction of hits; the covered ranges must form exactly the announced domain,
+  with no gaps and no overlaps;
+- general mathematical statement: a readable proof and, when the definitions are mature, the
+  tool is available and the claim justifies the cost, formalization in Lean or another assistant.
+  The formalization validates the derivation within the model, not that the model represents the real object:
+  it is still necessary to justify that the formal model represents the real question, and to record that boundary.
 
-Use implementações independentes onde uma falha compartilhada seria plausível. O verificador não
-pode reutilizar silenciosamente a conclusão que deveria testar.
+Use independent implementations where a shared failure would be plausible. The verifier must not
+silently reuse the conclusion it is supposed to test.
 
-O certificado inclui: (1) enunciado, definições e hipóteses; (2) entradas e hashes ou fontes
-imutáveis; (3) programa, ambiente, commit e comando de verificação; (4) prova, traço de execução ou
-partição do domínio; (5) controles positivos, nulos (ou N/A justificado) e resultados brutos
-necessários; (6) limites explícitos do que não foi demonstrado.
+The certificate includes: (1) statement, definitions and hypotheses; (2) inputs and hashes or immutable
+sources; (3) program, environment, commit and verification command; (4) proof, execution trace or
+partition of the domain; (5) positive controls, nulls (or justified N/A) and the raw results
+needed; (6) explicit limits of what was not demonstrated.
 
-## Entrega e decisão
+## Deliverable and decision
 
-Publique instruções de reprodução, versões, hashes, controles e o resultado do verificador; preserve
-dados sensíveis localmente. Declare o limite mais próximo: quais parâmetros, representações ou
-instâncias ficaram fora da prova. Declare a alegação comprovada somente quando o certificado
-independente a reproduzir e atender ao oráculo definido pela campanha; se falhar, reduza-a à
-evidência que sobreviveu e registre a correção.
+Publish reproduction instructions, versions, hashes, controls and the verifier's result; keep
+sensitive data local. Declare the nearest boundary: which parameters, representations or
+instances stayed outside the proof. Declare the claim proven only when the independent
+certificate reproduces it and it meets the oracle defined by the campaign; if it fails, reduce it to the
+evidence that survived and record the correction.

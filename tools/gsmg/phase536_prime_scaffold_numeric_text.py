@@ -14,7 +14,7 @@ from phase525_dbbi_selection_a_reconstruction import enumerate_complete_parses, 
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-PROTOCOL = ROOT / 'doc/Brainstorms/2026-09-20 - Phase 536 Prime Scaffold Numeric Text Generator Protocol.md'
+PROTOCOL = ROOT / 'docs/Brainstorms/2026-09-20 - Phase 536 Prime Scaffold Numeric Text Generator Protocol.md'
 LOCK = HERE / 'phase536_execution_lock.json'
 RESULT = HERE / 'phase536_numeric_text_result.json'
 MODELS = ('R9', 'D10', 'B9')

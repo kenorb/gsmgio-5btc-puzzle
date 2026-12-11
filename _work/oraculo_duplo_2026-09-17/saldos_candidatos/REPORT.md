@@ -1,52 +1,54 @@
-# Saldos dos endereços derivados dos candidatos preservados
+# Balances of the addresses derived from the preserved candidates
 
-**Consulta em 17/09/2026, 21:21–21:23, horário de Brasília: todos os
-3.370 endereços consultados retornaram saldo zero.** Doze têm histórico
-de transações. Os 18 endereços da conferência por segundo provedor também
-retornaram zero confirmado e zero incluindo mempool.
+**Query on 17/09/2026, 21:21–21:23, Brasília time: all the
+3,370 addresses queried returned a zero balance.** Twelve have
+transaction history. The 18 addresses of the check by the second provider
+also returned zero confirmed and zero including mempool.
 
-## Escopo
+## Scope
 
-A extração reutilizou as visões textuais do oráculo sobre os três corpora
-congelados da campanha: 674 ocorrências hex64 e três WIFs válidos,
-sem janelas raw32. Deduplicação por bytes produziu 674 candidatos distintos
-e cinco endereços distintos para cada um: P2PKH comprimido/não comprimido,
-P2SH-P2WPKH, P2WPKH e P2TR com chave interna BIP86 sem árvore de scripts.
+The extraction reused the textual views of the oracle over the three frozen
+corpora of the campaign: 674 hex64 occurrences and three valid WIFs,
+without raw32 windows. Deduplication by bytes produced 674 distinct candidates
+and five distinct addresses for each: compressed/uncompressed P2PKH,
+P2SH-P2WPKH, P2WPKH and P2TR with the BIP86 internal key without a script
+tree.
 
-Esses conteúdos são candidatos: incluem hashes, dados de fases públicas
-e resultados de campanhas históricas. Sua validade como escalar ou WIF
-não prova que sejam uma resposta do puzzle. Nenhum gerou os dois alvos
-do prêmio/reduções dos halvings na campanha anterior.
+Those contents are candidates: they include hashes, data of public phases
+and results of historical campaigns. Their validity as a scalar or WIF
+does not prove that they are an answer of the puzzle. None generated the two
+targets of the prize/halving reductions in the previous campaign.
 
-## Execução e conferência
+## Execution and check
 
-- API primária: endpoint de consulta em lotes
-  [`balance` da Blockchain.com](https://www.blockchain.com/explorer/api/blockchain_api).
-  Foram 68 lotes, com no máximo 50 endereços e conferência do conjunto
-  exato de endereços de cada resposta. 3.370 sucessos, zero erros e zero
-  saldos positivos; 3.358 endereços sem histórico e 12 com histórico.
-- Essa API informa `final_balance`, sem separar confirmado/mempool.
-  A saída preserva esse limite e chama o campo de `balance_reported_sat`.
-- A API Esplora de mempool.space conferiu todos os 12 endereços com
-  histórico, mais os demais formatos das três chaves WIF: união de
-  **18 endereços**. Todos retornaram zero confirmado e zero com mempool;
-  os mesmos 12 tinham histórico. Nenhuma dessas consultas falhou.
-- Não foram enviadas chaves privadas às APIs. Os candidatos estão apenas
-  no arquivo local ignorado `keys.jsonl`; os resultados contêm endereços
-  públicos e referências de origem. Não foram criadas transações.
+- Primary API: the batch query endpoint
+  [`balance` of Blockchain.com](https://www.blockchain.com/explorer/api/blockchain_api).
+  There were 68 batches, with at most 50 addresses and a check of the exact
+  set of addresses of each response. 3,370 successes, zero errors and zero
+  positive balances; 3,358 addresses without history and 12 with history.
+- That API reports `final_balance`, without separating confirmed/mempool.
+  The output preserves that limit and calls the field `balance_reported_sat`.
+- The Esplora API of mempool.space checked all 12 addresses with
+  history, plus the other formats of the three WIF keys: a union of
+  **18 addresses**. All returned zero confirmed and zero with mempool;
+  the same 12 had history. None of those queries failed.
+- No private keys were sent to the APIs. The candidates are only
+  in the local ignored file `keys.jsonl`; the results contain public
+  addresses and origin references. No transactions were created.
 
-## Endereços com histórico
+## Addresses with history
 
-Datas e valores das últimas transações estão em
-[`Movimentações recentes`](recent/MOVIMENTACOES.md).
+Dates and values of the latest transactions are in
+[`Recent movements`](recent/MOVIMENTACOES.md).
 
-Todos os endereços abaixo tinham saldo **0 BTC** em ambos os provedores
-no instante das consultas. O número de transações vem da API primária.
+All the addresses below had a balance of **0 BTC** on both providers
+at the instant of the queries. The number of transactions comes from the
+primary API.
 
-| Endereço público | Transações |
+| Public address | Transactions |
 |---|---:|
 | [1C7zdTfnkzmr13HfA2vNm5SJYRK6nEKyq8](https://mempool.space/address/1C7zdTfnkzmr13HfA2vNm5SJYRK6nEKyq8) | 221 |
-| [1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T](https://mempool.space/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T) | 4.163 |
+| [1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T](https://mempool.space/address/1JwSSubhmg6iPtRjtyqhUYYH7bZg3Lfy1T) | 4,163 |
 | [3KToBU4ykTWfjnu4kAUV1q8QosnxT61sbf](https://mempool.space/address/3KToBU4ykTWfjnu4kAUV1q8QosnxT61sbf) | 2 |
 | [bc1q08alc0e5ua69scxhvyma568nvguqccrv4cc9n4](https://mempool.space/address/bc1q08alc0e5ua69scxhvyma568nvguqccrv4cc9n4) | 4 |
 | [151XjjaceJMiB1gBH7jZiuqx2ZVj9Usa6R](https://mempool.space/address/151XjjaceJMiB1gBH7jZiuqx2ZVj9Usa6R) | 2 |
@@ -58,36 +60,37 @@ no instante das consultas. O número de transações vem da API primária.
 | [19GuvDvMMUZ8vq84wT79fvnvhMd5MnfTkR](https://mempool.space/address/19GuvDvMMUZ8vq84wT79fvnvhMd5MnfTkR) | 2 |
 | [1CC3X2gu58d6wXUWMffpuzN9JAfTUWu4Kj](https://mempool.space/address/1CC3X2gu58d6wXUWMffpuzN9JAfTUWu4Kj) | 288 |
 
-## Proveniência
+## Provenance
 
-Conferência independente das 677 ocorrências contra o SQLite: zero
-payloads ausentes, zero divergências de SHA256, 965 registros de origem.
-Todos os candidatos vieram do corpus principal; os suplementos não
-acrescentaram candidato textual. Classificação por origem:
+Independent check of the 677 occurrences against the SQLite: zero
+missing payloads, zero SHA256 divergences, 965 origin records.
+All the candidates came from the main corpus; the supplements did not
+add a textual candidate. Classification by origin:
 
-- 101 exclusivos dos arquivos de campanhas de `frontier_2026-09-17`;
-- 86 exclusivos do plaintext público da fase 3.2;
-- 484 exclusivos das campanhas históricas de 02/09;
-- três presentes tanto em `frontier` como nas campanhas históricas.
+- 101 exclusive to the campaign files of `frontier_2026-09-17`;
+- 86 exclusive to the public plaintext of phase 3.2;
+- 484 exclusive to the historical campaigns of 02/09;
+- three present both in `frontier` and in the historical campaigns.
 
-Os três WIFs são `k00001` (logs `selection__select256`/`rerun_ext__select256`),
-`k00191` (`ans_too_ct_text.jsonl`) e `k00674` (`tail32_history.jsonl`).
-Sua proveniência aponta para materiais públicos/campanhas já documentadas;
-saldo histórico não autentica uma solução do puzzle.
+The three WIFs are `k00001` (logs `selection__select256`/`rerun_ext__select256`),
+`k00191` (`ans_too_ct_text.jsonl`) and `k00674` (`tail32_history.jsonl`).
+Their provenance points to public materials/already documented campaigns;
+a historical balance does not authenticate a solution of the puzzle.
 
-## Artefatos e limites
+## Artifacts and limits
 
-- [`spec.json`](spec.json): hashes dos corpora, contagens e versão executada da extração.
-- [`live/summary.json`](live/summary.json): resultado primário e endereços com histórico.
-- [`final_qa.json`](final_qa.json): união exata dos 3.370 endereços, seleção dos
-  18 conferidos e hashes das saídas.
-- `extraction.jsonl`, `live/balances.jsonl` e `verification.jsonl`: registros
-  públicos completos, mantidos localmente.
+- [`spec.json`](spec.json): hashes of the corpora, counts and executed version of the extraction.
+- [`live/summary.json`](live/summary.json): primary result and addresses with history.
+- [`final_qa.json`](final_qa.json): exact union of the 3,370 addresses, selection of the
+  18 checked ones and hashes of the outputs.
+- `extraction.jsonl`, `live/balances.jsonl` and `verification.jsonl`: complete
+  public records, kept locally.
 
-Os saldos são os valores reportados pelos provedores nesses instantes,
-sem snapshot atômico da rede. A consulta não abrange candidatos não
-preservados, outros scripts/derivações HD ou janelas raw32 arbitrárias.
-O negativo de saldo não demonstra como o autor codificou a solução.
+The balances are the values reported by the providers at those instants,
+without an atomic snapshot of the network. The query does not cover
+non-preserved candidates, other scripts/HD derivations or arbitrary raw32
+windows. The balance negative does not demonstrate how the author encoded
+the solution.
 
-Scripts e uso em
+Scripts and usage in
 [`SALDOS.md`](../../../solver/oraculo_duplo_2026_09_17/SALDOS.md).

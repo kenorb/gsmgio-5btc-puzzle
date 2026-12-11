@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 546 -- selectivity curve for the BTCSEED prefix over Bifid squares.
 
-Protocol: doc/Brainstorms/2026-09-21 - Phase 546 Prefix Selectivity Curve Protocol.md
+Protocol: docs/Brainstorms/2026-09-21 - Phase 546 Prefix Selectivity Curve Protocol.md
 (written before any class rate was computed for the real FAED).
 
 Option 2 of the BTCSEED tail brainstorm. FAED and the decoder are fixed (the
@@ -42,7 +42,7 @@ from data import DBBI, FAED  # noqa: E402
 from phase386_btcseed_bifid_faed_decode_audit import build_grid, bifid_decrypt  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-21 - Phase 546 Prefix Selectivity Curve Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-21 - Phase 546 Prefix Selectivity Curve Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase546_selectivity_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase546_selectivity_result.json"
 DICT_PATH = Path("/usr/share/dict/words").resolve()

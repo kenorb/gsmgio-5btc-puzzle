@@ -10,7 +10,7 @@ from data import FAED
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROTOCOL = ROOT / 'doc/Brainstorms/2026-09-29 - Phase 548 FAED Distribution Boundary Protocol.md'
+PROTOCOL = ROOT / 'docs/Brainstorms/2026-09-29 - Phase 548 FAED Distribution Boundary Protocol.md'
 LOCK = HERE / 'phase548_boundary_lock.json'
 RESULT = HERE / 'phase548_boundary_result.json'
 N = 570

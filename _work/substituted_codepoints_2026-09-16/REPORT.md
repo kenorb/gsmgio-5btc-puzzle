@@ -1,125 +1,132 @@
-# Alfabeto desconhecido e códigos ASCII decimais — 16/09/2026
+# Unknown alphabet and decimal ASCII codes — 16/09/2026
 
-**Nenhuma senha final encontrada. FAED é incompatível com a família definida
-abaixo.** DBBI admite leituras, mas nenhuma das 3.600 sequências inteiramente
-imprimíveis produziu uma abertura validada ou a chave do prêmio.
+**No final password found. FAED is incompatible with the family defined
+below.** DBBI admits readings, but none of the 3,600 entirely printable
+sequences produced a validated opening or the prize key.
 
-## Hipótese e lacuna anterior
+## Hypothesis and previous gap
 
-O teste anterior de códigos ASCII decimais usava apenas `a=1..i=9`. A busca
-anterior por alfabetos desconhecidos tratava o campo como **um inteiro
-decimal completo**. As duas investigações não cobriam a combinação de um
-alfabeto desconhecido com a segmentação em códigos de caracteres.
+The previous decimal ASCII codes test used only `a=1..i=9`. The previous
+unknown-alphabets search treated the field as **one complete decimal
+integer**. The two investigations did not cover the combination of an
+unknown alphabet with the segmentation into character codes.
 
-O modelo desta rodada combina exatamente essas duas escolhas:
+This round's model combines exactly those two choices:
 
-1. Qualquer bijeção de `a..i` para os dígitos `1..9`: todas as **9!** permutações.
-2. Uma letra escolhida entre as nove pode representar seu dígito ou zero,
-   independentemente em cada ocorrência.
-3. O campo completo, direto ou invertido, é uma concatenação das representações
-   decimais mínimas de TAB, LF, CR ou ASCII 32 a 126. Por exemplo, `A0` seria
-   `6548`; `a` seria `97`; `d` seria `100`.
-4. Não há separadores nem zeros extras à esquerda de cada código, símbolos
-   removidos, transposição adicional ou outra cifra nesse modelo.
+1. Any bijection from `a..i` to the digits `1..9`: all **9!**
+   permutations.
+2. One letter chosen among the nine may represent its digit or zero,
+   independently at each occurrence.
+3. The complete field, direct or reversed, is a concatenation of the
+   minimal decimal representations of TAB, LF, CR or ASCII 32 to 126.
+   For example, `A0` would be `6548`; `a` would be `97`; `d` would be
+   `100`.
+4. There are no separators or extra leading zeros before each code, no
+   removed symbols, no additional transposition or other cipher in this
+   model.
 
-A distinção entre códigos de caracteres e conversão do inteiro é importante:
-`6548` como dois códigos significa `A0`; como inteiro e depois bytes tem
-outro resultado. O uso de códigos concatenados é uma hipótese analítica,
-não uma instrução confirmada pelo criador.
+The distinction between character codes and conversion of the integer is
+important: `6548` as two codes means `A0`; as an integer and then bytes
+it has another result. The use of concatenated codes is an analytical
+hypothesis, not an instruction confirmed by the creator.
 
-Antes de escolher essa frente, foi relida a exclusão já existente da forma
-usual de Gödel para listas positivas. A paridade contradiz aquela leitura
-direta com o mapa conhecido e `g=0/7`. Não foi repetida uma campanha de
-fatoração nem alegada exclusão geral de codificações por primos.
+Before choosing this front, the already existing exclusion of the usual
+Gödel form for positive lists was re-read. Parity contradicts that
+direct reading with the known map and `g=0/7`. No factorization campaign
+was repeated, nor was a general exclusion of encodings by primes
+claimed.
 
-## Cobertura e resultado
+## Coverage and result
 
-Foram decididos **13.063.680 modelos**:
-`2 campos × 2 direções × 9 letras zeráveis × 362.880 alfabetos`.
-Cada decisão cobre todas as escolhas de zero e todas as segmentações do
-modelo, por reconhecimento exato de uma gramática finita.
+**13,063,680 models** were decided:
+`2 fields × 2 directions × 9 zeroable letters × 362,880 alphabets`.
+Each decision covers all zero choices and all segmentations of the
+model, by exact recognition of a finite grammar.
 
-| Campo | Modelos examinados | Modelos que admitem alguma leitura |
+| Field | Models examined | Models admitting some reading |
 |---|---:|---:|
-| DBBI | 6.531.840 | 50.808 |
-| FAED | 6.531.840 | **0** |
+| DBBI | 6,531,840 | 50,808 |
+| FAED | 6,531,840 | **0** |
 
-Para DBBI, a contagem exata dos pares **modelo/caminho de leitura** é
-1.208.192.544. Isso não significa esse número de mensagens distintas nem
-de tentativas AES. A maior parte dessas leituras inclui TAB, LF ou CR.
+For DBBI, the exact count of **model/reading-path** pairs is
+1,208,192,544. This does not mean that number of distinct messages nor
+of AES attempts. Most of these readings include TAB, LF or CR.
 
-- **3.600 leituras** usam somente ASCII 32 a 126; todas foram enumeradas e
-  são distintas entre si.
-- **Zero leituras**, mesmo permitindo todos os modelos e caminhos, contêm
-  apenas letras ASCII e espaços.
-- Toda leitura de DBBI exige pelo menos **sete caracteres fora de letras
-  ASCII e espaço**. Pontuação, números e controles contam nessa categoria;
-  isso não é uma prova de que qualquer mensagem pontuada seria impossível.
-- Os caminhos com TAB/LF/CR foram contados, mas **não foram integralmente
-  materializados nem testados como senhas**. A família inteira de DBBI não
-  foi eliminada pelos testes AES.
+- **3,600 readings** use only ASCII 32 to 126; all were enumerated and
+  are distinct from one another.
+- **Zero readings**, even allowing all models and paths, contain only
+  ASCII letters and spaces.
+- Every DBBI reading requires at least **seven characters outside ASCII
+  letters and space**. Punctuation, numbers and controls count in that
+  category; this is not a proof that any punctuated message would be
+  impossible.
+- The paths with TAB/LF/CR were counted, but **were not fully
+  materialized nor tested as passwords**. The entire DBBI family was not
+  eliminated by the AES tests.
 
-Um protótipo guardava até 39 leituras arbitrárias por modelo. Essa amostragem
-não indicava quais textos testar. O artefato final foi substituído pela
-enumeração completa do subconjunto imprimível; as amostras iniciais não
-foram usadas como evidência de senha ou de linguagem.
+A prototype kept up to 39 arbitrary readings per model. That sampling
+did not indicate which texts to test. The final artifact was replaced by
+the complete enumeration of the printable subset; the initial samples
+were not used as evidence of a password or of language.
 
-## Verificação independente
+## Independent verification
 
-O buscador reconhece a linguagem por um autômato de prefixos dos códigos
-decimais, acumulando as duas opções da letra zerável. Percorre os alfabetos
-na ordem de Heap. Passou 81 recuperações de mensagens curtas conhecidas,
-81 comparações com um decoder explícito de códigos e uma conferência das
-362.880 permutações distintas.
+The searcher recognizes the language with an automaton of prefixes of
+the decimal codes, accumulating the two options of the zeroable letter.
+It walks the alphabets in Heap order. It passed 81 recoveries of known
+short messages, 81 comparisons with an explicit code decoder and a check
+of the 362,880 distinct permutations.
 
-O segundo programa **não importa o buscador nem seu autômato**. Gera os
-alfabetos em ordem lexicográfica e calcula as fronteiras dos códigos por
-aritmética decimal. Comparou cada uma das **13.063.680 decisões**, refez
-as contagens de caminhos de todos os 50.808 modelos aceitos e recodificou
-integralmente as 3.600 leituras salvas. Também calculou a restrição de
-letras/espaços e o mínimo de outros caracteres. Seus 81 controles de
-mensagens conhecidas passaram.
+The second program **imports neither the searcher nor its automaton**.
+It generates the alphabets in lexicographic order and computes the code
+boundaries by decimal arithmetic. It compared each of the
+**13,063,680 decisions**, redid the path counts of all 50,808 accepted
+models and fully re-encrypted the 3,600 saved readings. It also computed
+the letters/spaces constraint and the minimum of other characters. Its
+81 known-message controls passed.
 
-[Especificação](spec.json), [resumo](summary.json),
-[modelos aceitos e leituras imprimíveis](accepted.json),
-[verificação](verification.json).
+[Specification](spec.json), [summary](summary.json),
+[accepted models and printable readings](accepted.json),
+[verification](verification.json).
 
-## Testes das 3.600 leituras imprimíveis
+## Tests of the 3,600 printable readings
 
-Cada sequência completa foi testada diretamente como senha e como SHA256
-hexadecimal. Nenhuma alteração de caixa, remoção de pontuação ou normalização
-foi aplicada.
+Each complete sequence was tested directly as a password and as a
+hexadecimal SHA256. No case change, punctuation removal or normalization
+was applied.
 
-- **7.200 senhas; 43.200 decisões AES-256-CBC**, nos três blobs originais,
-  com EVP-SHA256 e EVP-MD5.
-- **165 paddings aceitos**, sem decifração validada. A maior fração de bytes
-  ASCII imprimíveis/whitespace foi 53,16%.
-- **3.600 hashes comparados como escalares secp256k1**: nenhuma correspondência
-  com a chave pública do prêmio ou sua negação.
-- Nenhuma leitura tem 32 bytes crus ou constitui texto Base64 canônico ou
-  Base58 no reconhecimento declarado. Não foi encontrada uma chave por
-  esses formatos diretos.
+- **7,200 passwords; 43,200 AES-256-CBC decisions**, against the three
+  original blobs, with EVP-SHA256 and EVP-MD5.
+- **165 accepted paddings**, with no validated decryption. The largest
+  fraction of printable-ASCII/whitespace bytes was 53.16%.
+- **3,600 hashes compared as secp256k1 scalars**: no match with the
+  prize public key or its negation.
+- No reading has 32 raw bytes or constitutes canonical Base64 text or
+  Base58 under the declared recognition. No key was found through those
+  direct formats.
 
-PyCryptodome e coincurve, em uma conferência inline separada, reproduziram
-**todas as decisões AES, incluindo rejeições**, os 165 corpos completos e
-todas as comparações de pontos. As entradas foram regeneradas dos candidatos.
-A fase 3.2 conhecida e o gerador secp256k1 serviram como controles positivos.
+PyCryptodome and coincurve, in a separate inline check, reproduced
+**all AES decisions, including rejections**, the 165 complete bodies and
+all point comparisons. The inputs were regenerated from the candidates.
+The known phase 3.2 and the secp256k1 generator served as positive
+controls.
 
-[Candidatos](candidates.json), [oráculos](oracles.json),
-[conferência independente](oracle_verification.json).
+[Candidates](candidates.json), [oracles](oracles.json),
+[independent check](oracle_verification.json).
 
-## Consequência e limites
+## Consequence and limits
 
-Uma codificação comum de DBBI e FAED por esse mecanismo é impossível, pois
-FAED não admite qualquer leitura nos alfabetos examinados. Essa conclusão
-não depende de escolher um texto mais parecido com inglês. Um uso isolado
-do mecanismo em DBBI permanece possível, especialmente se o resultado
-contiver controles; os testes não estabelecem esse uso nem uma senha.
+A common encoding of DBBI and FAED by this mechanism is impossible,
+because FAED admits no reading in the examined alphabets. That
+conclusion does not depend on choosing a text more similar to English.
+An isolated use of the mechanism on DBBI remains possible, especially if
+the result contains controls; the tests establish neither that use nor a
+password.
 
-Não ampliar automaticamente as máscaras, a pontuação ou a gramática apenas
-para admitir FAED. As lacunas que permanecem são outras transformações,
-outros alfabetos, mais de uma letra zerável ou outra representação. Esta
-rodada não identifica a operação pretendida de `matrixsumlist`.
+Do not automatically widen the masks, the punctuation or the grammar
+just to admit FAED. The remaining gaps are other transformations, other
+alphabets, more than one zeroable letter or another representation. This
+round does not identify the intended operation of `matrixsumlist`.
 
 ```powershell
 node solver/substituted_codepoints.cjs
@@ -127,6 +134,6 @@ node solver/verify_substituted_codepoints.cjs
 node solver/substituted_codepoint_oracles.cjs
 ```
 
-[Buscador](../../solver/substituted_codepoints.cjs),
-[verificador](../../solver/verify_substituted_codepoints.cjs),
-[oráculos](../../solver/substituted_codepoint_oracles.cjs).
+[Searcher](../../solver/substituted_codepoints.cjs),
+[verifier](../../solver/verify_substituted_codepoints.cjs),
+[oracles](../../solver/substituted_codepoint_oracles.cjs).

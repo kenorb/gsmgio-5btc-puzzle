@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 415: corrected blinded independent reconstruction of P32TRAILING.
 
-See ``doc/Brainstorms/2026-08-25 - Phase 415 P32TRAILING Blinded
+See ``docs/Brainstorms/2026-08-25 - Phase 415 P32TRAILING Blinded
 Independent Reconstruction Corrected Pre-Registration.md`` for the frozen
 protocol this module implements. Supersedes Phase 414
 (``phase414_p32trailing_blinded_reconstruction_audit``), which closed

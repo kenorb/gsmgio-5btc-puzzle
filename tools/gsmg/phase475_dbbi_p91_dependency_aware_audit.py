@@ -2,7 +2,7 @@
 """Phase 475: dependency-aware direct DBBI/P91 algebra audit.
 
 The protocol was frozen before execution in
-``doc/Brainstorms/2026-09-03 - Phase 475 Dependency-Aware DBBI P91 Protocol.md``.
+``docs/Brainstorms/2026-09-03 - Phase 475 Dependency-Aware DBBI P91 Protocol.md``.
 It tests exactly three mod-26 and three DBBI-square coordinate operations.  Its
 null shuffles the upstream FAED stream, reruns the full-block Phase-386 Bifid
 decode, and only then extracts P91, retaining DBBI's dual role as square source

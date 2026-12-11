@@ -5,7 +5,7 @@ JPEG EXIF, and an R-channel LSB printable-ratio sanity check.
 
 The community fork's "no steganography" claim (see FINDINGS.md) was only ever
 demonstrated for the earlier-stage images. This re-runs the same checks directly
-against every doc/img/gsmg_*.{png,jpg} image in this repo, including the
+against every docs/img/gsmg_*.{png,jpg} image in this repo, including the
 Cosmic-Duality-era ones that were never explicitly covered.
 
 Usage:

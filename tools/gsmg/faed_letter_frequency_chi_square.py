@@ -3,7 +3,7 @@
 
 Parallels `dbbi_letter_frequency_chi_square.py`. FAED's already-established
 escape pair is `{g,i}` (frequency analysis + code-level IC, rank 1/36 --
-see `doc/GSMG_OBJECT_FAED.md`), contested by an unresolved `{h,e}` mirror
+see `docs/GSMG_OBJECT_FAED.md`), contested by an unresolved `{h,e}` mirror
 hypothesis (Gap G-ESC-001, the sharpest unreconciled joint in the macro
 chain). This script quantifies how lopsided the raw-frequency evidence is
 between those two pairs: it does not resolve the gap (the `{h,e}` argument

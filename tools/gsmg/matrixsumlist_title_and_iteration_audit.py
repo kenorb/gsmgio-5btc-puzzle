@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Follow-up audit on item 2 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md`
+"""Follow-up audit on item 2 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md`
 section 2), prompted by a direct chat question ("did we check all 4
 points?") that caught two real gaps Phase 153 either shortcut or missed
 entirely:
@@ -9,7 +9,7 @@ entirely:
    (8 items)". Phase 150 covered the first; Phase 153 covered the second
    but then asserted -- without checking -- that the third "is the same
    object" as the second. It isn't: the puzzle has its own genuine, sourced
-   sequence of stage/phase names (`doc/GSMG_PUZZLE.md`'s solve chain),
+   sequence of stage/phase names (`docs/GSMG_PUZZLE.md`'s solve chain),
    distinct from the macro clue's 8 decoded fragments. This module tests
    the real list.
 
@@ -71,7 +71,7 @@ INDICES = (23, 16, 7)
 
 # The puzzle's own real, sourced stage/phase progression -- distinct from
 # the macro clue's 8 decoded fragments (already tested in Phase 153).
-# Each label is asserted against doc/GSMG_PUZZLE.md at run time, not
+# Each label is asserted against docs/GSMG_PUZZLE.md at run time, not
 # hardcoded from memory alone.
 PHASE_TITLES = (
     "Stage 0",

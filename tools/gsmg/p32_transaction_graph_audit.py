@@ -2,7 +2,7 @@
 """P32 Family 2: trace the two authenticated GSMG Bitcoin addresses.
 
 The family was pre-registered in
-``doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text
+``docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text
 Recombination.md``.  This implementation deliberately stops after:
 
 * complete transaction histories for the two seed addresses;
@@ -40,11 +40,11 @@ HALVING_ADDRESS = "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa"
 SEED_ADDRESSES = (PRIZE_ADDRESS, HALVING_ADDRESS)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_REPORT = REPO_ROOT / "doc/evidence/GSMG_P32_FAMILY2_TRANSACTION_GRAPH.json"
-DEFAULT_CACHE = REPO_ROOT / "doc/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json"
+DEFAULT_REPORT = REPO_ROOT / "docs/evidence/GSMG_P32_FAMILY2_TRANSACTION_GRAPH.json"
+DEFAULT_CACHE = REPO_ROOT / "docs/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json"
 
 # These two spends and their output roles were already recorded in
-# doc/GSMG_PUZZLE.md and independently re-derived in Phase 331.  They are a
+# docs/GSMG_PUZZLE.md and independently re-derived in Phase 331.  They are a
 # regression control, not a newly selected target.
 KNOWN_SELF_SPENDS = {
     "2aa9a4a90be819d5122d70c993280785a0508f163521e7b38cebb4db0b071b13": {

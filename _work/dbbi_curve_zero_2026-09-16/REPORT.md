@@ -1,110 +1,110 @@
-# DBBI como escalar secp256k1 com zeros ocultos
+# DBBI as a secp256k1 scalar with hidden zeros
 
-**16/09/2026 — nenhuma senha ou chave final encontrada.** A hipótese abaixo
-foi esgotada e conferida por uma segunda implementação. Nenhuma combinação
-produziu a chave pública do prêmio ou sua negação. Este resultado não
-decifra SMALL, COSMIC ou TAIL32.
+**16/09/2026 — no final password or key found.** The hypothesis below
+was exhausted and checked by a second implementation. No combination
+produced the prize public key or its negation. This result does not
+decrypt SMALL, COSMIC, or TAIL32.
 
-## Hipótese examinada
+## Hypothesis examined
 
-As pistas mencionam primos e caracteres a zerar. Elas não especificam
-secp256k1 nem demonstram que DBBI representa uma chave. Esta rodada testa
-essa interpretação adicional, sem classificadores de idioma ou padding AES:
+The clues mention primes and characters to zero out. They do not specify
+secp256k1 nor demonstrate that DBBI represents a key. This round tests
+that additional interpretation, without language classifiers or AES padding:
 
-1. Usar DBBI completo, com `a=1,...,i=9`, como um inteiro decimal.
-2. Escolher um par entre as nove letras. Cada ocorrência dessas letras pode
-   valer zero ou seu dígito original, independentemente. As demais ficam fixas.
-3. Ler o campo na ordem original ou na ordem inversa.
-4. Reduzir o inteiro pela ordem `n` do grupo ou pelo primo `p` do campo
-   secp256k1. Exigir um escalar válido: `1 <= k < n`.
-5. Comparar `kG` com a chave pública conhecida do prêmio e com sua negação.
+1. Use the full DBBI, with `a=1,...,i=9`, as a decimal integer.
+2. Choose a pair among the nine letters. Each occurrence of these letters may
+   be zero or its original digit, independently. The others stay fixed.
+3. Read the field in the original order or in the reverse order.
+4. Reduce the integer by the group order `n` or by the field prime
+   `p` of secp256k1. Require a valid scalar: `1 <= k < n`.
+5. Compare `kG` with the known prize public key and with its negation.
 
-Os 36 pares incluem todas as escolhas com nenhuma letra ou somente uma
-letra zerada: basta manter os dígitos das outras letras. As interseções entre
-pares são intencionais. Não se alterou o mapa de dígitos e não se aplicou
-hash, truncamento, inversão de bytes ou cifra adicional.
+The 36 pairs include all choices with no letter or only one
+letter zeroed: it suffices to keep the digits of the other letters. The intersections between
+pairs are intentional. The digit map was not altered and no
+hash, truncation, byte reversal, or additional cipher was applied.
 
-As constantes usadas são as de [SEC 2, seção 2.4.1](https://www.secg.org/sec2-v2.pdf).
-A chave pública não comprimida confere com o HASH160
-`a9553269572a317e39f0f518cb87c1a0ee1dbae4`, do endereço
+The constants used are those of [SEC 2, section 2.4.1](https://www.secg.org/sec2-v2.pdf).
+The uncompressed public key matches the HASH160
+`a9553269572a317e39f0f518cb87c1a0ee1dbae4`, of address
 `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`.
 
-## Cobertura e resultado
+## Coverage and result
 
-| Medida | Resultado |
+| Measure | Result |
 |---|---:|
-| Modelos: par × sentido × módulo | 144 |
-| Escolhas binárias no maior modelo | 43 |
-| Maior tabela de uma metade | 4.194.304 |
-| Registros das tabelas esquerdas, somados | 20.499.712 |
-| Consultas de pontos, somadas | 31.374.048 |
-| Correspondências válidas | **0** |
+| Models: pair × direction × modulus | 144 |
+| Binary choices in the largest model | 43 |
+| Largest single-half table | 4,194,304 |
+| Left-table records, summed | 20,499,712 |
+| Point queries, summed | 31,374,048 |
+| Valid matches | **0** |
 
-A soma dos espaços binários dos modelos é **35.538.237.967.872**.
-Esse número inclui sobreposições e não é uma contagem de chaves distintas,
-de senhas AES testadas ou de multiplicações de curva realizadas.
+The sum of the binary spaces of the models is **35,538,237,967,872**.
+That number includes overlaps and is not a count of distinct keys,
+of AES passwords tested, or of curve multiplications performed.
 
-## Por que a busca dividida cobre as escolhas
+## Why the split search covers the choices
 
-Escrevendo cada posição decimal zerável como um peso, divide-se a lista em
-duas metades. Para o módulo `m`, sejam:
+Writing each zeroable decimal position as a weight, the list is split into
+two halves. For the modulus `m`, let:
 
-- `L = soma dos pesos escolhidos à esquerda (mod m)`;
-- `R = base fixa + soma dos pesos escolhidos à direita (mod m)`;
+- `L = sum of the weights chosen on the left (mod m)`;
+- `R = fixed base + sum of the weights chosen on the right (mod m)`;
 - `k = (L + R) mod m`.
 
-Para `m=n`, procura-se `LG = ±P - RG`. Para `m=p`, procura-se
-`LG = ±P - RG + c*pG`, com `c=0` ou `c=1`.
-Ao encontrar uma coincidência, a reconstrução precisa confirmar o transporte
-`c=floor((L+R)/p)`, o intervalo válido do escalar e o ponto resultante.
-Resíduos entre `n` e `p-1` não são aceitos como chaves válidas.
+For `m=n`, one searches for `LG = ±P - RG`. For `m=p`, one searches for
+`LG = ±P - RG + c*pG`, with `c=0` or `c=1`.
+Upon finding a match, the reconstruction must confirm the carry
+`c=floor((L+R)/p)`, the valid range of the scalar, and the resulting point.
+Residues between `n` and `p-1` are not accepted as valid keys.
 
-O ponto no infinito tem representação explícita. Se vários subconjuntos
-produzirem o mesmo ponto da tabela, todas as máscaras são preservadas.
-A busca não perde alternativas ao usar pontos como chaves do dicionário.
+The point at infinity has an explicit representation. If several subsets
+produce the same table point, all masks are preserved.
+The search does not lose alternatives by using points as dictionary keys.
 
-## Conferências
+## Checks
 
-O produtor percorre cada metade por código Gray, atualizando resíduos e
-pontos. O verificador percorre uma árvore binária com ramos zero/um.
-Ele reconstruiu os 144 modelos da fonte e repetiu integralmente as buscas.
+The producer walks each half by Gray code, updating residues and
+points. The verifier walks a binary tree with zero/one branches.
+It reconstructed the 144 models from the source and fully repeated the searches.
 
-Para cada metade, foram comparadas contagens e impressões digitais
-comutativas dos registros completos: máscara, resíduo, identificação do ramo
-e ponto comprimido. Cada registro recebe SHA256; os resumos somam esses
-digests módulo `2^256`. As máscaras fazem parte do digest para preservar
-a distinção entre caminhos. Também foram comparadas todas as correspondências.
+For each half, counts and commutative fingerprints
+of the full records were compared: mask, residue, branch identifier,
+and compressed point. Each record gets a SHA256; the digests sum these
+digests modulo `2^256`. The masks are part of the digest to preserve
+the distinction between paths. All matches were also compared.
 
-Ambas as implementações completas usam coincurve/libsecp256k1 para a
-aritmética de curva. A independência aqui está na reconstrução dos modelos
-e no algoritmo de enumeração; não são duas bibliotecas de curva distintas.
+Both full implementations use coincurve/libsecp256k1 for the
+curve arithmetic. The independence here lies in the model reconstruction
+and in the enumeration algorithm; they are not two distinct curve libraries.
 
-Uma conferência adicional, em Node/OpenSSL e adição afim em JavaScript,
-reproduziu **todas as 7.452 amostras** salvas pelo produtor. Ela também
-reconstruiu as especificações e conferiu os hashes dos 144 arquivos.
-Passaram 128 controles de aritmética de pontos nessa implementação.
+An additional check, in Node/OpenSSL and affine addition in JavaScript,
+reproduced **all 7,452 samples** saved by the producer. It also
+reconstructed the specifications and checked the hashes of the 144 files.
+128 point-arithmetic controls passed in that implementation.
 
-Os controles das buscas incluem 17 problemas plantados, comparados com
-enumeração integral de **16.392 atribuições**: módulo pequeno com colisões,
-reduções em `n` e `p`, escalar inválido acima da ordem, zero e quatro
-casos positivos derivados do próprio DBBI com `g` zerável.
+The search controls include 17 planted problems, compared with
+full enumeration of **16,392 assignments**: small modulus with collisions,
+reductions in `n` and `p`, invalid scalar above the order, zero, and four
+positive cases derived from DBBI itself with `g` zeroable.
 
-## Artefatos e limites
+## Artifacts and limits
 
-- [Especificação](./spec.json), construída por
+- [Specification](./spec.json), built by
   [dbbi_curve_zero_spec.cjs](../../solver/dbbi_curve_zero_spec.cjs).
-- [Controles do produtor](./controls.json) e
-  [resumo dos 144 casos](./producer_summary.json); casos individuais em `cases/`.
-- [Conferência integral por árvore binária](./verification.json).
-- [Conferência das amostras](./sample_verification.json), reproduzível por
+- [Producer controls](./controls.json) and
+  [summary of the 144 cases](./producer_summary.json); individual cases in `cases/`.
+- [Full check by binary tree](./verification.json).
+- [Sample check](./sample_verification.json), reproducible by
   [dbbi_curve_zero_samples.cjs](../../solver/dbbi_curve_zero_samples.cjs).
-- [Manifesto final](./final_qa.json), com hashes dos artefatos.
+- [Final manifest](./final_qa.json), with hashes of the artifacts.
 
-Os dois percursos completos foram executados como comandos Python nesta
-sessão; seus resultados e controles estão preservados. Não foi criado um
-executável Python persistente para esses percursos.
+The two full passes were run as Python commands in this
+session; their results and controls are preserved. No persistent
+Python executable was created for these passes.
 
-A conclusão vale para esta representação direta de DBBI e até duas letras
-zeráveis. Não exclui três ou mais letras, FAED, outro mapa de dígitos,
-pré-processamento, hash, senhas de AES ou operações diferentes sugeridas por
-`matrixsumlist`. Não há processo desta rodada em execução.
+The conclusion holds for this direct representation of DBBI and up to two
+zeroable letters. It does not rule out three or more letters, FAED, another digit map,
+preprocessing, hash, AES passwords, or different operations suggested by
+`matrixsumlist`. No process of this round is running.

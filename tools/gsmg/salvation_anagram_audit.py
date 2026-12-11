@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 1 follow-up (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 1):
+"""Item 1 follow-up (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 1):
 has `SALVATION` itself -- the word Phases 96-99 derived from `SalPhaseIon`
 via the `PHASE -> VAT` letter-replacement rebus, and Phase 105 read as a
 fixed 3x3 letter grid under 8 deterministic orderings -- ever been run

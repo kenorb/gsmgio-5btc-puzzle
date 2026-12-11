@@ -24,7 +24,7 @@ DBBI_ESCAPE_PAIR = ("b", "g")
 
 # Frozen 2026-09-05, independently recomputed from tools/gsmg/data.py's DBBI
 # constant -- not copied from the unauthenticated PROGRESS.md source. See
-# "doc/Brainstorms/2026-09-05 - Phase 478 ... Protocol.md".
+# "docs/Brainstorms/2026-09-05 - Phase 478 ... Protocol.md".
 DBBI_PATTERN = "01234556728966286abc61c88b48de3086dd501d5557d6bab5605233df7bbb96"
 
 

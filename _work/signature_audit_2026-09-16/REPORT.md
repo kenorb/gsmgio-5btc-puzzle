@@ -1,51 +1,54 @@
-# Correção do teste histórico de recuperação de assinaturas
+# Correction of the historical signature-recovery test
 
-16/09/2026. **Nenhuma senha ou chave final validada.** O resultado negativo
-antigo de `solver/gsmg_sig_recover.py` era inválido. Uma repetição corrigida
-das mesmas 43 mensagens também não encontrou os endereços procurados.
+16/09/2026. **No final password or key validated.** The old negative
+result of `solver/gsmg_sig_recover.py` was invalid. A corrected rerun
+of the same 43 messages also did not find the sought addresses.
 
-## Defeitos do teste antigo
+## Defects of the old test
 
-O programa passava `recid=` para `PublicKey.from_signature_and_message`.
-Na API instalada, esse argumento não existe: o identificador de recuperação
-deve ser o último byte da assinatura de 65 bytes `r || s || recid`.
-O erro era capturado e ignorado, impedindo a recuperação de qualquer chave.
+The program passed `recid=` to `PublicKey.from_signature_and_message`.
+In the installed API, that argument does not exist: the recovery
+identifier must be the last byte of the 65-byte signature
+`r || s || recid`. The error was caught and ignored, preventing the
+recovery of any key.
 
-Além disso, a literal `GSMGJH` tinha somente 64 bytes: faltava o cabeçalho
-`0x20`, que coincide com o código ASCII de espaço. Os bytes brutos da
-transação preservam esse byte. Não se pode concluir que houve uma operação
-de trim no histórico; a causa da omissão não foi identificada.
+In addition, the `GSMGJH` literal had only 64 bytes: the header
+`0x20` was missing, which coincides with the ASCII code of space. The
+raw transaction bytes preserve that byte. It cannot be concluded that a
+trim operation happened historically; the cause of the omission was not
+identified.
 
-O arquivo antigo foi preservado, SHA256
+The old file was preserved, SHA256
 `fe3e9b3c2c5b467d66b78ca6ac03f1104d7ae69b0fe8340bdb3212ded20753dd`.
 
-## Fontes e repetição corrigida
+## Sources and corrected rerun
 
-Foram arquivadas as transações brutas e os metadados do Blockstream:
+The raw transactions and the Blockstream metadata were archived:
 
-- [GSMGJH, transação 808f812f…](https://blockstream.info/tx/808f812f13a3137e48a0c95a818ae661a80fafaf409237efbb4b62b8198a4c13).
-- [GSMGBH, transação 22381b60…](https://blockstream.info/tx/22381b6013973fedbe7821eb82e60d50ef61ee6e430896bd47f209b12157614b).
+- [GSMGJH, transaction 808f812f…](https://blockstream.info/tx/808f812f13a3137e48a0c95a818ae661a80fafaf409237efbb4b62b8198a4c13).
+- [GSMGBH, transaction 22381b60…](https://blockstream.info/tx/22381b6013973fedbe7821eb82e60d50ef61ee6e430896bd47f209b12157614b).
 
-Em ambos os casos, o OP_RETURN contém seis bytes de identificação e 65
-bytes de assinatura. Os cabeçalhos reais são `0x20` e `0x1f`. Os txids
-foram recalculados por SHA256 duplo dos bytes serializados; os scripts
-foram comparados com os metadados, por dois parsers independentes.
+In both cases, the OP_RETURN contains six identification bytes and 65
+signature bytes. The real headers are `0x20` and `0x1f`. The txids
+were recomputed by double SHA256 of the serialized bytes; the scripts
+were compared with the metadata by two independent parsers.
 
-As **43 mensagens** foram extraídas da AST do programa antigo, sem
-executá-lo. Para cada uma das duas assinaturas, testamos os oito cabeçalhos
-27..34: **688 configurações**. Houve 344 recuperações de chaves públicas e
-344 ramos impossíveis porque a coordenada candidata `r+n` excede o primo
-do campo. Dos resultados recuperados, 86 usam os cabeçalhos originais.
-A substituição dos cabeçalhos é apenas um teste diagnóstico adicional.
+The **43 messages** were extracted from the AST of the old program,
+without executing it. For each of the two signatures, we tested the
+eight headers 27..34: **688 configurations**. There were 344
+recoveries of public keys and 344 impossible branches because the
+candidate coordinate `r+n` exceeds the field prime. Of the results
+recovered, 86 use the original headers. Replacing the headers is only
+an additional diagnostic test.
 
-Todas as 344 assinaturas recuperadas foram verificadas com a biblioteca
-Python `ecdsa`, além da recuperação via coincurve. Um controle com chave
-conhecida validou a chamada corrigida. Um segundo verificador, Node/OpenSSL,
-reconstruiu o hash Bitcoin Signed Message, validou cada assinatura e
-recalculou todos os endereços P2PKH. Também verificou a cobertura das
-configurações e a impossibilidade dos ramos `recid=2,3`.
+All 344 recovered signatures were verified with the Python `ecdsa`
+library, in addition to the coincurve recovery. A control with a known
+key validated the corrected call. A second verifier, Node/OpenSSL,
+reconstructed the Bitcoin Signed Message hash, validated each signature
+and recomputed all P2PKH addresses. It also verified the coverage of
+the configurations and the impossibility of the `recid=2,3` branches.
 
-**Zero correspondências** com os quatro endereços declarados no experimento:
+**Zero matches** with the four addresses declared in the experiment:
 
 ```text
 1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe
@@ -54,33 +57,34 @@ configurações e a impossibilidade dos ramos `recid=2,3`.
 3GSMG24TujqfMJG1kQoBX18DzJHQLeJYMK
 ```
 
-Recuperar uma chave que verifica uma mensagem escolhida não autentica
-o remetente: a recuperação pode produzir uma chave para outra mensagem.
-Este negativo cobre somente a lista de 43 mensagens. A verificação
-Node/OpenSSL valida assinaturas e endereços, sem implementar uma segunda
-recuperação independente da paridade de R.
+Recovering a key that verifies a chosen message does not authenticate
+the sender: recovery can produce a key for a different message.
+This negative covers only the list of 43 messages. The Node/OpenSSL
+verification validates signatures and addresses, without implementing a
+second recovery independent of the parity of R.
 
-## Autoria das mensagens na blockchain
+## Authorship of the on-chain messages
 
-O histórico atribuiu o endereço `3GSMG24…` ao criador pela aparência dos
-OP_RETURNs. Essa autoria não foi autenticada e a associação foi corrigida.
-Em 28/08/2023, ArchOptic escreveu que Jrk havia declarado que as mensagens
-na blockchain não eram dele nem parte do puzzle (#12580); Jrk respondeu
-“Correct” em 29/08/2023 (#12653). Essa confirmação refere-se à conversa
-de 2023 e não autentica nem exclui automaticamente posts posteriores.
-As duas mensagens estão preservadas em [creator_context.json](creator_context.json).
+The history attributed the address `3GSMG24…` to the creator based on
+the appearance of the OP_RETURNs. That authorship was not authenticated
+and the association was corrected. On 28/08/2023, ArchOptic wrote that
+Jrk had declared that the messages on the blockchain were not his nor
+part of the puzzle (#12580); Jrk replied "Correct" on 29/08/2023
+(#12653). That confirmation refers to the 2023 conversation and neither
+authenticates nor automatically excludes later posts.
+The two messages are preserved in [creator_context.json](creator_context.json).
 
-## Artefatos e conferência
+## Artifacts and check
 
 ```powershell
 node solver/verify_signature_recovery.cjs
 ```
 
-[Mensagens candidatas](messages.json), [todos os casos](recovery_cases.json),
-[manifesto da repetição](verification.json),
-[verificação Node/OpenSSL](openssl_verification.json),
-[programa verificador](../../solver/verify_signature_recovery.cjs).
+[Candidate messages](messages.json), [all cases](recovery_cases.json),
+[rerun manifest](verification.json),
+[Node/OpenSSL verification](openssl_verification.json),
+[verifier program](../../solver/verify_signature_recovery.cjs).
 
-Os arquivos `.hex` e `.json` nomeados pelos txids estão nesta pasta.
-SHA256 do verificador: `e50f9d52f746e3b54ce45dd3c692b2e0f26c35039dbf84318ec645b4ab79bea5`.
-SHA256 dos casos: `45810ce6fe3ca00bb9b7705fad53192b547a1d72e398ed4206471e1c5bd45709`.
+The `.hex` and `.json` files named by the txids are in this folder.
+SHA256 of the verifier: `e50f9d52f746e3b54ce45dd3c692b2e0f26c35039dbf84318ec645b4ab79bea5`.
+SHA256 of the cases: `45810ce6fe3ca00bb9b7705fad53192b547a1d72e398ed4206471e1c5bd45709`.

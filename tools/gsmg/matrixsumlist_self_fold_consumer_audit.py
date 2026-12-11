@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brainstorm item 2 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 2),
+"""Brainstorm item 2 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 2),
 the `matrixsumlist` consumer problem, REVISIT bullet.
 
 `matrix_instruction_sweep.py` (Second Path, closed negative against the real

@@ -50,7 +50,7 @@ separately costed rather than folding them into one "oracle fix" claim:
     this ~4.28M-material family is a separately costed experiment (~480M+
     nominal decrypt combinations at full width) and must be preregistered
     on its own, per this project's own P0A/P1A "bounded, disclosed
-    contract" convention (doc/Brainstorms/2026-08-15 - Passphrase Oracle
+    contract" convention (docs/Brainstorms/2026-08-15 - Passphrase Oracle
     False-Negative Surface.md, "Reopening rules": endpoint contracts must
     be bounded, counted, and separately authorized -- not silently
     absorbed into an unrelated fix).
@@ -59,7 +59,7 @@ Topology caveat (preserved per the user's explicit instruction): a
 negative result here closes the FROZEN hash-duality candidate family's
 oracle coverage. It says nothing about, and does not validate, the
 inherited linear-chain topology edge this candidate family's own
-generation logic assumes (doc/GSMG_TOPOLOGY_AUDIT.md) -- Phases 369-373
+generation logic assumes (docs/GSMG_TOPOLOGY_AUDIT.md) -- Phases 369-373
 already established that edge as unresolved/a tie (most recently, Phase
 373's corrected verdict left `thispassword`'s own attachment a genuine,
 uncalibrated three-way tie). Nothing here changes that.
@@ -336,7 +336,7 @@ def full_run(workers=None):
         "topology_caveat": (
             "Closes oracle coverage for the frozen hash-duality candidate "
             "family only. Does not validate the inherited linear-chain "
-            "topology edge (doc/GSMG_TOPOLOGY_AUDIT.md); Phases 369-373 "
+            "topology edge (docs/GSMG_TOPOLOGY_AUDIT.md); Phases 369-373 "
             "leave that edge unresolved/a tie."
         ),
     }

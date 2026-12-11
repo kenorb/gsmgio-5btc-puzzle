@@ -1,126 +1,124 @@
-# Listas como sementes e como ordem de colunas
+# Lists as seeds and as column order
 
-15/09/2026, America/Sao_Paulo. **A senha final continua desconhecida.**
-Nenhum dos três blobs originais foi aberto nesta rodada. Foram concluídos
-168.456 modelos condicionais de transformação de DBBI/FAED, sem candidatos
-que tenham todos os bytes abaixo de 128. Não houve novas tentativas AES,
-porque os modelos não produziram materiais candidatos.
+15/09/2026, America/Sao_Paulo. **The final password remains unknown.**
+None of the three original blobs was opened in this round. 168,456 conditional
+DBBI/FAED transformation models were completed, with no candidates
+having all bytes below 128. There were no new AES attempts,
+because the models produced no candidate materials.
 
-## Hipótese e diferença em relação ao histórico
+## Hypothesis and difference from the historical record
 
-`matrixsumlist` está decodificado, mas seu papel operacional não está.
-As listas poderiam ser sementes de uma chave que cresce ou ordenar colunas.
-Essas são hipóteses de investigação, não instruções confirmadas pelo criador.
+`matrixsumlist` is decoded, but its operational role is not.
+The lists could be seeds of a growing key or order columns.
+These are investigation hypotheses, not instructions confirmed by the creator.
 
-O histórico inclui adição em cadeia com poucas sementes e testes estatísticos
-de transposição/checkerboard. Esta rodada combina as transformações declaradas
-com **todas as escolhas independentes de zero**, exigindo a leitura do resultado
-decimal inteiro como bytes. Não reapresenta testes antigos como inéditos.
+The historical record includes chained addition with few seeds and statistical
+tests of transposition/checkerboard. This round combines the declared transformations
+with **all independent choices of zero**, requiring the full decimal result
+to be read as bytes. It does not re-present old tests as new.
 
-As entradas são as de `../prime_geometry_2026-09-11/inputs.json`. Os hashes
-do arquivo de entrada e dos programas estão nas especificações. A matriz usada
-tem 101 uns. Mantêm-se `a=1..i=9` para os valores não zerados; não há troca
-de alfabeto, remoção de cabeçalho, descarte de bytes ou dados compactados.
+The inputs are those of `../prime_geometry_2026-09-11/inputs.json`. The hashes
+of the input file and of the programs are in the specifications. The matrix used
+has 101 ones. `a=1..i=9` is kept for the non-zeroed values; there is no alphabet
+swap, header removal, byte discarding or compressed data.
 
-## 1. Adição em cadeia e realimentação
+## 1. Chained addition and feedback
 
-Foram reutilizadas 43 listas explícitas da rodada anterior: somas, posições,
-valores binários e hipóteses de pesos de cores/primos. Cada lista fornece
-duas representações, resíduos módulo 10 ou concatenação dos dígitos decimais,
-em ambas as direções. Depois de deduplicar, são **156 sementes**.
+43 explicit lists from the previous round were reused: sums, positions,
+binary values and color/prime weight hypotheses. Each list provides
+two representations, residues modulo 10 or concatenation of the decimal digits,
+in both directions. After deduplication, that is **156 seeds**.
 
-Acrescentaram-se **2.048 sementes** de DBBI: todas as 1.024 máscaras `g=0/7`,
-cada uma direta e invertida. Essas sementes aplicam-se somente a FAED, evitando
-tratar DBBI simultaneamente como texto e chave com máscaras inconsistentes.
-Não há rotações arbitrárias das sementes.
+**2,048 seeds** from DBBI were added: all 1,024 `g=0/7` masks,
+each direct and inverted. Those seeds apply only to FAED, avoiding
+treating DBBI simultaneously as text and key with inconsistent masks.
+There are no arbitrary rotations of the seeds.
 
-Para semente de comprimento `L`, foram declarados quatro mecanismos:
+For a seed of length `L`, four mechanisms were declared:
 
-1. Adição em cadeia, `K[i]=(K[i-L]+K[i-L+1]) mod 10`, incluindo a semente no início.
-2. A mesma sequência, iniciando depois dos `L` dígitos da semente.
-3. Realimentação pelo plaintext: após a semente, `K[i]=P[i-L]`.
-4. Realimentação pelo ciphertext: após a semente, `K[i]=C[i-L]`.
+1. Chained addition, `K[i]=(K[i-L]+K[i-L+1]) mod 10`, including the seed at the start.
+2. The same sequence, starting after the `L` seed digits.
+3. Plaintext feedback: after the seed, `K[i]=P[i-L]`.
+4. Ciphertext feedback: after the seed, `K[i]=C[i-L]`.
 
-Cada mecanismo usa as três operações `P=C-K`, `P=C+K` ou `P=K-C`, dígito a
-dígito módulo 10. DBBI e FAED são examinados completos, diretos e invertidos.
-Cada `g` do campo cifrado pode, independentemente, valer 0 ou 7.
-O resultado é interpretado como um único inteiro decimal, incluindo zeros
-iniciais, e convertido para bytes mínimos big-endian, todos menores que 128.
+Each mechanism uses the three operations `P=C-K`, `P=C+K` or `P=K-C`, digit by
+digit modulo 10. DBBI and FAED are examined in full, direct and inverted.
+Each `g` of the encrypted field can, independently, be 0 or 7.
+The result is interpreted as a single decimal integer, including leading zeros,
+and converted to minimal big-endian bytes, all below 128.
 
-| Mecanismo | Casos completos | Nós | Candidatos |
+| Mechanism | Full cases | Nodes | Candidates |
 |---|---:|---:|---:|
-| Cadeia com semente | 14.160 | 23.806 | 0 |
-| Cadeia após semente | 14.160 | 29.260 | 0 |
-| Realimentação pelo plaintext | 14.160 | 26.104 | 0 |
-| Realimentação pelo ciphertext | 14.160 | 26.008 | 0 |
-| Total | **56.640** | **105.178** | **0** |
+| Chain with seed | 14,160 | 23,806 | 0 |
+| Chain after seed | 14,160 | 29,260 | 0 |
+| Plaintext feedback | 14,160 | 26,104 | 0 |
+| Ciphertext feedback | 14,160 | 26,008 | 0 |
+| Total | **56,640** | **105,178** | **0** |
 
-O exemplo numérico da [ACA para Gromark](https://www.cryptogram.org/downloads/aca.info/ciphers/Gromark.pdf)
-é reproduzido como controle da adição. **Não se afirma que esta experiência
-implemente Gromark completo ou VIC completo**: a aplicação a sementes de outros
-comprimentos e ao inteiro decimal é a hipótese desta rodada.
+The numerical example from the [ACA for Gromark](https://www.cryptogram.org/downloads/aca.info/ciphers/Gromark.pdf)
+is reproduced as an addition control. **No claim is made that this experiment
+implements full Gromark or full VIC**: the application to seeds of other
+lengths and to the decimal integer is this round's hypothesis.
 
-Passaram 108 recuperações de mensagens plantadas, 144 comparações com enumeração
-integral de pequenos exemplos e a decifração conhecida da fase 3.2. O plaintext
-deste último controle conserva SHA256
+108 planted-message recoveries passed, 144 comparisons with exhaustive
+enumeration of small examples, and the known decryption of phase 3.2. The plaintext
+of the latter control retains SHA256
 `b82afeb86f9e50848220f9b64b744b821400308aea273a1c949b9d2d0e408a34`.
 
-Na realimentação, as decisões anteriores alteram a chave futura. O buscador
-preserva essa dependência; não trata os dígitos de saída como escolhas
-independentes. Ele calcula intervalos conservadores a partir dos prefixos
-decimais possíveis. Os **80.909 certificados** cobrem todas as máscaras
-dos casos declarados, sem casos interrompidos.
+In the feedback, earlier decisions alter the future key. The searcher
+preserves that dependency; it does not treat the output digits as independent
+choices. It computes conservative intervals from the possible decimal prefixes. The **80,909 certificates**
+cover all masks of the declared cases, with no interrupted cases.
 
-O [verificador separado](../../solver/verify_feedback_decimal.cjs) recalculou
-as sequências com uma fila, reconstruiu cada prefixo e contou aritmeticamente
-os inteiros admissíveis nos intervalos. Conferiu também a completude das
-sementes e dos casos. Não importa o buscador nem sua função de sucessor.
+The [separate verifier](../../solver/verify_feedback_decimal.cjs) recomputed
+the sequences with a queue, reconstructed each prefix and counted arithmetically
+the admissible integers in the intervals. It also checked the completeness of the
+seeds and of the cases. It does not import the searcher nor its successor function.
 
-Arquivos: [especificação](spec.json), [resumo](summary.json),
-[certificados](cases.jsonl), [conferência independente](verification.json).
+Files: [specification](spec.json), [summary](summary.json),
+[certificates](cases.jsonl), [independent check](verification.json).
 
-## 2. Listas como ordem de colunas
+## 2. Lists as column order
 
-Esta família reutiliza as 43 listas e acrescenta os três rótulos decodificados
-da própria página: `matrixsumlist`, `lastwordsbeforearchichoice` e
-`thispassword`. São **46 listas e 168 chaves distintas**, usando os inteiros
-originais ou seus dígitos concatenados, em ambas as direções.
+This family reuses the 43 lists and adds the three decoded labels
+from the page itself: `matrixsumlist`, `lastwordsbeforearchichoice` and
+`thispassword`. There are **46 lists and 168 distinct keys**, using the original
+integers or their concatenated digits, in both directions.
 
-Modelos:
+Models:
 
-- Transposição colunar incompleta, com desempate da esquerda para a direita.
-- A mesma, com desempate da direita para a esquerda.
-- Myszkowski: colunas de mesmo valor são lidas em conjunto, linha a linha.
-- Valores ascendentes/descendentes; permutação e inversa; reversão da entrada
-  e da saída independentemente. Não se insere preenchimento na última linha.
+- Incomplete columnar transposition, with left-to-right tie-breaking.
+- The same, with right-to-left tie-breaking.
+- Myszkowski: columns of equal value are read together, row by row.
+- Ascending/descending values; permutation and inverse; reversal of the input
+  and of the output independently. No padding is inserted in the last row.
 
-Os algoritmos reproduzem os exemplos da ACA para
-[transposição colunar incompleta](https://www.cryptogram.org/downloads/aca.info/ciphers/IncompleteColTransposition.pdf)
-e [Myszkowski](https://www.cryptogram.org/downloads/aca.info/ciphers/Myszkowski.pdf).
-Também passaram 72 verificações de inversão e 54 recuperações de mensagens
-plantadas.
+The algorithms reproduce the ACA examples for
+[incomplete columnar transposition](https://www.cryptogram.org/downloads/aca.info/ciphers/IncompleteColTransposition.pdf)
+and [Myszkowski](https://www.cryptogram.org/downloads/aca.info/ciphers/Myszkowski.pdf).
+72 inversion checks and 54 planted-message recoveries also passed.
 
-Para cada permutação, **qualquer um dos nove símbolos**, isoladamente, pode
-representar zero ou seu dígito original em cada ocorrência. A conversão final
-é a mesma: inteiro decimal completo para bytes mínimos menores que 128.
+For each permutation, **any one of the nine symbols**, individually, may
+represent zero or its original digit at each occurrence. The final conversion
+is the same: full decimal integer to minimal bytes below 128.
 
-| Campo | Permutações propostas | Permutações distintas | Casos com os nove símbolos | Candidatos |
+| Field | Proposed permutations | Distinct permutations | Cases with the nine symbols | Candidates |
 |---|---:|---:|---:|---:|
-| DBBI | 8.064 | 6.240 | 56.160 | 0 |
-| FAED | 8.064 | 6.184 | 55.656 | 0 |
-| Total | 16.128 | 12.424 | **111.816** | **0** |
+| DBBI | 8,064 | 6,240 | 56,160 | 0 |
+| FAED | 8,064 | 6,184 | 55,656 | 0 |
+| Total | 16,128 | 12,424 | **111,816** | **0** |
 
-Todos os casos terminaram: **357.956 nós e 234.886 certificados**.
-O [verificador independente](../../solver/verify_columnar_decimal.cjs) constrói
-as permutações ordenando todas as posições da grade por tuplas, em vez de ler
-colunas como o buscador. Regerou a coleção inteira de permutações, conferiu
-cada mapeamento e confirmou todos os intervalos por contagem aritmética.
+All cases finished: **357,956 nodes and 234,886 certificates**.
+The [independent verifier](../../solver/verify_columnar_decimal.cjs) builds
+the permutations by sorting all grid positions by tuples, instead of reading
+columns as the searcher does. It regenerated the whole permutation collection, checked
+each mapping and confirmed all intervals by arithmetic counting.
 
-Arquivos: [especificação](columnar/spec.json), [modelos](columnar/models.jsonl),
-[resumo](columnar/summary.json), [certificados](columnar/cases.jsonl),
-[conferência independente](columnar/verification.json).
+Files: [specification](columnar/spec.json), [models](columnar/models.jsonl),
+[summary](columnar/summary.json), [certificates](columnar/cases.jsonl),
+[independent check](columnar/verification.json).
 
-## Reprodução e limites
+## Reproduction and limits
 
 ```powershell
 node solver/feedback_decimal_constraints.cjs run
@@ -129,19 +127,19 @@ node solver/columnar_decimal_constraints.cjs
 node solver/verify_columnar_decimal.cjs
 ```
 
-São **168.456 casos completos, 463.134 nós e 315.795 certificados conferidos**.
-Cada verificador também passou 65.536 controles de contagem de pequenos
-inteiros e 300 controles de comprimentos maiores. Os valores das 43 listas
-foram comparados com a especificação preservada da rodada anterior; essa
-comparação não prova que alguma lista seja a chave pretendida pelo autor.
+There are **168,456 full cases, 463,134 nodes and 315,795 checked certificates**.
+Each verifier also passed 65,536 counting controls of small
+integers and 300 controls of larger lengths. The values of the 43 lists
+were compared with the preserved specification of the previous round; that
+comparison does not prove that any list is the key intended by the author.
 
-A conclusão exclui somente os modelos declarados. Não cobre todas as
-permutações de colunas, transposição dupla, substituição arbitrária combinada
-com transposição, vários símbolos simultaneamente zeráveis, outras bases ou
-dados binários. Não é evidência de que o puzzle seja impossível ou de que
-falte informação privada. **Nenhuma senha ou chave privada foi recuperada.**
+The conclusion excludes only the declared models. It does not cover all
+column permutations, double transposition, arbitrary substitution combined
+with transposition, several symbols simultaneously zeroable, other bases or
+binary data. It is not evidence that the puzzle is impossible or that
+private information is missing. **No password or private key was recovered.**
 
-Não retomar essas mesmas sementes, chaves e regras apenas trocando seletores
-de zero: todas as escolhas dentro do modelo já foram abrangidas. A fronteira
-continua sendo uma transformação derivada das pistas que produza uma abertura
-autêntica de SMALL, TAIL32 ou COSMIC.
+Do not revisit these same seeds, keys and rules merely by swapping zero
+selectors: every choice within the model has already been covered. The frontier
+remains a transformation derived from the clues that produces an authentic
+opening of SMALL, TAIL32 or COSMIC.

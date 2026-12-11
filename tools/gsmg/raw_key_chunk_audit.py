@@ -29,7 +29,7 @@ rule discipline -- not revised after seeing results):
     that gate is the point of this audit.
   - Inspection: exactly the first two 32-byte chunks of each retained
     body (bytes 0:32, and 32:64 if the body is >=64 bytes long) --
-    mirroring doc/GSMG_GPU_ORACLE.md's established "unconditional raw-key
+    mirroring docs/GSMG_GPU_ORACLE.md's established "unconditional raw-key
     Bloom check of the first two 32-byte chunks" convention. No sliding
     window, no other offsets.
   - Validity: a chunk counts as a candidate private key only if its

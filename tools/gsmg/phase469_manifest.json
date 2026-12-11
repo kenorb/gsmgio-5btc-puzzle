@@ -2,7 +2,7 @@
   "phase": 469,
   "date": "2026-09-02",
   "protocol": {
-    "path": "doc/Brainstorms/2026-09-02 - Phase 469 DBBI 7x13 Mask-Weighted Sum Protocol.md",
+    "path": "docs/Brainstorms/2026-09-02 - Phase 469 DBBI 7x13 Mask-Weighted Sum Protocol.md",
     "sha256": "0b876e546ac74c12ce4b73dab3504c5790c9d6fe471a02aab9bada3604f0f33b"
   },
   "audit_script": {

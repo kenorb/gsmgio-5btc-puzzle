@@ -2,7 +2,7 @@
   "schema_version": 1,
   "phase": 459,
   "status": "frozen_before_implementation_and_real_scoring",
-  "protocol": "doc/Brainstorms/2026-08-30 - Phase 459 Dual-Stream Escape-Pair Calibration Protocol.md",
+  "protocol": "docs/Brainstorms/2026-08-30 - Phase 459 Dual-Stream Escape-Pair Calibration Protocol.md",
   "scope": "dual_stream_escape_pair_specialization_calibration_only",
   "phase_level_disposition": "calibration_only_no_gap_closure",
   "source_streams": {

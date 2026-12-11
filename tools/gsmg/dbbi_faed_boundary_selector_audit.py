@@ -7,7 +7,7 @@ the `{g,i}` / `{h,e}` escape pairs?
 Pre-registered success condition: a stable page-authored feature must
 distinguish DBBI from FAED AND independently map to an escape pair or
 polarity. Different offsets, DOM positions, or generic first/second
-ordering alone do not qualify -- see doc/GSMG_OPEN_GAP_REGISTRY.md#G-ESC-001.
+ordering alone do not qualify -- see docs/GSMG_OPEN_GAP_REGISTRY.md#G-ESC-001.
 
 Scope: `audit()` / `--self-test` check the page's own markup only (the local
 mirror, the sole capture with locally available raw bytes) and are offline.
@@ -282,7 +282,7 @@ def print_report(checks):
           "exhausted and negative. DBBI and FAED share one text node with no "
           "markup boundary between them, so DOM ancestry/sibling selectors "
           "are inapplicable by construction. G-ESC-001 remains open only for "
-          "a genuinely external selector (see doc/GSMG_OPEN_GAP_REGISTRY.md).")
+          "a genuinely external selector (see docs/GSMG_OPEN_GAP_REGISTRY.md).")
 
 
 def print_live_report(result):
@@ -315,7 +315,7 @@ def print_live_report(result):
               "analytics script token rotation. This exhausts the last "
               "concretely actionable step within G-ESC-001's page-boundary "
               "branch; the gap now depends entirely on a genuinely external "
-              "source (see doc/GSMG_OPEN_GAP_REGISTRY.md).")
+              "source (see docs/GSMG_OPEN_GAP_REGISTRY.md).")
 
 
 def self_test():

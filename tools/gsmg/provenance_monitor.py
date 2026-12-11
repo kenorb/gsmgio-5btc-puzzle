@@ -81,7 +81,7 @@ FROZEN_URLS = {
 # restored deployment's operator identity is explicitly unresolved.
 # [[reference_hosterjack_fork]]: Hosterjack is a community fork, not a
 # creator-controlled source. Naddiseo is likewise a named community
-# researcher (Richard Eames), not the creator -- doc/GSMG_PUZZLE.md.
+# researcher (Richard Eames), not the creator -- docs/GSMG_PUZZLE.md.
 ATTRIBUTION = {
     "gsmg_io_root": "unknown",
     "salphaseion_route": "unknown",
@@ -104,7 +104,7 @@ GIT_REPO_HEAD_URLS = {
 KNOWN_HEADS = {
     "hosterjack_repo": "28d33cc",  # FINDINGS Phase 330 (2026-08-01), the
     # most recent of the two commits this project has recorded (supersedes
-    # the older 1a27856... reference in doc/GSMG_EXTERNAL_ARCHIVE_AUDIT.md).
+    # the older 1a27856... reference in docs/GSMG_EXTERNAL_ARCHIVE_AUDIT.md).
     "naddiseo_repo": "15b43fc",  # 2026-08-24 live-verified HEAD ("Fix
     # truncated phase 3 password in phase 2.2"), the first baseline this
     # project has recorded for this repo -- confirmed the truncation never

@@ -13,7 +13,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 FILE_PATHS = {
-    "protocol": REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 480 Closed-System Address Construction Protocol.md",
+    "protocol": REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 480 Closed-System Address Construction Protocol.md",
     "audit_script": SCRIPT_DIR / "phase480_p32_address_password_audit.py",
     "verifier": SCRIPT_DIR / "phase480_verify_run.py",
     "novelty_comparator": SCRIPT_DIR / "phase480_address_novelty_comparator.py",

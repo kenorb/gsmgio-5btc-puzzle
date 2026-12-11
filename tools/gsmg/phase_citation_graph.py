@@ -23,7 +23,7 @@ explicit "FINDINGS Phase N" / "this project's Phase N" signal always wins;
 otherwise puzzle-only vocabulary (ciphertext, chess FEN, SalPhaseIon, ...)
 or co-occurrence with "Phase 3.2" marks it as the puzzle boundary. Manual
 review of every mention in the 2026-08-22 pass found this resolves the
-large majority correctly (see doc/GSMG_PHASE_CITATION_GRAPH.md); anything
+large majority correctly (see docs/GSMG_PHASE_CITATION_GRAPH.md); anything
 neither signal touches is left in `ambiguous` for manual review rather than
 guessed.
 """
@@ -61,7 +61,7 @@ ALWAYS_DROP = {"3.2", "3.2.1"}
 # Vocabulary that only ever co-occurs with the *puzzle's* fixed Phase
 # 2/3/3.2 AES boundary, never with this project's own FINDINGS phases, per
 # manual review of every ambiguous mention in the 2026-08-22 pass (see
-# doc/GSMG_PHASE_CITATION_GRAPH.md).
+# docs/GSMG_PHASE_CITATION_GRAPH.md).
 PUZZLE_VOCAB_RE = re.compile(
     r"ciphertext|plaintext|decrypt|\bAES\b|\bblob\b|textarea|chess\s+FEN|"
     r"URL\s+slug|checkerboard|SalPhaseIon|Cosmic\s+Duality|\bcausality\b|"
@@ -73,7 +73,7 @@ PUZZLE_COOCCURRENCE_RE = re.compile(r"Phase\s+3\.2\b|\b3\.2\.\d\b")
 # "Phases 1-2 of [some other doc]" is that other document's own internal
 # step numbering riding the word "Phase", not a FINDINGS/puzzle reference at
 # all (e.g. a plan doc's "Implemented Phases 1-2 of ..."). Treat as noise.
-FOREIGN_DOC_STEP_RE = re.compile(r"^\s*of\s+(the\s+)?(plan\b|\[?doc/)", re.IGNORECASE)
+FOREIGN_DOC_STEP_RE = re.compile(r"^\s*of\s+(the\s+)?(plan\b|\[?docs/)", re.IGNORECASE)
 # The corpus already sometimes spells this out explicitly; treat that as an
 # authoritative override even if puzzle vocabulary also appears nearby.
 FINDINGS_SIGNAL_RE = re.compile(
@@ -368,7 +368,7 @@ def main():
 
         confident, ambiguous = extract_citations(
             "Implemented Phases 1-2 of\n"
-            "[doc/GSMG_YINYANG_ARTIFACT_PLAN.md](../../doc/GSMG_YINYANG_ARTIFACT_PLAN.md)."
+            "[docs/GSMG_YINYANG_ARTIFACT_PLAN.md](../../docs/GSMG_YINYANG_ARTIFACT_PLAN.md)."
         )
         assert confident == [], confident
         assert ambiguous == [], ambiguous

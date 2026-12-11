@@ -6,7 +6,7 @@ keyword's alphabetical column order). Distinct from Phase 310's Nihilist
 additive-key test (dbbi_faed_nihilist_additive_audit.py): that mechanism
 ADDS a numeric key to the checkerboard code-slot sequence; this one
 PERMUTES the same sequence -- a different operation entirely, motivated by
-`doc/GSMG_PUZZLE.md`'s own "unknown #4" (a transposition/over-encryption
+`docs/GSMG_PUZZLE.md`'s own "unknown #4" (a transposition/over-encryption
 keystream layered on top of the checkerboard), here made concrete as the
 specific historical ADFGVX recipe rather than an unspecified transposition.
 

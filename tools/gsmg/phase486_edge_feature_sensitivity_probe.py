@@ -22,7 +22,7 @@ import phase484a_raw_symbol_vic_solver as base
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-07 - Phase 486 Edge-Feature Sensitivity Probe Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-07 - Phase 486 Edge-Feature Sensitivity Probe Protocol.md"
 DEFAULT_LOCK = SCRIPT_DIR / "phase486_execution_lock.json"
 
 WIDTHS = (10, 15, 19, 30, 38)

@@ -1,105 +1,105 @@
-# Somas diagonais: inversão aritmética com alfabeto desconhecido
+# Diagonal sums: arithmetic inversion with unknown alphabet
 
-17/09/2026. **A senha final continua desconhecida.** Os 128 modelos
-de somas diagonais definidos abaixo foram excluídos. Uma segunda
-implementação reproduziu a enumeração e demonstrou a incompatibilidade
-usando apenas os dois últimos dígitos das somas.
+17/09/2026. **The final password remains unknown.** The 128
+diagonal-sum models defined below were ruled out. A second
+implementation reproduced the enumeration and demonstrated the incompatibility
+using only the last two digits of the sums.
 
-## Pergunta examinada
+## Question examined
 
-O campo binário da página original decodifica literalmente `matrixsumlist`.
-Isso sugere uma operação com somas, mas não determina quais linhas somar
-nem prova que DBBI seja uma lista. Esta rodada testa uma interpretação
-específica que complementa os testes anteriores de linhas, colunas e anéis:
-DBBI ou FAED seria a concatenação decimal das somas das diagonais da matriz
-inicial, depois de substituir dígitos por letras e ocultar alguns zeros.
+The binary field of the original page decodes literally to `matrixsumlist`.
+This suggests an operation with sums, but does not determine which lines to sum
+nor prove that DBBI is a list. This round tests a specific
+interpretation that complements the previous tests of rows, columns, and rings:
+DBBI or FAED would be the decimal concatenation of the sums of the diagonals of
+the initial matrix, after substituting digits with letters and hiding some zeros.
 
-A construção parte da matriz e dos campos originais preservados nas
-[entradas canônicas](../prime_geometry_2026-09-11/inputs.json).
-Nenhuma palavra extraída por uma receita da comunidade é usada como alvo,
-chave ou critério de sucesso.
+The construction starts from the matrix and the original fields preserved in the
+[canonical inputs](../prime_geometry_2026-09-11/inputs.json).
+No word extracted by a community recipe is used as target,
+key, or success criterion.
 
-## Modelo
+## Model
 
-- Diagonais comuns: `r-c+13` e `r+c`, com 27 somas cada.
-- Diagonais que continuam na borda oposta: `(r-c+14)%14` e `(r+c)%14`,
-  com 14 somas cada. Coordenadas começam em zero.
-- Cada célula azul tem peso inteiro `p>=2`; cada amarela, `q>=2`.
-  As células não coloridas de cada classe binária têm peso 0 ou 1,
-  escolhido independentemente.
-- Cada soma usa sua representação decimal mínima, incluindo `0` quando
-  necessário. As representações são concatenadas sem separador.
-- O mapa dos nove dígitos não nulos para `a..i` é uma bijeção desconhecida.
-  Ocorrências de até duas letras também podem representar zero;
-  essa escolha é independente por ocorrência.
-- São examinados DBBI e FAED completos, ambos os sentidos dos campos
-  e ambos os sentidos da lista de diagonais.
+- Common diagonals: `r-c+13` and `r+c`, with 27 sums each.
+- Diagonals that continue at the opposite edge: `(r-c+14)%14` and `(r+c)%14`,
+  with 14 sums each. Coordinates start at zero.
+- Each blue cell has integer weight `p>=2`; each yellow one, `q>=2`.
+  The uncolored cells of each binary class have weight 0 or 1,
+  chosen independently.
+- Each sum uses its minimal decimal representation, including `0` when
+  necessary. The representations are concatenated without separator.
+- The map of the nine non-zero digits to `a..i` is an unknown bijection.
+  Occurrences of up to two letters may also represent zero;
+  that choice is independent per occurrence.
+- Full DBBI and FAED are examined, both directions of the fields
+  and both directions of the diagonal list.
 
-São `4 × 4 × 2 × 2 × 2 = 128` configurações. A bijeção e as letras
-zeráveis são resolvidas conjuntamente, sem escolher um alfabeto por
-legibilidade. Não há teto arbitrário para os pesos. Permitir todos os
-inteiros inclui, como subconjunto, qualquer escolha de dois primos.
+There are `4 × 4 × 2 × 2 × 2 = 128` configurations. The bijection and the zeroable
+letters are solved jointly, without choosing an alphabet for
+legibility. There is no arbitrary ceiling on the weights. Allowing all the
+integers includes, as a subset, any choice of two primes.
 
-## Como a inversão evita uma busca cega
+## How the inversion avoids a blind search
 
-Cada soma tem a forma `a*p+b*q+c`. Ao escrever `p=x+2` e `q=y+2`,
-com `x,y>=0`, comparações entre os três coeficientes limitam as diferenças
-de comprimento decimal. Por exemplo, se uma forma é sempre menor ou igual
-a dez vezes outra, seu comprimento não pode exceder o da outra em mais
-de um dígito. O comprimento total precisa ser exatamente 91 ou 570.
+Each sum has the form `a*p+b*q+c`. Writing `p=x+2` and `q=y+2`,
+with `x,y>=0`, comparisons among the three coefficients bound the decimal
+length differences. For example, if one form is always smaller than or equal
+to ten times another, its length cannot exceed that of the other by more
+than one digit. The total length must be exactly 91 or 570.
 
-Diagonais sem células coloridas fornecem valores constantes. Seus dígitos
-fixam partes da mesma bijeção e limitam quais letras podem esconder zeros.
-Depois dessas condições, restam **542 partições** dos campos.
+Diagonals without colored cells provide constant values. Their digits
+fix parts of the same bijection and limit which letters can hide zeros.
+After those conditions, **542 partitions** of the fields remain.
 
-O produtor resolve as colunas decimais simultaneamente, incluindo os
-transportes entre colunas. Nenhuma partição aceita valores inteiros de
-`p` e `q`. Todos os 128 casos terminaram sem atingir o limite de nós.
+The producer solves the decimal columns simultaneously, including the
+carries between columns. No partition accepts integer values of
+`p` and `q`. All 128 cases finished without hitting the node limit.
 
-O verificador reconstrói a geometria e enumera comprimentos por classes
-de expressões iguais, com propagação de intervalos e do comprimento total.
-Ele não importa o produtor nem usa seu algoritmo de transportes.
-Recupera as mesmas 542 partições. Entre elas, há **42 pares de resíduos
-compatíveis módulo 10** e **nenhum módulo 100**. Uma solução inteira teria
-de satisfazer essas congruências; portanto, não existe neste modelo.
+The verifier reconstructs the geometry and enumerates lengths by classes
+of equal expressions, with interval propagation and that of the total length.
+It does not import the producer nor use its carry algorithm.
+It recovers the same 542 partitions. Among them, there are **42 pairs of residues
+compatible modulo 10** and **none modulo 100**. An integer solution would have
+to satisfy those congruences; therefore, none exists in this model.
 
-## Controles e artefatos
+## Controls and artifacts
 
-Os dois programas recuperaram os 48 casos plantados, usando os 16 perfis
-e três pares de pesos: `(2,3)`, `(47,113)` e `(1000003,1000033)`.
-Há controles para interrupção por limite de nós e para consistência da
-bijeção e dos aliases de zero. Uma revisão independente não encontrou
-erro de correção no modelo declarado nem problema de segurança nos
-scripts locais.
+The two programs recovered the 48 planted cases, using the 16 profiles
+and three pairs of weights: `(2,3)`, `(47,113)`, and `(1000003,1000033)`.
+There are controls for interruption by node limit and for consistency of the
+bijection and of the zero aliases. An independent review found no
+correctness error in the declared model nor security issue in the
+local scripts.
 
-- [Especificação final](final/spec.json), [controles](final/controls.json)
-  e [resumo](final/summary.json).
-- [128 casos completos](final/cases.jsonl).
-- [Conferência independente](final/independent_verification.json).
-- [Produtor](../../solver/diagonal_sum_inverse.cjs),
-  [geometria e triagem](../../solver/diagonal_sum_constraints.cjs) e
-  [verificador](../../solver/verify_diagonal_sum_inverse.cjs).
+- [Final specification](final/spec.json), [controls](final/controls.json)
+  and [summary](final/summary.json).
+- [128 complete cases](final/cases.jsonl).
+- [Independent check](final/independent_verification.json).
+- [Producer](../../solver/diagonal_sum_inverse.cjs),
+  [geometry and triage](../../solver/diagonal_sum_constraints.cjs) and
+  [verifier](../../solver/verify_diagonal_sum_inverse.cjs).
 
-SHA256 de `final/cases.jsonl`:
+SHA256 of `final/cases.jsonl`:
 `8b7bd42019fe28db4f09ff34d098eb2735d3dfe7fd2a56f045e9209cd5bbf49d`.
 
-Uma triagem anterior, baseada apenas em comprimentos e igualdade de
-substrings, teve casos compatíveis e casos interrompidos. Ela permanece
-local como histórico e **não é a base deste negativo**. A execução em
-`final/` usa o inversor aritmético e foi completamente conferida.
+An earlier triage, based only on lengths and equality of
+substrings, had compatible cases and interrupted cases. It remains
+local as history and **is not the basis of this negative**. The run in
+`final/` uses the arithmetic inverter and was fully checked.
 
-## Reprodução e limites
+## Reproduction and limits
 
-Na raiz do repositório, com Node.js e uma pasta de saída ainda inexistente:
+In the repository root, with Node.js and a not-yet-existing output folder:
 
 ```powershell
 node solver/diagonal_sum_inverse.cjs _work/diagonal_reproduction
 node solver/verify_diagonal_sum_inverse.cjs _work/diagonal_reproduction
 ```
 
-Como nenhuma lista numérica é compatível, esta rodada não gera candidatos
-para AES. Não exclui permutações arbitrárias das diagonais, outras origens
-cíclicas, pesos diferentes por célula, um peso próprio para o pixel quase
-branco, separadores, zeros à esquerda ou uma transformação posterior das
-somas. Também não prova que `matrixsumlist` descreva DBBI ou FAED.
-O significado operacional dessa pista e a senha final continuam abertos.
+Since no numeric list is compatible, this round generates no candidates
+for AES. It does not rule out arbitrary permutations of the diagonals, other cyclic
+origins, different weights per cell, a weight of its own for the almost-
+white pixel, separators, leading zeros, or a subsequent transformation of the
+sums. It also does not prove that `matrixsumlist` describes DBBI or FAED.
+The operational meaning of that clue and the final password remain open.

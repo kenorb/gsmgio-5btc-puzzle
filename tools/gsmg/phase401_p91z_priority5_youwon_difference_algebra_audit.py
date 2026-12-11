@@ -5,7 +5,7 @@ continuation brainstorm -- testing `P91` against `A26 = DBBI - M91 mod 26`
 frozen ternary/modulo-5 family, rather than inventing another arbitrary
 P91/DBBI operator.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`, Priority 5, frozen by the user as an exact contract before
 this script was written:
 

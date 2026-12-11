@@ -1,132 +1,132 @@
-# Checkerboard com zeros ambíguos e auditoria do modelo de inglês
+# Checkerboard with ambiguous zeros and audit of the English model
 
-Rodada iniciada em 15/09 e concluída em 16/09/2026, America/Sao_Paulo.
+Round started on 15/09 and concluded on 16/09/2026, America/Sao_Paulo.
 
-**A senha final continua desconhecida.** A investigação usa o mecanismo
-straddling checkerboard já autenticado na fase 3.2, sem assumir que ele
-também seja a cifra dos campos finais.
+**The final password remains unknown.** The investigation uses the mechanism
+straddling checkerboard already authenticated in phase 3.2, without assuming that it
+is also the cipher of the final fields.
 
-## 1. Viés encontrado no classificador antigo
+## 1. Bias found in the old classifier
 
-`solver/scorer.py` treina quadgramas sobre mensagens do Telegram selecionadas
-por comprimento e proporção de vogais. Esse filtro admite 65 mensagens que
-contêm um fragmento longo de DBBI e 25 que contêm o início de FAED. Essas
-contagens podem se sobrepor. Reconstituir o modelo atual produziu exatamente
-os mesmos **456.976 valores** e o mesmo piso de `solver/quadgram.pkl`, com
-2.970.853 ocorrências de quadgramas no corpus. Portanto, não se trata apenas
-de um risco hipotético: as próprias cifras integram o modelo de pontuação.
+`solver/scorer.py` trains quadgrams on Telegram messages selected
+by length and vowel proportion. That filter admits 65 messages that
+contain a long DBBI fragment and 25 that contain the beginning of FAED. Those
+counts may overlap. Rebuilding the current model produced exactly
+the same **456,976 values** and the same floor of `solver/quadgram.pkl`, with
+2,970,853 quadgram occurrences in the corpus. Therefore this is not just
+a hypothetical risk: the ciphers themselves are part of the scoring model.
 
-Isso permite favorecer cópias da cifra e fragmentos de tentativas antigas.
-As pontuações anteriores não são prova de linguagem natural. O cache e os
-scripts históricos foram preservados; nenhum resultado AES foi convertido
-em solução por causa da nota do classificador.
+This can favor copies of the cipher and fragments of old attempts.
+The previous scores are not proof of natural language. The cache and the
+historical scripts were preserved; no AES result was converted
+into a solution because of the classifier's score.
 
-A busca inteira foi repetida com as contagens gerais de inglês publicadas
-por [Practical Cryptography](https://practicalcryptography.com/cryptanalysis/letter-frequencies-various-languages/english-letter-frequencies/),
-obtidas da [cópia mantida na Florida State University](https://people.sc.fsu.edu/~jburkardt/datasets/ngrams/english_quadgrams.txt).
-O arquivo tem 389.373 quadgramas presentes e 4.224.127.912 ocorrências.
-Hash SHA256: `b461953d6ad3b5e1f0f07c133102b7656a205529cb8697a8ecda8d45311f7a55`.
-Foi gerada uma tabela float32 de `log10(contagem/total)`, com piso
-`log10(0,01/total)` para quadgramas ausentes. Não há material do puzzle
-adicionado a esse segundo modelo.
+The whole search was repeated with the general English counts published
+by [Practical Cryptography](https://practicalcryptography.com/cryptanalysis/letter-frequencies-various-languages/english-letter-frequencies/),
+obtained from the [copy maintained at Florida State University](https://people.sc.fsu.edu/~jburkardt/datasets/ngrams/english_quadgrams.txt).
+The file has 389,373 present quadgrams and 4,224,127,912 occurrences.
+SHA256 hash: `b461953d6ad3b5e1f0f07c133102b7656a205529cb8697a8ecda8d45311f7a55`.
+A float32 table of `log10(count/total)` was generated, with floor
+`log10(0,01/total)` for absent quadgrams. There is no puzzle
+material added to this second model.
 
-Fontes e auditoria: [contamination_audit.json](contamination_audit.json),
-[modelo geral](general_english/scorer.json), [modelo antigo](scorer.json).
+Sources and audit: [contamination_audit.json](contamination_audit.json),
+[general model](general_english/scorer.json), [old model](scorer.json).
 
-## 2. Modelos examinados
+## 2. Models examined
 
-Em todos os modelos, `a=1..i=9`, qualquer um dos nove símbolos pode também
-ser zero, e cada ocorrência decide independentemente. São incluídos os
-campos DBBI/FAED em ordem original e com todos os símbolos invertidos.
-O parser exige consumir todos os dígitos, sem descartar um prefixo final.
+In all models, `a=1..i=9`, any of the nine symbols may also
+be zero, and each occurrence decides independently. Included are the
+DBBI/FAED fields in original order and with all symbols inverted.
+The parser requires consuming all digits, without discarding a final prefix.
 
-| Família | Parâmetros | Casos por modelo de inglês |
+| Family | Parameters | Cases per English model |
 |---|---|---:|
-| Checkerboard direto | 12 alfabetos explícitos, 90 pares ordenados de prefixos, nove aliases, dois campos e duas direções | 38.880 |
-| Chave decimal da matriz, depois checkerboard | 43 listas geram 156 chaves distintas; alinhamento inicial fixo; soma, subtração e Beaufort módulo 10; alfabeto e prefixos `1,4` da fase 3.2 | 16.848 |
+| Direct checkerboard | 12 explicit alphabets, 90 ordered pairs of prefixes, nine aliases, two fields and two directions | 38,880 |
+| Decimal key of the matrix, then checkerboard | 43 lists generate 156 distinct keys; fixed initial alignment; sum, subtraction and Beaufort mod 10; alphabet and prefixes `1,4` of phase 3.2 | 16,848 |
 
-Os alfabetos incluem o da fase 3.2, ordem alfabética, oito letras frequentes
-no topo e nove alfabetos chaveados por expressões literais das pistas. As
-43 listas incluem somas da matriz correta de 101 bits ativos, variantes
-com primos e hipóteses de valores das cores. Seus significados operacionais
-continuam sendo hipóteses, não regras confirmadas pelo criador. Os arquivos
-`spec.json` preservam todos os alfabetos, valores e rótulos.
+The alphabets include the one of phase 3.2, alphabetical order, eight frequent letters
+at the top and nine alphabets keyed by literal expressions of the clues. The
+43 lists include sums of the correct matrix of 101 active bits, variants
+with primes and hypotheses of the color values. Their operational meanings
+remain hypotheses, not rules confirmed by the creator. The `spec.json` files
+preserve all alphabets, values and labels.
 
-Por perfil, são **55.728 casos**, dos quais 47.080 têm uma leitura completa
-e 8.648 não admitem terminar a leitura. Repetir com dois modelos de inglês
-não cria duas famílias criptográficas distintas.
+Per profile, there are **55,728 cases**, of which 47,080 have a complete reading
+and 8,648 do not admit finishing the reading. Repeating with two English
+models does not create two distinct cryptographic families.
 
-Para cada caso, programação dinâmica mantém o contexto das três últimas
-letras. Otimização fracionária encontra a maior média de quadgramas,
-permitindo todas as escolhas de zero sem enumerar `2^107` máscaras. Pontos
-do alfabeto permanecem no texto, mas são ignorados pela função linguística.
-É guardado apenas um caminho de nota máxima por caso.
+For each case, dynamic programming keeps the context of the last three
+letters. Fractional optimization finds the highest quadgram average,
+allowing all the zero choices without enumerating `2^107` masks. Alphabet
+points remain in the text but are ignored by the language function.
+Only one maximum-score path is stored per case.
 
-## 3. Verificação e limites
+## 3. Verification and limits
 
-Uma implementação separada construiu novamente as tabelas, reverteu cada
-caminho, conferiu a nota e calculou um limite para a melhor nota possível.
-Ela não importa o buscador e usa contextos textuais em vez de estados
-numéricos. Conferiu também todos os casos sem leitura completa. Os resíduos
-numéricos ficaram abaixo de `1,8e-12`, com tolerância declarada de `1e-7`.
+A separate implementation rebuilt the tables, reverted each
+path, checked the score and computed a bound for the best possible score.
+It does not import the searcher and uses textual contexts instead of numeric
+states. It also checked all the cases without a complete reading. The numeric
+residuals stayed below `1,8e-12`, with a declared tolerance of `1e-7`.
 
-O controle original da fase 3.2 foi reproduzido exatamente, de 149 dígitos
-para a mensagem iniciada por `INCASEYOUMANAGETOCRACKTHIS`. Passaram 36
-comparações pequenas com enumeração integral e 72 mensagens plantadas por
-perfil, verificando que a mensagem verdadeira estava incluída nos caminhos.
+The original control of phase 3.2 was reproduced exactly, from 149 digits
+to the message starting with `INCASEYOUMANAGETOCRACKTHIS`. 36
+small comparisons with full enumeration passed and 72 messages planted per
+profile, verifying that the true message was included in the paths.
 
-**Um caminho de nota máxima não recupera necessariamente a mensagem exata.**
-No modelo geral, apenas 25 das 72 mensagens plantadas foram recuperadas
-sem diferenças. Nos outros casos, substituições locais recebem nota maior.
-Por exemplo, o modelo pode preferir uma letra errada em uma frase ainda
-reconhecível. Logo, testar somente o máximo linguístico não esgota as
-possíveis senhas dessa cifra. [Controles completos](general_english/controls_detailed.json).
+**A maximum-score path does not necessarily recover the exact message.**
+In the general model, only 25 of the 72 planted messages were recovered
+without differences. In the other cases, local substitutions receive a higher score.
+For example, the model may prefer a wrong letter in a still
+recognizable sentence. Therefore, testing only the linguistic maximum does not exhaust the
+possible passwords of this cipher. [Full controls](general_english/controls_detailed.json).
 
-Nos campos reais, nenhum máximo forma uma mensagem coerente. No perfil
-geral, o melhor DBBI tem nota `-4,92775` e o melhor FAED `-5,31184`; o controle
-conhecido da fase 3.2 tem `-4,18034`. Essas comparações são diagnósticas,
-sem transformar uma nota de linguagem em autenticação criptográfica.
+On the real fields, no maximum forms a coherent message. In the general
+profile, the best DBBI scores `-4,92775` and the best FAED `-5,31184`; the known
+control of phase 3.2 scores `-4,18034`. These comparisons are diagnostic,
+without turning a language score into cryptographic authentication.
 
-Não foram examinados todos os alfabetos possíveis, VIC completo com suas
-transposições, todos os deslocamentos das chaves decimais, truncamento de
-padding do checkerboard, mapas de dígitos desconhecidos ou toda saída de
-nota inferior. Esta rodada não exclui a família VIC inteira.
+Not all possible alphabets were examined, nor full VIC with its
+transpositions, all shifts of the decimal keys, checkerboard padding
+truncation, maps of unknown digits or every lower-score output. This
+round does not exclude the whole VIC family.
 
-## 4. AES e chave pública
+## 4. AES and public key
 
-Cada caminho guardado foi usado em maiúsculas/minúsculas, mantendo pontos,
-retirando-os ou trocando-os por espaços. As formas distintas foram testadas
-diretamente como senha e como SHA256 hexadecimal, nos três blobs originais,
-com EVP-SHA256 e EVP-MD5. Os hashes binários dos textos foram comparados como
-escalares secp256k1 com a chave pública do prêmio, incluindo sua negação.
+Each stored path was used in uppercase/lowercase, keeping dots,
+removing them or replacing them with spaces. The distinct forms were tested
+directly as password and as hexadecimal SHA256, on the three original blobs,
+with EVP-SHA256 and EVP-MD5. The binary hashes of the texts were compared as
+secp256k1 scalars against the prize's public key, including its negation.
 
-| Classificação que gerou os candidatos | Senhas novas distintas | Tentativas AES | Padding aceito | Escalares novos |
+| Classification that generated the candidates | Distinct new passwords | AES attempts | Accepted padding | New scalars |
 |---|---:|---:|---:|---:|
-| Modelo histórico do Telegram | 493.744 | 2.962.464 | 11.443 | 246.872 |
-| Modelo geral independente, descontando os anteriores | 452.656 | 2.715.936 | 10.710 | 226.328 |
-| União | **946.400** | **5.678.400** | **22.153** | **473.200** |
+| Historical Telegram model | 493,744 | 2,962,464 | 11,443 | 246,872 |
+| Independent general model, discounting the previous ones | 452,656 | 2,715,936 | 10,710 | 226,328 |
+| Union | **946,400** | **5,678,400** | **22,153** | **473,200** |
 
-**Zero correspondências com a chave pública e nenhuma decifração final
-validada.** Nenhum corpo AES ultrapassou 59,50% de bytes ASCII imprimíveis
-ou whitespace. Isso não prova que todo corpo binário seja inválido, mas os
-paddings isolados não autenticam nenhum deles. A fase 3.2 conhecida serviu
-de controle positivo do KDF/AES; o gerador secp256k1 foi também conferido.
+**Zero matches with the public key and no final decryption
+validated.** No AES body exceeded 59.50% of printable ASCII bytes
+or whitespace. This does not prove that every binary body is invalid, but the
+isolated paddings do not authenticate any of them. The known phase 3.2 served
+as the positive control of the KDF/AES; the secp256k1 generator was also checked.
 
-PyCryptodome, em uma segunda implementação do KDF e da decifração, reproduziu
-os **22.153 corpos completos com padding aceito**. Essa conferência não
-reexecutou as senhas rejeitadas nem as comparações de pontos da curva.
+PyCryptodome, in a second implementation of the KDF and of the decryption, reproduced
+the **22,153 full bodies with accepted padding**. That check did not
+re-run the rejected passwords nor the curve point comparisons.
 
-Resultados: [primeira rodada](oracles.json),
-[candidatos adicionais do modelo geral](general_english/oracles.json),
-[conferência dos paddings originais](padding_verification.json) e
-[conferência dos paddings adicionais](general_english/padding_verification.json).
-A versão original do validador, antes de acrescentar seleção de perfil e
-reutilização de candidatos, está preservada em
+Results: [first round](oracles.json),
+[additional candidates of the general model](general_english/oracles.json),
+[check of the original paddings](padding_verification.json) and
+[check of the additional paddings](general_english/padding_verification.json).
+The original version of the validator, before adding profile selection and
+candidate reuse, is preserved in
 [oracle-original-source.txt](oracle-original-source.txt).
 
-## Reprodução
+## Reproduction
 
-O perfil independente é selecionado explicitamente:
+The independent profile is selected explicitly:
 
 ```powershell
 $env:GSMG_CHECKERBOARD_PROFILE = 'general'
@@ -136,12 +136,12 @@ node solver/verify_ambiguous_checkerboard.cjs
 node solver/checkerboard_oracles.cjs
 ```
 
-Para reproduzir a rodada histórica com o modelo Telegram, usar
-`$env:GSMG_CHECKERBOARD_PROFILE = 'telegram'` e os mesmos comandos. A validação
-geral reutiliza a lista de candidatos já examinados na rodada histórica e
-verifica os hashes desses arquivos antes de evitar testes duplicados.
+To reproduce the historical round with the Telegram model, use
+`$env:GSMG_CHECKERBOARD_PROFILE = 'telegram'` and the same commands. The general validation
+reuses the list of candidates already examined in the historical round and
+checks the hashes of those files before avoiding duplicate tests.
 
-Programas: [buscador](../../solver/ambiguous_checkerboard.cjs),
-[chaves da matriz](../../solver/checkerboard_matrix_keys.cjs),
-[verificador independente](../../solver/verify_ambiguous_checkerboard.cjs),
-[oráculos](../../solver/checkerboard_oracles.cjs).
+Programs: [searcher](../../solver/ambiguous_checkerboard.cjs),
+[matrix keys](../../solver/checkerboard_matrix_keys.cjs),
+[independent verifier](../../solver/verify_ambiguous_checkerboard.cjs),
+[oracles](../../solver/checkerboard_oracles.cjs).

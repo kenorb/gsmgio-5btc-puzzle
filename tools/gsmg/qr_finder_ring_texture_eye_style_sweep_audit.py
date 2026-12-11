@@ -34,11 +34,11 @@ thin vector-edge antialiasing outline.
 
 Three renders are saved locally as representative exemplars for
 reproducibility without live network access:
-`doc/img/qr_generator_comparison_qrcode_monkey_frame3_ball0.png` (a plain
+`docs/img/qr_generator_comparison_qrcode_monkey_frame3_ball0.png` (a plain
 square frame, smallest gray-pixel count in the sweep),
-`doc/img/qr_generator_comparison_qrcode_monkey_frame8_ball0.png` (largest
+`docs/img/qr_generator_comparison_qrcode_monkey_frame8_ball0.png` (largest
 gray-pixel count / most complex curved shape in the sweep), and
-`doc/img/qr_generator_comparison_qrcode_monkey_frame16_ball0.png` (a
+`docs/img/qr_generator_comparison_qrcode_monkey_frame16_ball0.png` (a
 "dotted border" style -- the frame is drawn as separate disconnected dot
 segments rather than one solid outline; still only thin per-segment edge
 AA, not a zero-antialiasing case). The full 36-image sweep was not

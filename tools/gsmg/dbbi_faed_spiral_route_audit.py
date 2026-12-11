@@ -5,7 +5,7 @@ clue-supported -- no new dimensions invented here.
 
 That sibling script fixes the only shapes this material is allowed to be
 reshaped into (per its own docstring, citing
-doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md): raw DBBI = 91 symbols = 7x13 or
+docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md): raw DBBI = 91 symbols = 7x13 or
 13x7; {b,e}-segmented DBBI = 63 complete codes = 7x9 or 9x7; raw FAED = 570
 symbols = 15x38 or 38x15 (explicitly no segmented-code matrix for FAED --
 neither 436 nor 469 has a clue-supported factor pair). It then tests 10
@@ -15,7 +15,7 @@ gather, compound, and their inverses).
 What it never tested: a ROUTE transposition -- how you READ the cells out,
 independent of any row/column sum. This puzzle's own Stage 0 ("the seed is
 planted") already used exactly this mechanic: a spiral read over a grid
-image to extract the next-stage URL (doc/GSMG_PUZZLE.md's Stage 0 section).
+image to extract the next-stage URL (docs/GSMG_PUZZLE.md's Stage 0 section).
 Applying the same device to DBBI/FAED reuses a mechanic the creator is
 independently confirmed to reach for, rather than inventing a new one.
 

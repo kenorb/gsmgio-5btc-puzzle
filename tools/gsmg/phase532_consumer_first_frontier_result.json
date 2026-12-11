@@ -11,7 +11,7 @@
   "eligible_count": 0,
   "eligible_rows": [],
   "evidence_file_sha256": {
-    "doc/GSMG_PHASE509A_CONSUMER_VALIDATOR_FEASIBILITY_AUDIT.md": "f46d3191d0faa9df3f0c86ecd5241f543ba3ccafbe1f98db3b6ca87ebac21572",
+    "docs/GSMG_PHASE509A_CONSUMER_VALIDATOR_FEASIBILITY_AUDIT.md": "f46d3191d0faa9df3f0c86ecd5241f543ba3ccafbe1f98db3b6ca87ebac21572",
     "tools/gsmg/findings/P00270.md": "cdb5e0c766dfcb555fb839ad0cea5284f3ef8423b1ea8688f04fb70d5b63b4de",
     "tools/gsmg/findings/P00370.md": "93ac1eff0b3748fd09945abf5e00c9cfad9a48ba5ec67d16368b9079807c39e8",
     "tools/gsmg/findings/P00372.md": "1ed84db1e8fe0dc6b584ba3d74f36879964893b96f29afdf9e5fcbaf8bf233ad",

@@ -36,14 +36,14 @@ EXPECTED_CLASSIFICATIONS = (
     "no_result",
 )
 ICON_PATHS = (
-    "doc/img/gsmg_icon_black_banking_war.png",
-    "doc/img/gsmg_icon_blue_ca.png",
-    "doc/img/gsmg_icon_blue_dig_i.png",
-    "doc/img/gsmg_icon_blue_lock_lo.png",
-    "doc/img/gsmg_icon_red_crypto_gic.png",
-    "doc/img/gsmg_icon_red_n_you.png",
-    "doc/img/gsmg_icon_red_open_lock_n_ing.png",
-    "doc/img/gsmg_icon_red_t.png",
+    "docs/img/gsmg_icon_black_banking_war.png",
+    "docs/img/gsmg_icon_blue_ca.png",
+    "docs/img/gsmg_icon_blue_dig_i.png",
+    "docs/img/gsmg_icon_blue_lock_lo.png",
+    "docs/img/gsmg_icon_red_crypto_gic.png",
+    "docs/img/gsmg_icon_red_n_you.png",
+    "docs/img/gsmg_icon_red_open_lock_n_ing.png",
+    "docs/img/gsmg_icon_red_t.png",
 )
 EXPECTED_ICON_HASHES = (
     "907b489f6e77a828595805d7e370535a0aa85697ca951e0e09553e6c9a3410d2",

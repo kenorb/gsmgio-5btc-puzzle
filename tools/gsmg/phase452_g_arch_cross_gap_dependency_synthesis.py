@@ -4,12 +4,12 @@ Pure synthesis/cross-reference audit: no new decoder, corpus sweep, or
 selector search. Phase 449's G-ESC-001 pair-discrimination audit establishes
 a blocking relationship (G-ARCH-001 -> G-ESC-001) that G-ARCH-001's own Open
 Gap Registry row did not record before this phase; the row has since been
-updated (see doc/GSMG_OPEN_GAP_REGISTRY.md's G-ARCH-001 row), and this
+updated (see docs/GSMG_OPEN_GAP_REGISTRY.md's G-ARCH-001 row), and this
 script's checks now double as a permanent regression test that the applied
 cross-reference stays in place. Also checks whether Phase 451's
 BTCSEED/topology synthesis bears on G-ARCH-001 at all (it does not).
 
-Protocol: doc/Brainstorms/2026-08-29 - Phase 452 G-ARCH-001 Cross-Gap
+Protocol: docs/Brainstorms/2026-08-29 - Phase 452 G-ARCH-001 Cross-Gap
 Dependency Synthesis Protocol.md
 """
 from __future__ import annotations

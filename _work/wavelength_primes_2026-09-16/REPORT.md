@@ -1,75 +1,75 @@
-# Primos em faixas convencionais de azul e amarelo
+# Primes in the conventional blue and yellow ranges
 
-16/09/2026. **Nenhuma senha ou chave final validada.** Testamos uma leitura
-física, ainda não confirmada, dos números das cores: comprimentos de onda
-inteiros primos, usados como pesos nas somas da matriz inicial.
+16/09/2026. **No final password or key validated.** We tested a physical,
+still unconfirmed, reading of the color numbers: prime integer wavelengths,
+used as weights in the sums of the initial matrix.
 
-## Origem e limite da hipótese
+## Origin and limit of the hypothesis
 
-Na conversa de 05/03/2021, o criador escreveu “Infrared” (#6250) após
-perguntas sobre somar ou fazer XOR das cores. Logo depois escreveu
-“No hints” (#6252). Isso não determina uma operação nem confirma que
-devamos usar comprimentos de onda. O contexto está preservado em
+In the conversation of 05/03/2021, the creator wrote "Infrared" (#6250) after
+questions about summing or XORing the colors. Right after he wrote
+"No hints" (#6252). This does not determine an operation nor confirm that
+we should use wavelengths. The context is preserved in
 [hint_context.json](../matrix_hint_2026-09-11/hint_context.json).
 
-Para tornar o teste finito e reproduzível, usamos a convenção de azul
-entre 450–495 nm e amarelo entre 570–590 nm, presente na página 2 do
-[material Project SPECTRA!, LASP/Universidade do Colorado](https://lasp.colorado.edu/wp-content/uploads/2011/06/Wood_monday_SPECTRA.pdf).
-Isso é uma escolha de intervalos para a hipótese, **não uma conversão
-dos valores RGB da imagem para comprimentos de onda únicos**.
+To make the test finite and reproducible, we used the convention of blue
+between 450–495 nm and yellow between 570–590 nm, present on page 2 of the
+[Project SPECTRA! material, LASP/University of Colorado](https://lasp.colorado.edu/wp-content/uploads/2011/06/Wood_monday_SPECTRA.pdf).
+This is a choice of intervals for the hypothesis, **not a conversion
+of the image's RGB values into single wavelengths**.
 
-Os primos nesses intervalos são:
+The primes in those ranges are:
 
 ```text
 Azul:    457, 461, 463, 467, 479, 487, 491
 Amarelo: 571, 577, 587
 ```
 
-## Construção e resultado
+## Construction and result
 
-Os 21 pares foram aplicados às células coloridas da matriz original.
-As outras células conservaram os bits originais ou receberam zero.
-Para cada uma das 42 matrizes, usamos as somas das linhas e das colunas,
-nas duas direções: **168 listas**.
+The 21 pairs were applied to the colored cells of the original matrix.
+The other cells kept the original bits or received zero.
+For each of the 42 matrices, we used the sums of the rows and of the columns,
+in both directions: **168 lists**.
 
-Cada lista foi serializada como dígitos concatenados, valores separados
-por vírgula, espaço ou quebra de linha, vetor JSON e inteiros de 16 bits
-nas duas ordens de bytes. Também foi concatenada, antes ou depois, com
-cada uma das duas leituras explícitas de `lastwordsbeforearchichoice`:
+Each list was serialized as concatenated digits, values separated
+by comma, space or line break, JSON vector and 16-bit integers
+in both byte orders. It was also concatenated, before or after, with
+each of the two explicit readings of `lastwordsbeforearchichoice`:
 
 ```text
 reinsertingtheprimebasicsafterwhichyouwillberequiredto
 sheisgoingtodieandthereisnothingyoucandotostopit
 ```
 
-Isso produziu **5.880 materiais distintos** e 11.760 senhas, usando cada
-material diretamente ou como SHA256 hexadecimal. As senhas foram testadas
-em SMALL, TAIL32 e COSMIC com EVP-SHA256 e EVP-MD5:
+This produced **5,880 distinct materials** and 11,760 passwords, using each
+material directly or as hexadecimal SHA256. The passwords were tested
+against SMALL, TAIL32 and COSMIC with EVP-SHA256 and EVP-MD5:
 
-- **70.560 decisões AES**, 281 paddings aceitos, sem plaintext autenticado.
-  A maior fração imprimível, incluindo TAB/LF/CR, foi 55,70%.
-- **5.880 hashes como escalares**, sem correspondência com a pubkey do
-  prêmio ou sua negação.
-- Nos 281 corpos com padding aceito, mais **264.375 escalares distintos**:
-  SHA256 do corpo e todas as janelas de 32 bytes, em ambas as ordens.
-  Nenhum corresponde à pubkey-alvo ou à sua negação.
+- **70,560 AES decisions**, 281 accepted paddings, no authenticated plaintext.
+  The largest printable fraction, including TAB/LF/CR, was 55.70%.
+- **5,880 hashes as scalars**, with no match against the prize's
+  pubkey or its negation.
+- On the 281 bodies with accepted padding, another **264,375 distinct scalars**:
+  SHA256 of the body and all 32-byte windows, in both orders.
+  None matches the target pubkey or its negation.
 
-Uma implementação independente com PyCryptodome 3.23.0 e coincurve
-21.0.0 reconstruiu todas as matrizes, listas, materiais e senhas. Reproduziu
-todas as decisões AES, inclusive rejeições, todos os corpos de plaintext
-e os 5.880 pontos derivados das preimagens. A fase 3.2 conhecida e a
-conversão da pubkey para o endereço-prêmio serviram como controles.
+An independent implementation with PyCryptodome 3.23.0 and coincurve
+21.0.0 rebuilt all the matrices, lists, materials and passwords. It reproduced
+all the AES decisions, including rejections, all the plaintext
+bodies and the 5,880 points derived from the pre-images. The known phase 3.2 and the
+conversion of the pubkey into the prize address served as controls.
 
-O resultado limita apenas essas faixas, pesos e construções de senha.
-Não exclui frequências, outras unidades, outras operações sobre as listas
-ou outra interpretação do comentário do criador.
+The result limits only these ranges, weights and password constructions.
+It does not exclude frequencies, other units, other operations on the lists
+or another interpretation of the creator's comment.
 
 ```powershell
 node solver/wavelength_prime_passwords.cjs
 ```
 
-[Especificação e listas](spec.json), [materiais](materials.json),
-[oráculos completos](oracles.json), [resumo](summary.json),
-[verificação independente](verification.json),
-[verificação das janelas dos plaintexts](padding_scalar_verification.json),
-[programa](../../solver/wavelength_prime_passwords.cjs).
+[Specification and lists](spec.json), [materials](materials.json),
+[full oracles](oracles.json), [summary](summary.json),
+[independent verification](verification.json),
+[verification of the plaintext windows](padding_scalar_verification.json),
+[program](../../solver/wavelength_prime_passwords.cjs).

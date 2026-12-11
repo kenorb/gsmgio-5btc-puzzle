@@ -1,237 +1,237 @@
-# Ideação e gate — enxame_2026-09-18
+# Ideation and gate — enxame_2026-09-18
 
-Sete lentes independentes propuseram hipóteses: seis do Claude (gramática das fases, roteiro literal, ferramentas online, dualidade e cores, auditoria de implementação, falas do criador) e o Codex Astra, via `tools/codex_pair.py`, somente leitura. Cada hipótese do Claude passou por um verificador adversarial de cobertura, prior e custo. Para seguir a teste, o gate exigia cobertura não integral, prior ≥ 3 (regra 4) e custo ≤ 2 h de CPU. As hipóteses do Codex foram a teste com a obrigação de reproduzir antes a lacuna alegada; as quatro reproduziram.
+Seven independent lenses proposed hypotheses: six from Claude (phase grammar, literal script, online tools, duality and colors, implementation audit, creator statements) and the Codex Astra, via `tools/codex_pair.py`, read-only. Each Claude hypothesis went through an adversarial verifier of coverage, prior, and cost. To proceed to testing, the gate required non-full coverage, prior ≥ 3 (rule 4), and cost ≤ 2 h of CPU. The Codex hypotheses went to test with the obligation to first reproduce the claimed gap; all four reproduced.
 
-## Hipóteses das lentes do Claude: todas descartadas no gate
+## Hypotheses of the Claude lenses: all discarded at the gate
 
-| id | Hipótese | Cobertura prévia | Prior | Motivo do descarte |
+| id | Hypothesis | Prior coverage | Prior | Reason for discard |
 |---|---|---|---|---|
-| `gramatica-hashthetext-2o-endereco` | HASHTHETEXT refeito no segundo endereço do prêmio (17ucy) | parcial | 2 | O `17ucy` só aparece como destino dos halvings a partir de 2020, depois de os blobs estarem publicados. A âncora é anacrônica. |
-| `gramatica-cadeia-hex-fases` | Cadeia dos hex de senha das fases concatenados e re-hasheados | parcial | 2 | "Our first hint" está no singular, e nenhuma fase reutilizou senhas anteriores. |
-| `gramatica-primeiro-igual-ultimo` | 'primeiro hint' (resposta da fase 2) emparelhado com 'último comando' (pass da 3.2) | parcial | 1 | A concatenação do par já tinha sido testada (`firstlast_grammar.py`, 48/48 candidatos). Resta o XOR, sem âncora no criador. |
-| `roteiro-blocos-primos` | yellowblueprimes aplicado aos blocos CBC dos três blobs (blocos de índice primo são enchimento ou são o conteúdo), com oráculo que não depende do padding publicado | parcial | 2 | O núcleo já estava coberto em SMALL/TAIL32 por `ct_montage_attack.py` e pelo blockscan. |
-| `roteiro-partes-fase3` | Gramática da fase 3 ('parts → sha-256 → password to enter') sobre as respostas dos passos 1–3 do roteiro: produto cartesiano nunca executado | parcial | 2 | Na fase 3, cada parte era a resposta única de um enigma. Aqui cada parte é um leque de interpretações que já deu negativo sozinho (3,3 M senhas). |
-| `ferramentas-01` | VIC do dcode com alfabetos da gramática autenticada da 3.2.2 (letra repetida → '.') tirados dos cabeçalhos e rótulos da página, sobre o resíduo §6 | nenhuma | 2 | A frequência de dígitos de escape do resíduo (≤ 21 de 61) é incompatível com VIC de texto em inglês (média de 26,8 a 33,5). |
-| `ferramentas-02` | VIC do dcode no modo 'With a numeric key' (soma mod 10) com as listas de somas da matriz como chave, seguida do checkerboard, sobre o resíduo §6 | nenhuma | 2 | Os componentes já tinham sido testados separadamente, e o conjunto custaria ~60 M decisões AES com prior baixo. |
-| `dualidade-17ucy-primeira-peca` | Segunda porta = metade do prêmio: reverificar contra 17ucy os escalares diretos das famílias de cores, matriz e dualidade que só foram comparados com 1GSMG | parcial | 1 | "Half and better half" é de 2019, anterior ao `17ucy`. A fatia barata foi rodada como higiene de oráculo (frente `retro_17ucy`). |
-| `dualidade-cosmic-83-sem-padding` | COSMIC (83 blocos = L83) com oráculo por bloco, sem exigir PKCS7, sobre as senhas já testadas | parcial | 1 | Exigiria `-nopad` com plaintext de exatamente 1.328 B. Foi rodada como lacuna declarada da §3.13 (frente `cbc_sem_padding`, parte B). |
-| `auditoria-01` | Corpus órfão em %TEMP%: plaintexts de 17/09 nunca varridos contra 17ucy nem nas visões cp273/UTF-16 | parcial | 2 | A lacuna é real, mas menor do que a hipótese dizia. Foi rodada como lacuna reproduzida (frente `orfaos_temp`). |
-| `auditoria-02` | G.semantic e G.nested_blob cegos a UTF-16 e a UTF-8 multibyte: corrigir o oráculo e fazer a triagem retroativa | parcial | 1 | Os três plaintexts autênticos usam 1 byte por caractere, com CRLF e sem BOM, o que contradiz UTF-16 e UTF-8 multibyte. |
-| `falas-1` | Gramática de caixa/espaço '(aBa, connected enf / not enf)' aplicada à senha da SalPhaseIon | parcial | 1 | "(aBa, connected not enf)" preservou espaço dentro de uma resposta, nunca entre partes. A SalPhaseIon não tem anotação desse tipo. |
-| `falas-2` | 'Close friends' como referência à LORE PÚBLICA do projeto revelada no farewell (regra 6) | parcial | 2 | Os handles e nomes principais já estavam no inventário da F6, e o resto não tem ponteiro na página. A lacuna F6 × `17ucy` foi rodada na frente `retro_17ucy`. |
+| `gramatica-hashthetext-2o-endereco` | HASHTHETEXT redone on the second address of the prize (17ucy) | partial | 2 | `17ucy` only appears as the destination of the halvings from 2020 on, after the blobs were published. The anchor is anachronistic. |
+| `gramatica-cadeia-hex-fases` | Chain of the password hexes of the phases concatenated and re-hashed | partial | 2 | "Our first hint" is in the singular, and no phase reused earlier passwords. |
+| `gramatica-primeiro-igual-ultimo` | 'first hint' (phase 2 answer) paired with 'last command' (pass of 3.2) | partial | 1 | The concatenation of the pair had already been tested (`firstlast_grammar.py`, 48/48 candidates). Only the XOR remains, with no anchor from the creator. |
+| `roteiro-blocos-primos` | yellowblueprimes applied to the CBC blocks of the three blobs (prime-index blocks are filler or are the content), with an oracle that does not depend on the published padding | partial | 2 | The core was already covered in SMALL/TAIL32 by `ct_montage_attack.py` and by the blockscan. |
+| `roteiro-partes-fase3` | Phase 3 grammar ('parts → sha-256 → password to enter') over the answers of steps 1–3 of the script: Cartesian product never executed | partial | 2 | In phase 3, each part was the unique answer to a riddle. Here each part is a fan of interpretations that already gave a negative on its own (3.3 M passwords). |
+| `ferramentas-01` | VIC from dcode with alphabets from the authenticated grammar of 3.2.2 (repeated letter → '.') taken from the page headers and labels, over the §6 residue | none | 2 | The escape-digit frequency of the residue (≤ 21 of 61) is incompatible with VIC of English text (average of 26.8 to 33.5). |
+| `ferramentas-02` | VIC from dcode in the 'With a numeric key' mode (mod 10 sum) with the matrix sum lists as key, followed by the checkerboard, over the §6 residue | none | 2 | The components had already been tested separately, and the set would cost ~60 M AES decisions at low prior. |
+| `dualidade-17ucy-primeira-peca` | Second door = half of the prize: re-check against 17ucy the direct scalars of the color, matrix, and duality families that were only compared with 1GSMG | partial | 1 | "Half and better half" is from 2019, before `17ucy`. The cheap slice was run as oracle hygiene (front `retro_17ucy`). |
+| `dualidade-cosmic-83-sem-padding` | COSMIC (83 blocks = L83) with a per-block oracle, without requiring PKCS7, over the already-tested passwords | partial | 1 | It would require `-nopad` with a plaintext of exactly 1,328 B. It was run as the declared gap of §3.13 (front `cbc_sem_padding`, part B). |
+| `auditoria-01` | Orphan corpus in %TEMP%: plaintexts of 17/09 never swept against 17ucy nor in the cp273/UTF-16 views | partial | 2 | The gap is real, but smaller than the hypothesis said. It was run as a reproduced gap (front `orfaos_temp`). |
+| `auditoria-02` | G.semantic and G.nested_blob blind to UTF-16 and to multibyte UTF-8: fix the oracle and do the retroactive triage | partial | 1 | The three authentic plaintexts use 1 byte per character, with CRLF and no BOM, which contradicts UTF-16 and multibyte UTF-8. |
+| `falas-1` | Case/space grammar '(aBa, connected enf / not enf)' applied to the SalPhaseIon password | partial | 1 | "(aBa, connected not enf)" preserved space within one answer, never between parts. SalPhaseIon has no annotation of that kind. |
+| `falas-2` | 'Close friends' as a reference to the project's PUBLIC LORE revealed in the farewell (rule 6) | partial | 2 | The main handles and names were already in the F6 inventory, and the rest has no pointer on the page. The F6 × `17ucy` gap was run on the front `retro_17ucy`. |
 
-O veredito completo de cada verificador (evidências com caminho:linha, parte não coberta e plano de teste) fica no resultado local do workflow, fora do git.
+The full verdict of each verifier (evidence with path:line, uncovered part, and test plan) stays in the local workflow result, outside git.
 
-## Hipóteses do Codex Astra: testadas
+## Hypotheses of the Codex Astra: tested
 
-| id | Hipótese | Prior do Codex | Frente | Resultado |
+| id | Hypothesis | Codex prior | Front | Result |
 |---|---|---|---|---|
-| I1 | Corrigir a direção EBCDIC antes da poda da busca decimal | 4 | `ebcdic_decimal_inverso` | lacuna reproduzida; negativo |
-| I2 | Aplicar SHA256 como senha aos materiais que só chegaram ao oráculo de chave | 3 | `faed_selecao_sha256` | lacuna reproduzida; negativo |
-| I3 | Lista numérica seguida das palavras reais anteriores a choice | 3 | `lista_mais_fala` | lacuna reproduzida; negativo |
-| I4 | SMALL sem padding: chave binária invisível aos filtros anteriores | 3 | `cbc_sem_padding (parte A)` | lacuna reproduzida; negativo |
+| I1 | Fix the EBCDIC direction before the pruning of the decimal search | 4 | `ebcdic_decimal_inverso` | gap reproduced; negative |
+| I2 | Apply SHA256 as password to the materials that only reached the key oracle | 3 | `faed_selecao_sha256` | gap reproduced; negative |
+| I3 | Numeric list followed by the real words preceding choice | 3 | `lista_mais_fala` | gap reproduced; negative |
+| I4 | SMALL without padding: binary key invisible to the earlier filters | 3 | `cbc_sem_padding (part A)` | gap reproduced; negative |
 
-Sessão do Codex: thread `01a0b367-f3a1-7612-9d13-815490b22e53`, 1.292,7 s, HEAD `5f12b71`. Prompt e resposta em `_work/codex_pair/20260918T072528Z_9808a238/`, local.
+Codex session: thread `01a0b367-f3a1-7612-9d13-815490b22e53`, 1,292.7 s, HEAD `5f12b71`. Prompt and response in `_work/codex_pair/20260918T072528Z_9808a238/`, local.
 
-## Apêndice: observações verificadas por lente
+## Appendix: observations verified by lens
 
-Fatos que cada lente conferiu ao ler o repositório. Os caminhos de rascunho apontam para o scratchpad local da sessão.
+Facts that each lens checked while reading the repository. The draft paths point to the session's local scratchpad.
 
 ### gramatica
 
-TABELA DA GRAMÁTICA DAS SENHAS (extraída verbatim do README.md, fase a fase). Em todas as fases o argumento de -pass é SHA256 HEX MINÚSCULO (64 chars); openssl enc -aes-256-cbc -d -a -pass pass:<hex>.
+PASSWORD GRAMMAR TABLE (extracted verbatim from README.md, phase by phase). In all phases the -pass argument is LOWERCASE SHA256 HEX (64 chars); openssl enc -aes-256-cbc -d -a -pass pass:<hex>.
 
-- Fase 0 (URL do endgame): fonte = banner "GSMG.IO 5 BTC PUZZLE CHALLENGE" + endereço 1GSMG...; regra "picky" do autor = manter só [A-Za-z0-9], CAIXA PRESERVADA -> GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe; op = SHA256 -> hex minúsculo = 89727c... (é o path, não abre AES). Isto é o "HASHTHETEXT".
-- Fase 1: matriz 14x14 (preto/azul=1, amarelo/branco=0), espiral anti-horária de (0,0), grupos de 8 bits -> ASCII -> gsmg.io/theseedisplanted. Só decodificação.
-- Fase 2: senha = UMA palavra identificada de citação do Merovíngio ("causality"), minúscula como está; SHA256("causality") hex -> -pass. Gramática mínima: 1 keyword -> sha256.
-- Fase 3: 7 PARTES concatenadas SEM separador, cada uma na CAIXA NATIVA: causality+Safenet+Luna+HSM+11110+0x736B...(string hex LITERAL, com "0x")+B5KR/1r5B/2R5/...b - - 0 1 (FEN de xadrez, COM espaços e barras). Tokens de instrução: /(aBa, connected enf) = preserva caixa, junta; /(aBa, connected not enf) = preserva caixa, MANTÉM whitespace (por isso o FEN entra com espaços). SHA256(concat) hex -> -pass. Fato-chave: o input do sha256 CONTÉM espaços/barras/"0x".
-- Fase 3.2: 3 respostas de enigma, MINÚSCULAS, sem espaços, com palavra de instrução embutida: jacquefresco + giveit + justonesecond + heisenbergsuncertaintyprinciple. Instrução /(aa, connected enf) = minúsculo, junta; o "giveit" é PREPENDIDO à resposta 2 por ordem explícita do plaintext ("just add giveit in front of the answer"). SHA256 hex -> -pass. Mantém o 's' possessivo (heisenberg+s).
-- Fase 3.2.1: Beaufort (chave THEMATRIXHASYOU, hint "beautiful"->beaufort) sobre o bloco ╬╚; EBCDIC 1141/cp273 ("one for one, four for one"->1141). Decodificação.
-- Fase 3.2.2: VIC/straddling checkerboard, alfabeto FUBCDORA.LETHINGKYMVPS.JQZXW (de "fubcd-king & oracle-queen, thingky mvps"), dígitos 1,4. Decodificação.
+- Phase 0 (endgame URL): source = banner "GSMG.IO 5 BTC PUZZLE CHALLENGE" + address 1GSMG...; author's "picky" rule = keep only [A-Za-z0-9], CASE PRESERVED -> GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe; op = SHA256 -> lowercase hex = 89727c... (it is the path, does not open AES). This is "HASHTHETEXT".
+- Phase 1: 14x14 matrix (black/blue=1, yellow/white=0), counterclockwise spiral from (0,0), groups of 8 bits -> ASCII -> gsmg.io/theseedisplanted. Decoding only.
+- Phase 2: password = ONE identified word from a Merovingian quote ("causality"), lowercase as is; SHA256("causality") hex -> -pass. Minimal grammar: 1 keyword -> sha256.
+- Phase 3: 7 PARTS concatenated WITHOUT separator, each in its NATIVE CASE: causality+Safenet+Luna+HSM+11110+0x736B...(hex string LITERAL, with "0x")+B5KR/1r5B/2R5/...b - - 0 1 (chess FEN, WITH spaces and slashes). Instruction tokens: /(aBa, connected enf) = preserves case, joins; /(aBa, connected not enf) = preserves case, KEEPS whitespace (that is why the FEN enters with spaces). SHA256(concat) hex -> -pass. Key fact: the sha256 input CONTAINS spaces/slashes/"0x".
+- Phase 3.2: 3 riddle answers, LOWERCASE, no spaces, with an embedded instruction word: jacquefresco + giveit + justonesecond + heisenbergsuncertaintyprinciple. Instruction /(aa, connected enf) = lowercase, joins; "giveit" is PREPENDED to answer 2 by explicit order of the plaintext ("just add giveit in front of the answer"). SHA256 hex -> -pass. Keeps the possessive 's' (heisenberg+s).
+- Phase 3.2.1: Beaufort (key THEMATRIXHASYOU, hint "beautiful"->beaufort) over the ╬╚ block; EBCDIC 1141/cp273 ("one for one, four for one"->1141). Decoding.
+- Phase 3.2.2: VIC/straddling checkerboard, alphabet FUBCDORA.LETHINGKYMVPS.JQZXW (from "fubcd-king & oracle-queen, thingky mvps"), digits 1,4. Decoding.
 
-PÁGINA SalPhaseIon, tokens decodificados em ORDEM DE LEITURA: matrixsumlist (binário abba a=0/b=1, entre dbbi e faed) ; [SMALL: entre suas 2 metades base64 há o binário abba "enter"] ; lastwordsbeforearchichoice + thispassword (dois z-segmentos, método a=1..i=9,o=0 -> decimal -> hex -> ASCII) ; shabef = sha256 (a1z26 misto: "sha" + b=2,e=5,f=6) ; "our first hint is your last command" (inglês, letra a letra com espaços) ; [SMALL blob] ; "shabef ans too" = "sha256 answer too". COSMIC = textarea separada. TAIL32 = blob no fim do plaintext da 3.2. A página tem DUAS numerações ensinadas: a1z26 (shabef) e a1i9,o0 (z-segmentos).
+SalPhaseIon PAGE, tokens decoded in READING ORDER: matrixsumlist (binary abba a=0/b=1, between dbbi and faed) ; [SMALL: between its 2 base64 halves there is the abba binary "enter"] ; lastwordsbeforearchichoice + thispassword (two z-segments, method a=1..i=9,o=0 -> decimal -> hex -> ASCII) ; shabef = sha256 (mixed a1z26: "sha" + b=2,e=5,f=6) ; "our first hint is your last command" (English, letter by letter with spaces) ; [SMALL blob] ; "shabef ans too" = "sha256 answer too". COSMIC = separate textarea. TAIL32 = blob at the end of the 3.2 plaintext. The page has TWO taught numberings: a1z26 (shabef) and a1i9,o0 (z-segments).
 
-DEFINIÇÃO DE "hint" e "command" nas fases anteriores: "hint" = pista que revela palavra(s)-chave (poema, imagem, citação); a operação HASHTHETEXT (fase 0) é literalmente "o primeiro hint" (hash the text). "command" = a linha openssl que o solver roda (o -pass é o argumento). Logo "our first hint is your last command" = "refaça a operação do primeiro hint (HASHTHETEXT/sha256 do texto) para obter o -pass do último comando".
+DEFINITION OF "hint" and "command" in the earlier phases: "hint" = clue that reveals keyword(s) (poem, image, quote); the HASHTHETEXT operation (phase 0) is literally "the first hint" (hash the text). "command" = the openssl line the solver runs (the -pass is the argument). Hence "our first hint is your last command" = "redo the operation of the first hint (HASHTHETEXT/sha256 of the text) to obtain the -pass of the last command".
 
-LACUNAS VERIFICADAS POR MIM (grep em solver/, _work/**/REPORT.md, docs/historico/):
-1) O SEGUNDO endereço do prêmio, 17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa (guarda ~3,75 BTC = 3/4 do prêmio; só entrou no projeto em 2026-09-17), NUNCA foi usado como STRING de senha/texto: aparece só como h160-alvo de privkey (grep "17ucy" em contexto de senha = vazio). hashthetext.py usa só ADDR=1GSMG (linha 61-63). ENDGAME §4-C "segunda porta = sha256(título+17ucy)" refere-se a 10 SONDAS DE URL (todas 404) + as 217 senhas do first_hint_literal, que usa H1 (o hash de 2019), NÃO 17ucy. Portanto sha256(banner-picky + 17ucy) como SENHA de SMALL/COSMIC/TAIL32 é lacuna real.
-2) A concatenação dos PRÓPRIOS hex de senha das fases (PH2 eb3efb..., PH3 1a57c5..., PH32 250f37..., PH0 89727c...) seguida de sha256 NUNCA foi montada: f4_passwords.py testa cada hash INDIVIDUALMENTE; intertwine_attack.py só faz XOR dos sha256 e interleave de STRINGS.
+GAPS VERIFIED BY ME (grep in solver/, _work/**/REPORT.md, docs/historico/):
+1) The SECOND address of the prize, 17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa (holds ~3.75 BTC = 3/4 of the prize; it only entered the project on 2026-09-17), was NEVER used as a password/text STRING: it appears only as a privkey h160 target (grep "17ucy" in password context = empty). hashthetext.py uses only ADDR=1GSMG (lines 61-63). ENDGAME §4-C "second door = sha256(title+17ucy)" refers to 10 URL PROBES (all 404) + the 217 passwords of first_hint_literal, which uses H1 (the 2019 hash), NOT 17ucy. Therefore sha256(banner-picky + 17ucy) as PASSWORD of SMALL/COSMIC/TAIL32 is a real gap.
+2) The concatenation of the password hexes of the phases THEMSELVES (PH2 eb3efb..., PH3 1a57c5..., PH32 250f37..., PH0 89727c...) followed by sha256 was NEVER assembled: f4_passwords.py tests each hash INDIVIDUALLY; intertwine_attack.py only does XOR of the sha256s and interleave of STRINGS.
 
-O QUE JÁ ESTÁ COBERTO (não reabrir): concatenação em qualquer ordem/sep dos tokens da página incl. join com espaço (hashthetext.py SEPS=["","," ","\n"] sobre permutações e a full-concat de 7/8 tokens); a string de 103 chars em ordem-de-página com shabef (telegram_miner.py #65298); concat do roadmap completo (salphaseion_passphrase_sweep.py); ENTRELAÇAMENTO round-robin das 7 senhas-de-fase E das 7 partes da fase 3 (familia3_entrelacamento.py, conjunto S_p3_partes); "our first hint" literal como o hash de 2019 e como linha de comando (first_hint_literal.py); HASHTHETEXT do texto visível/blobs/formas de shell (hashthetext.py, ans_too_ct_text.py). Todos = 0.
+WHAT IS ALREADY COVERED (do not reopen): concatenation in any order/sep of the page tokens incl. join with space (hashthetext.py SEPS=["","," ","\n"] over permutations and the full-concat of 7/8 tokens); the 103-char string in page order with shabef (telegram_miner.py #65298); concat of the full roadmap (salphaseion_passphrase_sweep.py); round-robin INTERLEAVING of the 7 phase-passwords AND of the 7 parts of phase 3 (familia3_entrelacamento.py, set S_p3_partes); "our first hint" literal as the 2019 hash and as a command line (first_hint_literal.py); HASHTHETEXT of the visible text/blobs/shell forms (hashthetext.py, ans_too_ct_text.py). All = 0.
 
-CAVEAT ESTRUTURAL (rebaixa o prior de TODA hipótese de concatenação-senha): a página SalPhaseIon NÃO tem a notação /(aXa, connected [not] enf) que governa a gramática "compor texto + sha256" das fases 2/3/3.2; e o plaintext do Arquiteto (3.2) roteia o endgame por "return to source codes / reinserting the prime basics / select from over 23 ciphers, 16 encryptions, 7 intertwined passwords / brute forcing" (ENDGAME §6). Isso indica que o passo final NÃO é "concatenar respostas e sha256" — é o lead dos primos sobre dbbi. Por isso o espaço de senha já está quase esgotado. As hipóteses abaixo são as fatias FINITAS que sobraram; a mais forte usa dado genuinamente novo (o 2º endereço).
+STRUCTURAL CAVEAT (lowers the prior of EVERY password-concatenation hypothesis): the SalPhaseIon page does NOT have the /(aXa, connected [not] enf) notation that governs the "compose text + sha256" grammar of phases 2/3/3.2; and the Architect's plaintext (3.2) scripts the endgame via "return to source codes / reinserting the prime basics / select from over 23 ciphers, 16 encryptions, 7 intertwined passwords / brute forcing" (ENDGAME §6). This indicates that the final step is NOT "concatenate answers and sha256" — it is the primes lead over dbbi. That is why the password space is already nearly exhausted. The hypotheses below are the FINITE slices that remain; the strongest uses genuinely new data (the 2nd address).
 
 ### roteiro
 
-1) SATURAÇÃO DA LEITURA LITERAL. Conferi com Grep/Read que quase toda leitura literal da página já foi executada. Rótulos e textos da página, como senha ou como sha256, com sufixos de shell (\n, \r\n, \r, espaço, BOM, UTF-16): hashthetext.py, ans_too_ct_text.py, fresh_designer.py, first_hint_sweep/frontier.py e first_hint_literal.py. Permutações de 1 a 3 tokens com separadores "", " " e "\n": hashthetext.py. Segmentos z crus e as metades do SMALL: idem, mais a família 5. "our first hint" como hash da fase 0 ou como hash publicado em 2019: 7,34 M AES. Últimas palavras do Arquiteto: 70.340 senhas. RAB. Reinserção dos primos com duas cláusulas: 1.080 senhas. Rótulos binários 0/1/remoção: 3^9 mapas. Zeros no método z: certificados. Não achei leitura literal de rótulo → senha que continue aberta com prior razoável.
+1) SATURATION OF THE LITERAL READING. I checked with Grep/Read that almost every literal reading of the page has already been executed. Page labels and texts, as password or as sha256, with shell suffixes (\n, \r\n, \r, space, BOM, UTF-16): hashthetext.py, ans_too_ct_text.py, fresh_designer.py, first_hint_sweep/frontier.py, and first_hint_literal.py. Permutations of 1 to 3 tokens with separators "", " ", and "\n": hashthetext.py. Raw z-segments and the SMALL halves: same, plus family 5. "our first hint" as the phase 0 hash or as the hash published in 2019: 7.34 M AES. Last words of the Architect: 70,340 passwords. RAB. Reinsertion of the primes with two clauses: 1,080 passwords. Binary labels 0/1/removal: 3^9 maps. Zeros in the z method: certificates. I found no literal label → password reading still open at a reasonable prior.
 
-2) CHECAGENS RÁPIDAS NEGATIVAS (feitas por mim, sem campanha). Scripts em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_roteiro\:
- (a) livro.py: somas de linha/coluna da matriz como índices de palavras, contados do fim e do início, antes das 6 ocorrências de "choice" na cena do filme (MISC.txt + TRANSCRIPT_ARQUITETO.txt). Saída ilegível em todas as combinações. Os valores 3–10 só alcançam as últimas 10 palavras e se repetem.
- (b) salto.py: resíduo L84/L83, direto e reverso, como saltos cumulativos em letras e palavras, nos dois sentidos, a partir de cada "choice". Melhor escore limpo −6,28; o nulo de 200 embaralhamentos dá p95 −5,90. Nenhum sinal.
- (c) vazia.py: senhas da tecla Enter ("", "\n", "\r\n", "\r", " " e o sha256hex de cada) nos 3 blobs × 2 KDF: 0 paddings.
- (d) intermed.py: formas intermediárias dos segmentos z (decimal, hex, HEX, 0x-hex, concatenações; crua, sha256hex e SHA256HEX): 34 senhas, 204 AES, 2 paddings (ruído, printable 0,38).
- (e) by84.py: dbbi lido na convenção "shabef" (a1z26 com dígitos em letras; b=2=B e be=25=Y nos primos, L83/L84, letras/dígitos/espaçado): 21 senhas, 126 AES, 0 paddings. A leitura be=25=Y, b=2=B explica "yellowblueprimes" pela própria convenção da página; a comunidade já registrou isso (#49745).
- (f) lagic.py: coincidência por lag em faed, lags 1–285, contra 400 embaralhamentos. Nos lags 7, 13, 14, 15, 23, 38, 60, 61, 83, 84, 91, 101, 104, 196 e 285, |z| ≤ 1,7. O maior z foi 3,8 no lag 253, dentro do look-elsewhere de 285 lags. Isso estende residue_autocorr_*.py, que só cobria lags 1–60 (range(1,61)). Não há chave periódica de período 61, 91 etc. sobre codificação enviesada.
- A fase 2 abre pelo kit (gsmg_common OK) e o controle plantado de blocos_primos.py passou.
+2) QUICK NEGATIVE CHECKS (done by me, no campaign). Scripts in C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_roteiro\:
+ (a) livro.py: row/column sums of the matrix as word indices, counted from the end and from the start, before the 6 occurrences of "choice" in the movie scene (MISC.txt + TRANSCRIPT_ARQUITETO.txt). Unreadable output in all combinations. The values 3–10 only reach the last 10 words and repeat.
+ (b) salto.py: residue L84/L83, direct and reverse, as cumulative jumps over letters and words, in both senses, starting from each "choice". Best clean score −6.28; the null of 200 shufflings gives p95 −5.90. No signal.
+ (c) vazia.py: Enter-key passwords ("", "\n", "\r\n", "\r", " ", and the sha256hex of each) on the 3 blobs × 2 KDF: 0 paddings.
+ (d) intermed.py: intermediate forms of the z segments (decimal, hex, HEX, 0x-hex, concatenations; raw, sha256hex, and SHA256HEX): 34 passwords, 204 AES, 2 paddings (noise, printable 0.38).
+ (e) by84.py: dbbi read in the "shabef" convention (a1z26 with digits as letters; b=2=B and be=25=Y at the primes, L83/L84, letters/digits/spaced): 21 passwords, 126 AES, 0 paddings. The reading be=25=Y, b=2=B explains "yellowblueprimes" by the page's own convention; the community already noted it (#49745).
+ (f) lagic.py: lag coincidence in faed, lags 1–285, against 400 shufflings. At lags 7, 13, 14, 15, 23, 38, 60, 61, 83, 84, 91, 101, 104, 196, and 285, |z| ≤ 1.7. The largest z was 3.8 at lag 253, within the look-elsewhere of 285 lags. This extends residue_autocorr_*.py, which only covered lags 1–60 (range(1,61)). There is no periodic key of period 61, 91, etc. over biased encoding.
+ Phase 2 opens through the kit (gsmg_common OK) and the planted control of blocos_primos.py passed.
 
-3) PONTOS CEGOS DE ORÁCULO (base de H1).
- (a) G.aes_try exige PKCS7 válido no último bloco publicado. multicipher_attack.py usa o "oráculo do último bloco" para os modos CBC. Toda a história de decifração é cega a estruturas em que o último bloco publicado não é o último bloco real.
- (b) ct_blockscan_oracle.py cobre só SMALL/TAIL32 e só com o corpus. Seu "limpo" exige bytes imprimíveis, então é cego a plaintext binário (chave crua de 32 B) e ao bloco de padding cheio 0x10×16.
- (c) O COSMIC nunca passou por oráculo de bloco.
+3) ORACLE BLIND SPOTS (basis of H1).
+ (a) G.aes_try requires valid PKCS7 on the last published block. multicipher_attack.py uses the "last-block oracle" for the CBC modes. The whole decryption history is blind to structures in which the last published block is not the real last block.
+ (b) ct_blockscan_oracle.py covers only SMALL/TAIL32 and only with the corpus. Its "clean" requires printable bytes, so it is blind to binary plaintext (raw 32 B key) and to the full padding block 0x10×16.
+ (c) COSMIC never went through a block oracle.
 
-4) FATOS ESTRUTURAIS.
- - COSMIC tem 1328/16 = 83 blocos. Retirando os de índice primo 1-based (23 blocos) sobram 60 = |resíduo L83|; 0-based (22 blocos) sobram 61 = |resíduo L84|. Pode ser coincidência: look-elsewhere de uns 10 %.
- - SMALL e TAIL32 têm 5 blocos cada. 0-based, retirar os blocos {2,3} deixa 48 B = 32 B + bloco de padding cheio. 1-based, retirar {2,3,5} deixa 32 B exatos.
- - No SMALL, o "enter" fica exatamente antes do bloco 2 (0-based), porque a linha 1 = cabeçalho + blocos 0 e 1. Isso vale para qualquer blob de 80 B quebrado em 64 caracteres, então não é evidência sozinho.
+4) STRUCTURAL FACTS.
+ - COSMIC has 1328/16 = 83 blocks. Removing the prime-index ones 1-based (23 blocks) leaves 60 = |residue L83|; 0-based (22 blocks) leaves 61 = |residue L84|. It may be coincidence: look-elsewhere of about 10%.
+ - SMALL and TAIL32 have 5 blocks each. 0-based, removing blocks {2,3} leaves 48 B = 32 B + full padding block. 1-based, removing {2,3,5} leaves exactly 32 B.
+ - In SMALL, "enter" sits exactly before block 2 (0-based), because line 1 = header + blocks 0 and 1. This holds for any 80 B blob broken into 64 characters, so it is not evidence by itself.
 
-5) PREMISSA SUSPEITA. solver/architect_sum_attack.py, paired_extractions(), usa as quebras de linha do README antes de SELECT, que a verificação de 2026-09-11 declarou editoriais (README, nota da fase 3.2.1). Os braços que usam as somas de linha/coluna da matriz rodaram sobre material não autêntico. extractions() usa só as somas de faed (140…188), não as da matriz. A checagem 2(a) cobre a lacuna por legibilidade.
+5) SUSPECT PREMISE. solver/architect_sum_attack.py, paired_extractions(), uses the README line breaks before SELECT, which the 2026-09-11 verification declared editorial (README, note of phase 3.2.1). The arms that use the row/column sums of the matrix ran over non-authentic material. extractions() uses only the faed sums (140…188), not the matrix ones. Check 2(a) covers the gap by legibility.
 
-6) LEITURA DO TAIL32. A saída VIC 3.2.2 ("IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE"), junto com "Raising the stakes without extra chances of winning" e o "No" do criador (2023-06-10), admite a leitura de que o TAIL32 guarda chaves pessoais e não é o caminho do prêmio. É interpretação, não fato.
+6) READING OF TAIL32. The VIC output 3.2.2 ("IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE"), together with "Raising the stakes without extra chances of winning" and the creator's "No" (2023-06-10), admits the reading that TAIL32 holds personal keys and is not the prize path. It is interpretation, not fact.
 
-7) PRIORIDADE HONESTA. Nenhuma das duas hipóteses chega a prior 3/5. H1 fecha um ponto cego real de toda a história AES a custo de minutos. H2 é extensão cartesiana de prior baixo e só vale se houver folga.
+7) HONEST PRIORITY. Neither of the two hypotheses reaches prior 3/5. H1 closes a real blind spot of the whole AES history at a cost of minutes. H2 is a Cartesian extension of low prior and is only worth it if there is slack.
 
 ### ferramentas
 
-Tudo abaixo foi conferido em 18/09/2026, somente para leitura do repositório. Os rascunhos estão em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_ferramentas\ (morbit_count.py, morbit_ctl.py, quick_residuo.py, grammar_cb.py). Nenhuma campanha AES foi executada.
+Everything below was checked on 18/09/2026, read-only on the repository. The drafts are in C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_ferramentas\ (morbit_count.py, morbit_ctl.py, quick_residuo.py, grammar_cb.py). No AES campaign was executed.
 
-1) INVENTÁRIO DE FERRAMENTAS COM ALFABETO a–i OU 1–9 × COBERTURA.
-- Multitap/T9: testado só em dbbi/faed/metades/pareado (solver/experiments/claude_endgame_2026_09_02/polybius_pairs.py). No resíduo §6 eu rodei multitap com e sem separador: saída sem sentido (GWMTEPWT.KWTQJPJ…). Com T9, a=1 como espaço daria palavras de 9, 18 e 30 letras, o que é inviável.
-- Morbit (9!) e Pollux (3^9): testados só nos campos inteiros (solver/morse_endgame.cjs). Rodei os dois no resíduo, em R84, R83 e nas versões invertidas: 0 decodificações Morse válidas em todas as chaves. O controle ACA passou, "ONCE UPON A TIME" (morbit_ctl.py). No nulo aleatório deu 0/10.000, então o filtro é forte e a família fica excluída no resíduo.
-- Polybius/Bifid 3×3 e Trifid: exaustivos em dbbi/faed; no resíduo, 216 e 2.904 configurações (resid_decoders.py).
-- A1Z26: no resíduo só em grupos fixos k=2/3. A leitura de lista de comprimento variável (o "1812") fica excluída pela composição: o resíduo tem apenas três 1 e dois 2 em 61 dígitos, e inglês em A1Z26 concatenado exige cerca de 25–40 % de 1/2. O mesmo vale para faed.
-- Numerologia pitagórica (letra mod 9, saída 1–9 sem zero): excluída pelo unigrama. No resíduo há a=3 e b=2, contra ~9 e ~7 esperados, e g=10 contra ~3,6. Em faed g é 18,8 % contra 5,9 % esperados.
-- Coordenadas QWERTY (linha 1–3, coluna 1–9) e teclado de telefone (tecla, posição): violam a restrição posicional já nos primeiros pares de dbbi, faed e do resíduo.
-- Tap code: exige 1–5, então não se aplica.
-- Códigos de barras e checksums: EAN-13 nas 7 linhas 7×13 de dbbi deu 0/7 e 0/7; ISBN-10 deu 2/9; Luhn nas linhas de 15 de faed deu 5/38 e 2/38 (a=1 e a=0); em 38 deu 1/15. Tudo no nível do acaso.
-- Rótulos binários 0/1/remover (3^9) no resíduo, em 7 e 8 bits: nenhum texto (antes só havia sido testado em dbbi/faed).
-- Go 9×9 em SGF (coordenadas a–i): 30 pares de R83 não formam glifo e têm 4 pontos repetidos (cc, ff, gg, gi), o que é ilegal como partida sem captura. Shogi usa fileiras a–i com dígitos e xiangqi (ICCS) usa a–i mais 0–9: nenhum dos dois se aplica a dbbi/faed.
-- Base 36 (To Base do CyberChef): a frase do roteiro "itsinfrontofyoureyesbutyourenotseeingit" (39 caracteres) em base 36 dá exatamente 61 dígitos decimais, o mesmo tamanho do resíduo. Mas os dígitos não casam sob nenhuma bijeção: há conflito no índice 3. É coincidência de tamanho.
-- A leitura "radix nativa" (a=10..i=18 em base ≥19) tem prior nulo: o criador não consegue produzir 91 símbolos só a–i por conversão de base.
-- Base64 e Base58 diretos: mesmo argumento. Uma saída restrita a a–i não sai de codificação de dados reais; por isso só sobram ferramentas com alfabeto de saída ≤ 9 ou substituição de dígitos.
+1) INVENTORY OF TOOLS WITH a–i OR 1–9 ALPHABET × COVERAGE.
+- Multitap/T9: tested only on dbbi/faed/halves/paired (solver/experiments/claude_endgame_2026_09_02/polybius_pairs.py). On the §6 residue I ran multitap with and without separator: meaningless output (GWMTEPWT.KWTQJPJ…). With T9, a=1 as space would give words of 9, 18, and 30 letters, which is unfeasible.
+- Morbit (9!) and Pollux (3^9): tested only on the integer fields (solver/morse_endgame.cjs). I ran both on the residue, in R84, R83, and the reversed versions: 0 valid Morse decodings under all keys. The ACA control passed, "ONCE UPON A TIME" (morbit_ctl.py). On the random null it gave 0/10,000, so the filter is strong and the family is ruled out on the residue.
+- Polybius/Bifid 3×3 and Trifid: exhaustive on dbbi/faed; on the residue, 216 and 2,904 configurations (resid_decoders.py).
+- A1Z26: on the residue only in fixed groups k=2/3. The variable-length list reading (the "1812") is ruled out by composition: the residue has only three 1s and two 2s in 61 digits, and English in concatenated A1Z26 requires about 25–40% of 1/2. The same holds for faed.
+- Pythagorean numerology (letter mod 9, output 1–9 without zero): ruled out by the unigram. On the residue there are a=3 and b=2, against ~9 and ~7 expected, and g=10 against ~3.6. In faed g is 18.8% against 5.9% expected.
+- QWERTY coordinates (row 1–3, column 1–9) and phone keypad (key, position): they violate the positional constraint already in the first pairs of dbbi, faed, and the residue.
+- Tap code: requires 1–5, so it does not apply.
+- Barcodes and checksums: EAN-13 on the 7 rows 7×13 of dbbi gave 0/7 and 0/7; ISBN-10 gave 2/9; Luhn on the 15-rows of faed gave 5/38 and 2/38 (a=1 and a=0); at 38 it gave 1/15. All at chance level.
+- Binary labels 0/1/remove (3^9) on the residue, at 7 and 8 bits: no text (before, it had only been tested on dbbi/faed).
+- Go 9×9 in SGF (coordinates a–i): 30 pairs of R83 form no glyph and have 4 repeated points (cc, ff, gg, gi), which is illegal as a capture-free game. Shogi uses ranks a–i with digits and xiangqi (ICCS) uses a–i plus 0–9: neither applies to dbbi/faed.
+- Base 36 (To Base of CyberChef): the script phrase "itsinfrontofyoureyesbutyourenotseeingit" (39 characters) in base 36 gives exactly 61 decimal digits, the same size as the residue. But the digits do not match under any bijection: there is a conflict at index 3. It is a size coincidence.
+- The "native radix" reading (a=10..i=18 in base ≥19) has null prior: the creator cannot produce 91 symbols only a–i by base conversion.
+- Base64 and Base58 direct: same argument. An output restricted to a–i does not come out of real data encoding; that is why only tools with an output alphabet ≤ 9 or digit substitution remain.
 
-2) FATOS SOBRE O dcode (WebFetch, 18/09).
-- A página vic-cipher usa grade de 28 caracteres (26 letras + '.' + '/'), com parâmetros "Digit 1"/"Digit 2" e modos "Without key" ou "With a numeric key". A chave numérica é somada dígito a dígito mod 10. Exemplo verbatim do dcode: chave 0248, 86167202522 → 88547240546. A saída pode ser "Digits" ou "Letters".
-- O deranged-alphabet-generator remove as letras repetidas e completa em ordem alfabética; tem botões "Reverse fill" e "Random fill".
+2) FACTS ABOUT dcode (WebFetch, 18/09).
+- The vic-cipher page uses a 28-character grid (26 letters + '.' + '/'), with parameters "Digit 1"/"Digit 2" and modes "Without key" or "With a numeric key". The numeric key is added digit by digit mod 10. Verbatim example from dcode: key 0248, 86167202522 → 88547240546. The output can be "Digits" or "Letters".
+- The deranged-alphabet-generator removes repeated letters and completes in alphabetical order; it has "Reverse fill" and "Random fill" buttons.
 
-3) ALFABETO DA 3.2.2.
-- Decodificando a mensagem autêntica, são usadas as células 0–7 e 9–21. A célula 8 ('.') é um marcador autenticado pelo deslocamento: é o lugar do C repetido de ORACLE. As células 22–27 ('.', J, Q, Z, X, W) não são usadas e não estão autenticadas.
-- A ordem "JQZXW" vem do README (comunidade). Não é o preenchimento alfabético do dcode.
-- A gramática "letra repetida → '.'" nunca foi aplicada a outras frases: grep por SALPH.., COSMI.DUAL e THISPA.. deu vazio. Os alfabetos chaveados testados (ambiguous_checkerboard, resid_decoders) têm os pontos no fim ou nenhum ponto.
-- Com essa gramática, o <title> "GSMG Puzzle", os dois <h1> "SalPhaseIon" e "Cosmic Duality", e ainda "thispassword" e "yinyang" dão exatamente 28 células, o tamanho do tabuleiro. "enter" e "ans too" dão 27, como a frase da 3.2.2, que precisou de um '.' extra.
+3) ALPHABET OF 3.2.2.
+- Decoding the authentic message, cells 0–7 and 9–21 are used. Cell 8 ('.') is a marker authenticated by the offset: it is the place of the repeated C of ORACLE. Cells 22–27 ('.', J, Q, Z, X, W) are unused and unauthenticated.
+- The "JQZXW" order comes from the README (community). It is not the dcode alphabetical fill.
+- The "repeated letter → '.'" grammar was never applied to other phrases: grep for SALPH.., COSMI.DUAL, and THISPA.. gave empty. The keyed alphabets tested (ambiguous_checkerboard, resid_decoders) have the dots at the end or no dots.
+- With that grammar, the <title> "GSMG Puzzle", the two <h1> "SalPhaseIon" and "Cosmic Duality", and also "thispassword" and "yinyang" give exactly 28 cells, the board size. "enter" and "ans too" give 27, like the 3.2.2 phrase, which needed an extra '.'.
 
-4) PREMISSAS SUSPEITAS.
-(a) "R=18 A=1 B=2 Could also be 21 or 1812 bit" (#6913) foi postada em 2021-04-01, dia da mentira. Ela responde à conta de cores de #6911 ("15+9+1=25 bit… 15*3+9*2+1=64 bit") e continua com "Sometimes I'm glad I don't have to solve this puzzle myself". A leitura mais simples é um trocadilho, RAB+bit = rabbit, zombando da numerologia. ENDGAME §2 e §4-C tratam a fala como "operador que o criador demonstrou": a premissa é mais fraca do que o documento declara.
-(b) 1GSMG1… tem prefixo vanity: 6 caracteres, cerca de 58^5 tentativas, com pubkey não comprimida, típica do vanitygen. A chave do prêmio é aleatória. Famílias que derivam a chave aritmeticamente de dbbi/faed (escalar, janelas, seleção de bits) têm prior perto de zero, salvo se os dígitos da chave estiverem embutidos. A chave deve vir de uma abertura AES. A comunidade já notou isso (#70598, resumo tg_2026-07_09).
-(c) O unigrama de faed bate com decimal uniforme em que g vale 0 ou 7 (χ² 11,5, já registrado no caderno histórico). O resíduo tem g=10/61, o que é compatível.
+4) SUSPECT PREMISES.
+(a) "R=18 A=1 B=2 Could also be 21 or 1812 bit" (#6913) was posted on 2021-04-01, April Fools' Day. It answers the color count of #6911 ("15+9+1=25 bit… 15*3+9*2+1=64 bit") and continues with "Sometimes I'm glad I don't have to solve this puzzle myself". The simplest reading is a pun, RAB+bit = rabbit, mocking the numerology. ENDGAME §2 and §4-C treat the statement as "operator demonstrated by the creator": the premise is weaker than the document states.
+(b) 1GSMG1… has a vanity prefix: 6 characters, about 58^5 attempts, with uncompressed pubkey, typical of vanitygen. The prize key is random. Families that derive the key arithmetically from dbbi/faed (scalar, windows, bit selection) have prior near zero, unless the key digits are embedded. The key must come from an AES opening. The community already noted this (#70598, tg_2026-07_09 summary).
+(c) The faed unigram matches uniform decimal in which g is 0 or 7 (χ² 11.5, already recorded in the historical notebook). The residue has g=10/61, which is compatible.
 
-5) O controle de fase 2 e o do checkerboard 3.2.2 foram reproduzidos pelo kit: G.checkerboard_decode com o alfabeto autêntico e os prefixos (1,4) devolve "INCASEYOUMANAGETOCRACKTHIS…".
+5) The phase 2 control and the 3.2.2 checkerboard one were reproduced by the kit: G.checkerboard_decode with the authentic alphabet and the prefixes (1,4) returns "INCASEYOUMANAGETOCRACKTHIS…".
 
-6) Conclusão da lente: as famílias "de ferramenta" com alfabeto de 9 símbolos estão praticamente esgotadas, pelos testes históricos e pelas minhas checagens. Sobram duas lacunas exatas ligadas à única ferramenta que o criador comprovadamente usou em dígitos → texto, a VIC do dcode. As duas estão abaixo.
+6) Lens conclusion: the "tool" families with a 9-symbol alphabet are practically exhausted, by the historical tests and my own checks. Two exact gaps remain tied to the only tool the creator demonstrably used for digits → text, the dcode VIC. Both are below.
 
 ### dualidade
 
-Fatos que conferi (somente leitura; o único teste foi uma checagem de 12 brainwallets triviais nos dois alvos, com zero acertos):
+Facts I checked (read-only; the only test was a check of 12 trivial brainwallets on both targets, with zero hits):
 
-1. O oráculo de padding tem uma lacuna no COSMIC. G.aes_try exige PKCS7 válido (gsmg_common.py, linhas 140–154): toda decifração com padding inválido é descartada sem registro. O único oráculo por bloco, que não depende de padding nem de IV, é solver/ct_blockscan_oracle.py. Ele só varre SMALL e TAIL32 (SALTS/CTS = {"S","T"}), e só sobre o corpus de 1.272.149 formas. O COSMIC nunca passou por oráculo por bloco. Na página ao vivo, o COSMIC tem 28 linhas de 64 caracteres (1.792 em base64), que dão 1.344 B = 16 + 1.328, ou seja, exatamente 83 blocos AES.
+1. The padding oracle has a gap on COSMIC. G.aes_try requires valid PKCS7 (gsmg_common.py, lines 140–154): every decryption with invalid padding is discarded without record. The only per-block oracle, which does not depend on padding or IV, is solver/ct_blockscan_oracle.py. It only sweeps SMALL and TAIL32 (SALTS/CTS = {"S","T"}), and only over the corpus of 1,272,149 forms. COSMIC never went through a per-block oracle. On the live page, COSMIC has 28 lines of 64 characters (1,792 in base64), which give 1,344 B = 16 + 1,328, that is, exactly 83 AES blocks.
 
-2. O braço de chave direta das famílias de cores, matriz e dualidade anteriores a 17/09 comparou só com 1GSMG:
-   - select256.py (l. 49), ybp.py (l. 166), yinyang_sweep/roundB/roundC, cores163.py (l. 30) e infrared_spectrum.py (l. 33) usam TGT = TARGET_PUBKEY_HEX (pasta _work/frontier_2026-09-17/rodada*_scripts do checkout principal).
-   - brainwallet.py usa TARGETS = h160 só de 1GSMG.
-   - Os .cjs url_prime_reinsertion, zero_cells_prime_sums, color_factor_sum_passwords e prime_codepoint derivam target_h160 da pubkey de 1GSMG. Os relatórios de prime_host_delta e prime_host_l84 dizem "ponto público do prêmio e sua negação".
-   - oracles.check_mnemonic só deriva m/44'/0'/{0,1}'/{0,1}/{0..4}.
-   A re-varredura da §3.11 cobriu plaintexts com padding, não esses escalares diretos. Isso bate com a própria §3.11: "os demais negativos históricos de privkey valem só para 1GSMG".
+2. The direct-key arm of the color, matrix, and duality families before 17/09 compared only with 1GSMG:
+   - select256.py (l. 49), ybp.py (l. 166), yinyang_sweep/roundB/roundC, cores163.py (l. 30), and infrared_spectrum.py (l. 33) use TGT = TARGET_PUBKEY_HEX (folder _work/frontier_2026-09-17/rodada*_scripts of the main checkout).
+   - brainwallet.py uses TARGETS = h160 of 1GSMG only.
+   - The .cjs url_prime_reinsertion, zero_cells_prime_sums, color_factor_sum_passwords, and prime_codepoint derive target_h160 from the pubkey of 1GSMG. The reports of prime_host_delta and prime_host_l84 say "public point of the prize and its negation".
+   - oracles.check_mnemonic only derives m/44'/0'/{0,1}'/{0,1}/{0..4}.
+   The re-sweep of §3.11 covered plaintexts with padding, not these direct scalars. This matches §3.11 itself: "the other historical privkey negatives hold only for 1GSMG".
 
-3. 1GSMG1… tem prefixo de vanidade de 5 caracteres (chance ao acaso de 58⁻⁴). Então a chave dele é essencialmente aleatória, ou texto mais nonce, e precisa estar guardada literalmente num envelope. Escalares derivados de texto quase não tinham poder contra 1GSMG. 17ucy não é vanidade: é o único alvo em que brainwallet ou derivação é plausível. Essa consequência não está no ENDGAME.
+3. 1GSMG1… has a vanity prefix of 5 characters (random chance of 58⁻⁴). So its key is essentially random, or text plus nonce, and must be stored literally in an envelope. Scalars derived from text had almost no power against 1GSMG. 17ucy is not vanity: it is the only target in which brainwallet or derivation is plausible. This consequence is not in the ENDGAME.
 
-4. Falas do criador que não estão no ENDGAME §2 (conferidas no result.json do checkout principal):
+4. Creator statements not in ENDGAME §2 (checked in the main checkout's result.json):
    - #3923, 2020-05-11: "who knows what you'll find after opening the 2nd door. The price is in half, but what does it mean".
-   - #4589, 2020-08-02, respondendo à suspeita de que o endereço das metades já estava definido e ao link de 17ucy: "Or the same puzzle, or just not at all". Logo depois, #4590: "Really nobody managed to find the extra door…".
+   - #4589, 2020-08-02, answering the suspicion that the halves address was already set and the link of 17ucy: "Or the same puzzle, or just not at all". Right after, #4590: "Really nobody managed to find the extra door…".
    - #5069 "We have our reasons halving the price money"; #5365 "It'll be split on the next halving".
-   - #8364: não nega a pergunta "the solver could receive prizes from both addresses".
+   - #8364: does not deny the question "the solver could receive prizes from both addresses".
    - #60314: "If any of you reaches the next phase, the price is taken in no-time".
-   - #4102/#4104/#4105: "answer is there", depois a pergunta sobre "another door from the 1st piece", respondida com "First or zero" (a resposta está na primeira peça).
+   - #4102/#4104/#4105: "answer is there", then the question about "another door from the 1st piece", answered with "First or zero" (the answer is in the first piece).
 
-5. Correção de contexto do RAB. A fala #6913 ("R=18/A=1/B=2 … 21 or 1812 bit") veio dois minutos depois de #6911 (Saber: "15+9+1= 25 bit... 15*3+9*2+1=64 bit", contagem das cores) e de #6904 ("there is 1 pixel here look"). Portanto não foi espontânea, ao contrário do que diz o report F1, e "RAB"+"bit" pode ser trocadilho com rabbit. Já "Infrared" (#6250) é seguido na hora por #6252 "No hints 🤡", em resposta a uma piada ("xor … or we need sum for red xD").
+5. Context correction of RAB. The statement #6913 ("R=18/A=1/B=2 … 21 or 1812 bit") came two minutes after #6911 (Saber: "15+9+1= 25 bit... 15*3+9*2+1=64 bit", count of the colors) and #6904 ("there is 1 pixel here look"). So it was not spontaneous, contrary to what the F1 report says, and "RAB"+"bit" may be a pun on rabbit. "Infrared" (#6250) is followed right away by #6252 "No hints 🤡", in response to a joke ("xor … or we need sum for red xD").
 
-6. Inferências estruturais (não são prova):
-   - b/be = a1z26 de B(2) e Y(25). "Yellow has a number and so does Blue" explica a grafia dos marcadores; a comunidade já notou (#49745–6). O #FEFEFE aparece como B.
-   - L83 corresponde aos primeiros 23 eventos coloridos em ordem espiral (omite 24 e 25), sem nenhuma escolha livre, e termina num marcador no 23.º primo, 83. L84 exige pular o evento 22. O resíduo de L83 tem 60 símbolos e cabe em grade (6×10, 5×12); o de L84 tem 61, que é primo. O COSMIC também tem 83 blocos. Isso favorece L83 pela navalha de Occam, e só isso.
-   - O byte 20 ('n') é o único da URL com duas marcas: W no bit 3 e Y no LSB. Seria a estrela branca mais a amarela da capa.
-   - O #FEFEFE está na linha 7, bem à frente da cara do coelho (olho em (7,7), virado para a esquerda), o que casa com "in front of your eyes but you're not seeing it" / "Bingo".
-   - {1},{4},{21} só foi testado de forma literal (telegram_miner.py). Nos eventos coloridos contados a partir de 1, o 21 é o W, e o 21.º primo (73) é a vaga do W em dbbi.
+6. Structural inferences (not proof):
+   - b/be = a1z26 of B(2) and Y(25). "Yellow has a number and so does Blue" explains the spelling of the markers; the community already noted it (#49745–6). #FEFEFE appears as B.
+   - L83 corresponds to the first 23 colored events in spiral order (skips 24 and 25), with no free choices, and ends at a marker at the 23rd prime, 83. L84 requires skipping event 22. The L83 residue has 60 symbols and fits a grid (6×10, 5×12); L84's has 61, which is prime. COSMIC also has 83 blocks. This favors L83 by Occam's razor, and only that.
+   - Byte 20 ('n') is the only one of the URL with two marks: W at bit 3 and Y at the LSB. It would be the white star plus the yellow one on the cover.
+   - #FEFEFE is on line 7, well ahead of the rabbit's face (eye at (7,7), facing left), which matches "in front of your eyes but you're not seeing it" / "Bingo".
+   - {1},{4},{21} was only tested literally (telegram_miner.py). In the colored events counted from 1, 21 is the W, and the 21st prime (73) is W's slot in dbbi.
 
-7. Não encontrei hipótese nova de prior alto nesta lente. A §4-C (F5, dualidade) e a §6 esgotaram as operações textuais e numéricas. As duas hipóteses abaixo fecham lacunas reproduzidas, ancoradas na lente e baratas; os priors estão declarados sem inflar.
+7. I found no new high-prior hypothesis in this lens. §4-C (F5, duality) and §6 exhausted the textual and numeric operations. The two hypotheses below close reproduced gaps, anchored in the lens and cheap; the priors are declared without inflation.
 
 ### auditoria
 
-Tudo o que está abaixo foi conferido em modo somente leitura. Os scripts de conferência ficaram em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_auditoria\ (blobs_audit.py, openssl_audit.py, overlap.py, overlap_all.py, overlap_311.py).
+Everything below was checked in read-only mode. The check scripts stayed in C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\ideacao_auditoria\ (blobs_audit.py, openssl_audit.py, overlap.py, overlap_all.py, overlap_311.py).
 
-(a) BLOBS: nenhum bug.
-- SMALL e COSMIC foram reconstruídos a partir de 7 capturas HTML: 5 do Wayback em _work/archive/endgame/ (de 20230601 a 20260405), _work/archive/endgame_20230601.html e o body ao vivo _work/gsmg_live_2026-09/body_89727c…. Todos são idênticos byte a byte a G.BLOBS.
-- O binário `enter` tem 40 símbolos a/b, contíguos entre 'z' e 'Q', no offset 64 do base64 compactado (64+64 caracteres). A divisão é única por aritmética. Se k símbolos a/b fossem do base64, com k ∈ {8,16,24,32,40}, o ciphertext teria 86, 92, 98, 104 ou 110 B, e nenhum desses tamanhos é múltiplo de 16. Só k=0 dá 80 B.
-- COSMIC tem 28 linhas de 64 caracteres, com LF, o que dá 1344 B.
-- TAIL32 foi extraído do plaintext autêntico da fase 3.2, aberto pelo kit com sha256hex(jacquefresco…principle) e EVP-SHA256. O plaintext tem 2422 B, usa CRLF e termina em 'NAv4', sem newline final. O TAIL32 extraído é idêntico a G.BLOBS.
+(a) BLOBS: no bug.
+- SMALL and COSMIC were reconstructed from 7 HTML captures: 5 from Wayback in _work/archive/endgame/ (from 20230601 to 20260405), _work/archive/endgame_20230601.html, and the live body _work/gsmg_live_2026-09/body_89727c…. All are byte-identical to G.BLOBS.
+- The `enter` binary has 40 a/b symbols, contiguous between 'z' and 'Q', at offset 64 of the compacted base64 (64+64 characters). The split is unique by arithmetic. If k a/b symbols were from the base64, with k ∈ {8,16,24,32,40}, the ciphertext would have 86, 92, 98, 104, or 110 B, and none of those sizes is a multiple of 16. Only k=0 gives 80 B.
+- COSMIC has 28 lines of 64 characters, with LF, which gives 1344 B.
+- TAIL32 was extracted from the authentic phase 3.2 plaintext, opened by the kit with sha256hex(jacquefresco…principle) and EVP-SHA256. The plaintext has 2422 B, uses CRLF, and ends in 'NAv4', with no final newline. The extracted TAIL32 is identical to G.BLOBS.
 
-(b) KIT contra o openssl CLI real (C:\Program Files\Git\mingw64\bin\openssl.exe, OpenSSL 3.5.7): nenhum bug.
-- Comparei 720 decifrações (120 senhas × 3 blobs × {sha256, md5}) de G.evp + AES, com -nopad. Resultado: 0 divergências de bytes. As decisões de padding de G.unpad coincidem com o código de saída do openssl (4 válidas nos dois).
-- A fase 2 abre pelo CLI com o md padrão.
-- TARGET_H160S confere com o base58 dos dois endereços, e a pubkey de 1GSMG gera o h160 correto.
+(b) KIT against the real openssl CLI (C:\Program Files\Git\mingw64\bin\openssl.exe, OpenSSL 3.5.7): no bug.
+- I compared 720 decryptions (120 passwords × 3 blobs × {sha256, md5}) of G.evp + AES, with -nopad. Result: 0 byte divergences. The padding decisions of G.unpad match the openssl exit code (4 valid in both).
+- Phase 2 opens through the CLI with the default md.
+- TARGET_H160S matches the base58 of the two addresses, and the pubkey of 1GSMG generates the correct h160.
 
-(c) FORMAS E FILTROS: sem bug novo nas campanhas de senha.
-- As formas são {crua, sha256hex minúsculo sem newline, SHA256HEX}, o que cobre o que as fases 2, 3 e 3.2 usaram. first_hint_literal inclui ainda variantes com \n e espaço.
-- Filtros antes do AES já tratados:
-  - o top-N do bifid3x3 passe 1 foi corrigido pelo bifid3x3_pass2, que é exaustivo;
-  - o top-20 do resid_decoders foi corrigido na §3.13;
-  - O.aes_open(min_ascii=0.90) é legado, e o corpus de 1,27 M foi refeito pelo multicipher_attack, que guardou todo padding;
-  - o filtro dos modos de fluxo já é conhecido (§3.13).
+(c) FORMS AND FILTERS: no new bug in the password campaigns.
+- The forms are {raw, lowercase sha256hex without newline, SHA256HEX}, which covers what phases 2, 3, and 3.2 used. first_hint_literal also includes variants with \n and space.
+- Filters before AES already addressed:
+  - the top-N of bifid3x3 pass 1 was fixed by bifid3x3_pass2, which is exhaustive;
+  - the top-20 of resid_decoders was fixed in §3.13;
+  - O.aes_open(min_ascii=0.90) is legacy, and the corpus of 1.27 M was redone by multicipher_attack, which recorded every padding;
+  - the stream-mode filter is already known (§3.13).
 
-BUG 1: CORPUS ÓRFÃO EM %TEMP% (reproduzido).
-- Onde está: …\Temp\claude\C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad\.
-- O que contém:
-  - premissa_cifra/survivors_*.jsonl: 360.074 registros, 424 MB;
-  - montagem_ct/survivors_*.jsonl: 797.172 registros com D_hex+iv_hex, 516 MB, mais corpus.pkl;
-  - rerun_ext, infrared, unicode_yinyang, kfile_first_line, marcadores, forense_bytes.
-- Todas as execuções terminaram até 17/09 15:05. O commit 9062dc7 (14:57) mostra G.fast_priv_scan comparando só format(False) == pubkey de 1GSMG. A correção de dois alvos (0ce4185) é de 17/09 23:21. priv_at, o priv_scan do ct_montage e o priv_ok do tail32_history também comparavam só com 1GSMG.
-- Nenhum inventário posterior leu o %TEMP%:
-  - retro_dois_alvos e v4 (§3.11) leem só MAIN/_work e MAIN/solver;
-  - collect.py (§3.12) lê só _work e solver;
-  - recover_corpus.py (§3.13) lê 4 arquivos fixos;
-  - a frente lacuna_cp273_utf16 lê só a recoleta da §3.11.
-- Medi por SHA256: 1.140.554 conteúdos, com 248.194.162 janelas raw32, estão fora de v3 + supplement + partial + recovered (818.193 hashes).
-- Dos 20.070 plaintexts aes-256-cbc de SMALL/COSMIC do corpus histórico, só 19 estão na recoleta da §3.11 (1.894.673 conteúdos).
-- Controle de sobreposição: o TAIL32 aes-256-cbc do mesmo corpus aparece 100% nos corpora já varridos (9.786 na §3.11; o restante em v3). Isso mostra que o método de comparação funciona.
-- Os arquivos de %TEMP% são voláteis e são a única cópia desses dados. É preciso congelar os hashes antes de qualquer limpeza.
+BUG 1: ORPHAN CORPUS IN %TEMP% (reproduced).
+- Where it is: …\Temp\claude\C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad\.
+- What it contains:
+  - premissa_cifra/survivors_*.jsonl: 360,074 records, 424 MB;
+  - montagem_ct/survivors_*.jsonl: 797,172 records with D_hex+iv_hex, 516 MB, plus corpus.pkl;
+  - rerun_ext, infrared, unicode_yinyang, kfile_first_line, markers, forense_bytes.
+- All the runs finished by 17/09 15:05. Commit 9062dc7 (14:57) shows G.fast_priv_scan comparing only format(False) == pubkey of 1GSMG. The two-target fix (0ce4185) is from 17/09 23:21. priv_at, the priv_scan of ct_montage, and the priv_ok of tail32_history also compared only with 1GSMG.
+- No later inventory read the %TEMP%:
+  - retro_dois_alvos and v4 (§3.11) read only MAIN/_work and MAIN/solver;
+  - collect.py (§3.12) reads only _work and solver;
+  - recover_corpus.py (§3.13) reads 4 fixed files;
+  - the front lacuna_cp273_utf16 reads only the §3.11 re-collection.
+- Measured by SHA256: 1,140,554 contents, with 248,194,162 raw32 windows, are outside v3 + supplement + partial + recovered (818,193 hashes).
+- Of the 20,070 aes-256-cbc plaintexts of SMALL/COSMIC from the historical corpus, only 19 are in the §3.11 re-collection (1,894,673 contents).
+- Overlap control: the TAIL32 aes-256-cbc of the same corpus appears 100% in the already-swept corpora (9,786 in §3.11; the rest in v3). This shows the comparison method works.
+- The %TEMP% files are volatile and are the only copy of these data. The hashes must be frozen before any cleanup.
 
-BUG 2: G.semantic e G.nested_blob são cegos a UTF-16 e a UTF-8 multibyte.
-- Texto UTF-16LE com BOM contendo um WIF: semantic False, printable 0,487, wif False.
-- Base64 `U2FsdGVk…` em UTF-16: nested_blob False, semantic False.
-- UTF-8 CJK (陰陽 ☯ 太極): semantic False, printable 0,167.
-- Os detectores propostos deram 0 falsos positivos em 200.000 buffers aleatórios de 79 e 1.327 B.
+BUG 2: G.semantic and G.nested_blob are blind to UTF-16 and to multibyte UTF-8.
+- UTF-16LE text with BOM containing a WIF: semantic False, printable 0.487, wif False.
+- Base64 `U2FsdGVk…` in UTF-16: nested_blob False, semantic False.
+- UTF-8 CJK (陰陽 ☯ 太極): semantic False, printable 0.167.
+- The proposed detectors gave 0 false positives on 200,000 random buffers of 79 and 1,327 B.
 
-MENORES (fora das hipóteses):
-- _B64_RE de nested_blob rejeita armadura base64 em várias linhas. Em ASCII isso é inofensivo, porque printable ≥ 0,85 já pega o texto.
-- O braço brainwallet contra 17ucy nunca rodou sobre as 1.272.149 formas do corpus histórico: tail32_history.priv_ok compara só 1GSMG. Custo ≈ 1 CPU-min, mas prior ≈ 1/5: 17ucy guarda os halvings do próprio criador (a "better half"), então é improvável que seja brainwallet de frase do puzzle. 1GSMG é vanity e não pode ser brainwallet.
-- O corpus histórico não tem algumas grafias óbvias: 'SalPhaseIon', o roadmap com espaços, 'sha256', 'YinYang'. É trivial.
+MINOR (outside the hypotheses):
+- _B64_RE of nested_blob rejects multi-line base64 armor. In ASCII this is harmless, because printable ≥ 0.85 already catches the text.
+- The brainwallet arm against 17ucy never ran over the 1,272,149 forms of the historical corpus: tail32_history.priv_ok compares only 1GSMG. Cost ≈ 1 CPU-min, but prior ≈ 1/5: 17ucy holds the creator's own halvings (the "better half"), so it is unlikely to be a brainwallet of a puzzle phrase. 1GSMG is vanity and cannot be a brainwallet.
+- The historical corpus lacks some obvious spellings: 'SalPhaseIon', the roadmap with spaces, 'sha256', 'YinYang'. It is trivial.
 
-Custos medidos nesta máquina: ECC 23,3 µs por tentativa (coincurve, 2 formas de pubkey, 2 h160); decisão AES completa 6,6 µs.
+Costs measured on this machine: ECC 23.3 µs per attempt (coincurve, 2 pubkey forms, 2 h160); full AES decision 6.6 µs.
 
 ### falas
 
-Li ENDGAME.md inteiro (§2 falas, §4 famílias, §6 lead dos primos), README.md (fases 0–3.2), spec.json da campanha e os sumários de Telegram; extraí e li TODAS as 492 falas do criador (from_id user9815232) dos três exports (result.json até 08/07/2026; ChatExport 09-08 e 09-17), com contexto de reply e todos os forwards de falas antigas.
+I read ENDGAME.md in full (§2 statements, §4 families, §6 primes lead), README.md (phases 0–3.2), the campaign spec.json, and the Telegram summaries; I extracted and read ALL 492 creator statements (from_id user9815232) from the three exports (result.json up to 08/07/2026; ChatExport 09-08 and 09-17), with reply context and all forwards of old statements.
 
-FATOS QUE CONFERI (controle positivo: fase 2 abre com sha256hex("causality") sob EVP-SHA256; rodei via kit G.try_password_all). Todas as leituras diretas abaixo deram 0 hard / padding no nível do acaso — já as registro para servir de "linha refutada próxima" e para não serem re-propostas:
-- Faixa Slack "chaos pixel / spiraling down the rabbit hole" (a3SBaWpXe4k), citada pelo criador como "a tiny one in the music channel on slack for the rabbit phase" (#28293, fwd; original 2019): 96 senhas (raw/sha/dsha), 3 blobs, 2 KDF = 576 AES → 0. Também sondei gsmg.io/spiralingdowntherabbithole e o sha256 dele: 404. Esses termos NÃO constam de solver/ (grep 0), mas a leitura como senha está agora fechada por mim.
-- "your last command" = pass do último openssl (fase 3.2 250f37…, fase 3 1a57c…) como senha de SMALL/COSMIC/TAIL32: 30 senhas → 0.
-- Concatenação ordenada do roadmap (yellowblueprimes…verylaststep…) crua E como sha256hex: 0. Segmentos decodificados da SalPhaseIon em ordem de página (matrixsumlist,enter,lastwords,thispassword,…) crus e sha256hex: 0. Representações intermediárias (a–i, decimal, hex) de "thispassword"/"lastwords" como senha: 0.
-- Todos os 64-hex publicados no puzzle (89727c…url, 5ac407…2019, eb3ef…, 1a57c…, 250f37…) como -pass e o cru como -K (IV=0): 0.
-- sha256("primeiro hint") de cada candidato de primeiro hint (poema #1710, "follow the white rabbit", "hush hush", hashthetext, theflowerblossoms…) como -pass: 82 senhas → 0.
+FACTS I CHECKED (positive control: phase 2 opens with sha256hex("causality") under EVP-SHA256; I ran it via the kit G.try_password_all). All the direct readings below gave 0 hard / chance-level padding — I record them now to serve as a "refuted line nearby" and so they are not re-proposed:
+- Slack banner "chaos pixel / spiraling down the rabbit hole" (a3SBaWpXe4k), quoted by the creator as "a tiny one in the music channel on slack for the rabbit phase" (#28293, fwd; original 2019): 96 passwords (raw/sha/dsha), 3 blobs, 2 KDF = 576 AES → 0. I also probed gsmg.io/spiralingdowntherabbithole and its sha256: 404. These terms do NOT appear in solver/ (grep 0), but the reading as password is now closed by me.
+- "your last command" = pass of the last openssl (phase 3.2 250f37…, phase 3 1a57c…) as password of SMALL/COSMIC/TAIL32: 30 passwords → 0.
+- Ordered concatenation of the roadmap (yellowblueprimes…verylaststep…) raw AND as sha256hex: 0. Decoded SalPhaseIon segments in page order (matrixsumlist,enter,lastwords,thispassword,…) raw and sha256hex: 0. Intermediate representations (a–i, decimal, hex) of "thispassword"/"lastwords" as password: 0.
+- All the 64-hex published in the puzzle (89727c…url, 5ac407…2019, eb3ef…, 1a57c…, 250f37…) as -pass and the raw one as -K (IV=0): 0.
+- sha256("first hint") of each first-hint candidate (poem #1710, "follow the white rabbit", "hush hush", hashthetext, theflowerblossoms…) as -pass: 82 passwords → 0.
 
-CONFIRMAÇÕES DE MAPA: (a) o coelho na PNG viva é pixel-art uniforme em minicélulas de 5px, 5 cores exatas, nada sub-pixel novo (bate com §5); (b) a mensagem binária de Ano-Novo 2026-01-01 #53342 decodifica "Happy new year! Make the best of everything. Oh, and here's a 'tiny hint' <3." — a "tiny hint" é a própria brincadeira (binário), sem operação nova (coerente com telegram_miner); (c) o farewell #61385 (13/04/2026, fwd) traz muita LORE PÚBLICA do projeto (MR ROIbot, d0d, Darky, Greengras, Bloctite, EPIPREMNUM AUREUM, Sydney 2017, Poloniex, "June 10 8:30") — insumo tardio possivelmente ausente do inventário de "referência pessoal" (17/09) da §4-C.
+MAP CONFIRMATIONS: (a) the rabbit in the live PNG is uniform pixel-art in 5px mini-cells, 5 exact colors, nothing new sub-pixel (matches §5); (b) the New Year binary message 2026-01-01 #53342 decodes "Happy new year! Make the best of everything. Oh, and here's a 'tiny hint' <3." — the "tiny hint" is the joke itself (binary), with no new operation (consistent with telegram_miner); (c) the farewell #61385 (13/04/2026, fwd) carries a lot of the project's PUBLIC LORE (MR ROIbot, d0d, Darky, Greengras, Bloctite, EPIPREMNUM AUREUM, Sydney 2017, Poloniex, "June 10 8:30") — late input possibly missing from the §4-C "personal reference" inventory (17/09).
 
-CONCLUSÃO ESTRUTURAL (não é hipótese gated, é reframe): "shabef ans too" = "sha256 answer too" (a página SalPhaseIon) e "our first hint is your last command" implicam ENCADEAMENTO: a chave do 2º blob = sha256 da resposta do 1º. Se isso vale, varrer COSMIC/TAIL32 de forma independente é estruturalmente estéril (consistente com todos os negativos), e o orçamento deve ir para SMALL (o blob inline de 80 B). Uma varredura-retro barata e AUSENTE dos relatórios (as retro-varreduras §3.11–3.13 só procuraram privkey embutida, nunca usaram sha256(plaintext) como CHAVE de outro blob): pegar os ~1,3 M plaintexts já logados com padding, sha256 de cada → testar como chave/senha de COSMIC/TAIL32. Custo ~8 M AES (~15 min em 20 núcleos). Prior de HIT baixo (exige que a plaintext verdadeira de SMALL já esteja no corpus, o que não ocorre), mas fecha a leitura de encadeamento no nível do corpus. Recomendo ao coordenador como scan de fechamento, não como frente gated.
+STRUCTURAL CONCLUSION (not a gated hypothesis, it is a reframe): "shabef ans too" = "sha256 answer too" (the SalPhaseIon page) and "our first hint is your last command" imply CHAINING: the key of the 2nd blob = sha256 of the answer of the 1st. If that holds, sweeping COSMIC/TAIL32 independently is structurally sterile (consistent with all the negatives), and the budget should go to SMALL (the inline 80 B blob). A cheap retro-sweep ABSENT from the reports (the §3.11–3.13 retro-sweeps only looked for embedded privkey, never used sha256(plaintext) as the KEY of another blob): take the ~1.3 M plaintexts already logged with padding, sha256 of each → test as key/password of COSMIC/TAIL32. Cost ~8 M AES (~15 min on 20 cores). Low HIT prior (it requires that the true SMALL plaintext is already in the corpus, which does not happen), but it closes the chaining reading at the corpus level. I recommend it to the coordinator as a closing scan, not as a gated front.
 
-AVISO DE HONESTIDADE: a lente "falas" está fortemente exaurida — o criador deu pouquíssima instrução operacional e quase tudo virou teste. Coerente com ENDGAME §6: só insumo novo do criador ou lacuna reproduzida move a fronteira. As duas hipóteses abaixo são as fatias defensáveis que sobraram; ambas têm risco de cobertura declarado. NÃO persegui identidade de ninguém (regra 6): as referências usadas são lore pública do projeto, o "tipo de resposta" que a fala "close friends" indica.
+HONESTY WARNING: the "statements" lens is strongly exhausted — the creator gave very little operational instruction and almost everything became a test. Consistent with ENDGAME §6: only new input from the creator or a reproduced gap moves the frontier. The two hypotheses below are the defensible slices that remain; both have declared coverage risk. I did NOT pursue anyone's identity (rule 6): the references used are the project's public lore, the "type of answer" the "close friends" statement indicates.
 
 ### codex
 
-Proponho quatro hipóteses, com prioridade I1 → I3 → I2 → I4. Não alterei arquivos nem executei as quatro buscas propostas. Reproduzi a abertura da fase 2, os hashes exatos das fases 3/3.2 e os 1.539 bytes do segmento cp273 inverso. Enumerei os conjuntos de I2 e I3: não têm interseção entre si nem com um conjunto conservador de 376.213 valores reconstruído de 14 artefatos históricos, cujos hashes conferiram. Isso sustenta novidade nos corpora examinados, sem provar ausência em todo histórico não preservado. Os custos distinguem CPU acumulada de tempo de relógio: medi aproximadamente 7,8 µs por decisão AES com filtro do último bloco e 23,4 µs por escalar ECC, incluindo as duas serializações de pubkey. As estimativas com 20 processos incluem margem, mas a escalabilidade não foi medida. Em todas as propostas, parada = esgotar o conjunto; padding e texto plausível são somente candidatos. Nulo N/A para enumeração determinística sem alegação estatística; se forem comparados escores ou taxas, acrescentar 100 embaralhamentos casados. Toda possível solução exige proof-certificate.
+I propose four hypotheses, with priority I1 → I3 → I2 → I4. I did not alter files nor execute the four proposed searches. I reproduced the opening of phase 2, the exact hashes of phases 3/3.2, and the 1,539 bytes of the inverse cp273 segment. I enumerated the sets of I2 and I3: they have no intersection with each other nor with a conservative set of 376,213 values reconstructed from 14 historical artifacts, whose hashes checked out. This supports novelty in the examined corpora, without proving absence in all unpreserved history. The costs distinguish accumulated CPU from wall-clock time: I measured approximately 7.8 µs per AES decision with the last-block filter and 23.4 µs per ECC scalar, including the two pubkey serializations. The estimates with 20 processes include margin, but scalability was not measured. In all proposals, stop = exhaust the set; padding and plausible text are candidates only. Null N/A for deterministic enumeration without a statistical claim; if scores or rates are compared, add 100 matched shufflings. Every possible solution requires a proof-certificate.

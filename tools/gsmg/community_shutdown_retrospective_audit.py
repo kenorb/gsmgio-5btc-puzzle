@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Follow-up to item 5's OSINT check (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md`
+"""Follow-up to item 5's OSINT check (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md`
 section 5 / `FINDINGS.md` Phase 154): a second Telegram export exists that
 Phase 154 never covered.
 

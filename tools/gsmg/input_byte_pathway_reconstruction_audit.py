@@ -2,7 +2,7 @@
 """Input-byte pathway reconstruction audit (Post-Phase-340 Seed 7).
 
 Executes the "genuinely-unrun" item recorded in
-doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md ("Post-Phase-340 Seed 7 -- input-byte
+docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md ("Post-Phase-340 Seed 7 -- input-byte
 pathway reconstruction"), scoped down from that entry's open-ended concept
 list to only the byte-pathway hypotheses this project has actual evidence
 for, per the calibration rule discussed 2026-08-23: retain a pathway only if
@@ -11,7 +11,7 @@ class in this project, or (b) is explicitly evidenced by puzzle-era
 code/instructions. Concretely:
 
   - Raw SHA-256 digest BYTES (not the 64-char hex string) as password
-    material. Justified by doc/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md:
+    material. Justified by docs/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md:
     the community COSMIC construction was falsely rejected when tested as
     hex text and only reproduced when the raw 32 digest bytes were fed
     directly to the KDF. Raw double-SHA-256 (digest of the raw digest
@@ -31,7 +31,7 @@ code/instructions. Concretely:
 Explicitly EXCLUDED, and why: UTF-16 (LE/BE, with/without BOM), Latin-1/
 CP1252, leading whitespace, HTML-entity decoding, and echo-vs-printf as a
 distinct axis. None of these has any puzzle-era evidence in this project --
-grepping FINDINGS.md and doc/GSMG_PUZZLE.md for "UTF-16" returns zero hits,
+grepping FINDINGS.md and docs/GSMG_PUZZLE.md for "UTF-16" returns zero hits,
 despite that exact possibility being named in the Seed 7 brainstorm entry's
 "concept only" scope. Adding them without evidence would be exactly the
 unbounded "try every encoding" sweep this audit exists to avoid. Latin-1 is

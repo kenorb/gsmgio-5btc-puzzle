@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce and calibrate Telegram message `49536` (k1ng, 2025-09-24)'s claim
-about the Stage-0 `gsmg.io/puzzle` PNG (`doc/img/gsmg_puzzle_stage1.png`,
+about the Stage-0 `gsmg.io/puzzle` PNG (`docs/img/gsmg_puzzle_stage1.png`,
 1048x1556, the only PNG this project has that matches "1556 filterbytes").
 
 The message claims: decoding the raw PNG scanline filter bytes gives a

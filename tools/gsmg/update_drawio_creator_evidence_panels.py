@@ -22,8 +22,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_BOARD = ROOT / "doc/drawio/gsmg_puzzle_board.drawio"
-DEFAULT_INDEX = ROOT / "doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md"
+DEFAULT_BOARD = ROOT / "docs/drawio/gsmg_puzzle_board.drawio"
+DEFAULT_INDEX = ROOT / "docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md"
 DEFAULT_SOLVERS = Path(
     "/home/loginwashere/Downloads/Telegram Desktop/ChatExport_2026-07-26/result.json"
 )
@@ -353,7 +353,7 @@ def generated_lane(
         "<b>Scope:</b> all 79 canonical creator-evidence/dialog clusters, the primary Telegram #8446 binary-chain post, and the unresolved #28548 deleted-parent caveat. "
         "That is 81 separate cards covering 107 authenticated creator records. Ordinary chat is intentionally excluded.<br><br>"
         "Each card preserves Telegram namespace, message IDs, dates, direct reply context where Telegram retained it, the indexed evidence summary, and the limit on what the exchange validates. "
-        "Canonical source: doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md."
+        "Canonical source: docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md."
     )
     emitted.append(
         cell_xml(

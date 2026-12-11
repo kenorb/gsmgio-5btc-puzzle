@@ -2,15 +2,15 @@
 """Regenerate local preview copies for the Stage 2 media shortlist.
 
 VS Code's Markdown preview sandboxes both resource loading (images) and link
-navigation to the workspace, so `doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md` cannot
+navigation to the workspace, so `docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md` cannot
 embed or link to files directly from the Telegram export folder (outside the
 repo) -- neither `<img src="file://...">` nor a plain `[open](file://...)`
 link to it works in the preview. This copies every shortlisted file (all
 ~3MB of it) into two gitignored local directories so both work:
 
-* `doc/telegram_shortlist_thumbnails/<id>.jpg` -- a small resized JPEG, for
+* `docs/telegram_shortlist_thumbnails/<id>.jpg` -- a small resized JPEG, for
   every image-type item, used as the inline thumbnail;
-* `doc/telegram_shortlist_fullsize/<id><original extension>` -- an exact copy
+* `docs/telegram_shortlist_fullsize/<id><original extension>` -- an exact copy
   of the original file, for every item regardless of type, used as the
   "open" link target.
 """

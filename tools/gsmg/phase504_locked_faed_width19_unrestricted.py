@@ -17,7 +17,7 @@ import phase503_repaired_holdout_replacement as phase503
 
 SCRIPT_DIR=Path(__file__).resolve().parent
 REPO_ROOT=SCRIPT_DIR.parents[1]
-PROTOCOL=REPO_ROOT/'doc/Brainstorms/2026-09-13 - Phase 504 Locked FAED Width19 Unrestricted Run.md'
+PROTOCOL=REPO_ROOT/'docs/Brainstorms/2026-09-13 - Phase 504 Locked FAED Width19 Unrestricted Run.md'
 LOCK=SCRIPT_DIR/'phase504_execution_lock.json'
 WORK_DIR=REPO_ROOT/'_work/phase504/real_gi_w19_unrestricted'
 PHASE503_RESULT=REPO_ROOT/'_work/phase503/i5_s3/phase503_complete_result.json'

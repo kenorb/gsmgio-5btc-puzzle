@@ -1,107 +1,107 @@
-# Zeragem de qualquer símbolo — 15/09/2026
+# Zeroing of any symbol — 15/09/2026
 
-**Resultado: o puzzle continua sem solução validada.** Foram concluídos 36
-testes de um modelo numérico, sem texto candidato ou senha nova. SMALL,
-TAIL32 e COSMIC não foram abertos nesta rodada.
+**Result: the puzzle remains without a validated solution.** 36
+tests of one numeric model were completed, with no candidate text or new password. SMALL,
+TAIL32 and COSMIC were not opened in this round.
 
-## Pista → hipótese
+## Clue → hypothesis
 
-A mensagem #8000 de Jrk Bgrt, de 26/12/2021 no export local, diz que alguns
-caracteres precisam ser zerados, mas não identifica quais. A
-[fonte transcrita](../review_2026-09-11/primary_clues.json) e o
-[contexto auditado](../matrix_hint_2026-09-11/REPORT.md) não estabelecem
-que sejam necessariamente os `g`.
+Message #8000 from Jrk Bgrt, dated 26/12/2021 in the local export, says that some
+characters need to be zeroed, but does not identify which. The
+[transcribed source](../review_2026-09-11/primary_clues.json) and the
+[audited context](../matrix_hint_2026-09-11/REPORT.md) do not establish
+that they are necessarily the `g`s.
 
-A rodada de 11/09 havia examinado todas as escolhas `g→0/7`. Esta rodada
-generaliza **somente a identidade do símbolo ambíguo**:
+The round of 11/09 had examined all the `g→0/7` choices. This round
+generalizes **only the identity of the ambiguous symbol**:
 
-1. Escolher um símbolo `s` entre `a..i`.
-2. Cada ocorrência de `s` pode, independentemente, valer zero ou seu valor
-   `a=1..i=9`. Os outros oito símbolos mantêm seus valores.
-3. Interpretar o campo inteiro como decimal, incluindo zeros iniciais;
-   convertê-lo à representação mínima em bytes.
-4. Exigir que **todos** os bytes estejam entre 0 e 127. Isso admite caracteres
-   de controle e é mais permissivo que exigir texto imprimível.
+1. Choose a symbol `s` among `a..i`.
+2. Each occurrence of `s` may, independently, be worth zero or its value
+   `a=1..i=9`. The other eight symbols keep their values.
+3. Interpret the whole field as decimal, including leading zeros;
+   convert it to the minimal byte representation.
+4. Require that **all** bytes be between 0 and 127. This admits control
+   characters and is more permissive than requiring printable text.
 
-Aplicações: DBBI e FAED completos, na ordem original e com a sequência de
-símbolos invertida. São `9 × 2 × 2 = 36` casos; os quatro casos com `g`
-servem também de comparação com o resultado anterior. Não há seleção de
-posições por cores, primos ou qualidade aparente da saída. O modelo continua
-sendo uma interpretação condicional da pista, não uma instrução autenticada.
+Applications: DBBI and FAED complete, in the original order and with the sequence of
+symbols reversed. There are `9 × 2 × 2 = 36` cases; the four cases with `g`
+also serve as comparison with the previous result. There is no selection of
+positions by colors, primes or apparent quality of the output. The model remains
+a conditional interpretation of the clue, not an authenticated instruction.
 
-## Algoritmo → resultado
+## Algorithm → result
 
-Para cada prefixo de decisões zero/dígito, o programa calcula um intervalo
-inteiro contendo todas as escolhas restantes. Se o intervalo não contém
-nenhum inteiro representável apenas com bytes de sete bits, todo o ramo
-é impossível. O intervalo pode conter números que não correspondem às
-máscaras; isso torna o descarte conservador.
+For each prefix of zero/digit decisions, the program computes an integer interval
+containing all the remaining choices. If the interval contains no
+integer representable only with seven-bit bytes, the whole branch
+is impossible. The interval may contain numbers that do not correspond to the
+masks; this makes the discard conservative.
 
-| Campo | Ocorrências por símbolo a, b, c, d, e, f, g, h, i | Casos completos | Candidatos |
+| Field | Occurrences per symbol a, b, c, d, e, f, g, h, i | Complete cases | Candidates |
 |---|---|---:|---:|
 | DBBI | 3, 25, 8, 4, 18, 10, 10, 8, 5 | 18 | 0 |
 | FAED | 54, 49, 52, 49, 69, 57, 107, 58, 75 | 18 | 0 |
 
-Todos terminaram: **144 nós, 90 intervalos de exclusão, zero ramos pendentes**.
-O programa contabiliza exatamente quantas máscaras cada intervalo cobre.
-O caso FAED/g abrange suas `2^107` escolhas sem enumerá-las fisicamente;
-o maior caso de DBBI tem `2^25` escolhas, para `b`.
+All finished: **144 nodes, 90 exclusion intervals, zero pending branches**.
+The program accounts exactly how many masks each interval covers.
+The FAED/g case covers its `2^107` choices without physically enumerating them;
+the largest DBBI case has `2^25` choices, for `b`.
 
-**Conclusão restrita:** nenhum dos nove símbolos, quando é o único com valor
-zero opcional, permite obter ASCII diretamente pela conversão decimal do
-campo completo. A conclusão também vale ao inverter somente a ordem dos
-bytes: isso não altera a propriedade de todos serem menores que 128.
+**Restricted conclusion:** none of the nine symbols, when it is the only one with an optional
+zero value, allows obtaining ASCII directly through the decimal conversion of the
+complete field. The conclusion also holds when only the order of the
+bytes is reversed: that does not change the property of all being smaller than 128.
 
-Não foi disparada uma busca AES: o modelo não gerou nenhum candidato para
-derivar uma senha. Os casos descartados não são senhas testadas.
+No AES search was fired: the model generated no candidate from which
+to derive a password. The discarded cases are not tested passwords.
 
-## Conferência independente
+## Independent check
 
-O buscador passou por 54 comparações com enumeração completa em exemplos
-pequenos e recuperou 27 mensagens plantadas: `matrixsumlist`,
-`lastwordsbeforearchichoice` e `thispassword`, cada uma sob os nove símbolos
-ambíguos. Outro controle verifica a contabilização de busca interrompida.
+The searcher passed 54 comparisons with full enumeration on small
+examples and recovered 27 planted messages: `matrixsumlist`,
+`lastwordsbeforearchichoice` and `thispassword`, each under the nine
+ambiguous symbols. Another control checks the interrupted-search accounting.
 
-O verificador separado **não importa o buscador nem a função de sucessor**.
-Ele conta diretamente quantos inteiros com bytes de sete bits existem até
-um limite e demonstra que `contagem(máximo) − contagem(mínimo−1) = 0` em
-cada certificado. Reconstitui os limites a partir do README, verifica que
-as máscaras não se sobrepõem e que cobrem todas as escolhas de cada caso.
+The separate verifier **does not import the searcher nor the successor function**.
+It directly counts how many integers with seven-bit bytes exist up to
+a bound and demonstrates that `count(max) − count(min−1) = 0` in
+each certificate. It rebuilds the bounds from the README, checks that
+the masks do not overlap and that they cover all the choices of each case.
 
-Passaram os 90 certificados dos 36 casos, 65.536 controles de contagem
-inteira e 600 controles de mudança de comprimento, até 300 bytes.
+The 90 certificates of the 36 cases passed, 65,536 counting
+controls and 600 length-change controls, up to 300 bytes.
 
-## Reprodução e arquivos
+## Reproduction and files
 
 ```powershell
 node solver/zero_symbol_constraints.cjs
 node solver/verify_zero_symbol.cjs
 ```
 
-- [Buscador](../../solver/zero_symbol_constraints.cjs).
-- [Verificador independente](../../solver/verify_zero_symbol.cjs).
-- [Entradas, hashes e certificados completos](results.json).
-- [Resumo](summary.json) e [conferência](independent_verification.json).
+- [Searcher](../../solver/zero_symbol_constraints.cjs).
+- [Independent verifier](../../solver/verify_zero_symbol.cjs).
+- [Inputs, hashes and complete certificates](results.json).
+- [Summary](summary.json) and [check](independent_verification.json).
 
-Os scripts leem arquivos locais, usam módulos nativos do Node e gravam apenas
-nesta pasta. Não houve alteração dos blobs, publicação ou transação.
+The scripts read local files, use native Node modules and write only
+into this folder. There was no change to the blobs, publication or transaction.
 
-## Limites e consequência
+## Limits and consequence
 
-O resultado não exclui zerar **vários símbolos diferentes**, apagar/inserir
-caracteres, usar outra base ou outro alfabeto, interpretar listas de números,
-obter dados binários ou aplicar uma transformação posterior. Também não
-resolve a busca parcial anterior de FAED/base127.
+The result does not exclude zeroing **several different symbols**, erasing/inserting
+characters, using another base or another alphabet, interpreting lists of numbers,
+obtaining binary data or applying a later transformation. It also does not
+resolve the previous partial search of FAED/base127.
 
-A lacuna continua sendo a operação que conecta cores/primos a `matrixsumlist`
-e aos campos DBBI/FAED. Trocar apenas qual letra significa zero não corrige
-o modelo de decimal inteiro → ASCII. A próxima hipótese deve explicar outra
-transformação com apoio nas pistas; ampliar seletores de posições dentro
-deste modelo já excluído não contorna a contradição.
+The gap remains the operation that connects colors/primes to `matrixsumlist`
+and to the DBBI/FAED fields. Changing only which letter means zero does not fix
+the model of whole decimal → ASCII. The next hypothesis must explain another
+transformation supported by the clues; widening position selectors within
+this already excluded model does not circumvent the contradiction.
 
-Na consulta pública desta rodada, as issues mais recentemente atualizadas
-do repositório original ainda eram #99, #93 e #106, todas com atualizações
-até 11/09. A [#99](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/99)
-continha pedidos de comprovação das alegações de solução; não foi localizada
-uma nova decifração verificável nessa consulta. Isso não prova que ninguém
-tenha resolvido o desafio.
+In the public query of this round, the most recently updated issues
+of the original repository were still #99, #93 and #106, all with updates
+up to 11/09. [#99](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/99)
+contained requests for proof of the solution claims; no new verifiable
+decryption was found in that query. This does not prove that nobody
+has solved the challenge.

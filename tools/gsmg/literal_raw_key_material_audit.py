@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brainstorm item 2 (2026-08-06 fresh pass, doc/GSMG_FRESH_BRAINSTORM does
+"""Brainstorm item 2 (2026-08-06 fresh pass, docs/GSMG_FRESH_BRAINSTORM does
 NOT contain this list -- it was generated directly in-chat in response to
 the creator's "two sloppy days... zero polish" retrospective and is logged
 in FINDINGS.md Phase 164): "Try literal page text as key material with zero

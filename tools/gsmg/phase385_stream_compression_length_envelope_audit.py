@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phase 385: finishes Post-Phase-340 Seed 10 (`doc/Brainstorms/
+"""Phase 385: finishes Post-Phase-340 Seed 10 (`docs/Brainstorms/
 2026-08-20 - Post-Phase-340 Future Search Portfolio.md`, section 10).
 
 Seed 10's 2026-08-20 investigation pass built only the CBC/PKCS#7 row of

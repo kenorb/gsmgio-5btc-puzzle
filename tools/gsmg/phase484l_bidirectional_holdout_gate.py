@@ -17,7 +17,7 @@ import phase484k_bidirectional_segment_assembly_probe as solver
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-07 - Phase 484L Bidirectional Solver Holdout Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-07 - Phase 484L Bidirectional Solver Holdout Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase484l_execution_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase484l_holdout_result.json"
 WIDTHS = (10, 15)

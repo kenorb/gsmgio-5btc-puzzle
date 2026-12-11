@@ -1,80 +1,85 @@
-# Fluxos zlib após substituição decimal
+# zlib streams after decimal substitution
 
-**Nenhuma senha final foi obtida.** A leitura sem zeros foi excluída por duas
-implementações. A ampliação com letras zeráveis foi interrompida com estados
-pendentes e permanece inconclusiva; nenhum processo desta busca continua ativo.
+**No final password was obtained.** The no-zeros reading was excluded by
+two implementations. The extension with zeroable letters was interrupted
+with pending states and remains inconclusive; no process of this search
+is still active.
 
-## Leitura sem zeros: concluída
+## No-zeros reading: concluded
 
-DBBI e FAED, nos dois sentidos, representam inteiros decimais completos, com
-qualquer bijeção entre `a..i` e `1..9`. Os bytes mínimos são lidos do mais
-significativo para o menos significativo. O formato exigido é zlib com
-DEFLATE, sem dicionário prévio, consumindo todos os bytes. Sua estrutura vem
-dos [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html) e
+DBBI and FAED, in both senses, represent complete decimal integers, with
+any bijection between `a..i` and `1..9`. The minimal bytes are read from
+the most significant to the least significant. The required format is
+zlib with DEFLATE, without a preset dictionary, consuming all bytes.
+Its structure comes from
+[RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html) and
 [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951.html).
 
-O [teste anterior dos cabeçalhos](../substituted_format_headers_2026-09-16/REPORT.md)
-deixou nove intervalos nesta leitura. A busca por prefixos examinou 1.391 nós
-e rejeitou os nove. Oito inteiros plantados, fornecidos como intervalos exatos,
-foram recuperados nos controles. Esses controles verificam consistência da
-busca, não a descoberta cega do método do puzzle.
+The [previous header test](../substituted_format_headers_2026-09-16/REPORT.md)
+left nine intervals in this reading. The prefix search examined 1,391
+nodes and rejected the nine. Eight planted integers, provided as exact
+intervals, were recovered in the controls. Those controls verify the
+search's consistency, not blind discovery of the puzzle's method.
 
-Uma segunda implementação, em Python, enumerou diretamente as `9!` bijeções
-em cada campo/sentido: **1.451.520 configurações**. Recalculou cada inteiro e
-seus bytes, verificou o cabeçalho e chamou zlib independentemente do buscador.
+A second implementation, in Python, directly enumerated the `9!`
+bijections in each field/sense: **1,451,520 configurations**. It
+recomputed each integer and its bytes, checked the header and called
+zlib independently of the searcher.
 
-| Campo | Sentido | Bijeções | Cabeçalhos sem FDICT compatíveis | Fluxos válidos |
+| Field | Sense | Bijections | Compatible headers without FDICT | Valid streams |
 |---|---|---:|---:|---:|
-| DBBI | Original | 362.880 | 0 | 0 |
-| DBBI | Inverso | 362.880 | 720 | 0 |
-| FAED | Original | 362.880 | 600 | 0 |
-| FAED | Inverso | 362.880 | 0 | 0 |
+| DBBI | Original | 362,880 | 0 | 0 |
+| DBBI | Reversed | 362,880 | 720 | 0 |
+| FAED | Original | 362,880 | 600 | 0 |
+| FAED | Reversed | 362,880 | 0 | 0 |
 
-Todos os 1.320 inteiros com cabeçalhos compatíveis causaram erro de dados na
-descompactação. Não houve estouro do limite de saída nem classificação
-inconclusiva nesta enumeração. [Conferência exaustiva](pilot_independent.json).
+All 1,320 integers with compatible headers caused a data error on
+decompression. There was no output-limit overflow nor inconclusive
+classification in this enumeration. [Exhaustive check](pilot_independent.json).
 
-## Letras zeráveis: investigação parcial
+## Zeroable letters: partial investigation
 
-A ampliação permite que cada ocorrência de até duas letras selecionadas
-valha zero ou o dígito atribuído. Há **546 intervalos** com cabeçalhos sem
-FDICT compatíveis. Cada intervalo recebeu limites de 100.000 nós, quinze
-segundos e 1 MiB de saída. Um limite atingido não significa rejeição.
+The extension allows each occurrence of up to two selected letters to be
+zero or the assigned digit. There are **546 intervals** with compatible
+headers without FDICT. Each interval received limits of 100,000 nodes,
+fifteen seconds and 1 MiB of output. A hit limit does not mean
+rejection.
 
-Os primeiros doze registros completos de execução chegaram ao limite de
-nós. Eles abrangem seis intervalos de DBBI original com `b` zerável e seis
-com `a,b` zeráveis: **1.200.000 nós**, 599.978 certificados de rejeição e
-**502 estados pendentes**. Nenhum desses doze intervalos foi encerrado.
-Outros 534 intervalos não foram pesquisados integralmente. Um intervalo em
-execução ao interromper não entra nas contagens preservadas.
+The first twelve complete run records hit the node limit. They cover six
+intervals of DBBI original with `b` zeroable and six with `a,b`
+zeroable: **1,200,000 nodes**, 599,978 rejection certificates and
+**502 pending states**. None of those twelve intervals was finished.
+The other 534 intervals were not fully searched. An interval running at
+interruption time does not enter the preserved counts.
 
-A expansão foi interrompida porque os primeiros casos já geravam grandes
-árvores inconclusivas. Os registros permanecem preservados. O arquivo de
-progresso é histórico, não evidência de processo vivo. O buscador não possui
-retomada automática e recusa sobrescrever seu diário existente.
+The expansion was interrupted because the first cases already produced
+large inconclusive trees. The records remain preserved. The progress
+file is historical, not evidence of a live process. The searcher has no
+automatic resume and refuses to overwrite its existing journal.
 
-Uma verificação independente dos doze registros reconstruiu todas as
-ramificações e conferiu os 502 estados pendentes. Para os extremos numéricos,
-usou programação dinâmica de atribuição de dígitos, em vez da ordenação de
-pesos usada pelo buscador. Validou todos os certificados numéricos e
-**599.846 decisões sobre prefixos zlib** com a interface Python. Isso
-certifica o trabalho parcial; não encerra os estados que faltam.
-[Verificação parcial](partial_verification.json).
+An independent check of the twelve records reconstructed all branches
+and verified the 502 pending states. For the numeric extremes, it used
+dynamic programming of digit assignment, instead of the weight ordering
+used by the searcher. It validated all numeric certificates and
+**599,846 decisions over zlib prefixes** with the Python interface. This
+certifies the partial work; it does not close the missing states.
+[Partial verification](partial_verification.json).
 
-## Limites e arquivos
+## Limits and files
 
-Não foram testados fluxos com dicionário prévio, DEFLATE bruto, bytes em ordem
-inversa, partes removidas ou prefixos adicionados. Os negativos sem zeros não
-se estendem ao caso com zeros. Nenhum material descompactado foi gerado para
-testar como senha AES ou chave privada.
+Streams with a preset dictionary, raw DEFLATE, bytes in reversed order,
+removed parts or added prefixes were not tested. The no-zeros negatives
+do not extend to the with-zeros case. No decompressed material was
+generated to test as an AES password or private key.
 
-- [Especificação do piloto](pilot_spec.json), [resultados](pilot_summary.json).
-- [Especificação da ampliação](spec.json).
-- [Estado da interrupção e hash do diário](interrupted.json).
-- [Busca por prefixos](../../solver/substituted_zlib_search.cjs).
-- [Programa da ampliação interrompida](../../solver/substituted_zlib_campaign.cjs).
+- [Pilot specification](pilot_spec.json), [results](pilot_summary.json).
+- [Extension specification](spec.json).
+- [Interruption state and journal hash](interrupted.json).
+- [Prefix search](../../solver/substituted_zlib_search.cjs).
+- [Interrupted extension program](../../solver/substituted_zlib_campaign.cjs).
 
-O piloto foi executado por `node solver/substituted_zlib_search.cjs pilot`.
-A ampliação foi iniciada por `node solver/substituted_zlib_campaign.cjs` e
-interrompida com saída 1. Não reiniciar esses comandos sobre os mesmos arquivos.
-Os artefatos distinguem explicitamente o piloto concluído da ampliação aberta.
+The pilot was run by `node solver/substituted_zlib_search.cjs pilot`.
+The extension was started by `node solver/substituted_zlib_campaign.cjs`
+and interrupted with exit code 1. Do not rerun those commands over the
+same files. The artifacts explicitly distinguish the concluded pilot
+from the open extension.

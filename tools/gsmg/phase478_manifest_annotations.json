@@ -196,7 +196,7 @@
     "phase": "unknown",
     "constructions": [
       {
-        "construction_label": "[23,16,7]-style indexing applied to the puzzle's own ordered phase/stage-title solve-chain list (doc/GSMG_PUZZLE.md, 8 items -- distinct from the macro-clue's 8 decoded fragments already tested in Phase 153), plus repeated (additive, N-round) single-letter Caesar/ROT shifts of +-23/+-16/+-7 applied to the BUT/HYE rail text, and an ARCHITECT_PDF_PATH-derived title/iteration construction from The Matrix Reloaded screenplay text (via the attr_overrides-remapped pinned wordlists/matrix/the-matrix-reloaded-2003.pdf copy)",
+        "construction_label": "[23,16,7]-style indexing applied to the puzzle's own ordered phase/stage-title solve-chain list (docs/GSMG_PUZZLE.md, 8 items -- distinct from the macro-clue's 8 decoded fragments already tested in Phase 153), plus repeated (additive, N-round) single-letter Caesar/ROT shifts of +-23/+-16/+-7 applied to the BUT/HYE rail text, and an ARCHITECT_PDF_PATH-derived title/iteration construction from The Matrix Reloaded screenplay text (via the attr_overrides-remapped pinned wordlists/matrix/the-matrix-reloaded-2003.pdf copy)",
         "transformation": "answer_forms()/keystr_forms() standard normalization family applied to each generated candidate value string",
         "applies_to_lines": [203, 206, 209, 212],
         "applies_to_function": "oracle_check",

@@ -17,7 +17,7 @@
   "phase503_result_sha256": "0b132d531bcbf7b6684628a488672868d4bfca68f8a8bfcfa414bbf8a537ef32",
   "sources_sha256": {
     "tools/gsmg/phase504_locked_faed_width19_unrestricted.py": "9b612deacbfce6209c410ea2aad812ebe1e9c5a5850aec76654da61d88a147d6",
-    "doc/Brainstorms/2026-09-13 - Phase 504 Locked FAED Width19 Unrestricted Run.md": "8a5d413bb7cdc178d91a1487e156a8403d4e64ba1cdaefdc386d93ddb3e53786",
+    "docs/Brainstorms/2026-09-13 - Phase 504 Locked FAED Width19 Unrestricted Run.md": "8a5d413bb7cdc178d91a1487e156a8403d4e64ba1cdaefdc386d93ddb3e53786",
     "tools/gsmg/data.py": "591016b8364bedca014849228d987bcb6989d3a0f046dcdd4a0335ec717d70a2",
     "wordlists/gsmg/cosmic_duality_book_full_text.txt": "69e8021309957a204628c3c0045108b8f69f50b0a1da7a76abfe6783b36d4c3d",
     "tools/gsmg/data_files/english_quadgrams.txt": "b461953d6ad3b5e1f0f07c133102b7656a205529cb8697a8ecda8d45311f7a55",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brainstorm item 7 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 7):
+"""Brainstorm item 7 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 7):
 a semantic, not structural, reading of "half and better half".
 
 The brainstorm bullet actually proposed THREE roles for `NEO`/`TRINITY`/the
@@ -73,7 +73,7 @@ CHECKERBOARD_SEEDS = (
 )
 
 # Established best-fit escape pairs from the project's own prior calibration
-# (doc/GSMG_PUZZLE.md, cb_common.py's own module docstring): {b,e} is the
+# (docs/GSMG_PUZZLE.md, cb_common.py's own module docstring): {b,e} is the
 # decisive fit for DBBI; {g,i} is FAED's own best frequency fit, {h,e} its
 # tested mirror. No new escape-pair search is introduced here.
 DBBI_ESCAPE_PAIRS = (("b", "e"),)

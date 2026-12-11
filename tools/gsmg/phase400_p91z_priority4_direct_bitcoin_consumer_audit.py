@@ -5,7 +5,7 @@ decode directly as Bitcoin key material, since the stream is headed
 `BTCSEED` and Phase 396 only ever tested P91-derived strings as AES blob
 passphrases, never as a raw private key or BIP32 seed.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`, Priority 4, frozen by the user as an exact contract before
 this script was written:
 

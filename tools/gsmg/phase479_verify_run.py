@@ -12,7 +12,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 
 FILE_PATHS = {
-    "protocol": REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 479 P32 64-in-80 Alignment Protocol.md",
+    "protocol": REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 479 P32 64-in-80 Alignment Protocol.md",
     "audit_script": SCRIPT_DIR / "phase479_p32_alignment_audit.py",
     "cb_common": SCRIPT_DIR / "cb_common.py",
     "binary_key_material_backfill": SCRIPT_DIR / "binary_key_material_backfill.py",

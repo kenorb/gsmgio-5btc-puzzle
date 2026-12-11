@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 550 -- board-profiled frequency test of FAED.
 
-Protocol: doc/Brainstorms/2026-09-29 - Phase 550 Board-Profiled Frequency Test Protocol.md
+Protocol: docs/Brainstorms/2026-09-29 - Phase 550 Board-Profiled Frequency Test Protocol.md
 
 Can FAED's sorted symbol-count profile (invariant to any transposition of the
 output and to relabeling) be produced by a nine-symbol straddling checkerboard
@@ -30,7 +30,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from data import DBBI, FAED, PHASE32_BLOB_B64, PHASE32_PASSWORD, VALIDATION_ANSWER  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-29 - Phase 550 Board-Profiled Frequency Test Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-29 - Phase 550 Board-Profiled Frequency Test Protocol.md"
 BOOK = ROOT / "wordlists/gsmg/cosmic_duality_book_full_text.txt"
 SCREEN = ROOT / "wordlists/gsmg/matrix_script_windows.txt"
 LOCK_PATH = SCRIPT_DIR / "phase550_board_profile_lock.json"

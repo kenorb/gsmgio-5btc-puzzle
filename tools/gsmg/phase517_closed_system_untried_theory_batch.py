@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Phase 517 -- batch execution of the Tier 1/Tier 2 closed-system theories
-scoped in `doc/Brainstorms/2026-09-17 - Closed-System Untried Theory
+scoped in `docs/Brainstorms/2026-09-17 - Closed-System Untried Theory
 Classes.md`. Nine items, all deterministic/cheap (no stochastic search, no
 execution-lock ceremony needed -- every candidate universe is small, fixed,
 and enumerated in full).

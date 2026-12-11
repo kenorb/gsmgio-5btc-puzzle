@@ -2,7 +2,7 @@
   "schema_version": 1,
   "phase": 460,
   "status": "frozen_before_implementation_and_real_scoring",
-  "protocol": "doc/Brainstorms/2026-08-30 - Phase 460 Boundary-Safe Dual-Stream Calibration Protocol.md",
+  "protocol": "docs/Brainstorms/2026-08-30 - Phase 460 Boundary-Safe Dual-Stream Calibration Protocol.md",
   "corrects": "Phase 459 raw-half split crossed pair-dependent token boundaries",
   "source_streams": {
     "DBBI": {"length": 91, "sha256_utf8": "71fe46259e270c113529dfaded4b59c59a9dffd826a7202ab07fc498b6a2c5ca"},

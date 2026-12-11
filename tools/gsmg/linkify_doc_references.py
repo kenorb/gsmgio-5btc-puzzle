@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Convert backtick-quoted `doc/GSMG_*.md` references into real relative
+"""Convert backtick-quoted `docs/GSMG_*.md` references into real relative
 Markdown links, so Obsidian (and GitHub) can build backlinks/graph edges
 from them.
 
-Only touches inline spans of the exact form `` `doc/GSMG_NAME.md` `` or
-`` `doc/GSMG_NAME.md:123-456` `` (optionally line-numbered), where the
+Only touches inline spans of the exact form `` `docs/GSMG_NAME.md` `` or
+`` `docs/GSMG_NAME.md:123-456` `` (optionally line-numbered), where the
 referenced file actually exists. Skips anything inside fenced ``` code
 blocks, so literal shell examples are left untouched. Does not touch
-wikilink-style, already-linked, or non-`doc/GSMG_*` references.
+wikilink-style, already-linked, or non-`docs/GSMG_*` references.
 """
 
 import argparse
@@ -18,7 +18,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DOC_DIR = REPO_ROOT / "doc"
 
-REF_RE = re.compile(r"`(doc/GSMG_[A-Za-z0-9_]+\.md)(:[0-9]+(?:-[0-9]+)?)?`")
+REF_RE = re.compile(r"`(docs/GSMG_[A-Za-z0-9_]+\.md)(:[0-9]+(?:-[0-9]+)?)?`")
 
 DEFAULT_TARGETS = (
     REPO_ROOT / "tools" / "gsmg" / "FINDINGS.md",
@@ -56,7 +56,7 @@ def convert_file(path, dry_run):
         def replace(match):
             nonlocal changed
             # Skip a backtick span that is already a link's label, e.g.
-            # [`doc/GSMG_X.md`](GSMG_X.md) -- re-wrapping it would nest links.
+            # [`docs/GSMG_X.md`](GSMG_X.md) -- re-wrapping it would nest links.
             if line[match.end():match.end() + 1] == "]":
                 return match.group(0)
             doc_relpath, suffix = match.group(1), match.group(2) or ""

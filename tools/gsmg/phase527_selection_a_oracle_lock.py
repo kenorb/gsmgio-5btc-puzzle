@@ -14,7 +14,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-19 - Phase 527 Selection A Coordinate Oracle Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-19 - Phase 527 Selection A Coordinate Oracle Protocol.md"
 PREP_SCRIPT = SCRIPT_DIR / "phase526_selection_a_slot_overlap.py"
 P525_RESULT = SCRIPT_DIR / "phase525_selection_a_result.json"
 OVERLAP_REPORT = REPO_ROOT / "_work/phase526/report.json"

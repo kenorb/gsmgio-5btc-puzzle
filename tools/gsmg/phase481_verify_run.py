@@ -20,7 +20,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 FILE_PATHS = {
     "protocol": REPO_ROOT
-    / "doc/Brainstorms/2026-09-06 - Phase 481 P32TRAILING Pwdb Wordlist Password Audit Protocol.md",
+    / "docs/Brainstorms/2026-09-06 - Phase 481 P32TRAILING Pwdb Wordlist Password Audit Protocol.md",
     "audit_script": SCRIPT_DIR / "phase481_p32_pwdb_wordlist_audit.py",
     "verifier": SCRIPT_DIR / "phase481_verify_run.py",
     "cb_common": SCRIPT_DIR / "cb_common.py",

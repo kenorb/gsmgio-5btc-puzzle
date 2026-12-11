@@ -12,23 +12,23 @@ ROOT = SCRIPT_DIR.parent.parent
 RESULT_PATH = SCRIPT_DIR / "phase470_result.json"
 
 SOURCE_ANCHORS = {
-    "doc/GSMG_PHASE467_CLOSED_SYSTEM_CONSTRAINT_CLOSURE.md": (
+    "docs/GSMG_PHASE467_CLOSED_SYSTEM_CONSTRAINT_CLOSURE.md": (
         "Four variables differ across the maximum assignments:",
         "The Architect relation has the greatest dependency leverage",
     ),
-    "doc/GSMG_P456_SEED1_UNRESOLVED_RULE_TRANSFER.md": (
+    "docs/GSMG_P456_SEED1_UNRESOLVED_RULE_TRANSFER.md": (
         "Architect edges/mirror | not applicable",
         "all_three_insufficient_comparable_boundaries",
         "Re-running against the same three",
     ),
-    "doc/GSMG_P455_THISPASSWORD_TYPED_SEMANTIC_CHECKSUM.md": (
+    "docs/GSMG_P455_THISPASSWORD_TYPED_SEMANTIC_CHECKSUM.md": (
         "all_roles_survive",
     ),
-    "doc/GSMG_P449_G_ESC_PAIR_DISCRIMINATION.md": (
+    "docs/GSMG_P449_G_ESC_PAIR_DISCRIMINATION.md": (
         "working prior",
         "remain_unreconciled_with_gi_as_working_prior",
     ),
-    "doc/GSMG_TOPOLOGY_AUDIT.md": (
+    "docs/GSMG_TOPOLOGY_AUDIT.md": (
         "Phase 373 asked whether the three `thispassword` roles could be *scored*",
         "Phases 376-377 asked a different question",
     ),

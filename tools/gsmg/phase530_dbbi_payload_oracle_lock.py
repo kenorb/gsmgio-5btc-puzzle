@@ -11,7 +11,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-20 - Phase 530 DBBI Payload Oracle Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-20 - Phase 530 DBBI Payload Oracle Protocol.md"
 PREP_SCRIPT = SCRIPT_DIR / "phase529_dbbi_payload_material_overlap.py"
 OVERLAP_RESULT = SCRIPT_DIR / "phase529_dbbi_payload_material_overlap_result.json"
 BASES = REPO_ROOT / "_work/phase529/bases.txt"

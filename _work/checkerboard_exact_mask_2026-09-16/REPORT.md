@@ -1,207 +1,207 @@
-# Checkerboard: máscaras exatas e palavras — rodada concluída
+# Checkerboard: exact masks and words — round concluded
 
-**Ainda não há senha final.** A calibração, os 180 casos e os testes
-criptográficos foram concluídos e conferidos. A campanha começou em
-16/09/2026, por volta de 06:57 UTC, e terminou com saída 0 perto de 07:30 UTC.
-Os candidatos reais foram verificados também por uma implementação separada.
-Nenhum processo desta rodada continua ativo.
+**There is still no final password.** The calibration, the 180 cases and the
+cryptographic tests were concluded and checked. The campaign started on
+16/09/2026, around 06:57 UTC, and ended with exit code 0 near 07:30 UTC.
+The real candidates were also verified by a separate implementation.
+No process of this round remains active.
 
-## Por que retomar essa família
+## Why resume this family
 
-O teste anterior de alfabeto desconhecido e `g=0/7` não recuperava bem os
-controles com prefixos `0,7` e `1,7`. Além disso, mesmo fornecendo o alfabeto
-verdadeiro ao otimizador de quatro letras, a saída de maior nota podia conter
-palavras erradas. A falha era parcialmente do critério de seleção, não apenas
-da quantidade de tentativas.
+The previous test of unknown alphabet and `g=0/7` did not recover well the
+controls with prefixes `0,7` and `1,7`. Moreover, even providing the true
+alphabet to the four-letter optimizer, the highest-scoring output could contain
+wrong words. The failure was partly the selection criterion's, not only
+the number of attempts.
 
-Esta rodada mantém a família explicitamente delimitada: tabela com 28 posições,
-A–Z e duas posições reservadas; dois prefixos decimais; `a=1,…,i=9`, com cada
-`g` independentemente 0 ou 7; nenhum deslocamento ou transposição anterior.
-O parentesco com a cifra conhecida da fase 3.2 motiva o teste, mas não comprova
-que seja a operação correta para FAED.
+This round keeps the family explicitly bounded: table with 28 positions,
+A–Z and two reserved positions; two decimal prefixes; `a=1,…,i=9`, with each
+`g` independently 0 or 7; no prior shift or transposition.
+The kinship with the known cipher of phase 3.2 motivates the test, but does not prove
+that it is the correct operation for FAED.
 
-## Mudança de método
+## Method change
 
-1. A escolha de zeros é otimizada exatamente a cada proposta de alfabeto,
-   usando o algoritmo de máscaras já conferido. São quatro reinícios e
-   4.000 propostas por reinício, temperatura de 0,04 a 0,0001.
-2. Um decodificador de palavras procura simultaneamente as escolhas de zero
-   e as fronteiras das palavras. Para um alfabeto fixo, maximiza a soma dos
-   logaritmos das frequências por programação dinâmica, sem selecionar
-   previamente uma máscara ou uma separação de palavras.
-3. O alfabeto é refinado por até vinte rodadas, cada uma examinando todas as
-   377 trocas distintas entre suas posições. O melhor vizinho estritamente
-   superior é aceito. Uma rodada sem melhora encerra esse refinamento.
-4. São usados dois pontos de partida quando seus códigos diferem: o novo
-   melhor alfabeto de quadgramas e o melhor da campanha anterior.
+1. The choice of zeros is optimized exactly at each alphabet proposal,
+   using the already checked mask algorithm. There are four restarts and
+   4,000 proposals per restart, temperature from 0.04 to 0.0001.
+2. A word decoder searches simultaneously for the zero choices
+   and the word boundaries. For a fixed alphabet, it maximizes the sum of the
+   logarithms of the frequencies by dynamic programming, without previously selecting
+   a mask or a word separation.
+3. The alphabet is refined for up to twenty rounds, each one examining all the
+   377 distinct swaps between its positions. The strictly better best
+   neighbor is accepted. A round without improvement ends that refinement.
+4. Two starting points are used when their codes differ: the new
+   best quadgram alphabet and the best one of the previous campaign.
 
-A otimização das palavras para um alfabeto fixo é exata no vocabulário
-declarado. **A busca do alfabeto continua heurística.** Uma rodada sem melhora
-não prova que o alfabeto seja o correto ou o melhor global.
+The word optimization for a fixed alphabet is exact on the declared
+vocabulary. **The alphabet search remains heuristic.** A round without improvement
+does not prove that the alphabet is the correct one or the global best.
 
-Cada refinamento maximiza a soma das notas das palavras. A comparação entre
-configurações usa a média por letra dos melhores resultados assim obtidos;
-ela não equivale a maximizar globalmente essa média.
+Each refinement maximizes the sum of the word scores. The comparison between
+configurations uses the per-letter average of the best results thus obtained;
+it does not amount to globally maximizing that average.
 
-O vocabulário vem de [Peter Norvig, Natural Language Corpus Data](https://norvig.com/ngrams/),
-independentemente do Telegram e das cifras. O arquivo `count_1w.txt` fornece
-palavras e contagens. Após o filtro de letras, tamanho máximo de 32 e palavras
-de uma letra limitadas a A/I, há 333.296 entradas. A normalização usa a soma
-original de 588.124.220.187 ocorrências, anterior ao filtro.
+The vocabulary comes from [Peter Norvig, Natural Language Corpus Data](https://norvig.com/ngrams/),
+independently of Telegram and of the ciphers. The file `count_1w.txt` provides
+words and counts. After the letter filter, maximum length of 32 and one-letter words
+limited to A/I, there are 333,296 entries. The normalization uses the original
+sum of 588,124,220,187 occurrences, prior to the filter.
 
-O vocabulário também contém siglas, nomes e termos raros. Separar uma saída
-em entradas desse arquivo **não** demonstra que ela seja inglês coerente.
-A nota linguística também não autentica uma senha.
+The vocabulary also contains acronyms, names and rare terms. Splitting an output
+into entries of that file **does not** demonstrate that it is coherent English.
+The language score also does not authenticate a password.
 
-[Modelo e hash dos dados](word_model.json).
+[Model and hash of the data](word_model.json).
 
-## Calibração concluída
+## Calibration concluded
 
-Os três controles anteriores usam a mesma fala de 417 letras, mas alfabetos
-aleatórios e prefixos diferentes. Mais três controles usam recortes escolhidos
-por uma regra determinística para produzir exatamente 570 símbolos, o tamanho
-de FAED. O alfabeto verdadeiro não é fornecido à busca.
+The three previous controls use the same 417-letter quote, but random
+alphabets and different prefixes. Three more controls use excerpts chosen
+by a deterministic rule to produce exactly 570 symbols, the size
+of FAED. The true alphabet is not given to the search.
 
-| Controle | Prefixos | Símbolos cifrados | Letras esperadas/obtidas | Distância de edição |
+| Control | Prefixes | Encrypted symbols | Expected/obtained letters | Edit distance |
 |---|---|---:|---:|---:|
-| Antigo 0 | 1,4 | 714 | 417/417 | 0 |
-| Recorte 0 | 1,4 | 570 | 330/330 | 0 |
-| Antigo 1 | 0,7 | 757 | 417/417 | 9 |
-| Recorte 1 | 0,7 | 570 | 316/316 | 7 |
-| Antigo 2 | 1,7 | 684 | 417/417 | 0 |
-| Recorte 2 | 1,7 | 570 | 343/369 | 274 |
+| Old 0 | 1,4 | 714 | 417/417 | 0 |
+| Excerpt 0 | 1,4 | 570 | 330/330 | 0 |
+| Old 1 | 0,7 | 757 | 417/417 | 9 |
+| Excerpt 1 | 0,7 | 570 | 316/316 | 7 |
+| Old 2 | 1,7 | 684 | 417/417 | 0 |
+| Excerpt 2 | 1,7 | 570 | 343/369 | 274 |
 
-São três recuperações exatas em seis casos. Houve uma melhora grande nos
-controles antigos, mas o recorte 2 ainda falhou. Portanto, o método não permite
-excluir a cifra a partir de uma busca sem solução.
+There are three exact recoveries in six cases. There was a large improvement in the
+old controls, but excerpt 2 still failed. Therefore, the method does not allow
+ruling out the cipher from a search without a solution.
 
-O verificador independente não importa os buscadores. Ele usa um grafo de
-palavras completas e programação dinâmica reversa, em vez de acompanhar
-prefixos de palavras no sentido direto. Conferiu 12 modelos pequenos por
-enumeração de 303 máscaras, 184 saídas com palavras, 376 caminhos de quadgramas
-e 18 ótimos para alfabetos fixos. Reconstruiu as mensagens, notas e distâncias.
+The independent verifier does not import the searchers. It uses a graph of
+complete words and reverse dynamic programming, instead of tracking
+word prefixes in the forward direction. It checked 12 small models by
+enumeration of 303 masks, 184 outputs with words, 376 quadgram paths
+and 18 optima for fixed alphabets. It reconstructed the messages, scores and distances.
 
-- [Plano dos controles](controls_spec.json).
-- [Controles completos](controls.json).
-- [Verificação dos controles](control_verification.json).
+- [Plan of the controls](controls_spec.json).
+- [Full controls](controls.json).
+- [Verification of the controls](control_verification.json).
 
-Um controle adicional com a tabela conhecida da fase 3.2, após ocultar zeros
-como `g`, recuperou exatamente suas 91 letras:
+An additional control with the known table of phase 3.2, after hiding zeros
+as `g`, recovered exactly its 91 letters:
 `INCASEYOUMANAGETOCRACKTHISTHEPRIVATEKEYSBELONGTOHALFANDBETTERHALFANDTHEYALSONEEDFUNDSTOLIVE`.
-Esse controle fornece o alfabeto conhecido e não mede a busca de alfabetos.
-[Resultado](phase32_word_control.json).
+That control provides the known alphabet and does not measure the alphabet search.
+[Result](phase32_word_control.json).
 
-## Sondagens auxiliares
+## Auxiliary probes
 
-- A otimização apenas por quadgramas foi repetida com a melhor máscara a cada
-  proposta. Seus resultados ficaram preservados em [probe_controls.json](probe_controls.json).
-- A comparação de critérios de palavras, com alfabeto verdadeiro, antigo e
-  novo, está em [word_controls.json](word_controls.json).
-- Foram enumeradas as 200 melhores sequências distintas de letras sob o
-  modelo de palavras, fornecendo o alfabeto verdadeiro. O texto dos controles
-  0 e 2 aparece em primeiro lugar; o controle 1 não aparece entre os duzentos.
-  [Enumeração](word_path_controls.json). Isso evidencia ambiguidade residual.
-- Um modelo de pares de palavras foi testado apenas nos controles e não
-  melhorou de forma consistente a recuperação exata. Não foi usado na campanha
-  real. [Modelo](bigram_model.json), [resultados](bigram_controls.json).
+- The quadgram-only optimization was repeated with the best mask at each
+  proposal. Its results were preserved in [probe_controls.json](probe_controls.json).
+- The comparison of word criteria, with true, old and
+  new alphabet, is in [word_controls.json](word_controls.json).
+- The 200 best distinct letter sequences were enumerated under the
+  word model, providing the true alphabet. The text of controls
+  0 and 2 appears in first place; control 1 does not appear among the two hundred.
+  [Enumeration](word_path_controls.json). This evidences residual ambiguity.
+- A word-pair model was tested only on the controls and did
+  not consistently improve the exact recovery. It was not used in the real
+  campaign. [Model](bigram_model.json), [results](bigram_controls.json).
 
-Essas sondagens não são decifrações do puzzle e não entram como candidatos AES.
+These probes are not decryptions of the puzzle and do not enter as AES candidates.
 
-## Campanha concluída
+## Campaign concluded
 
-A [especificação](spec.json) foi gravada antes da campanha. Inclui hashes
-das fontes, dados, controles e casos da campanha anterior.
+The [specification](spec.json) was written before the campaign. It includes hashes
+of the sources, data, controls and cases of the previous campaign.
 
-São examinados todos os 45 pares de prefixos, as duas direções de FAED e
-duas entradas: o campo real e o primeiro embaralhamento determinístico da
-campanha anterior. São **180 configurações declaradas**, com os mesmos
-parâmetros nos dois conjuntos. Um único embaralhamento não fornece uma
-estimativa precisa de significância estatística.
+All 45 pairs of prefixes are examined, the two directions of FAED and
+two inputs: the real field and the first deterministic shuffling of the
+previous campaign. There are **180 declared configurations**, with the same
+parameters on both sets. A single shuffling does not provide a
+precise estimate of statistical significance.
 
-O diário `cases.jsonl` contém os 180 casos terminados. `progress.json` é
-somente um registro histórico de acompanhamento. A conclusão foi observada
-no processo e conferida em `summary.json`; nenhum processo continua ativo.
-A execução foi feita pelo comando abaixo. Ele recusa sobrescrever o diário
-existente; não é necessário reiniciar a campanha:
+The log `cases.jsonl` contains the 180 finished cases. `progress.json` is
+only a historical tracking record. The conclusion was observed
+in the process and checked in `summary.json`; no process remains active.
+The run was done with the command below. It refuses to overwrite the existing
+log; restarting the campaign is not necessary:
 
 ```powershell
 node solver/checkerboard_word_search.cjs run
 ```
 
-Os 90 casos reais já foram conferidos pelo comando `real` do verificador.
-Foram reconstruídas 4.745 saídas com palavras, 4.986 caminhos de quadgramas
-e 314 ótimos para alfabetos fixos, incluindo os controles de calibração.
-A parte real fez 1.130.875 avaliações de quadgramas e 518.523 de palavras.
-[Verificação dos casos reais](real_verification.json).
+The 90 real cases were already checked by the verifier's `real` command.
+4,745 outputs with words, 4,986 quadgram paths
+and 314 optima for fixed alphabets were reconstructed, including the calibration controls.
+The real part made 1,130,875 quadgram evaluations and 518,523 word evaluations.
+[Verification of the real cases](real_verification.json).
 
-A conferência completa dos 180 casos também terminou com saída 0:
+The complete check of the 180 cases also ended with exit code 0:
 
 ```powershell
 node solver/verify_checkerboard_words.cjs
 ```
 
-Foram **2.261.344 avaliações de quadgramas e 1.041.193 de palavras**.
-O verificador independente conferiu 9.468 saídas com palavras, 9.459 caminhos
-de quadgramas e 610 ótimos para alfabetos fixos, incluindo a calibração.
-[Resumo completo](summary.json), [verificação completa](verification.json).
+There were **2,261,344 quadgram evaluations and 1,041,193 word evaluations**.
+The independent verifier checked 9,468 outputs with words, 9,459 quadgram
+paths and 610 optima for fixed alphabets, including the calibration.
+[Full summary](summary.json), [full verification](verification.json).
 
-| Entrada | Sentido | Prefixos do melhor resultado | Letras | Nota média por letra |
+| Input | Direction | Prefixes of the best result | Letters | Average score per letter |
 |---|---|---|---:|---:|
-| FAED real | Original | 1,4 | 482 | −1,427639374 |
-| FAED real | Inverso | 8,9 | 469 | −1,422007866 |
-| Embaralhamento | Original | 1,3 | 482 | −1,416343622 |
-| Embaralhamento | Inverso | 2,3 | 485 | −1,415975384 |
+| Real FAED | Original | 1,4 | 482 | −1.427639374 |
+| Real FAED | Reversed | 8,9 | 469 | −1.422007866 |
+| Shuffling | Original | 1,3 | 482 | −1.416343622 |
+| Shuffling | Reversed | 2,3 | 485 | −1.415975384 |
 
-Uma nota menos negativa é maior. O embaralhamento superou o campo real nos
-dois sentidos. Nenhuma dessas saídas forma uma mensagem coerente; palavras
-soltas e separações plausíveis também aparecem com dados aleatórios.
-O controle é uma comparação limitada a um embaralhamento, não uma prova
-estatística de que a cifra escolhida seja impossível.
+A less negative score is higher. The shuffling outperformed the real field in
+both directions. None of these outputs forms a coherent message; loose
+words and plausible separations also appear with random data.
+The control is a comparison limited to one shuffling, not a statistical
+proof that the chosen cipher is impossible.
 
-## Validação criptográfica concluída
+## Cryptographic validation concluded
 
-O programa de oráculos preservou os 90 casos reais completos em
-`real_cases.jsonl`. Seu SHA256 coincide com o verificador. A conclusão dos
-embaralhamentos não altera esse conjunto. Foram incluídas todas as melhorias
-guardadas de quadgramas, os melhores de cada reinício e todas as melhorias
-dos refinamentos por palavras. Entradas repetidas foram eliminadas.
+The oracle program preserved the 90 complete real cases in
+`real_cases.jsonl`. Its SHA256 matches the verifier's. The conclusion of the
+shufflings does not alter that set. All the stored quadgram improvements
+were included, the best of each restart and all the improvements
+of the word refinements. Repeated entries were removed.
 
-Os **10.330 textos distintos**, juntos ou com espaços inferidos, geraram
-**41.320 senhas**, considerando maiúsculas/minúsculas e uso direto ou SHA256
-hexadecimal. Nos três blobs, com EVP-SHA256 e EVP-MD5, houve **247.920 decisões
-AES**. Os 954 corpos aceitos pelo padding não formaram uma mensagem
-autenticada; nenhum superou 54,44% de bytes ASCII imprimíveis e TAB/LF/CR.
-Padding isolado não prova a senha.
+The **10,330 distinct texts**, joined or with inferred spaces, generated
+**41,320 passwords**, considering uppercase/lowercase and direct use or hexadecimal
+SHA256. On the three blobs, with EVP-SHA256 and EVP-MD5, there were **247,920 AES
+decisions**. The 954 bodies accepted by padding did not form an authenticated
+message; none exceeded 54.44% of printable ASCII bytes and TAB/LF/CR.
+Isolated padding does not prove the password.
 
-Os hashes SHA256 dos candidatos, os hashes dos corpos aceitos e todas as
-janelas de 32 bytes desses corpos, nas duas ordens, produziram **919.404
-escalares distintos válidos**. Nenhum correspondeu à chave pública do
-endereço do puzzle ou à sua negação.
+The SHA256 hashes of the candidates, the hashes of the accepted bodies and all the
+32-byte windows of those bodies, in both orders, produced **919,404
+distinct valid scalars**. None matched the public key of the
+puzzle's address or its negation.
 
-Uma implementação separada em Python, com PyCryptodome e coincurve, reconstruiu
-todos os candidatos, senhas, decisões AES — incluindo as rejeições —,
-plaintexts aceitos, escalares e pontos públicos. Também conferiu o controle
-AES conhecido da fase 3.2, o gerador da curva e a derivação do endereço-alvo.
+A separate implementation in Python, with PyCryptodome and coincurve, rebuilt
+all the candidates, passwords, AES decisions — including the rejections —,
+accepted plaintexts, scalars and public points. It also checked the known
+AES control of phase 3.2, the curve generator and the derivation of the target address.
 
-- [Resultados criptográficos](oracles.json).
-- [Conferência independente](independent_oracles.json).
-- [Textos considerados](candidates.json).
-- [Senhas derivadas](passwords.json).
-- [Corpos com padding válido](padding.json).
+- [Cryptographic results](oracles.json).
+- [Independent check](independent_oracles.json).
+- [Texts considered](candidates.json).
+- [Derived passwords](passwords.json).
+- [Bodies with valid padding](padding.json).
 
-Esses resultados excluem as variantes de senha efetivamente testadas. A busca
-heurística de alfabetos e as falhas de recuperação dos controles impedem
-excluir toda a família de cifras.
+These results rule out the password variants actually tested. The heuristic
+alphabet search and the recovery failures of the controls prevent
+ruling out the whole cipher family.
 
-## Fontes locais
+## Local sources
 
-- [Busca e refinamento](../../solver/checkerboard_word_search.cjs).
-- [Decodificador de palavras](../../solver/checkerboard_word_decoder.cjs).
-- [Enumeração de caminhos](../../solver/checkerboard_word_paths.cjs).
-- [Sondagem de pares de palavras](../../solver/checkerboard_word_bigrams.cjs).
-- [Verificador independente](../../solver/verify_checkerboard_words.cjs).
-- [Oráculos criptográficos](../../solver/checkerboard_word_oracles.cjs).
+- [Search and refinement](../../solver/checkerboard_word_search.cjs).
+- [Word decoder](../../solver/checkerboard_word_decoder.cjs).
+- [Path enumeration](../../solver/checkerboard_word_paths.cjs).
+- [Word-pair probe](../../solver/checkerboard_word_bigrams.cjs).
+- [Independent verifier](../../solver/verify_checkerboard_words.cjs).
+- [Cryptographic oracles](../../solver/checkerboard_word_oracles.cjs).
 
-O limite permanece o objetivo original: obter a senha correta e um resultado
-final verificável. Mensagens plantadas, notas, palavras soltas e padding não
-atendem a esse objetivo.
+The limit remains the original goal: obtaining the correct password and a
+verifiable final result. Planted messages, scores, loose words and padding do
+not meet that goal.

@@ -3,7 +3,7 @@
   "status": "locked-before-width7-holdout",
   "locked_at": "2026-09-07",
   "paths": {
-    "protocol": "doc/Brainstorms/2026-09-07 - Phase 484C Width-7 Raw-Symbol VIC Solver Protocol.md",
+    "protocol": "docs/Brainstorms/2026-09-07 - Phase 484C Width-7 Raw-Symbol VIC Solver Protocol.md",
     "solver": "tools/gsmg/phase484c_width7_raw_symbol_vic_solver.py",
     "runner": "tools/gsmg/phase484c_width7_holdout_gate.py",
     "verifier": "tools/gsmg/phase484c_verify_run.py",

@@ -2,21 +2,21 @@
 """Candidate family -- QR finder-ring texture: real free-generator comparison (2026-08-16).
 
 Executes ideas 1/2 (the last open item) from
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
 generate the puzzle's own payload through real free QR-generator services and
 check whether any reproduces the eyes-only gray antialiasing texture found in
-`doc/img/gsmg_puzzle_stage1.png`.
+`docs/img/gsmg_puzzle_stage1.png`.
 
 Three real services were queried live with the puzzle's exact payload
 (`https://www.blockchain.com/btc/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`)
 on 2026-08-16 and their output PNGs saved locally so this script is
 reproducible without a network dependency at analysis time:
 
-  - `doc/img/qr_generator_comparison_qrserver_goqrme.png`
+  - `docs/img/qr_generator_comparison_qrserver_goqrme.png`
     (api.qrserver.com / goqr.me, GET API, size=250x250)
-  - `doc/img/qr_generator_comparison_quickchart_io.png`
+  - `docs/img/qr_generator_comparison_quickchart_io.png`
     (quickchart.io/qr, GET API, size=250)
-  - `doc/img/qr_generator_comparison_qrcode_monkey_default.png`
+  - `docs/img/qr_generator_comparison_qrcode_monkey_default.png`
     (api.qrcode-monkey.com/qr/custom, POST API, default style, size=300)
 
 For each, this script locates the finder-square black-border connected

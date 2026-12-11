@@ -1,39 +1,39 @@
-# Complementos finitos do oráculo e da pesquisa — 18/09/2026
+# Finite complements of the oracle and of the search — 18/09/2026
 
-O [report da rodada](../../_work/multiagente_2026-09-18/REPORT.md) registra
-escopo, hipóteses, resultados e limites. Não há solução autenticada.
+The [round's report](../../_work/multiagente_2026-09-18/REPORT.md) records
+scope, hypotheses, results and limits. There is no authenticated solution.
 
-| Arquivo | Responsabilidade |
+| File | Responsibility |
 |---|---|
-| `audit_codecs.py` | Reproduz a codificação inversa cp273 da fase real e a correção do oráculo isolado. |
-| `audit_stream.py` | Reproduz descarte de chave binária interior em modos de fluxo; não repete a campanha ampla. |
-| `audit_recovered_semantic.py` | Examina texto, trechos ASCII e blobs aninhados nas três visões dos plaintexts recuperados. |
-| `recover_corpus.py` | Recupera quatro fontes finitas, regenera AES com senha conhecida e deduplica contra três bancos anteriores. |
-| `scan_delta.py` | Varre SQLite fechado, com modo textual ou raw32 BE/LE + codecs; registra checkpoints efetivamente concluídos. |
-| `scan_delta_v2.py` | Mesma cobertura; corrige o tipo do argumento padrão para retomar sem declarar alvos explicitamente. Use para novas execuções. |
-| `scan_controls.py` | Valida hits plantados, offsets, retomada e rejeição de fontes adulteradas. |
-| `verify_scan.py` | Reconcilia corpus, lotes, hashes, resumo e hits depois da conclusão do scanner v1; não repete ECC. |
-| `residue_complete.py` | Completa configurações dos decodificadores e corrige máscara de marcadores primos. |
-| `reinsert_primes.py` | Testa reinserção do próprio primo na sequência lógica antes das somas. |
-| `reinsert_architect.py` | Complemento restrito às bases numéricas seguidas de duas cláusulas candidatas do Arquiteto; `reinsert_architect_v1.py` preserva a versão anterior à ampliação de proveniência. |
-| `cover_geometry.py` | Mede estrelas da capa e testa uma família pequena de coordenadas, com nulo geométrico. |
+| `audit_codecs.py` | Reproduces the reverse cp273 encoding of the real phase and the fix of the isolated oracle. |
+| `audit_stream.py` | Reproduces the discarding of interior binary keys in stream modes; does not repeat the wide campaign. |
+| `audit_recovered_semantic.py` | Examines text, ASCII excerpts and nested blobs in the three views of the recovered plaintexts. |
+| `recover_corpus.py` | Recovers four finite sources, regenerates AES with a known password and deduplicates against three previous banks. |
+| `scan_delta.py` | Sweeps a closed SQLite, with textual mode or raw32 BE/LE + codecs; records checkpoints actually completed. |
+| `scan_delta_v2.py` | Same coverage; fixes the type of the default argument so it can resume without declaring targets explicitly. Use for new runs. |
+| `scan_controls.py` | Validates planted hits, offsets, resumption and rejection of tampered sources. |
+| `verify_scan.py` | Reconciles corpus, batches, hashes, summary and hits after the conclusion of scanner v1; does not repeat ECC. |
+| `residue_complete.py` | Completes the decoders' configurations and fixes the prime-markers mask. |
+| `reinsert_primes.py` | Tests the reinsertion of the prime itself in the logical sequence before the sums. |
+| `reinsert_architect.py` | Complement restricted to the numeric bases followed by two candidate clauses of the Architect; `reinsert_architect_v1.py` preserves the version prior to the provenance widening. |
+| `cover_geometry.py` | Measures the cover's stars and tests a small family of coordinates, with a geometric null. |
 
-Todas as saídas ficam em `_work/multiagente_2026-09-18/`. Use o Python 3.12
-definido no AGENTS.md. Não publique corpus, plaintexts, exports ou arquivos de hits.
-Nenhum desses scripts envia transações.
+All outputs go to `_work/multiagente_2026-09-18/`. Use the Python 3.12
+defined in AGENTS.md. Do not publish corpora, plaintexts, exports or hit files.
+None of these scripts sends transactions.
 
-O scanner em execução está congelado por hash. Para retomá-lo, declare os alvos
-explicitamente: a primeira versão tem uma diferença de tipo tuple/list no
-default do argumento que faz o contrato recusar uma retomada sem `--targets`.
-Isso foi identificado em execução e não altera os candidatos examinados.
-`scan_delta_v2.py` corrige somente esse default; foi validado com retomadas sem
-`--targets`, além dos controles anteriores. Não substitui o arquivo congelado
-nem permite retomar um contrato v1 como se fosse a mesma versão.
+The running scanner is frozen by hash. To resume it, declare the targets
+explicitly: the first version has a tuple/list type difference in the
+default of the argument that makes the contract refuse a resumption without `--targets`.
+This was identified during a run and does not change the examined candidates.
+`scan_delta_v2.py` fixes only that default; it was validated with resumptions without
+`--targets`, in addition to the previous controls. It does not replace the frozen file
+nor allow resuming a v1 contract as if it were the same version.
 
 ```powershell
 & 'python' solver/multiagente_2026_09_18/scan_delta.py --corpus _work/multiagente_2026-09-18/recovered/corpus.sqlite --out _work/multiagente_2026-09-18/scan_recovered --mode both --workers 16 --batch-windows 100000 --targets 1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe 17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa
 ```
 
-`--workers` pode mudar em uma retomada; corpus, código, tamanho dos lotes, modo
-e alvos devem permanecer idênticos. Contagens `expected_*` são estimativas do
-espaço. Somente status `complete` e reconciliação dos checkpoints provam cobertura.
+`--workers` may change on a resumption; corpus, code, batch sizes, mode
+and targets must remain identical. The `expected_*` counts are estimates of
+the space. Only `complete` status and the reconciliation of the checkpoints prove coverage.

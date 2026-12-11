@@ -2,7 +2,7 @@
   "phase": 468,
   "date": "2026-09-01",
   "protocol": {
-    "path": "doc/Brainstorms/2026-09-01 - Phase 468 Known-Parts Cross-Reference Protocol.md",
+    "path": "docs/Brainstorms/2026-09-01 - Phase 468 Known-Parts Cross-Reference Protocol.md",
     "sha256": "4f0d3a9ce77f55896c3ccf8c9dd3660ca9b24f898a20497cb18f4a0fcbb3ae25"
   },
   "pinned_inputs": [

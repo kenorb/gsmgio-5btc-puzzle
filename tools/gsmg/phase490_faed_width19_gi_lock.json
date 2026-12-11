@@ -56,7 +56,7 @@
   "board_seed": 1224839169,
   "sources_sha256": {
     "tools/gsmg/phase490_locked_faed_width19_gi.py": "5f15c632d5036c0181955c0a03e4484c954fdb8f93c2e992416a610c0ac383a9",
-    "doc/Brainstorms/2026-09-12 - Phase 490 Width19 Dual-Lane Port Protocol.md": "3203db775f46460da95449ef19155813ccbbe0d3a0c600f8e70e5a31cb65fcc0",
+    "docs/Brainstorms/2026-09-12 - Phase 490 Width19 Dual-Lane Port Protocol.md": "3203db775f46460da95449ef19155813ccbbe0d3a0c600f8e70e5a31cb65fcc0",
     "tools/gsmg/data.py": "591016b8364bedca014849228d987bcb6989d3a0f046dcdd4a0335ec717d70a2",
     "tools/gsmg/phase484a_raw_symbol_vic_solver.py": "f42cc5a5b3126ba59706d6bbcf51297f63143ec674a2910774e36c6f9f29fc27",
     "tools/gsmg/phase484n_hybrid_prefix_scorer.py": "ec9cb7b055f2ffab8f77b2c692e3149ccccfbd982511e4f3d26c7d00cb3c5aa5",

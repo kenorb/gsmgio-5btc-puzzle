@@ -6,7 +6,7 @@ whether there's statistical evidence of a periodic keystream/transposition layer
 sitting on top of the already-validated {b,e}/pad25/top_first straddling
 checkerboard model, independent of what that layer's key might be.
 
-See doc/GSMG_PUZZLE.md ("Option B: Kasiski/Friedman") for the reasoning. Key
+See docs/GSMG_PUZZLE.md ("Option B: Kasiski/Friedman") for the reasoning. Key
 caveat baked into the design: with only a 9-symbol alphabet, chance repeated
 substrings are common even in a non-periodic string (birthday-paradox effect),
 so raw Kasiski counts alone are not trustworthy here -- everything is compared

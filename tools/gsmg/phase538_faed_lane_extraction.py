@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 538 -- FAED's six 91-symbol lanes read through DBBI's host masks.
 
-Protocol: doc/Brainstorms/2026-09-20 - Phase 538 FAED Lane Host-Mask
+Protocol: docs/Brainstorms/2026-09-20 - Phase 538 FAED Lane Host-Mask
 Extraction Protocol.md (written before any real lane was read).
 
 Modes
@@ -33,7 +33,7 @@ from data import DBBI, FAED, VALIDATION_ANSWER  # noqa: E402
 from phase537_payload_position_function import is_prime, parse_all  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-20 - Phase 538 FAED Lane Host-Mask Extraction Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-20 - Phase 538 FAED Lane Host-Mask Extraction Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase538_faed_lane_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase538_faed_lane_gate_result.json"
 WORK_DIR = ROOT / "_work" / "phase538"

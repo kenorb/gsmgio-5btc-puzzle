@@ -3,7 +3,7 @@
 
 Implements, without widening, the protocol frozen in:
 
-    doc/Brainstorms/2026-08-25 - DBBI FAED Generative Model Comparison
+    docs/Brainstorms/2026-08-25 - DBBI FAED Generative Model Comparison
     Pre-Registration.md
 
 Five models (uniform IID, shared/independent KT-smoothed IID, and

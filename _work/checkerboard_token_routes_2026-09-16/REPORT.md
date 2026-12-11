@@ -1,93 +1,93 @@
-# Tokens b/g de FAED em grades 11×41 e 41×11
+# FAED b/g tokens on 11×41 and 41×11 grids
 
-16/09/2026. **Nenhuma senha final ou chave do prêmio validada.** A leitura
-com prefixos `b,g`, seguida das rotas geométricas declaradas e substituição
-desconhecida, não produziu texto coerente nem candidato autenticado. A
-busca de alfabetos é heurística; não é uma exclusão de toda a família.
+16/09/2026. **No final password or prize key validated.** The reading
+with prefixes `b,g`, followed by the declared geometric routes and unknown
+substitution, produced no coherent text nor authenticated candidate. The
+alphabet search is heuristic; it is not an exclusion of the whole family.
 
-## Hipótese e calibração
+## Hypothesis and calibration
 
-Nas duas direções de FAED, `b` e `g` consomem o símbolo seguinte, enquanto
-as demais letras são tokens individuais. Cada leitura completa produz
-**451 tokens de 25 tipos**. O comprimento `451=11×41` permite experimentar
-essas duas grades sem preenchimento ou descarte de símbolos.
+In both directions of FAED, `b` and `g` consume the following symbol, while
+the other letters are individual tokens. Each complete reading produces
+**451 tokens of 25 types**. The length `451=11×41` allows trying
+those two grids without padding or discarding symbols.
 
-As rotas incluem linhas, colunas, linhas/colunas alternadas e espiral,
-com reflexões, inversão da sequência e permutações inversas, usando
-preenchimento em ordem de linhas. São 160 descrições geométricas que
-se reduzem a **70 permutações distintas**. Não são todas as possíveis
-permutações dos tokens, nem todos os pares de rotas de entrada e saída.
+The routes include rows, columns, alternating rows/columns and spiral,
+with reflections, reversal of the sequence and inverse permutations, using
+row-major filling. There are 160 geometric descriptions that
+reduce to **70 distinct permutations**. They are not all the possible
+permutations of the tokens, nor all the pairs of input and output routes.
 
-Para cada sequência, foram buscadas substituições injetivas dos 25
-símbolos por 25 das 26 letras A–Z. O modelo de quadgramas é o
-[modelo geral previamente conferido](../ambiguous_checkerboard_2026-09-15/general_english/scorer.json),
-independente do export do Telegram. Cada busca usou oito reinícios e
-30.000 propostas por reinício, com recusas de trocas de um índice consigo
-mesmo. O programa usa avaliações incrementais e as compara periodicamente
-com o cálculo completo da nota.
+For each sequence, injective substitutions of the 25
+symbols by 25 of the 26 letters A–Z were searched. The quadgram model is the
+[previously checked general model](../ambiguous_checkerboard_2026-09-15/general_english/scorer.json),
+independent of the Telegram export. Each search used eight restarts and
+30,000 proposals per restart, with rejections of swaps of an index with
+itself. The program uses incremental evaluations and periodically compares
+them with the full score computation.
 
-Antes de usar FAED, o mesmo buscador recuperou integralmente **três
-controles com exatamente 451 letras**, alfabetos embaralhados e `J→I`:
-um trecho da Declaração de Independência, um da fase 3.2 e um de Alice.
-As notas verdadeiras foram −3,985142, −4,219672 e −4,183140.
-Os textos, alfabetos, parâmetros e resultados estão preservados.
+Before using FAED, the same searcher fully recovered **three
+controls with exactly 451 letters**, shuffled alphabets and `J→I`:
+an excerpt of the Declaration of Independence, one of phase 3.2 and one of Alice.
+The true scores were −3.985142, −4.219672 and −4.183140.
+The texts, alphabets, parameters and results are preserved.
 
-## Comparação com embaralhamentos
+## Comparison with shufflings
 
-Além das duas leituras reais, foram criados dois embaralhamentos de tokens
-para cada direção. Eles preservam todas as frequências dos 25 símbolos.
-Receberam exatamente as mesmas 70 rotas, sementes e parâmetros da busca.
+Besides the two real readings, two token shufflings were created
+for each direction. They preserve all the frequencies of the 25 symbols.
+They received exactly the same 70 routes, seeds and search parameters.
 
-| Dados | Melhor nota, direção original | Melhor nota, direção invertida |
+| Data | Best score, original direction | Best score, reversed direction |
 |---|---:|---:|
-| FAED real | −5,444949 | −5,411045 |
-| Embaralhamento 1 | −5,435783 | −5,409615 |
-| Embaralhamento 2 | −5,461160 | −5,439686 |
+| Real FAED | −5.444949 | −5.411045 |
+| Shuffling 1 | −5.435783 | −5.409615 |
+| Shuffling 2 | −5.461160 | −5.439686 |
 
-Uma nota menos negativa é melhor. Em ambas as direções, o resultado real
-ficou entre os dois controles. Os fragmentos favorecidos pelo modelo não
-formam mensagens coerentes. Dois controles não permitem uma estimativa
-precisa de significância; a comparação impede tratar esses fragmentos
-como evidência suficiente de decifração.
+A less negative score is better. In both directions, the real result
+fell between the two controls. The fragments favored by the model do
+not form coherent messages. Two controls do not allow a precise
+estimate of significance; the comparison prevents treating those fragments
+as sufficient evidence of decryption.
 
-Foram **420 configurações**, 140 reais e 280 controles, com **96.921.451
-avaliações de propostas**. Uma implementação independente reconstruiu
-todos os tokens, os 160 rótulos geométricos, as 70 permutações e os
-embaralhamentos. Conferiu **25.502 caminhos guardados**, suas notas,
-alfabetos e posições na sequência, além dos três controles exatos.
+There were **420 configurations**, 140 real and 280 controls, with **96,921,451
+proposal evaluations**. An independent implementation rebuilt
+all the tokens, the 160 geometric labels, the 70 permutations and the
+shufflings. It checked **25,502 stored paths**, their scores,
+alphabets and positions in the sequence, besides the three exact controls.
 
-## Testes criptográficos
+## Cryptographic tests
 
-Todas as melhorias globais e os melhores resultados de cada reinício
-das configurações reais produziram **8.120 textos distintos**. As versões
-maiúscula/minúscula, diretamente e como SHA256 hexadecimal, geraram
-32.480 senhas. Foram testadas em SMALL, TAIL32 e COSMIC com EVP-SHA256 e
+All the global improvements and the best results of each restart
+of the real configurations produced **8,120 distinct texts**. The
+uppercase/lowercase versions, directly and as hexadecimal SHA256, generated
+32,480 passwords. They were tested on SMALL, TAIL32 and COSMIC with EVP-SHA256 and
 EVP-MD5:
 
-- **194.880 decisões AES**, 816 paddings, nenhum plaintext autenticado.
-  A maior proporção imprimível, incluindo TAB/LF/CR, foi 59,49%.
-- **16.240 hashes como escalares**, sem correspondência com a pubkey
-  do prêmio ou sua negação.
-- Nos corpos com padding, SHA256 e todas as janelas de 32 bytes, em ambas
-  as ordens, produziram **723.118 escalares distintos**, também sem acerto.
+- **194,880 AES decisions**, 816 paddings, no authenticated plaintext.
+  The highest printable proportion, including TAB/LF/CR, was 59.49%.
+- **16,240 hashes as scalars**, with no match against the prize's
+  pubkey or its negation.
+- On the bodies with padding, SHA256 and all the 32-byte windows, in both
+  orders, produced **723,118 distinct scalars**, also with no hit.
 
-PyCryptodome 3.23.0 reproduziu todas as decisões AES, inclusive rejeições
-e corpos completos. Coincurve 21.0.0 conferiu os pontos. A fase 3.2
-conhecida e a conversão da pubkey no endereço-prêmio foram controles.
-Os textos dos embaralhamentos não foram usados como candidatos de senha.
+PyCryptodome 3.23.0 reproduced all the AES decisions, including rejections
+and full bodies. Coincurve 21.0.0 checked the points. The known phase 3.2
+and the conversion of the pubkey into the prize address were controls.
+The texts of the shufflings were not used as password candidates.
 
-## Correção histórica e limites
+## Historical correction and limits
 
-A descrição antiga de `straddle_bg_attack.py` dizia que o controle tinha
-o mesmo comprimento de FAED. O literal contém **387 letras**; `[:451]`
-não o aumenta. Esse número foi conferido pela AST sem executar o programa.
-Os três controles desta rodada têm 451 letras, verificadas por asserção.
-O programa antigo foi preservado e a afirmação no ENDGAME foi corrigida.
+The old description of `straddle_bg_attack.py` said that the control had
+the same length as FAED. The literal contains **387 letters**; `[:451]`
+does not enlarge it. That number was checked via the AST without running the program.
+The three controls of this round have 451 letters, verified by assertion.
+The old program was preserved and the statement in ENDGAME was corrected.
 
-Este experimento não cobre outros prefixos, escolhas independentes de
-zero, chaves numéricas anteriores ao checkerboard, transposições gerais,
-outros alfabetos ou todo o espaço de substituições. Nenhum resultado
-justifica declarar VIC ou checkerboards impossíveis.
+This experiment does not cover other prefixes, independent choices of
+zero, numeric keys before the checkerboard, general transpositions,
+other alphabets or the whole substitution space. No result
+justifies declaring VIC or checkerboards impossible.
 
 ```powershell
 node solver/checkerboard_token_routes.cjs controls
@@ -96,21 +96,21 @@ node solver/verify_checkerboard_token_routes.cjs
 node solver/checkerboard_token_route_oracles.cjs
 ```
 
-[Controles](controls.json), [especificação e rotas](spec.json),
-[todos os casos](cases.jsonl), [resumo](summary.json),
-[verificação dos caminhos](verification.json),
-[candidatos com proveniência](oracle_candidates.json),
-[oráculos](oracles.json), [corpos com padding](padding.json),
-[conferência criptográfica](oracle_verification.json),
-[escalares dos corpos](padding_scalar_verification.json).
+[Controls](controls.json), [specification and routes](spec.json),
+[all the cases](cases.jsonl), [summary](summary.json),
+[verification of the paths](verification.json),
+[candidates with provenance](oracle_candidates.json),
+[oracles](oracles.json), [bodies with padding](padding.json),
+[cryptographic check](oracle_verification.json),
+[scalars of the bodies](padding_scalar_verification.json).
 
-Programas: [buscador](../../solver/checkerboard_token_routes.cjs),
-[verificador](../../solver/verify_checkerboard_token_routes.cjs),
-[oráculos](../../solver/checkerboard_token_route_oracles.cjs).
+Programs: [searcher](../../solver/checkerboard_token_routes.cjs),
+[verifier](../../solver/verify_checkerboard_token_routes.cjs),
+[oracles](../../solver/checkerboard_token_route_oracles.cjs).
 
-SHA256 do buscador:
+SHA256 of the searcher:
 `17c7330747f228426be8d89e15804b47aa4ff64a5af27d3c0d681309de61a444`.
-SHA256 dos casos:
+SHA256 of the cases:
 `fe9fd3d91357d3549c9209e04ff9af2c06a0955bce3c5c7d7e71cefb84a0d21f`.
-SHA256 dos candidatos criptográficos:
+SHA256 of the cryptographic candidates:
 `cbaad6a19bd4d5b895a786983c705c267c7a960566ef3c58f5384e66c4308d92`.

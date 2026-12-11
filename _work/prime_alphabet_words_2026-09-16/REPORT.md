@@ -1,107 +1,118 @@
-# Bases primas como alfabetos — 2026-09-16
+# Prime bases as alphabets — 2026-09-16
 
-**Nenhuma senha final.** Esta rodada distinguiu duas operações: converter
-um inteiro para dígitos que são códigos ASCII, como nos testes anteriores,
-e converter para dígitos que indexam um alfabeto de letras. A segunda foi
-testada nas bases 29, 31 e 37. Não é uma receita confirmada pelo criador.
+**No final password.** This round distinguished two operations: converting
+an integer into digits that are ASCII codes, as in the previous tests, and
+converting into digits that index an alphabet of letters. The second was
+tested in the bases 29, 31 and 37. It is not a recipe confirmed by the
+creator.
 
-## Modelo declarado
+## Declared model
 
-Usamos DBBI e FAED completos, em ambos os sentidos, com `a=1,…,i=9` e
-cada ocorrência de `g` podendo valer 0 ou 7. Isso dá `2^10` escolhas por
-DBBI e `2^107` por FAED. O número decimal resultante é representado na
-base escolhida, sem dígitos zero iniciais, e cada dígito indexa um símbolo:
+We use DBBI and FAED in full, in both directions, with `a=1,…,i=9` and
+each occurrence of `g` able to equal 0 or 7. That gives `2^10` choices per
+DBBI and `2^107` per FAED. The resulting decimal number is represented in
+the chosen base, without leading zero digits, and each digit indexes a
+symbol:
 
-| Base | Ordem dos símbolos, desde o índice zero |
+| Base | Order of the symbols, from index zero |
 | --- | --- |
-| 29 | espaço, `a..z`, ponto, vírgula |
-| 29 | `a..z`, espaço, ponto, vírgula |
-| 31 | espaço, `a..z`, ponto, vírgula, hífen, apóstrofo |
-| 31 | `a..z`, espaço, ponto, vírgula, hífen, apóstrofo |
-| 37 | espaço, `a..z`, `0..9` |
-| 37 | `0..9`, `a..z`, espaço |
+| 29 | space, `a..z`, period, comma |
+| 29 | `a..z`, space, period, comma |
+| 31 | space, `a..z`, period, comma, hyphen, apostrophe |
+| 31 | `a..z`, space, period, comma, hyphen, apostrophe |
+| 37 | space, `a..z`, `0..9` |
+| 37 | `0..9`, `a..z`, space |
 
-As bases são primas e comportam o alfabeto latino com separadores. As
-ordens e a pontuação são hipóteses explícitas, não escolhas determinadas
-pelas pistas. O insumo é `../prime_geometry_2026-09-11/inputs.json`, SHA256
+The bases are prime and accommodate the Latin alphabet with separators.
+The orders and the punctuation are explicit hypotheses, not choices
+determined by the clues. The input is
+`../prime_geometry_2026-09-11/inputs.json`, SHA256
 `2e58c16a953bc22c2361adb5124f43d8fe624d15e3c90858349dcb25ecefedc6`.
 
-## Palavras separadas: 24 modelos completos
+## Separated words: 24 complete models
 
-Cada sequência máxima de letras precisa ser uma palavra do corpus local,
-com comprimento até 32; palavras de uma letra são somente `a` ou `i`.
-Pontuação e dígitos separam palavras. Também são admitidas saídas contendo
-apenas separadores. O corpus tem 333.296 entradas após esses filtros,
-incluindo nomes, siglas e abreviações; não representa toda a língua inglesa.
+Each maximal sequence of letters must be a word of the local corpus, with
+length up to 32; one-letter words are only `a` or `i`. Punctuation and
+digits separate words. Outputs containing only separators are also
+admitted. The corpus has 333,296 entries after those filters, including
+names, acronyms and abbreviations; it does not represent the whole English
+language.
 
-Todas as 24 combinações de campo, direção e alfabeto terminaram, **sem
-candidatos**: 54 nós e 39 intervalos excluídos. Cada prefixo de escolhas
-`g→0/7` fornece limites numéricos; o próximo inteiro que poderia satisfazer
-a gramática fica acima do limite superior desses intervalos.
+All 24 combinations of field, direction and alphabet finished, **without
+candidates**: 54 nodes and 39 excluded intervals. Each prefix of
+`g→0/7` choices provides numeric bounds; the next integer that could
+satisfy the grammar lies above the upper bound of those intervals.
 
-O produtor passou por 12.336 comparações exaustivas de sucessor, 18 textos
-plantados e 24 casos pequenos com todas as máscaras enumeradas. Outro
-programa reconstruiu o vocabulário usando prefixos de strings e verificou
-os 39 intervalos diretamente entre seus dois limites, sem usar o algoritmo
-de sucessor. Também enumerou as 12.288 escolhas DBBI desta família e passou
-258 controles.
+The producer went through 12,336 exhaustive successor comparisons, 18
+planted texts and 24 small cases with all masks enumerated. Another
+program rebuilt the vocabulary using string prefixes and checked the 39
+intervals directly between their two bounds, without using the successor
+algorithm. It also enumerated the 12,288 DBBI choices of this family and
+passed 258 controls.
 
-Código: `solver/prime_alphabet_words.cjs` e
-`solver/verify_prime_alphabet_words.cjs`. Resultados completos neste diretório.
+Code: `solver/prime_alphabet_words.cjs` and
+`solver/verify_prime_alphabet_words.cjs`. Complete results in this
+directory.
 
-## Palavras concatenadas: resultado parcial explicitamente preservado
+## Concatenated words: partial result explicitly preserved
 
-Como o puzzle usa expressões como `matrixsumlist`, a extensão permite
-concatenar palavras sem separadores. Para limitar as siglas raras, usa as
-26.264 entradas com contagem de pelo menos um milhão no mesmo corpus.
-Mesmo esse vocabulário admite muitas abreviações e sequências sem sentido.
-Todos os nomes ausentes do vocabulário continuam fora do modelo.
+Since the puzzle uses expressions like `matrixsumlist`, the extension
+allows concatenating words without separators. To limit rare acronyms, it
+uses the 26,264 entries with a count of at least one million in the same
+corpus. Even that vocabulary admits many abbreviations and meaningless
+sequences. All names absent from the vocabulary remain outside the model.
 
-**19 dos 24 modelos terminaram.** Os doze DBBI foram enumerados integralmente
-e forneceram 33 saídas compatíveis; sete modelos FAED terminaram sem saídas.
-Cinco FAED atingiram o limite declarado de 15 segundos e permanecem parciais:
-direção original nos quatro alfabetos de bases 29/31 e direção inversa
-no alfabeto de base 31 que começa com espaço.
+**19 of the 24 models finished.** The twelve DBBI ones were fully
+enumerated and provided 33 compatible outputs; seven FAED models finished
+without outputs. Five FAED models hit the declared limit of 15 seconds and
+remain partial: original direction in the four alphabets of bases 29/31
+and inverted direction in the base-31 alphabet that starts with space.
 
-Os registros contêm 541.938 nós, 271.163 folhas e **35.965 textos distintos**.
-As folhas distinguem exclusões, candidatos e estados pendentes. Outro programa
-reproduziu DBBI por força bruta, conferiu as 13 exclusões dos modelos FAED
-completos, reencodificou cada candidato e verificou sua segmentação em palavras
-por uma programação dinâmica diferente. Conferiu também a cobertura e ausência
-de sobreposição das máscaras em todos os modelos parciais.
+The records contain 541,938 nodes, 271,163 leaves and **35,965 distinct
+texts**. The leaves distinguish exclusions, candidates and pending states.
+Another program reproduced DBBI by brute force, checked the 13 exclusions
+of the complete FAED models, re-encoded each candidate and verified its
+segmentation into words by a different dynamic programming. It also
+checked the coverage and absence of overlap of the masks in all partial
+models.
 
-**Limite da conferência:** as 234.842 exclusões internas dos cinco modelos
-parciais não foram certificadas pelo segundo algoritmo. Nenhuma conclusão
-global é atribuída a esses cinco modelos; não foram retomados após a sondagem.
-Os 18 controles plantados do produtor e 150 do verificador passaram.
+**Limit of the check:** the 234,842 internal exclusions of the five
+partial models were not certified by the second algorithm. No global
+conclusion is attributed to those five models; they were not resumed after
+the probing. The 18 planted controls of the producer and 150 of the
+verifier passed.
 
-Artefatos e código da extensão:
-`../prime_joined_words_2026-09-16/`, `solver/prime_joined_words.cjs` e
+Artifacts and code of the extension:
+`../prime_joined_words_2026-09-16/`, `solver/prime_joined_words.cjs` and
 `solver/verify_prime_joined_words.cjs`.
 
-## Candidatos e autenticação
+## Candidates and authentication
 
-Todos os 35.965 candidatos obtidos foram usados nas formas original,
-maiúsculas, sem espaços e sem espaços em maiúsculas. Após eliminar materiais
-iguais, restaram 143.856 textos e 287.712 casos de senha direta/SHA256-hex.
+All 35,965 candidates obtained were used in the original, uppercase,
+space-free and uppercase space-free forms. After eliminating identical
+materials, 143,856 texts and 287,712 direct-password/SHA256-hex cases
+remained.
 
-- **1.726.272 decisões AES:** SMALL, COSMIC e TAIL32, EVP-SHA256 e EVP-MD5.
-- **6.644 paddings**, nenhum plaintext autenticado. A maior fração de
-  ASCII imprimível, admitindo TAB/LF/CR, foi 62,03%; padding não é solução.
-- Uma implementação com hashlib/PyCryptodome regenerou todos os materiais
-  e reproduziu todas as decisões, comparando os plaintexts completos.
-  Digest da sequência de decisões:
+- **1,726,272 AES decisions:** SMALL, COSMIC and TAIL32, EVP-SHA256 and
+  EVP-MD5.
+- **6,644 paddings**, no authenticated plaintext. The highest fraction of
+  printable ASCII, allowing TAB/LF/CR, was 62.03%; padding is not a
+  solution.
+- An implementation with hashlib/PyCryptodome regenerated all the materials
+  and reproduced all the decisions, comparing the complete plaintexts.
+  Digest of the decision sequence:
   `9b959203d623a2e67b3c363a7f2430bf361e716c3d6b84d57af8c486404d5a54`.
-- **294.356 hashes SHA256 distintos** das senhas e corpos com padding foram
-  conferidos como escalares com coincurve, sem correspondência com a chave
-  pública do prêmio ou sua negação.
+- **294,356 distinct SHA256 hashes** of the passwords and padded bodies
+  were checked as scalars with coincurve, with no match against the prize
+  public key or its negation.
 
-O controle AES da fase 3.2 conhecida passou. Detalhes em
-`../prime_joined_words_2026-09-16/oracles.json` e `oracles_verification.json`.
+The AES control of the known phase 3.2 passed. Details in
+`../prime_joined_words_2026-09-16/oracles.json` and
+`oracles_verification.json`.
 
-## Reprodução e limites
+## Reproduction and limits
 
-Na raiz do repositório, os diretórios de saída precisam ser novos:
+At the repository root, the output directories must be new:
 
 ```powershell
 node solver/prime_alphabet_words.cjs _work/prime_alphabet_reproduction
@@ -111,8 +122,8 @@ node solver/verify_prime_joined_words.cjs _work/prime_joined_reproduction
 node solver/prime_joined_word_oracles.cjs _work/prime_joined_reproduction
 ```
 
-A extensão tem limite de tempo: a quantidade de candidatos parciais pode
-variar entre execuções. Nenhum processo desta rodada continua em execução.
-O negativo não cobre outros alfabetos, outros caracteres zeráveis, símbolos
-iniciais perdidos, outras línguas ou transformações adicionais. Os testes
-AES cobrem todos os candidatos obtidos, não as máscaras ainda pendentes.
+The extension has a time limit: the number of partial candidates may vary
+between runs. No process of this round keeps running. The negative does
+not cover other alphabets, other zeroable characters, lost leading
+symbols, other languages or additional transformations. The AES tests
+cover all candidates obtained, not the masks still pending.

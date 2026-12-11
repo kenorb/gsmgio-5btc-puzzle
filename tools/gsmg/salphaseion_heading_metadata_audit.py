@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit heading markup and document metadata on the archived SalPhaseIon page.
 
-This closes item 6 of doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md.  The default
+This closes item 6 of docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md.  The default
 run is offline against the authenticated local mirror.  ``--live`` fetches
 exactly the five already-registered Wayback captures, verifies their pinned
 hashes, and checks the same presentation facts across them.

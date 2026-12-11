@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 539 -- DBBI and its payload as base-9 scalars under every digit bijection.
 
-Protocol: doc/Brainstorms/2026-09-20 - Phase 539 Base-9 Scalar All-Bijections
+Protocol: docs/Brainstorms/2026-09-20 - Phase 539 Base-9 Scalar All-Bijections
 Protocol.md (written before any real target was scanned).
 
 Modes
@@ -35,7 +35,7 @@ from data import DBBI  # noqa: E402
 from phase538_faed_lane_extraction import build_masks  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-20 - Phase 539 Base-9 Scalar All-Bijections Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-20 - Phase 539 Base-9 Scalar All-Bijections Protocol.md"
 KNOWN_TARGETS_RS = ROOT / "tools/gpu_oracle/src/checker/known_targets.rs"
 LOCK_PATH = SCRIPT_DIR / "phase539_base9_scalar_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase539_base9_scalar_result.json"

@@ -1,31 +1,57 @@
-# `lastwordsbeforearchichoice`: fronteiras verificadas
+# `lastwordsbeforearchichoice`: verified boundaries
 
-Foram confrontados o texto original da fase 3.2, já conferido nas sessões anteriores, e uma cópia digitalizada do roteiro de *The Matrix Reloaded*, datada de 27/10/2001 na capa. Trata-se de um **roteiro anterior ao filme**, não de uma transcrição autenticada da montagem final. [Fonte do roteiro](https://www.horrorlair.com/movies/scripts/matrixreloaded.pdf).
+The original phase 3.2 text, already checked in previous sessions, was
+compared against a digitized copy of the *The Matrix Reloaded* script, dated
+27/10/2001 on the cover. This is a **pre-film script**, not an authenticated
+transcript of the final cut. [Script source](https://www.horrorlair.com/movies/scripts/matrixreloaded.pdf).
 
-Arquivo recuperado: 4.402.074 bytes, SHA256 `713d1a593b8025b8a746059b8effe24e5b05f2ea785424b71c328e0468238d07`. A leitura foi visual, nas páginas renderizadas; a extração com `pdftotext` não forneceu texto útil. [Proveniência](draft_provenance.json).
+Retrieved file: 4.402.074 bytes, SHA256 `713d1a593b8025b8a746059b8effe24e5b05f2ea785424b71c328e0468238d07`. The reading was
+visual, on the rendered pages; extraction with `pdftotext` provided no useful
+text. [Provenance](draft_provenance.json).
 
-## Leitura local preferida, ainda hipotética
+## Preferred local reading, still hypothetical
 
-Na fase 3.2, `SELECT` introduz a seleção de cifras, criptografias e senhas. A última oração iniciada por `REINSERTING` imediatamente antes dessa fronteira fornece:
+In phase 3.2, `SELECT` introduces the selection of ciphers, encryptions and
+passwords. The last sentence started by `REINSERTING` immediately before that
+boundary provides:
 
 ```text
 reinsertingtheprimebasicsafterwhichyouwillberequiredto
 ```
 
-Essa sequência existe no texto do puzzle. A extração usada nesta rodada remove tudo que não for letra e converte para minúsculas. O início da oração é uma escolha semântica documentada, não um comprimento encontrado por busca. Essa variante já havia sido testada em outras composições; nesta rodada entrou somente com os materiais novos.
+That sequence exists in the puzzle text. The extraction used in this round
+removes everything that is not a letter and converts to lowercase. The start of
+the sentence is a documented semantic choice, not a length found by search. This
+variant had already been tested in other compositions; in this round it entered
+only with the new materials.
 
-As quebras de linha do README não pertencem ao texto original recuperado. Por isso não foram usadas como fronteiras ou índices. A seleção do Arquiteto no roteiro aparece na página impressa 121, folha 128 do PDF; a oração do puzzle altera o conteúdo, mas preserva a estrutura da passagem.
+The README's line breaks do not belong to the recovered original text. For that
+reason they were not used as boundaries or indices. The Architect's selection in
+the script appears on printed page 121, PDF sheet 128; the puzzle's sentence
+changes the content but preserves the structure of the passage.
 
-## Leitura alternativa: decisão entre as portas
+## Alternative reading: the decision between the doors
 
-O roteiro distingue três momentos:
+The script distinguishes three moments:
 
-1. O Arquiteto apresenta as duas portas na página impressa 122, folha 129 do PDF.
-2. Ao fim da fala seguinte, na página 122A, folha 130, a última oração é: “she is going to die and there is nothing you can do to stop it.”
-3. A folha 131, página impressa 123, descreve Neo indo à porta esquerda; **a fala sobre Hope vem depois desse movimento**.
+1. The Architect presents the two doors on printed page 122, PDF sheet 129.
+2. At the end of the following speech, on page 122A, sheet 130, the last
+   sentence is: “she is going to die and there is nothing you can do to stop it.”
+3. Sheet 131, printed page 123, describes Neo going to the left door; **the
+   speech about Hope comes after that movement**.
 
-A segunda leitura testada foi a oração do item 2, compactada em minúsculas. Ela é uma alternativa delimitada para as últimas palavras antes do movimento de escolha. A fala inteira do Arquiteto é maior e atravessa páginas; usar somente essa oração continua sendo uma interpretação, não uma senha confirmada.
+The second reading tested was the sentence of item 2, compacted in lowercase.
+It is a bounded alternative for the last words before the choice movement. The
+Architect's whole speech is longer and spans pages; using only that sentence
+remains an interpretation, not a confirmed password.
 
-Isso enfraquece a classificação de Hope como fala **anterior** à decisão nessa versão do roteiro. Não exclui seu uso em uma resposta posterior, em `ans too`, ou sob outra interpretação da fronteira. As tentativas anteriores com Hope também não demonstram que a referência correta já tenha sido identificada.
+This weakens the classification of Hope as speech **before** the decision in
+this version of the script. It does not rule out its use in a later reply, in
+`ans too`, or under another interpretation of the boundary. The previous
+attempts with Hope also do not demonstrate that the correct reference has
+already been identified.
 
-Foram testadas apenas essas duas extrações, com as normalizações declaradas em [consequence_spec.json](consequence_spec.json). Nenhuma abriu SMALL, TAIL32 ou COSMIC nas composições desta rodada. Não foi necessário escolher palavras do poema de Cosmic Duality nem realizar uma nova varredura de sufixos.
+Only these two extractions were tested, with the normalizations declared in
+[consequence_spec.json](consequence_spec.json). Neither opened SMALL, TAIL32 or
+COSMIC in this round's compositions. It was not necessary to choose words from
+the Cosmic Duality poem nor to perform a new suffix sweep.

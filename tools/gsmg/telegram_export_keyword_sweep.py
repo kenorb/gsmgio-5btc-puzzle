@@ -3,7 +3,7 @@
 
 Every keyword below was written down before this script was run, tied
 directly to the open question this project has flagged as its current
-priority (`doc/GSMG_PHASE_BOUNDARY_REAUDIT.md`: what operation, if any,
+priority (`docs/GSMG_PHASE_BOUNDARY_REAUDIT.md`: what operation, if any,
 consumes the recovered 31-character prime-walk output). This is not a
 fishing expedition over the full 57,729-message corpus -- it is a fixed,
 narrow, case-insensitive substring match intended to surface a short,

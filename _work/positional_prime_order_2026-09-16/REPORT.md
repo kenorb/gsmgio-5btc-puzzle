@@ -1,89 +1,90 @@
-# Lista posicional em bases primas: qualquer ordem das linhas
+# Positional list in prime bases: any order of the rows
 
-**Nenhuma senha final.** A busca e a conferência independente terminaram
-com saída 0, sem correspondência com FAED, permitindo qualquer permutação
-dos 14 números de linhas ou colunas. Não há processo desta rodada ativo.
+**No final password.** The search and the independent check ended with exit
+code 0, with no match against FAED, allowing any permutation of the 14
+numbers of rows or columns. There is no process of this round active.
 
-## Hipótese e cobertura
+## Hypothesis and coverage
 
-São mantidas todas as premissas do
-[teste de prefixos](../positional_prime_prefix_2026-09-16/REPORT.md): base
-prima uniforme, valores primos das cores menores que ela, preto/branco
-independentemente 0 ou 1, linhas ou colunas, orientação interna uniforme,
-representações decimais mínimas, ambos os sentidos de FAED, bijeção dos
-dígitos positivos e até duas letras que também podem representar zero.
+All premises of the
+[prefix test](../positional_prime_prefix_2026-09-16/REPORT.md) are kept:
+uniform prime base, prime values of the colors below it, black/white
+independently 0 or 1, rows or columns, uniform internal orientation,
+minimal decimal representations, both directions of FAED, bijection of the
+positive digits and up to two letters that may also represent zero.
 
-A diferença é a ordem externa: os 14 números podem aparecer em qualquer
-permutação. Os limites da base continuam válidos porque reordenar os números
-não altera a soma dos comprimentos decimais. Todas as linhas e colunas da
-matriz têm pelo menos uma célula colorida; logo, seus valores são positivos.
+The difference is the external order: the 14 numbers may appear in any
+permutation. The base bounds remain valid because reordering the numbers
+does not change the sum of the decimal lengths. All rows and columns of
+the matrix have at least one colored cell; hence their values are
+positive.
 
-Toda permutação possui uma primeira linha. As primeiras linhas 0 e 13 já
-foram rejeitadas pelo teste anterior, com conferência independente. Esta
-ampliação cobre as outras doze, usando os mesmos intervalos de primos.
+Every permutation has a first row. First rows 0 and 13 were already
+rejected by the previous test, with an independent check. This extension
+covers the other twelve, using the same prime intervals.
 
-## Execução concluída
+## Completed run
 
-| Medida | Resultado |
+| Measure | Result |
 |---|---:|
-| Casos de perfil/base/primeira linha adicionais | 83.700 |
-| Valores de primo dominante | 163.860.480 |
-| Intervalos rejeitados pelo prefixo | 327.720.907 |
-| Intervalos que exigiram examinar a segunda cor | 53 |
-| Atribuições da segunda cor examinadas nesses intervalos | 108.710 |
-| Rejeições pelo primeiro número exato | 3.861 |
-| Rejeições pelo comprimento total diferente de 570 | 103.693 |
-| Casos que exigiram verificar a continuação da ordem | 1.156 |
-| Nós dessas árvores de ordens | 16.184 |
-| Árvores pendentes | 0 |
-| Correspondências completas | 0 |
+| Additional profile/base/first-row cases | 83,700 |
+| Dominant prime values | 163,860,480 |
+| Intervals rejected by the prefix | 327,720,907 |
+| Intervals that required examining the second color | 53 |
+| Second-color assignments examined in those intervals | 108,710 |
+| Rejections by the first exact number | 3,861 |
+| Rejections by the total length differing from 570 | 103,693 |
+| Cases that required checking the continuation of the order | 1,156 |
+| Nodes of those order trees | 16,184 |
+| Pending trees | 0 |
+| Complete matches | 0 |
 
-Nos 1.156 últimos casos, cada árvore tem 14 nós: a primeira linha compatível
-e cada uma das 13 opções para a segunda. Todas as segundas linhas causam
-contradição. Portanto, nenhuma permutação do restante pode reparar a lista.
-O programa permite continuar até 14 linhas quando necessário, mas os dados
-reais foram rejeitados antes disso.
+In the last 1,156 cases, each tree has 14 nodes: the compatible first row
+and each of the 13 options for the second. All second rows cause
+contradiction. Therefore no permutation of the rest can repair the list.
+The program allows continuing up to 14 rows when needed, but the real data
+were rejected before that.
 
-Dezesseis controles com base 1.601, azul 37, amarelo 101, mapas de dígitos
-direto/inverso e duas ordens conhecidas recuperaram a ordem plantada. Incluem
-linhas e colunas e ambas as orientações internas. Todos terminaram; o maior
-controle usou 92 nós. [Controles](controls.json).
+Sixteen controls with base 1,601, blue 37, yellow 101, direct/inverse
+digit maps and two known orders recovered the planted order. They include
+rows and columns and both internal orientations. All finished; the largest
+control used 92 nodes. [Controls](controls.json).
 
-## Conferência independente
+## Independent check
 
-O verificador não importa o buscador. Reutiliza somente as rotinas do
-verificador independente anterior para coeficientes, primos e contradições
-numéricas. Confere cada certificado de intervalo e todas as 108.710
-atribuições secundárias. Para as árvores restantes, reconstitui todas as
-opções de linha e usa conjuntos de dígitos por símbolo e símbolos por dígito
-para verificar cada contradição. Também confere a cobertura e os hashes da
-prova anterior que forneceu as primeiras linhas 0 e 13.
+The verifier does not import the searcher. It reuses only the routines of
+the previous independent verifier for coefficients, primes and numeric
+contradictions. It checks each interval certificate and all 108,710
+secondary assignments. For the remaining trees, it reconstitutes all row
+options and uses digit sets per symbol and symbols per digit to verify
+each contradiction. It also checks the coverage and the hashes of the
+previous proof that supplied the first rows 0 and 13.
 
-Todos os 83.700 casos adicionais, os 327.720.907 certificados de intervalo,
-as 108.710 atribuições secundárias e as 1.156 árvores foram conferidos.
-Não há estados pendentes nem correspondências. Juntamente com a prova
-anterior, isso exclui o modelo para todos os primos permitidos pelos limites
-de comprimento e qualquer ordem dos 14 números. [Verificação integral](verification.json).
+All 83,700 additional cases, the 327,720,907 interval certificates, the
+108,710 secondary assignments and the 1,156 trees were checked. There are
+no pending states and no matches. Together with the previous proof, this
+excludes the model for all primes allowed by the length bounds and any
+order of the 14 numbers. [Full verification](verification.json).
 
-## Artefatos e reprodução
+## Artifacts and reproduction
 
 ```powershell
 node solver/positional_prime_order.cjs
 node solver/verify_positional_prime_order.cjs
 ```
 
-O produtor recusa sobrescrever o diário existente. Nenhuma nova execução da
-busca é necessária; o processo da busca já terminou com saída 0.
+The producer refuses to overwrite the existing journal. No new run of the
+search is needed; the search process already ended with exit code 0.
 
-- [Especificação](spec.json).
-- [Resumo da busca](summary.json).
-- [Buscador e árvores de ordens](../../solver/positional_prime_order.cjs).
-- [Verificador independente](../../solver/verify_positional_prime_order.cjs).
+- [Specification](spec.json).
+- [Search summary](summary.json).
+- [Searcher and order trees](../../solver/positional_prime_order.cjs).
+- [Independent verifier](../../solver/verify_positional_prime_order.cjs).
 
-Os certificados binários guardam a posição da contradição de cada intervalo.
-As raras entradas que não foram rejeitadas dessa forma possuem tabelas
-completas dos primos da outra cor e, quando necessário, árvores de ordens.
+The binary certificates store the position of each interval's
+contradiction. The rare entries not rejected that way have complete tables
+of the primes of the other color and, when needed, order trees.
 
-Nenhuma saída forneceu uma senha para AES. Esta investigação testa uma
-interpretação delimitada da matriz; não exclui outros significados de
-`matrixsumlist` ou métodos que transformem os números antes de escrevê-los.
+No output provided a password for AES. This investigation tests a bounded
+interpretation of the matrix; it does not exclude other meanings of
+`matrixsumlist` or methods that transform the numbers before writing them.

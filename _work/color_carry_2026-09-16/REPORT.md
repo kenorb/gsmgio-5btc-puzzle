@@ -1,120 +1,120 @@
-# Chaves das cores com transporte decimal
+# Color keys with decimal carry
 
-16/09/2026. **Nenhuma senha final recuperada.** A família de todos os
-pesos inteiros fixos de azul/amarelo foi examinada com soma e subtração
-de inteiros, incluindo transporte entre casas. FAED não produz bytes
-de sete bits; os candidatos de DBBI não deram uma decifração autenticada
-nem a chave pública do prêmio.
+16/09/2026. **No final password recovered.** The family of all the
+fixed integer weights of blue/yellow was examined with integer sum and
+subtraction, including carry between digits. FAED produces no seven-bit
+bytes; the DBBI candidates yielded neither an authenticated decryption
+nor the prize's public key.
 
-## Diferença em relação à rodada anterior
+## Difference from the previous round
 
-O [teste anterior](../color_residue_2026-09-16/REPORT.md) operava em
-cada dígito separadamente. Por exemplo, `18 + 05` produz `13` sem
-transporte, mas `23` na soma inteira. Não se pode usar aquele resultado
-para excluir automaticamente a segunda operação.
+The [previous test](../color_residue_2026-09-16/REPORT.md) operated on
+each digit separately. For example, `18 + 05` produces `13` without
+carry, but `23` in the integer sum. That result cannot be used
+to automatically rule out the second operation.
 
-Mantém-se a mesma família de listas da matriz 14×14 original:
+The same family of lists of the original 14×14 matrix is kept:
 
-- Azul e amarelo recebem quaisquer inteiros fixos por cor.
-- Preto e branco recebem, independentemente, 0 ou 1.
-- As 14 somas de linhas ou colunas são reduzidas módulo 10.
-- A lista é usada nas duas direções e em todos os alinhamentos cíclicos.
+- Blue and yellow receive any fixed integers per color.
+- Black and white receive, independently, 0 or 1.
+- The 14 row or column sums are reduced mod 10.
+- The list is used in both directions and in all cyclic alignments.
 
-Como as somas são reduzidas **antes** da operação seguinte, os cem pares
-de restos para azul/amarelo ainda cobrem todos os pesos inteiros,
-incluindo todos os primos sem teto numérico. Essa afirmação não abrange
-concatenar os valores completos das somas antes de reduzi-los.
+Since the sums are reduced **before** the next operation, the one hundred
+remainder pairs for blue/yellow still cover all the integer weights,
+including all the primes with no numeric ceiling. That statement does not cover
+concatenating the full values of the sums before reducing them.
 
-As 22.400 construções produzem **22.038 listas distintas**, idênticas às
-da rodada anterior. Cada lista de 14 dígitos é repetida e cortada para
-ter a mesma largura decimal `L` do campo. Esse é o inteiro `K`.
+The 22,400 constructions produce **22,038 distinct lists**, identical to those
+of the previous round. Each 14-digit list is repeated and cut to
+have the same decimal width `L` as the field. That is the integer `K`.
 
-## Duas interpretações do transporte
+## Two interpretations of the carry
 
-São examinadas as três operações `C + K`, `C - K` e `K - C`:
+The three operations `C + K`, `C - K` and `K - C` are examined:
 
-1. **Módulo `10^L`:** conserva a largura decimal, descartando o transporte
-   final e convertendo resultados negativos para seu resto não negativo.
-2. **Inteiro comum não negativo:** conserva o transporte final. Um
-   resultado negativo não tem a representação de bytes sem sinal deste
-   modelo e é rejeitado.
+1. **Mod `10^L`:** it keeps the decimal width, discarding the final carry
+   and converting negative results to their non-negative remainder.
+2. **Ordinary non-negative integer:** it keeps the final carry. A
+   negative result has no unsigned byte representation in this
+   model and is rejected.
 
-`C` é todo DBBI ou FAED, nas ordens original e inversa, com `a=1..i=9`.
-Qualquer **uma** das nove letras pode também valer zero por ocorrência,
-independentemente. Os zeros à esquerda não alteram `L`, que continua
-definido pelo campo original. O resultado precisa ter todos os bytes
-mínimos abaixo de 128.
+`C` is the whole DBBI or FAED, in original and reverse order, with `a=1..i=9`.
+Any **one** of the nine letters may also be worth zero per occurrence,
+independently. Leading zeros do not change `L`, which remains
+defined by the original field. The result must have all its minimal
+bytes below 128.
 
-## Resultado e conferência
+## Result and check
 
-| Família e campo | Casos completos | Caminhos que produzem bytes de sete bits |
+| Family and field | Complete cases | Paths that produce seven-bit bytes |
 |---|---:|---:|
-| Módulo `10^L`, DBBI | 1.190.052 | 29 |
-| Inteiro não negativo, DBBI | 1.190.052 | 26 |
-| Módulo `10^L`, FAED | 1.190.052 | 0 |
-| Inteiro não negativo, FAED | 1.190.052 | 0 |
-| **Total** | **4.760.208** | **55** |
+| Mod `10^L`, DBBI | 1,190,052 | 29 |
+| Non-negative integer, DBBI | 1,190,052 | 26 |
+| Mod `10^L`, FAED | 1,190,052 | 0 |
+| Non-negative integer, FAED | 1,190,052 | 0 |
+| **Total** | **4,760,208** | **55** |
 
-Não houve casos interrompidos. Foram percorridos 13.677.754 nós e
-produzidos **9.218.926 certificados de exclusão**. As contagens são de
-configurações declaradas; algumas operações podem coincidir, como somar
-ou subtrair uma chave zero.
+There were no interrupted cases. 13,677,754 nodes were traversed and
+**9,218,926 exclusion certificates** were produced. The counts are of
+declared configurations; some operations may coincide, such as adding
+or subtracting a zero key.
 
-Os 55 caminhos de DBBI correspondem a **38 sequências de bytes distintas**,
-todas com a letra `b` representando 0 ou 2. Nenhuma é formada somente por
-ASCII imprimível e TAB/LF/CR; a maior fração imprimível é 89,19%.
-Nenhuma dessas 38 sequências coincide com as 39 da rodada sem transporte.
+The 55 DBBI paths correspond to **38 distinct byte sequences**,
+all with the letter `b` representing 0 or 2. None is formed only of
+printable ASCII and TAB/LF/CR; the highest printable fraction is 89.19%.
+None of those 38 sequences coincides with the 39 of the round without carry.
 
-Um verificador independente reconstruiu as matrizes e todas as chaves.
-Para conferir cada intervalo, ele calcula os quocientes inteiros e divide
-o intervalo nas fronteiras de `10^L`, em vez de reutilizar a transformação
-do buscador. Nos resultados comuns, confere a parte não negativa.
-Conta os inteiros de sete bits em cada intervalo e verifica a cobertura
-completa, sem sobreposição, de todas as máscaras. Todos os casos,
-certificados e candidatos foram reproduzidos sem divergência.
+An independent verifier rebuilt the matrices and all the keys.
+To check each interval, it computes the integer quotients and splits
+the interval at the boundaries of `10^L`, instead of reusing the searcher's
+transformation. On the common results, it checks the non-negative part.
+It counts the seven-bit integers in each interval and verifies the complete
+coverage, without overlap, of all the masks. All the cases,
+certificates and candidates were reproduced without divergence.
 
-Controles: 1.350 comparações com enumeração direta de máscaras, 204
-recuperações de mensagens plantadas, 2.640 verificações independentes de
-imagens de intervalos, 65.536 inteiros pequenos e 300 larguras maiores.
+Controls: 1,350 comparisons with direct mask enumeration, 204
+recoveries of planted messages, 2,640 independent checks of
+interval images, 65,536 small integers and 300 larger widths.
 
-## Validação dos candidatos
+## Validation of the candidates
 
-As duas ordens de bytes geraram 76 materiais distintos. Cada um foi usado
-diretamente e como SHA256 hexadecimal, nos blobs SMALL, TAIL32 e COSMIC,
-com EVP-SHA256 e EVP-MD5:
+The two byte orders generated 76 distinct materials. Each was used
+directly and as hexadecimal SHA256, on the SMALL, TAIL32 and COSMIC blobs,
+with EVP-SHA256 and EVP-MD5:
 
-- **152 senhas distintas e 912 decisões AES**.
-- Três paddings aceitos, todos com EVP-MD5: um TAIL32 e dois SMALL. Os
-  corpos de 79 bytes têm frações imprimíveis de 35,44%, 39,24% e 44,30%.
-  Nenhum apresentou uma estrutura que autentique a abertura.
-- **342 escalares válidos distintos**, provenientes dos SHA256 dos
-  materiais e de todas as janelas de 32 bytes, sem coincidência com a
-  chave pública do prêmio ou sua negação.
+- **152 distinct passwords and 912 AES decisions**.
+- Three paddings accepted, all with EVP-MD5: one TAIL32 and two SMALL. The
+  79-byte bodies have printable fractions of 35.44%, 39.24% and 44.30%.
+  None showed a structure that authenticates the opening.
+- **342 distinct valid scalars**, coming from the SHA256 of the
+  materials and from all the 32-byte windows, with no coincidence with the
+  prize's public key or its negation.
 
-PyCryptodome 3.23.0 e coincurve 21.0.0 reproduziram todas as decisões AES,
-inclusive rejeições, os três corpos completos e todos os pontos da curva.
-A fase 3.2 conhecida, o gerador secp256k1 e a conversão da pubkey para
-`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` serviram como controles.
+PyCryptodome 3.23.0 and coincurve 21.0.0 reproduced all the AES decisions,
+including rejections, the three full bodies and all the curve points.
+The known phase 3.2, the secp256k1 generator and the conversion of the pubkey into
+`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` served as controls.
 
-## Limites e reprodução
+## Limits and reproduction
 
-Esta rodada fecha a lacuna do transporte **para essas chaves reduzidas e
-essa conversão em bytes de sete bits**. Não identifica os valores corretos
-das cores. Não cobre concatenação das somas completas, pesos diferentes
-por célula, outros valores de preto/branco, outra substituição de dígitos,
-várias letras zeráveis simultaneamente ou uma representação binária
-diferente. Padding isolado continua sem valor de autenticação.
+This round closes the carry gap **for those reduced keys and
+that conversion into seven-bit bytes**. It does not identify the correct
+values of the colors. It does not cover concatenation of the full sums,
+different weights per cell, other black/white values, another digit
+substitution, several zeroable letters simultaneously or a different binary
+representation. Isolated padding still has no authentication value.
 
 ```powershell
 node solver/color_residue_carry.cjs
 node solver/verify_color_residue_carry.cjs
 ```
 
-Artefatos: [especificação](spec.json), [chaves](keys.json.gz),
-[casos e certificados](cases.jsonl.gz), [resumo](summary.json),
-[candidatos](candidates.json), [oráculos](oracles.json),
-[verificação estrutural](verification.json),
-[verificação criptográfica independente](oracle_verification.json).
+Artifacts: [specification](spec.json), [keys](keys.json.gz),
+[cases and certificates](cases.jsonl.gz), [summary](summary.json),
+[candidates](candidates.json), [oracles](oracles.json),
+[structural verification](verification.json),
+[independent cryptographic verification](oracle_verification.json).
 
-Programas: [buscador](../../solver/color_residue_carry.cjs) e
-[verificador](../../solver/verify_color_residue_carry.cjs).
+Programs: [searcher](../../solver/color_residue_carry.cjs) and
+[verifier](../../solver/verify_color_residue_carry.cjs).

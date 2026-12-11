@@ -92,7 +92,7 @@ MAPS = {
 
 # ── Native base-9 checkerboard model (hypothesis: dbbi/faed's a-i alphabet IS the
 # digit system, not a lossy stand-in for decimal 0-9). Escape-share analysis (see
-# doc/GSMG_PUZZLE.md) found {b,e} matches the known-good 3.2.2 escape-digit character
+# docs/GSMG_PUZZLE.md) found {b,e} matches the known-good 3.2.2 escape-digit character
 # share (47.25% vs 46.98%) far better than any other pair among all 36 candidates,
 # and segments dbbi cleanly (no dangling escape). That forces a 7-top + 9 + 9 = 25
 # symbol code table, not 8+10+10=28 -- consistent with a classic 25-letter
@@ -282,7 +282,7 @@ def chain_add(seed, length, base):
     d[i] = (d[i-1]+d[i-2]) % base. This is the real VIC cipher's mechanism for
     turning a short keyword-derived seed into an arbitrarily long masking
     keystream (a deterministic, non-carrying analogue of a one-time pad) --
-    see doc/GSMG_PUZZLE.md's "Plan A" section. Returns None if the seed is too
+    see docs/GSMG_PUZZLE.md's "Plan A" section. Returns None if the seed is too
     short to bootstrap the recurrence."""
     if len(seed) < 2:
         return None
@@ -431,7 +431,7 @@ def evp_bytes_to_key(passwd: bytes, salt: bytes, digest_name="sha256", key_len=3
     were never independently confirmed for these specific blobs -- there's no known
     passphrase for either one to validate against (unlike the checkerboard cipher's
     VALIDATION_NUM crib). OpenSSL `enc` changed its default digest from MD5 to SHA-256
-    in OpenSSL 1.1.0, before this puzzle's 2019 launch. See doc/GSMG_PUZZLE.md."""
+    in OpenSSL 1.1.0, before this puzzle's 2019 launch. See docs/GSMG_PUZZLE.md."""
     digest = {"md5": hashlib.md5, "sha1": hashlib.sha1, "sha256": hashlib.sha256}[digest_name]
     d = b""
     prev = b""
@@ -448,7 +448,7 @@ def pbkdf2_bytes_to_key(passwd: bytes, salt: bytes, iterations: int, digest_name
     way the legacy digest-chain derivation splits its output. Never previously
     implemented in this oracle -- `Salted__` identifies the OpenSSL container, not
     which KDF/cipher produced it, so a correct passphrase against the wrong KDF
-    would silently fail every prior sweep (see path 1, doc/GSMG_PUZZLE.md 2026-07-24
+    would silently fail every prior sweep (see path 1, docs/GSMG_PUZZLE.md 2026-07-24
     review)."""
     d = hashlib.pbkdf2_hmac(digest_name, passwd, salt, iterations, dklen=key_len + iv_len)
     return d[:key_len], d[key_len:key_len + iv_len]

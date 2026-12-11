@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """QR finder `#FAFAFA` full-mask tile predictability audit (2026-08-21).
 
-Origin: `doc/Brainstorms/2026-08-21 - QR FAFAFA Full-Mask Pattern
+Origin: `docs/Brainstorms/2026-08-21 - QR FAFAFA Full-Mask Pattern
 Identification Brainstorm.md`, proposed experiment A1 + D3.
 
 Question: can a small periodic binary tile learned from three predeclared ring

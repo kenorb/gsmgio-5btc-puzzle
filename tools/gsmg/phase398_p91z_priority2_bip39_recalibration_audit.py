@@ -4,7 +4,7 @@ continuation brainstorm -- recalibrating Phase 394's BIP39 checksum sweep
 under the two grid-native symbol-to-2-bit mappings only, instead of all 24
 permutations.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`, Priority 2. Phase 394 tried all 24 permutations of
 `{b,c,d,e} -> {0,1,2,3}` (24 mappings x 154 windows = 3,696 trials, 13
 checksum-valid, versus a uniform expectation of `3696/256 ~= 14.44`). The

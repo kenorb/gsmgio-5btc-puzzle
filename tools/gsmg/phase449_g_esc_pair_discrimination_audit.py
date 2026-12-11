@@ -23,8 +23,8 @@ from prime_matrixsum_reconstruction import mirror9
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE_FILES = {
-    "open_gap_registry": REPO_ROOT / "doc/GSMG_OPEN_GAP_REGISTRY.md",
-    "object_faed": REPO_ROOT / "doc/GSMG_OBJECT_FAED.md",
+    "open_gap_registry": REPO_ROOT / "docs/GSMG_OPEN_GAP_REGISTRY.md",
+    "object_faed": REPO_ROOT / "docs/GSMG_OBJECT_FAED.md",
     "phase34": REPO_ROOT / "tools/gsmg/findings/P00034.md",
     "phase43": REPO_ROOT / "tools/gsmg/findings/P00043.md",
     "phase112": REPO_ROOT / "tools/gsmg/findings/P00112.md",

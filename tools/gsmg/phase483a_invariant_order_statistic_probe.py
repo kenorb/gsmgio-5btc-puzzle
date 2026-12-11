@@ -20,7 +20,7 @@ import numpy as np
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 CORPUS_FILE = REPO_ROOT / "wordlists/gsmg/cosmic_duality_book_full_text.txt"
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 483A Substitution-Invariant Order Statistic Probe.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 483A Substitution-Invariant Order Statistic Probe.md"
 DEFAULT_LOCK = SCRIPT_DIR / "phase483a_execution_lock.json"
 
 LENGTH = 436

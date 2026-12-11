@@ -1,50 +1,50 @@
 ---
 name: related-problem-ladder
-description: "Constrói e resolve um problema relacionado, menor ou controlável, para testar o mecanismo de uma hipótese antes da campanha principal, sem transferir conclusões além do demonstrado. Use em pesquisa aberta; não use para substituir a verificação do alvo real."
+description: "Builds and solves a related, smaller or controllable problem to test the mechanism of a hypothesis before the main campaign, without transferring conclusions beyond what was demonstrated. Use in open research; do not use to replace the verification of the real target."
 ---
 
-# Escada de problemas relacionados
+# Ladder of related problems
 
-Use quando o problema principal for caro ou ambíguo e a hipótese envolver um mecanismo difícil de
-observar diretamente (cifra, construção combinatória, recorrência, regra de seleção), mas uma versão
-menor conservar uma propriedade decisiva: codificação, simetria, limite, invariante, oráculo ou modo de
-falha. O problema-ponte ensina sobre o mecanismo; não transforma analogia em solução nem declara o alvo.
+Use when the main problem is expensive or ambiguous and the hypothesis involves a mechanism that is hard to
+observe directly (cipher, combinatorial construction, recurrence, selection rule), but a smaller version
+preserves a decisive property: encoding, symmetry, bound, invariant, oracle or failure
+mode. The bridge problem teaches about the mechanism; it does not turn analogy into solution nor declare the target.
 
-## Definição da ponte
+## Definition of the bridge
 
-Escreva antes de executar:
+Write before executing:
 
-1. problema principal e pergunta aberta;
-2. problema relacionado, estritamente mais simples, com entradas e saídas completas (um caso
-   positivo conhecido ou uma instância sintética controlada);
-3. propriedade/mecanismo preservado, sua relevância e o que foi deliberadamente removido;
-4. diferenças que bloqueiam transferência automática;
-5. a previsão que diferencia a hipótese de alternativas e o experimento, prova ou contraexemplo
-   que decide a ponte, com o critério que permite transportar a conclusão ao problema real.
+1. main problem and open question;
+2. related problem, strictly simpler, with complete inputs and outputs (a known
+   positive case or a controlled synthetic instance);
+3. preserved property/mechanism, its relevance and what was deliberately removed;
+4. differences that block automatic transfer;
+5. the prediction that distinguishes the hypothesis from alternatives and the experiment, proof or counterexample
+   that decides the bridge, with the criterion that allows carrying the conclusion to the real problem.
 
-Use uma escada curta — controle conhecido, problema relacionado, problema-alvo — com critério
-independente de sucesso por degrau. Evite degraus decorativos: se a versão reduzida não pode eliminar
-uma hipótese, calibrar um parâmetro ou revelar um invariante útil, ela não justifica trabalho.
+Use a short ladder — known control, related problem, target problem — with an independent
+success criterion per rung. Avoid decorative rungs: if the reduced version cannot eliminate
+a hypothesis, calibrate a parameter or reveal a useful invariant, it does not justify work.
 
-## Execução
+## Execution
 
-Resolva ou caracterize primeiro o degrau simples, com controles positivos e nulos casados quando
-houver estatística; documente cobertura, parâmetros e sementes. Busque a regularidade e a construção
-que a quebre. Compare a previsão com o resultado antes de aumentar o espaço de busca. Registre
-explicitamente quais conclusões não podem ser transferidas: simplificações podem introduzir
-simetrias falsas.
+Solve or characterize the simple rung first, with positive controls and matched nulls when
+there is statistics; document coverage, parameters and seeds. Look for the regularity and the construction
+that breaks it. Compare the prediction with the result before enlarging the search space. Record
+explicitly which conclusions cannot be transferred: simplifications can introduce
+false symmetries.
 
-No GSMG, mantenha o oráculo duro do prêmio separado do oráculo do problema-ponte: um teste em
-`dbbi`, uma fase anterior ou uma construção sintética pode validar a operação, mas não é uma
-abertura AES nem uma privkey do prêmio.
+In GSMG, keep the hard oracle of the prize separate from the oracle of the bridge problem: a test on
+`dbbi`, an earlier phase or a synthetic construction can validate the operation, but it is not an
+AES opening nor a privkey of the prize.
 
-## Conclusão e saída
+## Conclusion and output
 
-Classifique o resultado como **transferível** (mecanismo demonstrado igual), **orientador**
-(prioriza a hipótese sem decidir o alvo) ou **não transferível** (uma diferença bloqueia a
-inferência). Nunca apresente resultado orientador como prova do problema principal.
+Classify the result as **transferable** (mechanism demonstrated identical), **orienting**
+(prioritizes the hypothesis without deciding the target) or **non-transferable** (a difference blocks the
+inference). Never present an orienting result as proof of the main problem.
 
-Entregue uma recomendação curta — promover a hipótese a uma campanha finita, alterá-la com base
-em evidência ou encerrá-la — com a definição executável dos problemas, a tabela de preservações
-e diferenças, entradas, transformações, contagens, controles, cobertura, resultado, classificação
-e a razão exata da decisão. Encaminhe alegações finais para proof-certificate.
+Deliver a short recommendation — promote the hypothesis to a finite campaign, change it based on
+evidence or close it — with the executable definition of the problems, the table of preservations
+and differences, inputs, transformations, counts, controls, coverage, result, classification
+and the exact reason for the decision. Refer final claims to proof-certificate.

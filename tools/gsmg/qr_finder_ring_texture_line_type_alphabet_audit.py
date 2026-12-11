@@ -3,7 +3,7 @@
 
 New idea raised directly by the user during the "Divergence pass 2"
 follow-up conversation in
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
 instead of reading individual pixels (idea 3, Phase 301) or tick gaps
 (idea 2, Phase 302), classify each *row as a whole* into one of a small
 number of line "types" and read the row-type sequence itself as a symbol

@@ -1,23 +1,23 @@
-# Leitura integral e reconciliação do ENDGAME
+# Full reading and reconciliation of the ENDGAME
 
-Em 11/09/2026 foram lidas as **2.923 linhas e 131 títulos** do ENDGAME
-existente antes destas anotações. O manifesto registra o hash dessa versão e
-os intervalos lidos. Não foram reexecutadas todas as campanhas históricas:
-os números delas continuam sendo resultados reportados pelos respectivos autores.
-Foram conferidos diretamente o script original recuperado e contextos específicos
-das mensagens primárias.
+On 11/09/2026 the **2,923 lines and 131 headings** of the ENDGAME
+existing before these notes were read. The manifest records the hash of that version and
+the intervals read. The historical campaigns were not all re-run:
+their numbers remain results reported by their respective authors.
+The recovered original script and specific contexts
+of the primary messages were checked directly.
 
-## Resultado que muda uma pendência documental
+## Result that changes a documented pending item
 
-O arquivo **`dbbi_sum_faed.py` existe no export de Downloads**. Foi publicado
-por **X, mensagem #63518, 22/05/2026 às 06:59:21**, imediatamente antes da
-explicação do método em #63520. Tem **1.899 bytes**, como os metadados do export,
-e SHA256:
+The file **`dbbi_sum_faed.py` exists in the Downloads export**. It was published
+by **X, message #63518, 22/05/2026 at 06:59:21**, immediately before the
+method explanation in #63520. It has **1,899 bytes**, per the export metadata,
+and SHA256:
 
 `e4496050bb1424b87964949b160a1ac3ddc826958e0a86c89373b3d6a8ea9642`
 
-Depois da inspeção integral do código, sua execução foi comparada com
-`solver/blue_net_attack.py`: a matriz e as três saídas coincidem exatamente.
+After the full inspection of the code, its execution was compared with
+`solver/blue_net_attack.py`: the matrix and the three outputs match exactly.
 
 ```text
 JLIQFOPGVBLSENDTHECZAGJJYDSWCGUDJNFTWB
@@ -25,70 +25,70 @@ JLUPFLPGLBLUENETDICZAGAJQDSWCGUDONFHWB
 OLIQUBROVQLTOSETHEXQYOJSSICJFGUDCCVBWQ
 ```
 
-Isso encerra a pendência do **código ausente**, mas não autentica os fragmentos
-como instruções do criador e não revela senha nova. A imagem #63517 ainda está
-marcada como não incluída no export consultado. A cópia integral do script foi
-preservada em `original_dbbi_sum_faed.py`, sem alterações.
+This closes the **missing code** pending item, but does not authenticate the fragments
+as instructions from the creator and reveals no new password. Image #63517 is still
+marked as not included in the consulted export. The full copy of the script was
+preserved in `original_dbbi_sum_faed.py`, unaltered.
 
-**Limite do nosso teste anterior:** a hipótese excluída era
-`14 valores → somas/distâncias de pares → dbbi`.
-A receita de X faz `dbbi → pesos de 91 arestas → 14 somas → XOR com somas de faed`.
-São sentidos e modelos diferentes. A contradição matemática do primeiro não
-refuta o segundo. Este último tem resultados reproduzíveis, mas continua sem
-consequência criptográfica validada; suas máscaras e palavras escolhidas exigem
-cuidado com seleção posterior ao resultado.
+**Limit of our previous test:** the excluded hypothesis was
+`14 values → pair sums/distances → dbbi`.
+X's recipe does `dbbi → weights of 91 edges → 14 sums → XOR with sums of faed`.
+These are different senses and models. The mathematical contradiction of the former does not
+refute the latter. The latter has reproducible results, but still no
+validated cryptographic consequence; its masks and chosen words require
+care about post-result selection.
 
-## Como ler as conclusões conflitantes
+## How to read the conflicting conclusions
 
-| Afirmação encontrada no histórico | Leitura sustentada pelas verificações |
+| Claim found in the history | Reading supported by the checks |
 |---|---|
-| Chain1–4, `cc` e os 35 blocos são o caminho validado | Os bytes são reproduzíveis; isso não autentica a senha nem o caminho. As auditorias posteriores retiram essa validação. SMALL, TAIL32 e COSMIC originais continuam sem abertura demonstrada. |
-| XOR dos SHA256 reproduz `a795…`, logo a gramática é provada | A igualdade identifica a construção comunitária dessa senha. Não demonstra que o criador usou essa construção. |
-| Quatro paddings `01` demonstram falsidade com probabilidade 1/65.536 | Esse cálculo presume uma distribuição de comprimentos e independência que não foram estabelecidas. Entre resultados aleatórios selecionados por padding válido, aproximadamente 255/256 terminam com pad de um byte. A crítica forte à cadeia é a falta de estrutura independente e a máscara que impõe `Salted__`, não esse produto de probabilidades. |
-| `Salted__` prova EVP-SHA256 | O cabeçalho não identifica o digest. SHA256 é confirmado nos controles das fases conhecidas e deve ser priorizado; o KDF dos três blobs desconhecidos continua sem demonstração direta. |
-| `BTCSEED` confirma a segunda camada e o ramo do prêmio | O prefixo é reproduzível, mas depende de somente oito posições de `faed`. Não valida os outros 562 símbolos. A raridade sob determinado modelo nulo não prova intenção nem identifica uma segunda cifra. |
-| `matrixsumlist=101` está resolvido | A matriz tem 101 uns. A função desse número e das listas de linhas/colunas na senha permanece hipótese. |
-| Toda cifra clássica, livro ou segunda porta foi descartada | Foram examinadas famílias delimitadas, por vezes com bons controles. Negativos não cobrem todos os alfabetos, rotas, chaves, formatos e mecanismos possíveis. |
-| “Regular Bitcoin Private key” exclui BIP39 | Identifica o objetivo; não exclui uma representação ou derivação intermediária. |
-| “Close friends” e laptop escondido provam que falta informação privada | São falas do criador; não demonstram que a solução pública dependa de informação privada. |
-| A p.39 de Cosmic Duality foi indicada explicitamente | A correção de proveniência já registrada identifica o anexo elogiado como a capa com yin-yang. A escolha da p.39 é interpretação comunitária. |
-| “Bingo” identifica inequivocamente Looking Forward | Há associação contextual plausível; não há resposta direta que nomeie livro, página ou algoritmo. |
+| Chain1–4, `cc`, and the 35 blocks are the validated path | The bytes are reproducible; this does not authenticate the password or the path. The later audits withdraw that validation. The original SMALL, TAIL32, and COSMIC remain without a demonstrated opening. |
+| XOR of the SHA256s reproduces `a795…`, so the grammar is proven | The equality identifies the community construction of that password. It does not demonstrate that the creator used that construction. |
+| Four `01` paddings demonstrate falsity with probability 1/65,536 | That calculation assumes a distribution of lengths and an independence that were not established. Among random results selected by valid padding, approximately 255/256 end with a one-byte pad. The strong criticism of the chain is the lack of independent structure and the mask that imposes `Salted__`, not that product of probabilities. |
+| `Salted__` proves EVP-SHA256 | The header does not identify the digest. SHA256 is confirmed in the controls of the known phases and should be prioritized; the KDF of the three unknown blobs still lacks a direct demonstration. |
+| `BTCSEED` confirms the second layer and the prize branch | The prefix is reproducible, but depends on only eight positions of `faed`. It does not validate the other 562 symbols. The rarity under a given null model does not prove intent nor identify a second cipher. |
+| `matrixsumlist=101` is solved | The matrix has 101 ones. The function of that number and of the row/column lists in the password remains hypothesis. |
+| Every classical cipher, book, or second door was discarded | Bounded families were examined, sometimes with good controls. Negatives do not cover all possible alphabets, routes, keys, formats, and mechanisms. |
+| "Regular Bitcoin Private key" rules out BIP39 | It identifies the goal; it does not rule out an intermediate representation or derivation. |
+| "Close friends" and the hidden laptop prove that private information is missing | These are statements by the creator; they do not demonstrate that the public solution depends on private information. |
+| p.39 of Cosmic Duality was explicitly indicated | The provenance correction already recorded identifies the praised attachment as the cover with the yin-yang. The choice of p.39 is community interpretation. |
+| "Bingo" unambiguously identifies Looking Forward | There is a plausible contextual association; there is no direct answer that names a book, page, or algorithm. |
 
-Não é necessário aceitar todas as conclusões de uma seção para aproveitar os
-testes que ela documenta. Tampouco uma seção mais recente é automaticamente
-correta: fonte, método e alcance precisam concordar.
+It is not necessary to accept all the conclusions of a section to make use of the
+tests it documents. Nor is a more recent section automatically
+correct: source, method, and scope must agree.
 
-## Duas falas primárias reconferidas
+## Two primary statements re-checked
 
-**TAIL32 — 10/06/2023, #8569.** O criador escreveu três respostas sequenciais:
-“Correct. / No. / Can't say anything about this.” As três mensagens anteriores
-de PoW tratavam, respectivamente, do blob ainda não aberto (#8566), da hipótese
-de conter a dica procurada para SalPhaseIon (#8567) e da tabela da fase 2 (#8568).
-A leitura contextual favorece que o TAIL32 continuava aberto e não era aquela
-dica de SalPhaseIon. Não há `reply_to_message_id`; o alinhamento é contextual.
-Isso favorece manter TAIL32 como alvo paralelo, sem pressupor que abri-lo seja
-pré-requisito obrigatório para SMALL.
+**TAIL32 — 10/06/2023, #8569.** The creator wrote three sequential replies:
+"Correct. / No. / Can't say anything about this." The three preceding
+PoW messages dealt, respectively, with the still-unopened blob (#8566), with the hypothesis
+of containing the sought hint for SalPhaseIon (#8567), and with the phase 2 table (#8568).
+The contextual reading favors that TAIL32 was still open and was not that
+SalPhaseIon hint. There is no `reply_to_message_id`; the alignment is contextual.
+This favors keeping TAIL32 as a parallel target, without presuming that opening it is
+a mandatory prerequisite for SMALL.
 
-**“Pfff. Coincidence.” — 01/09/2026, #70307.** Não tem resposta encadeada a uma
-mensagem específica. Imediatamente antes, #70306 responde à numerologia de
-Diego Schmidt (#70303), que relacionava um derivado de YOUWON ao número 13224
-e ao passaporte de Neo. Portanto, é excessivo apresentá-la como uma refutação
-formal e isolada do fragmento YOUWON original. Os testes negativos e as
-ressalvas estatísticas desse fragmento permanecem; a atribuição da refutação
-ao criador deve conservar esse contexto.
+**"Pfff. Coincidence." — 01/09/2026, #70307.** It has no threaded reply to a
+specific message. Immediately before, #70306 replies to the numerology of
+Diego Schmidt (#70303), which related a derivative of YOUWON to the number 13224
+and to Neo's passport. Therefore, it is excessive to present it as a formal and isolated refutation
+of the original YOUWON fragment. The negative tests and the
+statistical caveats about that fragment remain; the attribution of the refutation
+to the creator must keep that context.
 
-## Consequência para a investigação
+## Consequence for the investigation
 
-**A SalPhaseIon continua sendo a prioridade escolhida, com SMALL como primeiro
-alvo de validação e TAIL32/COSMIC como alvos paralelos.** A leitura integral
-não trouxe uma senha nem uma nova instrução operacional confirmada.
+**SalPhaseIon remains the chosen priority, with SMALL as the first
+validation target and TAIL32/COSMIC as parallel targets.** The full reading
+did not yield a password or a new confirmed operational instruction.
 
-Não há motivo para voltar à cadeia dos 35 blocos, repetir as campanhas
-registradas ou procurar o código de X novamente. O código recuperado fecha
-uma lacuna de fonte e permite revisar a receita exata; não justifica outra
-varredura das mesmas senhas. Uma nova tentativa deve explicar uma ligação
-ainda não demonstrada entre os dados e as pistas, com consequência testável
-no texto completo ou nos blobs originais.
+There is no reason to return to the chain of 35 blocks, repeat the recorded campaigns,
+or look for X's code again. The recovered code closes
+a source gap and allows reviewing the exact recipe; it does not justify another
+sweep of the same passwords. A new attempt must explain a link
+not yet demonstrated between the data and the clues, with a testable
+consequence on the full text or on the original blobs.
 
-Artefatos desta leitura: `reading_manifest.json`, `primary_context.json`,
-`original_script_check.json` e `original_dbbi_sum_faed.py`.
+Artifacts of this reading: `reading_manifest.json`, `primary_context.json`,
+`original_script_check.json`, and `original_dbbi_sum_faed.py`.

@@ -11,7 +11,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 FILE_PATHS = {
-    "protocol": REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 482A FAED Plaintext Frequency Signature Protocol.md",
+    "protocol": REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 482A FAED Plaintext Frequency Signature Protocol.md",
     "audit_script": SCRIPT_DIR / "phase482a_faed_frequency_signature_audit.py",
     "verifier": SCRIPT_DIR / "phase482a_verify_run.py",
     "cb_common": SCRIPT_DIR / "cb_common.py",
@@ -19,7 +19,7 @@ FILE_PATHS = {
     "segmenter": SCRIPT_DIR / "checkerboard_code_ic_oracle.py",
     "phase410": SCRIPT_DIR / "phase410_solved_vector_toolchain_provenance_audit.py",
     "p32_sibling": SCRIPT_DIR / "p32_sibling_password_audit.py",
-    "wayback_phase23": REPO_ROOT / "doc/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html",
+    "wayback_phase23": REPO_ROOT / "docs/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html",
     "readme": REPO_ROOT / "README.md",
     "matrix_scene": REPO_ROOT / "wordlists/gsmg/matrix_architect_scene_through_choice_words.txt",
     "book_transcription": REPO_ROOT / "wordlists/gsmg/cosmic_duality_book_full_text.txt",

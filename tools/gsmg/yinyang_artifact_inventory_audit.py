@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the bounded, assertion-backed GSMG yin-yang artifact inventory.
 
-This implements Phases 1-2 of doc/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md.
+This implements Phases 1-2 of docs/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md.
 It inventories exactly seven pre-registered artifact families, evaluates the
 pre-registered qualification table, and runs no cipher or password oracle.
 """

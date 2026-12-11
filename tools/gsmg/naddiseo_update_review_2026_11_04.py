@@ -27,7 +27,7 @@ from phase546_prefix_selectivity_curve import arm_a_perms, prefix_codes, encode
 from phase515_ternary_decomposition_square_matrix_audit import expand
 
 ROOT = Path(__file__).resolve().parents[2]
-SNAPSHOT = ROOT / "doc/evidence/NADDISEO_UPDATE_REVIEW_2026_11_04.json"
+SNAPSHOT = ROOT / "docs/evidence/NADDISEO_UPDATE_REVIEW_2026_11_04.json"
 B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 TARGETS = {"1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe", "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa"}
 

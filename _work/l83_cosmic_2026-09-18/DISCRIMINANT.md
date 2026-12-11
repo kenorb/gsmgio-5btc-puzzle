@@ -1,115 +1,115 @@
-# O discriminante L83 × L84 estava na fala do Arquiteto
+# The L83 × L84 discriminant was in the Architect's speech
 
-**Achado: o argumento que justifica L84.** L84 já vinha sendo **adotado** como premissa; o que faltava
-era a razão. O argumento abaixo é documental e direto, não estatístico, e resolve **metade** da
-"ligação ainda desconhecida" da §6.
+**Finding: the argument that justifies L84.** L84 had already been **adopted** as a premise; what was missing
+was the reason. The argument below is documentary and direct, not statistical, and resolves **half** of the
+"still unknown link" of §6.
 
-> **O que já estava no repositório, para não inflar o achado.** Em 17/09,
-> [`prime_host_l84`](../prime_host_l84_2026-09-17/REPORT.md) fixou L84 **a pedido do usuário** e
-> registrou honestamente o buraco: *"Não foi necessário resolver a ambiguidade com L83 para executar
-> esta rodada: L84/A foi fixado explicitamente. **A justificativa dessa escolha continua sendo uma
-> hipótese.**"* O `ENDGAME.md` também já anotava que L84 tem "os números do Arquiteto".
-> A contribuição desta rodada não é a escolha — é a **justificativa** que aquele report declarou
-> ausente, mais a reconstrução independente que confere a segmentação byte a byte.
+> **What was already in the repository, so as not to inflate the finding.** On 17/09,
+> [`prime_host_l84`](../prime_host_l84_2026-09-17/REPORT.md) fixed L84 **at the user's request** and
+> honestly recorded the hole: *"Resolving the ambiguity with L83 was not necessary to run
+> this round: L84/A was fixed explicitly. **The justification of that choice remains a
+> hypothesis.**"* The `ENDGAME.md` also already noted that L84 has "the Architect's numbers".
+> This round's contribution is not the choice — it is the **justification** that report declared
+> missing, plus the independent reconstruction that checks the segmentation byte for byte.
 
-## A frase
+## The sentence
 
-Na fase 3.2 (`README.md`, linhas 554–555), a fala do Arquiteto — o mesmo texto que o rótulo
-`lastwordsbeforearchichoice` nomeia — diz:
+In phase 3.2 (`README.md`, lines 554–555), the Architect's speech — the same text the label
+`lastwordsbeforearchichoice` names — says:
 
 > **REINSERTING THE PRIME BASICS** AFTER WHICH YOU WILL BE REQUIRED TO SELECT FROM OVER
 > **TWENTY-THREE** CIPHERS **SIXTEEN** ENCRYPTIONS AND OR **SEVEN** INTERTWINED PASSWORDS TO FIND THE
 > ACTUAL PRIVATE KEY
 
-Repare que a frase **começa nomeando o próprio passo**: "reinserting the prime basics" é
-`yellowblueprimes`, a segmentação por posições primas. Ela então dá três números: **23, 16 e 7**.
+Note that the sentence **starts by naming the step itself**: "reinserting the prime basics" is
+`yellowblueprimes`, the segmentation by prime positions. It then gives three numbers: **23, 16 and 7**.
 
-## O que a segmentação produz
+## What the segmentation produces
 
-Reconstruída do zero e validada contra o resíduo publicado
+Rebuilt from scratch and validated against the published residue
 ([REPORT.md](REPORT.md)):
 
-| | marcadores | `b` | `be` | bate a fala? |
+| | markers | `b` | `be` | matches the speech? |
 |---|---|---|---|---|
-| **L84** | 23 | **16** | **7** | **os três números** |
-| L83 | 23 | 15 | 8 | só o 23 |
+| **L84** | 23 | **16** | **7** | **all three numbers** |
+| L83 | 23 | 15 | 8 | only the 23 |
 
-L84 reproduz **23 = 16 + 7** exatamente como a fala enumera. L83 acerta o total e erra a repartição.
+L84 reproduces **23 = 16 + 7** exactly as the speech enumerates. L83 gets the total right and errs on the split.
 
-## Por que o argumento não tinha sido formulado
+## Why the argument had not been formulated
 
-O `ENDGAME.md` **menciona** que L84 tem "os números do Arquiteto", mas o teste de desambiguação que ele
-narra logo em seguida é o das **cores da matriz** — e conclui, corretamente, que as cores casam com as
-duas segmentações e portanto "não desambiguam". A conclusão sobre as cores acabou lida como se nada
-desambiguasse, e a menção aos números ficou como observação solta, nunca como discriminante.
+The `ENDGAME.md` **mentions** that L84 has "the Architect's numbers", but the disambiguation test it
+narrates right after is the one of the **matrix colors** — and it concludes, correctly, that the colors match both
+segmentations and therefore "do not disambiguate". The conclusion about the colors ended up read as if nothing
+disambiguated, and the mention of the numbers remained a loose observation, never a discriminant.
 
-São dois argumentos independentes:
+There are two independent arguments:
 
-- **cores** → confirmam a segmentação, não escolhem entre as duas (5 casamentos, não 4);
-- **números 16/7** → escolhem, e escolhem L84.
+- **colors** → confirm the segmentation, but do not choose between the two (5 matches, not 4);
+- **numbers 16/7** → choose, and they choose L84.
 
-O que esta rodada acrescenta ao segundo é a **frase inteira**: ela não só contém 23/16/7, ela **começa
-nomeando o passo** — "reinserting the prime basics" é `yellowblueprimes`. Um número solto é
-coincidência; um número enunciado imediatamente depois do nome da operação é especificação.
+What this round adds to the second is the **whole sentence**: it not only contains 23/16/7, it **starts by
+naming the step** — "reinserting the prime basics" is `yellowblueprimes`. A loose number is
+coincidence; a number stated immediately after the operation's name is specification.
 
-## A ressalva que derruba metade da força — os números são do filme
+## The caveat that cuts half the strength — the numbers are from the movie
 
-**Descoberta depois de escrever o acima, conferindo o caderno histórico.** A fala não é do criador: é o
-Arquiteto de *Matrix Reloaded*, copiada e editada. O original
-([registro de 01/09](../../docs/historico/ENDGAME_chronological_2026.md), diff palavra a palavra contra
-duas transcrições concordantes) diz:
+**Discovered after writing the above, while checking the historical notebook.** The speech is not the creator's: it is the
+Architect of *Matrix Reloaded*, copied and edited. The original
+([record of 01/09](../../docs/historico/ENDGAME_chronological_2026.md), word-by-word diff against
+two concordant transcriptions) says:
 
 > reinserting the **prime program**. After which you will be required to select from the matrix
 > **23 individuals — 16 female, 7 male** — to rebuild Zion.
 
-O criador trocou **só os substantivos**: `prime program → prime basics`, `individuals → ciphers`,
-`female → encryptions`, `male → intertwined passwords`, `the matrix → over`. Os números **23, 16 e 7
-são herdados do roteiro**, não escolhidos por ele.
+The creator swapped **only the nouns**: `prime program → prime basics`, `individuals → ciphers`,
+`female → encryptions`, `male → intertwined passwords`, `the matrix → over`. The numbers **23, 16 and 7
+are inherited from the script**, not chosen by him.
 
-Isso desmonta a parte do meu argumento que dizia "a mesma frase nomeia o passo **e** enumera a
-repartição, logo é especificação": **essa adjacência é do filme**. No roteiro, "reinserting the prime
-program" já vem seguido de "16 female, 7 male". Eu li como desenho do autor o que é estrutura do texto
-que ele copiou.
+This dismantles the part of my argument that said "the same sentence names the step **and** enumerates the
+split, hence it is specification": **that adjacency is from the movie**. In the script, "reinserting the prime
+program" already comes followed by "16 female, 7 male". I read as the author's design what is the structure of the text
+he copied.
 
-Some-se que **23 não discrimina nada**: π(83) = π(84) = 23, então o total de marcadores é consequência
-aritmética do comprimento, idêntico nas duas segmentações. Resta só a repartição.
+Add that **23 discriminates nothing**: π(83) = π(84) = 23, so the total of markers is an arithmetic consequence
+of the length, identical in both segmentations. Only the split remains.
 
-## Força e limite, reavaliados
+## Strength and limit, reassessed
 
-**O que sobra de força.** Das duas segmentações que a regra admite, só L84 reproduz a repartição
-16/7 — L83 dá 15/8. O autor demonstrou estar trabalhando com essa fala (usou-a inteira, como plaintext
-da 3.2), então mirar a repartição ao desenhar `dbbi` é plausível e barato dentro da regra 4. O argumento
-passa a ser **condicional**: *se* ele desenhou para bater os números do roteiro, então L84.
+**What strength remains.** Of the two segmentations the rule admits, only L84 reproduces the split
+16/7 — L83 gives 15/8. The author demonstrably worked with this speech (he used it whole, as the plaintext
+of 3.2), so aiming the split when designing `dbbi` is plausible and cheap within rule 4. The argument
+becomes **conditional**: *if* he designed to match the script's numbers, then L84.
 
-**O que caiu.** A premissa desse "se" não tem evidência independente. E o prior não é desprezível: as
-duas segmentações diferem por um único token, logo suas repartições são sempre adjacentes — dado que
-uma delas ia cair perto de 16/7, que a vizinha exata batesse é menos surpreendente do que parecia.
+**What fell.** The premise of that "if" has no independent evidence. And the prior is not negligible: the
+two segmentations differ by a single token, so their splits are always adjacent — given that
+one of them would land near 16/7, the exact neighbor matching it is less surprising than it seemed.
 
-**Limite que já estava.** É argumento **semântico**, não prova. "Over twenty-three ciphers" pode ser
-narrativa e não especificação, e nada garante que 16/7 se refira aos tipos de marcador.
+**Limit already present.** It is a **semantic** argument, not a proof. "Over twenty-three ciphers" may be
+narrative rather than specification, and nothing guarantees that 16/7 refers to the marker types.
 
-## Consequência prática — pequena, e é preciso dizer isso
+## Practical consequence — small, and it must be said
 
-**Nenhum resultado muda.** A maioria das campanhas já varria L83 **e** L84 em paralelo, e as que não
-varriam já haviam escolhido L84: `prime_host_l84_2026-09-17` (fixou L84 por decisão declarada) e
-`zero_free_numerals_2026-09-17` (só L84). Ou seja, o argumento **não abre trabalho novo nem invalida
-trabalho velho** — ele converte uma premissa adotada por conveniência em premissa fundamentada, e
-com isso justifica retroativamente essas duas campanhas, que até aqui carregavam uma escolha sem razão.
+**No result changes.** Most campaigns already swept L83 **and** L84 in parallel, and the ones that did not
+sweep both had already chosen L84: `prime_host_l84_2026-09-17` (fixed L84 by declared decision) and
+`zero_free_numerals_2026-09-17` (L84 only). That is, the argument **opens no new work nor invalidates
+old work** — it converts a premise adopted for convenience into a grounded premise, and
+with that retroactively justifies those two campaigns, which until now carried a choice without a reason.
 
-O ganho real é de **prioridade**: onde uma varredura custa o dobro por rodar as duas segmentações, há
-motivo para gastar em L84 primeiro. Com a ressalva da proveniência, esse motivo é mais fraco do que a
-primeira versão desta nota dizia, mas não some — nada mudou a favor de L83.
+The real gain is in **priority**: where a sweep costs double for running both segmentations, there is
+reason to spend on L84 first. With the provenance caveat, that reason is weaker than the
+first version of this note said, but it does not vanish — nothing changed in favor of L83.
 
-A §6 **não** passa de duas incógnitas para uma. A segmentação continua sem prova; o que ela ganhou foi
-uma razão condicional para a escolha já em uso. A incógnita cara — **como `matrixsumlist` consome o
-resíduo** — segue inteira.
+§6 does **not** go from two unknowns to one. The segmentation remains unproven; what it gained was
+a conditional reason for the choice already in use. The expensive unknown — **how `matrixsumlist` consumes the
+residue** — remains whole.
 
-## O que isto custou e o que ensina
+## What it cost and what it teaches
 
-Este documento foi corrigido **duas vezes** depois de publicado: primeiro por inflar a novidade (L84 já
-era premissa adotada), depois por inflar a força (os números são do roteiro). As duas correções vieram
-de ler o próprio repositório — o report de 17/09 e o caderno histórico —, não de dado novo.
+This document was corrected **twice** after publication: first for inflating the novelty (L84 was already
+an adopted premise), then for inflating the strength (the numbers are from the script). Both corrections came
+from reading the repository itself — the 17/09 report and the historical notebook —, not from new data.
 
-A lição operacional é a regra 3 do `AGENTS.md` levada a sério: **conferir o que já está registrado antes
-de afirmar, não só antes de codar.** O caderno histórico é declarado "só para arqueologia", mas continha
-os dois fatos que decidiam o peso deste achado.
+The operational lesson is rule 3 of `AGENTS.md` taken seriously: **check what is already recorded before
+claiming, not only before coding.** The historical notebook is declared "for archaeology only", but it contained
+the two facts that decided the weight of this finding.

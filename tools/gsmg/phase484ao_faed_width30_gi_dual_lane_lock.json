@@ -44,7 +44,7 @@
   "schedule_sha256": "ca219a6b0dca02e142b80581a097098320869e621bc202296c253e290f028dc9",
   "sources_sha256": {
     "tools/gsmg/phase484ao_locked_faed_width30_gi_dual_lane.py": "ae8b0de884c43447688abb8653211be2cef77ac5d0c7fdfd21f2f37c36da974c",
-    "doc/Brainstorms/2026-09-12 - Phase 484AO Locked FAED Width30 GI Dual-Lane Protocol.md": "d78384e3ff8bc2bf496e0c96265728fdfbe4c6045b7c3c6b7588fa2208a05175",
+    "docs/Brainstorms/2026-09-12 - Phase 484AO Locked FAED Width30 GI Dual-Lane Protocol.md": "d78384e3ff8bc2bf496e0c96265728fdfbe4c6045b7c3c6b7588fa2208a05175",
     "tools/gsmg/phase484a_raw_symbol_vic_solver.py": "f42cc5a5b3126ba59706d6bbcf51297f63143ec674a2910774e36c6f9f29fc27",
     "tools/gsmg/phase484j_constructive_prefix_beam_probe.py": "5d4677811b43737d41b406628d723b62d576d756051abe3c5e1922af36266354",
     "tools/gsmg/phase484ai_width30_early_switch_full_solve.py": "ae69887543a2944dbe9a594991d15993354ceb979e8a00b035b6803c8b636b47",

@@ -6,7 +6,7 @@ test, cipher search, or oracle call. This script's only computation is
 machine-verifying that every quoted claim below is byte-present (after
 whitespace normalization) in the cited phase's own findings-store entry,
 then reporting the frozen synthesis conclusions from
-`doc/Brainstorms/2026-08-29 - Phase 451 G-YIN-001 BTCSEED Topology
+`docs/Brainstorms/2026-08-29 - Phase 451 G-YIN-001 BTCSEED Topology
 Synthesis Protocol.md`.
 """
 

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "phase": 518,
   "status": "frozen_before_implementation_and_real_scoring_corrected_same_day",
-  "protocol": "doc/Brainstorms/2026-09-17 - Phase 518 Positional Cross-Stream Correspondence Gate Protocol.md",
+  "protocol": "docs/Brainstorms/2026-09-17 - Phase 518 Positional Cross-Stream Correspondence Gate Protocol.md",
   "protocol_sha256": "464455dd6a68604ac6fac7ed1ff851c1e067ce04473e9e2ed9f8dd2ef019f2e3",
   "scope": "positional_cross_stream_correspondence_gate_only",
   "phase_level_disposition": "corroboration_only_no_gap_closure",

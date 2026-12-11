@@ -2,7 +2,7 @@
 """Phase 426: conditional held-out structure audit of the BTCSEED tail.
 
 The protocol was frozen before execution in
-``doc/Brainstorms/2026-08-27 - Phase 426 BTCSEED Held-Out Continuation Structure Pre-Registration.md``.
+``docs/Brainstorms/2026-08-27 - Phase 426 BTCSEED Held-Out Continuation Structure Pre-Registration.md``.
 Only ``decoded[7:]`` is tested.  The null consists of exact-multiset
 permutations of those 563 letters; no decoder variants or downstream oracles
 are evaluated.

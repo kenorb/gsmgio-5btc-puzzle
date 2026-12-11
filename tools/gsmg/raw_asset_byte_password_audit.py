@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Raw authenticated-asset-byte password audit (P32 Family 3).
 
-Executes doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md's "P32 Family 3 -- raw
+Executes docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md's "P32 Family 3 -- raw
 binary asset bytes as password material" (source:
-doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text
+docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text
 Recombination.md, "Candidate family 3"). No phase before this one has
 hashed the *raw on-disk bytes* of a puzzle asset -- as opposed to its
 pixel/visible content, already extensively covered elsewhere -- as
@@ -48,7 +48,7 @@ mis-summarized as "everything else... excluded," not actually re-checked
 against the stated cutoff. A mime-type filter also silently dropped
 `lato-regular-webfont.woff` (`20220706220803`, `application/font-woff`),
 the one font Family 3's own scope explicitly covers. All four are added,
-copied into this repo (`doc/img/site_mirror/`, mirroring the source
+copied into this repo (`docs/img/site_mirror/`, mirroring the source
 mirror's own relative paths) rather than read live from the external,
 uncommitted mirror directory. Separately, round 1 asserted only aggregate
 counts (88/83/81/76) for the Telegram creator-media class, which a
@@ -78,10 +78,10 @@ asset (fonts, if any were mirrored)"), not silently included.
 Round 3 also fixed an overstatement: describing all 7 site assets as
 "independently confirmed pre-2023" implied every one had a second,
 separately-recorded source the way `favicon_small.png` does (a live
-Wayback CDX capture, doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md,
+Wayback CDX capture, docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md,
 recorded before this mirror was ever consulted). The other 6 rest on the
 local mirror tool's own `_manifest.json` alone -- a single external,
-uncommitted source, not independently re-verified. `doc/img/site_mirror/
+uncommitted source, not independently re-verified. `docs/img/site_mirror/
 PROVENANCE.json`, committed alongside the 4 new asset files, pins that
 source manifest's own SHA-256 and the exact 6 accepted rows (orig URL,
 timestamp, mime, local path, byte count) verbatim, cross-checked in
@@ -94,15 +94,15 @@ document's own two non-excluded provenance classes exactly:
 
 **A. Authenticated historical site-response bytes (7 files):**
 
-  - `doc/img/icons/favicon_small.png` -- SHA-256 independently confirmed
+  - `docs/img/icons/favicon_small.png` -- SHA-256 independently confirmed
     against a live Wayback CDX capture, 2019-04-28
-    (doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md).
-  - `doc/img/icons/logo_medium.png` -- confirmed present in the site
+    (docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md).
+  - `docs/img/icons/logo_medium.png` -- confirmed present in the site
     mirror with an old (2020-08-30) fetch timestamp, and per Phase 162
     shares an identical Adobe XMP export batch timestamp with
     `favicon_small.png` ("confirming they're from the same branding
     export batch").
-  - `doc/img/gsmg_puzzle_stage1.png` (== `puzzle.png`) -- present
+  - `docs/img/gsmg_puzzle_stage1.png` (== `puzzle.png`) -- present
     unchanged in this repo since 2020-04-25 (commit `c4b6a20`) and
     byte-identical to a 2025-05-20 Wayback capture of
     `beta.gsmg.io/puzzle` (FINDINGS.md, on-chain/DNS forensics phase).
@@ -112,13 +112,13 @@ document's own two non-excluded provenance classes exactly:
     stated precisely rather than implied stronger than it is. 5+ years
     of byte-identical observation while the rest of the site became an
     unrelated product is still the basis for treating it as reliable.
-  - `doc/img/site_mirror/img/background-full.jpg` -- mirror fetch
+  - `docs/img/site_mirror/img/background-full.jpg` -- mirror fetch
     timestamp `20220706222904`.
-  - `doc/img/site_mirror/img/front_bg_1920.svg` -- mirror fetch
+  - `docs/img/site_mirror/img/front_bg_1920.svg` -- mirror fetch
     timestamp `20230626163906`.
-  - `doc/img/site_mirror/img/front_bittrex.svg` -- mirror fetch
+  - `docs/img/site_mirror/img/front_bittrex.svg` -- mirror fetch
     timestamp `20230718041248`.
-  - `doc/img/site_mirror/fonts/lato-regular-webfont.woff` -- mirror fetch
+  - `docs/img/site_mirror/fonts/lato-regular-webfont.woff` -- mirror fetch
     timestamp `20220706220803`; the only font in the local mirror with
     pre-cutoff provenance (`lato-regular-webfont.woff2` also exists but
     only with a `20260418` live-fetch timestamp, excluded).
@@ -182,8 +182,8 @@ document's own two non-excluded provenance classes exactly:
   - Any of the 88 creator-media records dated on/after 2023-09 (7
     records excluded on this basis alone).
   - Every non-creator ("community") Telegram media file --
-    `doc/telegram_shortlist_fullsize/*` (33 images, senders never the
-    creator account) and `doc/telegram_vovam_deleted_thread/*_annotated*`
+    `docs/telegram_shortlist_fullsize/*` (33 images, senders never the
+    creator account) and `docs/telegram_vovam_deleted_thread/*_annotated*`
     (3 locally-annotated derivatives) -- the source document's
     explicitly non-core classes.
 """
@@ -225,29 +225,29 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 # a future edit is caught by self_test() rather than silently changing
 # what this audit covers.
 SITE_ASSETS = [
-    ("doc/img/icons/favicon_small.png",
+    ("docs/img/icons/favicon_small.png",
      "934f46d6a0a168a7ca2af725604d7e1dab8ee825ad0d7c682dbb252cc2be1423",
      "site favicon; SHA-256 confirmed by live Wayback CDX capture 2019-04-28"),
-    ("doc/img/icons/logo_medium.png",
+    ("docs/img/icons/logo_medium.png",
      "eb360eeff3501b94e40d8ffc4364e795016fd39acc47a64870b727c119ec3a47",
      "site logo raster; old (2020-08-30) mirror fetch timestamp, shares an "
      "XMP export batch with favicon_small.png (Phase 162)"),
-    ("doc/img/gsmg_puzzle_stage1.png",
+    ("docs/img/gsmg_puzzle_stage1.png",
      "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830",
      "gsmg.io/puzzle QR page; 2020-04-25 repo copy byte-identical to a "
      "2025-05-20 Wayback capture of beta.gsmg.io/puzzle (retrospective "
      "cross-observation stability, not an independently-dated original "
      "capture the way favicon_small.png's is)"),
-    ("doc/img/site_mirror/img/background-full.jpg",
+    ("docs/img/site_mirror/img/background-full.jpg",
      "249e3012eb381474af5e092ce2a01d8b9ab931e9332ad034172ec931dd85ac08",
      "site background image; mirror fetch timestamp 20220706222904"),
-    ("doc/img/site_mirror/img/front_bg_1920.svg",
+    ("docs/img/site_mirror/img/front_bg_1920.svg",
      "dc8fa8a4932dde6a6df57319ad1b7f62fcec1b4bef94503563a1a510170f1937",
      "site background SVG; mirror fetch timestamp 20230626163906"),
-    ("doc/img/site_mirror/img/front_bittrex.svg",
+    ("docs/img/site_mirror/img/front_bittrex.svg",
      "3319d9e8a8154237a9b40b35c9961fddcedc83b5ad5f61305a02d9b4bc938d5e",
      "site exchange-badge SVG; mirror fetch timestamp 20230718041248"),
-    ("doc/img/site_mirror/fonts/lato-regular-webfont.woff",
+    ("docs/img/site_mirror/fonts/lato-regular-webfont.woff",
      "9ea835c0b3da06e21880c6426ac7894919209e60b7743a24862a6f0f39c24954",
      "site webfont; mirror fetch timestamp 20220706220803 (the .woff2 "
      "sibling is excluded -- only a 20260418 live-fetch timestamp)"),
@@ -522,15 +522,15 @@ def _self_test_keywrap_hit_handling():
 def _self_test_favicon_small_matches_wayback_hash():
     """Cross-checks this module's own pinned hash against the independently
     recorded Wayback CDX authentication in
-    doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md, rather than trusting this
+    docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md, rather than trusting this
     module's docstring claim alone."""
     expected = "934f46d6a0a168a7ca2af725604d7e1dab8ee825ad0d7c682dbb252cc2be1423"
-    entry = next(a for a in SITE_ASSETS if a[0] == "doc/img/icons/favicon_small.png")
+    entry = next(a for a in SITE_ASSETS if a[0] == "docs/img/icons/favicon_small.png")
     assert entry[1] == expected
 
 
 def _self_test_provenance_json_matches_site_assets():
-    """doc/img/site_mirror/PROVENANCE.json's 6 accepted rows are checked
+    """docs/img/site_mirror/PROVENANCE.json's 6 accepted rows are checked
     against the actual committed files -- byte count and, via each row's
     `local` basename, the matching SITE_ASSETS entry's own pinned SHA-256
     -- so the committed provenance record cannot drift from what

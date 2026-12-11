@@ -24,7 +24,7 @@ because only `25` yields a *valid* DMS coordinate (minutes < 60) once the
 `B = 25`, `H = 42` (no second negation), the same whole-string-reversal
 operation Phase 269 already tests reproduces `51 52 28.0 N 4 24 23.2 E` --
 a real coordinate near a real SafeNet/Thales facility, cited in this
-project's own `doc/GSMG_PHASE2_DECENTRALAND_COORDINATE_AUDIT.md` as "the
+project's own `docs/GSMG_PHASE2_DECENTRALAND_COORDINATE_AUDIT.md` as "the
 established SafeNet reading" without ever recording the B/H values that
 actually produce it. Phase 269's own script, meanwhile, silently used the
 *other* B/H values throughout, so it never actually tested the material

@@ -4,7 +4,7 @@ All constants below are copied verbatim from the community's most rigorous publi
 effort on this puzzle (`halbgott29a/gsmgio-5btc-puzzle` fork: `cb2.py`,
 `joint_attack.py`, `faed_base9.py`), re-extracted programmatically (not retyped) to
 avoid transcription errors in security-sensitive fixed strings. See
-`../../doc/GSMG_PUZZLE.md` for the full writeup of what these represent.
+`../../docs/GSMG_PUZZLE.md` for the full writeup of what these represent.
 """
 
 # The two still-undecoded strings from the SalPhaseIon page (9-symbol alphabet a-i).

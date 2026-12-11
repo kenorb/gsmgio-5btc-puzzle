@@ -2,7 +2,7 @@
   "phase": 471,
   "date": "2026-09-02",
   "protocol": {
-    "path": "doc/Brainstorms/2026-09-02 - Phase 471 DBBI Route Canonicalization and Structure Diagnostic Protocol.md",
+    "path": "docs/Brainstorms/2026-09-02 - Phase 471 DBBI Route Canonicalization and Structure Diagnostic Protocol.md",
     "sha256": "fe4dfd36563923015bb60e96f9406aeabdb87aaaf1c391dc498c91a2c802adb7"
   },
   "audit_script": {

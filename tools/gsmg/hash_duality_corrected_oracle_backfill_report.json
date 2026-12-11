@@ -20,5 +20,5 @@
     "elapsed_seconds": 88.504
   },
   "stage4_ecb_stream_keywrap": "NOT RUN -- separately costed, ~480M+ nominal decrypt combinations, requires its own preregistered contract",
-  "topology_caveat": "Closes oracle coverage for the frozen hash-duality candidate family only. Does not validate the inherited linear-chain topology edge (doc/GSMG_TOPOLOGY_AUDIT.md); Phases 369-373 leave that edge unresolved/a tie."
+  "topology_caveat": "Closes oracle coverage for the frozen hash-duality candidate family only. Does not validate the inherited linear-chain topology edge (docs/GSMG_TOPOLOGY_AUDIT.md); Phases 369-373 leave that edge unresolved/a tie."
 }

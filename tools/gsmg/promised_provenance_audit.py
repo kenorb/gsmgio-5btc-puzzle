@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Provenance follow-up to `promised_standalone_audit.py` (Phase 109) and
-brainstorm item 11 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md`).
+brainstorm item 11 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md`).
 
 Item 11 asks two things about `promised`, the macro clue's final,
 still-unconsumed token: (1) has it been given an operational role anywhere

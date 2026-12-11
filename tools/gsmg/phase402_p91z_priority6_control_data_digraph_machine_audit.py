@@ -5,7 +5,7 @@
 combining machines, rather than reading only the control rail alone
 (Priority 1, Phase 397) or leaving the data rail unused.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`, Priority 6, frozen by the user as an exact contract before
 this script was written:
 

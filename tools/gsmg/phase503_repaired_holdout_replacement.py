@@ -13,7 +13,7 @@ import phase502_repaired_width19_holdout as phase502
 
 SCRIPT_DIR=Path(__file__).resolve().parent
 REPO_ROOT=SCRIPT_DIR.parents[1]
-PROTOCOL=REPO_ROOT/'doc/Brainstorms/2026-09-13 - Phase 503 Repaired Holdout Replacement Cell.md'
+PROTOCOL=REPO_ROOT/'docs/Brainstorms/2026-09-13 - Phase 503 Repaired Holdout Replacement Cell.md'
 LOCK_PATH=SCRIPT_DIR/'phase503_execution_lock.json'
 PRIOR_ROOT=REPO_ROOT/'_work/phase502/i3_s3'
 PRIOR_RESULT=PRIOR_ROOT/'phase502_complete_result.json'

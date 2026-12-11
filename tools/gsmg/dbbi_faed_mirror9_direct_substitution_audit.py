@@ -2,7 +2,7 @@
 """Candidate family -- mirror9 direct substitution on full DBBI/FAED (2026-08-15).
 
 Executes idea 3 from
-doc/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md, against the
+docs/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md, against the
 FULL raw streams (idea 1's "remainder" framing was checked first and found
 unexecutable -- see that doc's corrected idea 1 entry -- so this runs
 against all of DBBI/FAED, not a hypothetical partial selection).

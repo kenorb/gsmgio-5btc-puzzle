@@ -1,107 +1,107 @@
-# O resíduo como seleção: saltos sobre `faed`
+# The residue as a selection: jumps over `faed`
 
-**Estado: negativo, com cobertura exaustiva do espaço declarado.** Nenhuma abertura, nenhuma chave,
-nenhum texto.
+**Status: negative, with exhaustive coverage of the declared space.** No opening, no key,
+no text.
 
-## Por que esta hipótese
+## Why this hypothesis
 
-As leituras **textuais** do resíduo estão esgotadas: `a1z26` sob todas as 3.628.800 bijeções e todos os
-caminhos (PRs #15, #16), ASCII decimal sob todas as bijeções (PR #15), o `To_Base(16)` da página
-(PR #7), o resíduo como lista das 28 somas, e os 512 subconjuntos de "zeroed out" (PR #8).
+The residue's **textual** readings are exhausted: `a1z26` under all 3.628.800 bijections and all
+paths (PRs #15, #16), decimal ASCII under all bijections (PR #15), the `To_Base(16)` of the page
+(PR #7), the residue as the list of the 28 sums, and the 512 "zeroed out" subsets (PR #8).
 
-Sobrou a hipótese que nunca teve gramática para enumerar: **o resíduo pode não codificar linguagem**.
-Se não é texto, a leitura natural seguinte é **seleção** — e aqui há um teto algébrico que ninguém
-tinha usado.
+What remained was the hypothesis that never had a grammar to enumerate: **the residue may not
+encode language**. If it is not text, the next natural reading is **selection** — and here there is
+an algebraic cap nobody had used.
 
-## O teto
+## The cap
 
-A soma dos valores do resíduo (`a=1…i=9`) é **341** em L84 e **336** em L83. Ambas **cabem nos 570
-símbolos de `faed`**. Logo o resíduo pode ser lido como uma sequência de **saltos** que escolhe 61 (ou
-60) posições em `faed` *sem dar a volta* — e o offset inicial admite apenas **230** valores em L84 e
-**235** em L83.
+The sum of the residue's values (`a=1…i=9`) is **341** in L84 and **336** in L83. Both **fit within the 570
+symbols of `faed`**. So the residue can be read as a sequence of **jumps** that picks 61 (or
+60) positions in `faed` *without wrapping around* — and the initial offset admits only **230** values in L84 and
+**235** in L83.
 
-Isso torna o espaço pequeno e fechado, em vez de uma família aberta.
+This makes the space small and closed, instead of an open family.
 
-## Cobertura
+## Coverage
 
-4 resíduos (L84 e L83, cada um direto e invertido) × 2 âncoras (o símbolo **antes** ou **depois** de
-cada salto) × 2 direções (para frente e para trás) × **todos** os offsets que mantêm o percurso dentro
-de `faed`: **3.712 seleções**, todas distintas.
+4 residues (L84 and L83, each direct and reversed) × 2 anchors (the symbol **before** or **after**
+each jump) × 2 directions (forward and backward) × **all** the offsets that keep the path within
+`faed`: **3.712 selections**, all distinct.
 
-Cada seleção devolve ~60 símbolos de `faed`, testados de três formas:
+Each selection returns ~60 symbols of `faed`, tested in three ways:
 
-| teste | cobertura | resultado |
+| test | coverage | result |
 |---|---|---|
-| Texto (`clean_scorer`) | 3.712 materiais | melhor **−6,516** (inglês real: −3,679) |
-| Chave (sha256 do material, 2 alvos, pubkey comp. e não) | 3.712 | **0 hits** |
-| Senha (`raw` e `sha256hex`, 3 blobs × 2 KDF) | 7.424 senhas, **44.544 AES** | **0 candidatos** |
+| Text (`clean_scorer`) | 3.712 materials | best **−6,516** (real English: −3,679) |
+| Key (sha256 of the material, 2 targets, pubkey comp. and not) | 3.712 | **0 hits** |
+| Password (`raw` and `sha256hex`, 3 blobs × 2 KDF) | 7.424 passwords, **44.544 AES** | **0 candidates** |
 
-Paddings: 167 observados contra 174,68 esperados — **z = −0,58**, ruído.
+Paddings: 167 observed against 174,68 expected — **z = −0,58**, noise.
 
-**Controles.** A regra de salto é reproduzida num caso conhecido (saltos `[3,1,4]` sobre `faed` a partir
-do offset 0 devolvem `dgd`); e a fase 2 abre com `sha256hex("causality")` pelo mesmo caminho de código
-do executor.
+**Controls.** The jump rule is reproduced on a known case (jumps `[3,1,4]` over `faed` from
+offset 0 return `dgd`); and phase 2 opens with `sha256hex("causality")` through the same code path
+as the executor.
 
-## Alcance
+## Scope
 
-Fecha a leitura do resíduo como **saltos aditivos sobre `faed`**, em todas as âncoras, direções e
-offsets — por exaustão do espaço, não por amostra.
+It closes the reading of the residue as **additive jumps over `faed`**, across all anchors, directions and
+offsets — by exhaustion of the space, not by sample.
 
-Não fecha: saltos com outro mapeamento símbolo→valor (aqui vale `a=1…i=9`), saltos sobre outro campo
-(`dbbi` tem 91 símbolos, então 341 daria a volta — é outra hipótese, com wrap), seleção por máscara em
-vez de salto, nem o resíduo como parâmetro em vez de seletor.
+It does not close: jumps with another symbol→value mapping (here `a=1…i=9` holds), jumps over another field
+(`dbbi` has 91 symbols, so 341 would wrap around — that is another hypothesis, with wrap), selection by
+mask instead of jump, nor the residue as a parameter instead of a selector.
 
-O ponto que fica: a hipótese "o resíduo não é linguagem" continua viva, e esta foi a sua primeira
-instância concreta a ser testada e descartada.
+The point that stands: the hypothesis "the residue is not language" remains alive, and this was its first
+concrete instance to be tested and discarded.
 
-## Continuações: wrap em `dbbi`, pares em grades e bijeção
+## Continuations: wrap on `dbbi`, pairs on grids and bijection
 
-As quatro continuações declaradas acima foram atacadas
-([`seletor_grades.json`](seletor_grades.json)). Uma morreu só pelo teto, duas foram fechadas por
-exaustão e a quarta entra como amostra declarada.
+The four continuations declared above were attacked
+([`seletor_grades.json`](seletor_grades.json)). One died by the cap alone, two were closed by
+exhaustion and the fourth enters as a declared sample.
 
-### (A) `dbbi` como grade de pares: impossível, sem executar nada
+### (A) `dbbi` as a pair grid: impossible, without running anything
 
-Lendo L83 como 30 pares `(linha, coluna)` sobre `dbbi` (7×13): o resíduo tem valor **9** nas **duas**
-paridades de posição, e `dbbi` tem apenas **7 linhas**. Nenhuma das duas ordens funciona. Descartada
-por teto algébrico puro.
+Reading L83 as 30 pairs `(linha, coluna)` over `dbbi` (7×13): the residue has value **9** at **both**
+position parities, and `dbbi` has only **7 rows**. Neither of the two orders works. Discarded
+by pure algebraic cap.
 
-### (B) e (C): fechadas por exaustão
+### (B) and (C): closed by exhaustion
 
-| instância | cobertura |
+| instance | coverage |
 |---|---|
-| Saltos sobre `dbbi` (91) **com wrap** | 91 offsets × 4 resíduos × 2 âncoras × 2 direções = **1.456** |
-| Pares `(linha, coluna)` em `faed` (15×38) e na matriz (14×14) | ordens `lc`/`cl`, bases 0 e 1, 4 resíduos |
+| Jumps over `dbbi` (91) **with wrap** | 91 offsets × 4 residues × 2 anchors × 2 directions = **1.456** |
+| Pairs `(linha, coluna)` on `faed` (15×38) and on the matrix (14×14) | orders `lc`/`cl`, bases 0 and 1, 4 residues |
 
-Juntas: **1.480 materiais distintos**.
+Together: **1.480 distinct materials**.
 
-| teste | resultado |
+| test | result |
 |---|---|
-| Texto | melhor **−6,328** (inglês real −3,679) |
-| Chave (sha256, dois alvos) | **0 hits** |
-| Senha (`raw` + `sha256hex`, 3 blobs × 2 KDF) | 2.960 senhas, **17.760 AES**, **0 candidatos** |
+| Text | best **−6,328** (real English −3,679) |
+| Key (sha256, two targets) | **0 hits** |
+| Password (`raw` + `sha256hex`, 3 blobs × 2 KDF) | 2.960 passwords, **17.760 AES**, **0 candidates** |
 
-Paddings: 82 contra 69,65 esperados — **z = +1,48**, dentro do ruído.
+Paddings: 82 against 69,65 expected — **z = +1,48**, within noise.
 
-### (D) Saltos com bijeção arbitrária: amostra declarada
+### (D) Jumps with arbitrary bijection: declared sample
 
-Aqui o teto trabalha contra fechar: a soma dos saltos varia de **233 a 377** conforme a bijeção, e
-portanto **sempre** cabe nos 570 de `faed`. Nenhuma bijeção é eliminada por comprimento, e o espaço
-fica em `9! × offsets × 16` — grande demais para varrer com AES.
+Here the cap works against closing: the sum of the jumps ranges from **233 to 377** depending on the
+bijections, and therefore **always** fits within the 570 of `faed`. No bijection is eliminated by
+length, and the space is `9! × offsets × 16` — too large to sweep with AES.
 
-Amostra de **199.951 materiais**: melhor escore **−6,014**, **0 hits de chave**. Declarado como
-amostra, **não** exaustivo.
+Sample of **199.951 materials**: best score **−6,014**, **0 key hits**. Declared as a
+sample, **not** exhaustive.
 
-### Onde a hipótese "não é linguagem" está
+### Where the "not language" hypothesis stands
 
-| instância | estado |
+| instance | status |
 |---|---|
-| saltos aditivos sobre `faed` (sem wrap) | fechada (seção anterior) |
-| saltos sobre `dbbi` com wrap | **fechada** |
-| pares em `faed` e na matriz | **fechada** |
-| `dbbi` como grade de pares | **impossível por teto** |
-| saltos com bijeção arbitrária | **amostrada** |
-| resíduo como *parâmetro* (não seletor) | **aberta** |
+| additive jumps over `faed` (no wrap) | closed (previous section) |
+| jumps over `dbbi` with wrap | **closed** |
+| pairs on `faed` and on the matrix | **closed** |
+| `dbbi` as a pair grid | **impossible by cap** |
+| jumps with arbitrary bijection | **sampled** |
+| residue as *parameter* (not selector) | **open** |
 
-Nenhuma das leituras de seleção testadas produz texto, chave ou abertura. O melhor escore de todas elas
-fica em torno de −6, contra −3,7 do inglês real — a mesma distância da leitura identidade.
+None of the tested selection readings produces text, key or opening. The best score of all of them
+sits around −6, against −3,7 for real English — the same distance as the identity reading.

@@ -9,7 +9,7 @@ Reconcile Phase 41's and Phase 47's independent readings of "consume the
 marked prime/zero object" -- do they conflict, or are they the same
 operation viewed through two channels?
 
-The creator-authored dependency chain (`doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md`)
+The creator-authored dependency chain (`docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md`)
 includes a step "consume the marked prime/zero object" between the FEFE
 address `{1,4,21}` and "matrix sum/list". Two prior phases each proposed an
 operational reading of "consume" without cross-referencing the other:

@@ -1,77 +1,77 @@
-# Valores ASCII primos da URL e reinserção na matriz
+# Prime ASCII values of the URL and reinsertion into the matrix
 
-**Resultado: nenhuma senha final recuperada.** Foram testadas 3.250 senhas,
-nos três blobs e com os dois digests EVP declarados: 19.500 decisões AES.
-Os 80 paddings aceitos não contêm uma decifração validada; a maior proporção
-de caracteres ASCII imprimíveis/TAB/LF/CR foi 50,63%. Os 3.250 escalares
-derivados também não atingiram a chave pública do prêmio nem sua negação.
+**Result: no final password recovered.** 3,250 passwords were tested,
+against the three blobs and with the two declared EVP digests: 19,500 AES decisions.
+The 80 accepted paddings contain no validated decryption; the largest proportion
+of printable ASCII/TAB/LF/CR characters was 50.63%. The 3,250 derived scalars
+also did not reach the prize's public key nor its negation.
 
-## Hipótese e ligação com as pistas
+## Hypothesis and link with the clues
 
-As 24 células coloridas marcam o último bit dos 24 bytes de
-`gsmg.io/theseedisplanted`. Isso é verificável na imagem transcrita. A
-hipótese desta rodada interpreta os **valores ASCII** desses caracteres
-como os números a selecionar por primalidade, em vez de testar a primalidade
-de suas posições. Nenhuma fala do criador confirma essa operação.
+The 24 colored cells mark the last bit of the 24 bytes of
+`gsmg.io/theseedisplanted`. This is verifiable in the transcribed image. This
+round's hypothesis interprets the **ASCII values** of those characters
+as the numbers to be selected by primality, instead of testing the primality
+of their positions. No statement by the creator confirms this operation.
 
-Há nove caracteres com valor primo, formando `gmg/eeeae`:
-`103,109,103,47,101,101,101,97,101`. Sua soma é 863. Esses fatos aritméticos
-não autenticam uma mensagem ou uma regra do puzzle.
+There are nine characters with prime value, forming `gmg/eeeae`:
+`103,109,103,47,101,101,101,97,101`. Their sum is 863. These arithmetic facts
+do not authenticate a message or a rule of the puzzle.
 
-Foram fixadas três seleções: valores primos, valores não primos e todos os
-valores. As duas últimas são alternativas de comparação. Para cada seleção,
-foram construídas três matrizes:
+Three selections were fixed: prime values, non-prime values and all the
+values. The last two are comparison alternatives. For each selection,
+three matrices were built:
 
-1. Preservar os bits dos bytes selecionados e zerar os demais bytes.
-2. Substituir cada célula colorida pelo valor ASCII selecionado, ou zero,
-   conservando os bits das células sem cor.
-3. Fazer a mesma substituição, zerando também todas as células sem cor.
+1. Preserve the bits of the selected bytes and zero the remaining bytes.
+2. Replace each colored cell with the selected ASCII value, or zero,
+   keeping the bits of the uncolored cells.
+3. Make the same replacement, also zeroing all uncolored cells.
 
-Os quatro bits finais da espiral original são zero e permanecem zero.
-As nove matrizes geram listas de linhas, colunas, linhas+colunas,
-colunas+linhas e intercalação linha/coluna, também em ordem inversa:
-**90 listas**. Cada lista recebe seis formatos fixos: decimal concatenado,
-vírgulas, espaços, novas linhas, JSON compacto e colchetes com vírgula/espaço.
+The last four bits of the original spiral are zero and remain zero.
+The nine matrices generate lists of rows, columns, rows+columns,
+columns+rows and row/column interleaving, also in reverse order:
+**90 lists**. Each list receives six fixed formats: concatenated decimal,
+commas, spaces, newlines, compact JSON and brackets with comma/space.
 
-Os materiais são a lista sozinha ou seguida por uma das duas cláusulas já
-fixadas na investigação das últimas palavras:
+The materials are the list alone or followed by one of the two clauses already
+fixed in the investigation of the last words:
 
 - `reinsertingtheprimebasicsafterwhichyouwillberequiredto`
 - `sheisgoingtodieandthereisnothingyoucandotostopit`
 
-Também entram os caracteres selecionados da URL e sua forma com NUL nos
-caracteres não selecionados. São **1.625 materiais distintos**, usados
-diretamente ou após SHA256 hexadecimal, totalizando 3.250 senhas.
+Also entering are the selected characters of the URL and their form with NUL in the
+unselected characters. There are **1,625 distinct materials**, used
+directly or after hexadecimal SHA256, totaling 3,250 passwords.
 
-## Conferência
+## Checking
 
-O programa principal é
+The main program is
 [url_prime_reinsertion.cjs](../../solver/url_prime_reinsertion.cjs).
-Ele executa o controle conhecido da fase 3.2 antes dos candidatos.
-Uma implementação Python independente, executada inline, reconstruiu a
-espiral por caminhada, gerou os primos por crivo, refez célula a célula
-as matrizes, listas, materiais e senhas. PyCryptodome reproduziu todas as
-decisões AES, incluindo as negativas; coincurve conferiu todos os escalares.
+It runs the known phase 3.2 control before the candidates.
+An independent Python implementation, run inline, rebuilt the
+spiral by walking, generated the primes by sieve, redid cell by cell
+the matrices, lists, materials and passwords. PyCryptodome reproduced all the
+AES decisions, including the negative ones; coincurve checked all the scalars.
 
-- [Especificação e hashes das fontes](spec.json)
-- [Derivação integral e materiais](derivation.json)
-- [Resultados criptográficos](oracles.json)
-- [Conferência independente](verification.json)
+- [Specification and hashes of the sources](spec.json)
+- [Full derivation and materials](derivation.json)
+- [Cryptographic results](oracles.json)
+- [Independent check](verification.json)
 
-O SHA256 de `oracles.json` é
+The SHA256 of `oracles.json` is
 `15ed40d88250ab2ea94f84b6d82db1895c3cba527cdd683ece1eb867e7f77693`.
 
-O script pode ser executado com `node solver/url_prime_reinsertion.cjs` em
-uma cópia sem `oracles.json` nesse diretório; ele recusa sobrescrever um
-resultado existente. `derive(input)` também é exportada para regeneração
-sem efeitos de escrita.
+The script can be run with `node solver/url_prime_reinsertion.cjs` in
+a copy without `oracles.json` in that directory; it refuses to overwrite an
+existing result. `derive(input)` is also exported for regeneration
+without write side effects.
 
-## Limite
+## Limit
 
-O teste cobre somente os materiais e composições acima. Não usa novos URLs,
-primos arbitrários, deslocamentos ajustados aos resultados, outras cifras
-ou janelas binárias arbitrárias como chaves privadas. Não demonstra que
-outras interpretações de `matrixsumlist` sejam impossíveis.
+The test covers only the materials and compositions above. It does not use new URLs,
+arbitrary primes, offsets fitted to the results, other ciphers
+or arbitrary binary windows as private keys. It does not demonstrate that
+other interpretations of `matrixsumlist` are impossible.
 
-A lacuna continua sendo uma regra de transformação sustentada pelas pistas
-que produza a senha de SalPhaseIon. Não há processo desta rodada em execução.
+The gap remains a transformation rule supported by the clues
+that produces SalPhaseIon's password. There is no process of this round running.

@@ -14,7 +14,7 @@ segmentation -- just the raw 91-symbol string read as one big number.
 
 Closed, pre-declared candidate set (2 digit mappings x 2 read directions x
 1 source string = 4 base integers, per this project's documented "four
-unknowns" list in doc/GSMG_PUZZLE.md which already names the a-i digit
+unknowns" list in docs/GSMG_PUZZLE.md which already names the a-i digit
 mapping (a0i8 vs a1i9) as genuinely unresolved -- not a new ambiguity
 invented here):
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 414: blinded independent reconstruction of P32TRAILING.
 
-See ``doc/Brainstorms/2026-08-25 - Phase 414 P32TRAILING Blinded
+See ``docs/Brainstorms/2026-08-25 - Phase 414 P32TRAILING Blinded
 Independent Reconstruction Pre-Registration.md`` for the frozen protocol
 this module implements. Summary: build a self-contained evidence packet
 (exactly the Phase 3.2 plaintext, three solved-boundary calibration
@@ -1045,7 +1045,7 @@ def self_test():
     assert len(packet_text) > 0
     assert digest == EVIDENCE_PACKET_SHA256, (
         f"evidence packet changed: expected {EVIDENCE_PACKET_SHA256}, got {digest} "
-        "-- if this is an intentional packet change, re-pin the doc/evidence file "
+        "-- if this is an intentional packet change, re-pin the docs/evidence file "
         "and this constant together, and treat any already-spawned solvers as void"
     )
 

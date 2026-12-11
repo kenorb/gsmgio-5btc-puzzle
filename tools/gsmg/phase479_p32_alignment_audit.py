@@ -2,7 +2,7 @@
 """Phase 479: exhaustive placement of two contiguous 32-byte objects in P32.
 
 The protocol is frozen in:
-doc/Brainstorms/2026-09-06 - Phase 479 P32 64-in-80 Alignment Protocol.md
+docs/Brainstorms/2026-09-06 - Phase 479 P32 64-in-80 Alignment Protocol.md
 """
 
 import argparse
@@ -31,7 +31,7 @@ from raw_key_chunk_audit import EC_NEIGHBOR_HASH160S  # noqa: E402
 from data import PHASE32_PASSWORD, PHASE32_PLAINTEXT_PREFIX  # noqa: E402
 
 PHASE = 479
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 479 P32 64-in-80 Alignment Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 479 P32 64-in-80 Alignment Protocol.md"
 DEFAULT_LOCK = SCRIPT_DIR / "phase479_execution_lock.json"
 DEFAULT_RESULT = SCRIPT_DIR / "phase479_result.json"
 DEFAULT_HITS = SCRIPT_DIR / "phase479_sensitive_hits.jsonl"

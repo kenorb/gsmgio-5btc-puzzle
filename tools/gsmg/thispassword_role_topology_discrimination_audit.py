@@ -2,7 +2,7 @@
 """Attempt to discriminate Phase 101's three unreconciled `thispassword`
 roles by scoring dataflow topology, per the user's exact 2026-08-22
 framing (the follow-up to Phase 372's retracted overclaim, tracked in
-`doc/GSMG_TOPOLOGY_AUDIT.md`).
+`docs/GSMG_TOPOLOGY_AUDIT.md`).
 
 CORRECTED SAME-DAY (user review): the first version of this audit
 produced a confident unique winner (`password_for_salph_blob`) that was

@@ -1,123 +1,123 @@
-# Indice dos experimentos
+# Index of the experiments
 
-Relatorios em `_work/<experimento>/REPORT.md`; atualizado em 18/09/2026.
-**A senha final nao foi validada.** Cada relatorio define a cobertura exata do seu negativo;
-constar aqui nao significa que a familia inteira esteja excluida. O consolidado do que cada
-familia excluiu esta em [`ENDGAME.md`](../ENDGAME.md), secao 4; as regras de trabalho em
-[`AGENTS.md`](../AGENTS.md); o historico cronologico em
-[`docs/historico/`](historico/ENDGAME_chronological_2026.md); a execucao dos scripts em
-[`solver/README.md`](../solver/README.md). Dados brutos podem ser locais: o `.gitignore`
-mantem no git so os relatorios e as execucoes finais.
+Reports in `_work/<experiment>/REPORT.md`; updated on 18/09/2026.
+**The final password was not validated.** Each report defines the exact coverage of its negative;
+being listed here does not mean the whole family is excluded. The consolidation of what each
+family excluded is in [`ENDGAME.md`](../ENDGAME.md), section 4; the working rules in
+[`AGENTS.md`](../AGENTS.md); the chronological history in
+[`docs/historico/`](historico/ENDGAME_chronological_2026.md); the running of the scripts in
+[`solver/README.md`](../solver/README.md). Raw data may be local: the `.gitignore`
+keeps in git only the reports and the final runs.
 
-## Lead aberto
+## Open lead
 
-- [Segmentacao de `dbbi` por marcadores `b`/`be` nos primos (`yellowblueprimes`): reproducao, residuo, campanha e limites](../_work/frontier_2026-09-17/REPORT.md) - scripts em [`solver/primos_2026_09_17/`](../solver/primos_2026_09_17/README.md).
-- [Export de 17/09: marcadores primos, matriz anotada e diferencas do coelho](../_work/prime_host_delta_2026-09-17/REPORT.md).
-- [L84/16+7 adotado como premissa: consequencias testadas](../_work/prime_host_l84_2026-09-17/REPORT.md).
+- [Segmentation of `dbbi` by the `b`/`be` markers in the primes (`yellowblueprimes`): reproduction, residue, campaign and limits](../_work/frontier_2026-09-17/REPORT.md) - scripts in [`solver/primos_2026_09_17/`](../solver/primos_2026_09_17/README.md).
+- [Export of 17/09: prime markers, annotated matrix and differences from the rabbit](../_work/prime_host_delta_2026-09-17/REPORT.md).
+- [L84/16+7 adopted as a premise: tested consequences](../_work/prime_host_l84_2026-09-17/REPORT.md).
 
-## Alegacoes publicas, auditorias e fontes
+## Public claims, audits and sources
 
-- [Hex ímpar: zero à esquerda × From Hex do CyberChef, e `faed` como 95 cores — 18/09/2026](../_work/hex_paridade_2026-09-18/REPORT.md). Bug real: o kit (`G.z_method`) e ~40 scripts completam hex ímpar com zero à esquerda; o CyberChef lê pares desde o início. Alcance estreito: texto printável sempre dá hex par, e aí as duas coincidem. Leitura CyberChef (3.296 senhas, 19.776 AES), `faed` em 95 cores RGB (109.440 senhas, 656.640 AES) e raw32 sem filtro de padding sobre as saídas (629 M janelas): 0. Script: `solver/lacunas_2026_09_18/hex_paridade.py`.
-- [O resíduo como escalar direto em bases 2–19 — 18/09/2026](../_work/residuo_escalar_2026-09-18/REPORT.md). MITM por pesos posicionais (`k = Σ d[c]·W[c] mod n`, identidade conferida 5000/5000): 72 configurações, 3,15 bi pares configuração/atribuição, 0 correspondências. Só vale para `1GSMG` — `17ucy` nunca gastou, logo não tem pubkey conhecida.
-- [O discriminante L83 × L84 estava na fala do Arquiteto — 18/09/2026](../_work/l83_cosmic_2026-09-18/DISCRIMINANT.md). "Reinserting the prime basics… twenty-three ciphers, sixteen encryptions and or seven intertwined passwords": L84 dá 23 = 16 `b` + 7 `be`; L83 dá 15 + 8. Fornece a **justificativa** que `prime_host_l84` declarou ausente ao fixar L84 — mas a nota foi corrigida duas vezes: L84 já era a premissa em uso, e **os números 23/16/7 são do roteiro de *Matrix Reloaded*** ("23 individuals — 16 female, 7 male"), não escolha do criador. O argumento sobrevive como condicional e fraco; nenhum resultado muda.
-- [O resíduo como seleção: saltos sobre `faed` — 18/09/2026](../_work/residuo_saltos_2026-09-18/REPORT.md). Primeira instância concreta da hipótese "o resíduo não é linguagem". Teto próprio: a soma dos saltos (341/336) cabe nos 570 de `faed`, limitando o offset a 230/235. 3.712 seleções exaustivas: melhor escore −6,516 (inglês −3,679), 0 chaves, 0 candidatos em 44.544 AES.
-- [O resíduo *como* a lista das 28 somas, e os acertos isolados da PR #6 — 18/09/2026](../_work/residuo_como_somas_2026-09-18/REPORT.md). Inverte o papel do rótulo `matrixsumlist` e fecha a lacuna que `symbolic_color_sums_2026-09-16` deixou explícita; limites de peso derivados dos dados (azul em 22/28 somas, amarelo em 15/28): 0 em 524.288 + 1.564.864 combinações. Também: 144 caminhos da PR #6 = 136 escalares distintos, nenhum acerto isolado, e os intermediários testados como senha AES (8.976 decifrações) e como chave (8,3 M janelas).
-- [A1 e A2 — 18/09/2026: raw32 sem unpad do corpus de 1,27 M em SMALL/TAIL32 (498,7 M janelas) e os codecs da família 4 sobre os conteúdos recuperados pelo `splitlines`](../_work/lacunas_2026-09-18/REPORT_A1_A2.md) - scripts em `solver/lacunas_2026_09_18/`. Ambos 0; z de padding −0,87. Fecham os dois últimos abertos baratos da §3.14; sobram só os modos de fluxo.
-- [O registro pessoal-informal do criador como classe de senha — 18/09/2026: os 41 itens de 12/07 e 16/07 que a família 6 não inventariou](../_work/vocabulario_2026-07/REPORT.md) - script em `solver/lacunas_2026_09_18/vocabulario_2026_07.py`. 19.913 candidatos, 358 k AES, 19.913 brainwallets: 0, z +1,16; nulo casado z +0,57. Disjunção com a família 6 garantida por construção.
-- [Releitura "half and better half" — 18/09/2026: a SalPhaseIon como par de chaves (1GSMG + 17ucy), não senha de blob; teste do par (560 operações estruturais) negativo](../_work/half_betterhalf_2026-09-18/REPORT.md) - script em `solver/lacunas_2026_09_18/par_half_betterhalf.py`. Reframe do alvo e do oráculo; discute a hipótese de o passo final ser não-computacional.
-- [Lacunas de 18/09/2026: EBCDIC por códigos decimais na direção autêntica, recoleta da §3.11 sem `splitlines()`, negação N−k e camadas C/D do corpus órfão](../_work/lacunas_2026-09-18/REPORT.md) - scripts em `solver/lacunas_2026_09_18/`. Zero chaves em ~997 M multiplicações na curva contra os dois alvos; nenhum dos 58,2 M caminhos EBCDIC passa de 52 % de letras e espaço.
-- [Enxame de 18/09/2026: lacuna cp273/UTF-16 da §3.11 fechada, EBCDIC decimal na direção autêntica, seleções de `faed` como senha, lista + fala, CBC sem padding, `17ucy` nos escalares históricos e plaintexts órfãos de `%TEMP%`](../_work/enxame_2026-09-18/REPORT.md) - scripts em `solver/enxame_2026_09_18/`. Resultados: 6,58 M decisões AES, ~168 M testes de privkey contra os dois alvos, zero candidatos. As 17 hipóteses e o gate estão em [`ideacao/FINDINGS.md`](../_work/enxame_2026-09-18/ideacao/FINDINGS.md).
-- [Rodada multiagente — 18/09/2026: cp273 inverso, recuperação de caudas, varredura BE/LE concluída, decodificadores, primos reinseridos e geometria da capa](../_work/multiagente_2026-09-18/REPORT.md). 225.854 plaintexts recuperados; 506.358.474 janelas raw32 BE/LE contra dois alvos, zero hits; controles e auditoria final no report.
-- [Rodada "operador ensinado": `matrixsumlist` como operador RAB, últimas palavras do Arquiteto, sete senhas entrelaçadas, codecs, dualidade e referência pessoal; oráculo de dois endereços (`1GSMG…` e `17ucy…`) e re-varredura retroativa — 17/09/2026](../_work/operador_ensinado_2026-09-17/REPORT.md) - scripts em `solver/operador_ensinado_2026_09_17/`.
-- [Consulta dos 3.370 endereços de candidatos textuais: saldo zero; 12 com histórico — 17/09/2026](../_work/oraculo_duplo_2026-09-17/saldos_candidatos/REPORT.md). Conferência adicional de 18 endereços em segundo provedor.
-- [Oráculo de dois endereços, revisão independente: 592.339 conteúdos únicos, 58.357.232 janelas raw32, zero hits — 17/09/2026](../_work/oraculo_duplo_2026-09-17/REPORT.md). Snapshot finito dos bytes salvos; condição de prêmio do segundo alvo não confirmada.
-- [`lastwordsbeforearchichoice`: fronteiras verificadas](../_work/recipe_audit_2026-09-11/FRONTEIRA_TEXTUAL.md).
-- [Conferência pública — 16/09/2026](../_work/public_recheck_2026-09-16/REPORT.md).
-- [DBBI/FAED: mapa comum, bases primas e origem de ASCII 127](../_work/shared_numeric_2026-09-11/REPORT.md).
-- [Execução do plano: dependências de X e três consequências](../_work/recipe_audit_2026-09-11/REPORT.md).
-- [Fronteira comunitária refutada (#108/#111), montagem do CT × corpus e oráculo estendido — 17/09/2026](../_work/frontier_2026-09-17/REPORT.md).
-- [Leitura integral e reconciliação do ENDGAME](../_work/endgame_review_2026-09-11/LEITURA_ENDGAME.md).
-- [Operações da receita de X e suas fontes](../_work/recipe_audit_2026-09-11/OPERATIONS_AND_SOURCES.md).
+- [Odd hex: leading zero × CyberChef's From Hex, and `faed` as 95 colors — 18/09/2026](../_work/hex_paridade_2026-09-18/REPORT.md). Real bug: the kit (`G.z_method`) and ~40 scripts complete odd hex with a leading zero; CyberChef reads pairs from the start. Narrow reach: printable text always yields even hex, and there the two coincide. CyberChef reading (3,296 passwords, 19,776 AES), `faed` as 95 RGB colors (109,440 passwords, 656,640 AES) and raw32 without a padding filter over the outputs (629 M windows): 0. Script: `solver/lacunas_2026_09_18/hex_paridade.py`.
+- [The residue as a direct scalar in bases 2–19 — 18/09/2026](../_work/residuo_escalar_2026-09-18/REPORT.md). MITM by positional weights (`k = Σ d[c]·W[c] mod n`, identity checked 5000/5000): 72 configurations, 3.15 billion configuration/assignment pairs, 0 matches. Only valid for `1GSMG` — `17ucy` never spent, so it has no known pubkey.
+- [The L83 × L84 discriminant was in the Architect's line — 18/09/2026](../_work/l83_cosmic_2026-09-18/DISCRIMINANT.md). "Reinserting the prime basics… twenty-three ciphers, sixteen encryptions and or seven intertwined passwords": L84 gives 23 = 16 `b` + 7 `be`; L83 gives 15 + 8. It provides the **justification** that `prime_host_l84` declared missing when fixing L84 — but the note was corrected twice: L84 was already the premise in use, and **the numbers 23/16/7 come from the *Matrix Reloaded* script** ("23 individuals — 16 female, 7 male"), not a choice by the creator. The argument survives as conditional and weak; no result changes.
+- [The residue as selection: jumps over `faed` — 18/09/2026](../_work/residuo_saltos_2026-09-18/REPORT.md). First concrete instance of the hypothesis "the residue is not language". Self-bound: the sum of the jumps (341/336) fits in `faed`'s 570, limiting the offset to 230/235. 3,712 exhaustive selections: best score −6.516 (English −3.679), 0 keys, 0 candidates in 44,544 AES.
+- [The residue *as* the list of 28 sums, and PR #6's isolated hits — 18/09/2026](../_work/residuo_como_somas_2026-09-18/REPORT.md). Reverses the role of the `matrixsumlist` label and closes the gap that `symbolic_color_sums_2026-09-16` left explicit; weight bounds derived from the data (blue in 22/28 sums, yellow in 15/28): 0 in 524,288 + 1,564,864 combinations. Also: 144 paths of PR #6 = 136 distinct scalars, no isolated hit, and the intermediates tested as AES password (8,976 decryptions) and as key (8.3 M windows).
+- [A1 and A2 — 18/09/2026: raw32 without unpad of the 1.27 M corpus against SMALL/TAIL32 (498.7 M windows) and the family-4 codecs over the contents recovered by `splitlines`](../_work/lacunas_2026-09-18/REPORT_A1_A2.md) - scripts in `solver/lacunas_2026_09_18/`. Both 0; padding z −0.87. They close the last two cheap open items of §3.14; only the stream modes remain.
+- [The creator's personal-informal register as a password class — 18/09/2026: the 41 items of 12/07 and 16/07 that family 6 did not inventory](../_work/vocabulario_2026-07/REPORT.md) - script in `solver/lacunas_2026_09_18/vocabulario_2026_07.py`. 19,913 candidates, 358 k AES, 19,913 brainwallets: 0, z +1.16; matched null z +0.57. Disjunction with family 6 guaranteed by construction.
+- [Rereading "half and better half" — 18/09/2026: SalPhaseIon as a key pair (1GSMG + 17ucy), not a blob password; pair test (560 structural operations) negative](../_work/half_betterhalf_2026-09-18/REPORT.md) - script in `solver/lacunas_2026_09_18/par_half_betterhalf.py`. Reframe of the target and of the oracle; discusses the hypothesis that the final step is non-computational.
+- [Gaps of 18/09/2026: EBCDIC by decimal codes in the authentic direction, recollection of §3.11 without `splitlines()`, N−k negation and layers C/D of the orphan corpus](../_work/lacunas_2026-09-18/REPORT.md) - scripts in `solver/lacunas_2026_09_18/`. Zero keys in ~997 M curve multiplications against the two targets; none of the 58.2 M EBCDIC paths exceeds 52% letters and space.
+- [Swarm of 18/09/2026: cp273/UTF-16 gap of §3.11 closed, decimal EBCDIC in the authentic direction, `faed` selections as password, list + statement, CBC without padding, `17ucy` in the historical scalars and orphan plaintexts from `%TEMP%`](../_work/enxame_2026-09-18/REPORT.md) - scripts in `solver/enxame_2026_09_18/`. Results: 6.58 M AES decisions, ~168 M privkey tests against the two targets, zero candidates. The 17 hypotheses and the gate are in [`ideacao/FINDINGS.md`](../_work/enxame_2026-09-18/ideacao/FINDINGS.md).
+- [Multi-agent round — 18/09/2026: reverse cp273, tail recovery, BE/LE sweep completed, decoders, reinserted primes and cover geometry](../_work/multiagente_2026-09-18/REPORT.md). 225,854 plaintexts recovered; 506,358,474 raw32 BE/LE windows against two targets, zero hits; controls and final audit in the report.
+- [Round "taught operator": `matrixsumlist` as an RAB operator, the Architect's last words, seven intertwined passwords, codecs, duality and personal reference; two-address oracle (`1GSMG…` and `17ucy…`) and retroactive re-sweep — 17/09/2026](../_work/operador_ensinado_2026-09-17/REPORT.md) - scripts in `solver/operador_ensinado_2026_09_17/`.
+- [Query of the 3,370 addresses of textual candidates: zero balance; 12 with history — 17/09/2026](../_work/oraculo_duplo_2026-09-17/saldos_candidatos/REPORT.md). Additional check of 18 addresses on a second provider.
+- [Two-address oracle, independent review: 592,339 unique contents, 58,357,232 raw32 windows, zero hits — 17/09/2026](../_work/oraculo_duplo_2026-09-17/REPORT.md). Finite snapshot of the saved bytes; prize condition of the second target not confirmed.
+- [`lastwordsbeforearchichoice`: verified boundaries](../_work/recipe_audit_2026-09-11/FRONTEIRA_TEXTUAL.md).
+- [Public recheck — 16/09/2026](../_work/public_recheck_2026-09-16/REPORT.md).
+- [DBBI/FAED: common map, prime bases and origin of ASCII 127](../_work/shared_numeric_2026-09-11/REPORT.md).
+- [Plan execution: X's dependencies and three consequences](../_work/recipe_audit_2026-09-11/REPORT.md).
+- [Community frontier refuted (#108/#111), CT × corpus assembly and extended oracle — 17/09/2026](../_work/frontier_2026-09-17/REPORT.md).
+- [Full reading and reconciliation of ENDGAME](../_work/endgame_review_2026-09-11/LEITURA_ENDGAME.md).
+- [Operations of X's recipe and their sources](../_work/recipe_audit_2026-09-11/OPERATIONS_AND_SOURCES.md).
 
-## Cifras classicas e linguagem
+## Classical ciphers and language
 
-- [Checkerboard com zeros ambíguos e auditoria do modelo de inglês](../_work/ambiguous_checkerboard_2026-09-15/REPORT.md).
-- [Checkerboard: máscaras exatas e palavras — rodada concluída](../_work/checkerboard_exact_mask_2026-09-16/REPORT.md).
-- [FAED: alfabeto desconhecido e zeros no checkerboard](../_work/joint_checkerboard_2026-09-16/REPORT.md).
-- [Morbit e Pollux diretos sobre a-i](../_work/morse_2026-09-15/REPORT.md).
-- [Nihilist: somas de coordenadas e limite da chave repetida](../_work/nihilist_2026-09-16/REPORT.md).
-- [Rotulos binarios 0/1/remocao e Bacon](../_work/binary_partition_2026-09-15/REPORT.md).
-- [Tokens b/g de FAED em grades 11×41 e 41×11](../_work/checkerboard_token_routes_2026-09-16/REPORT.md).
+- [Checkerboard with ambiguous zeros and audit of the English model](../_work/ambiguous_checkerboard_2026-09-15/REPORT.md).
+- [Checkerboard: exact masks and words — round completed](../_work/checkerboard_exact_mask_2026-09-16/REPORT.md).
+- [FAED: unknown alphabet and zeros in the checkerboard](../_work/joint_checkerboard_2026-09-16/REPORT.md).
+- [Morbit and Pollux directly over a-i](../_work/morse_2026-09-15/REPORT.md).
+- [Nihilist: coordinate sums and limit of the repeated key](../_work/nihilist_2026-09-16/REPORT.md).
+- [Binary labels 0/1/removal and Bacon](../_work/binary_partition_2026-09-15/REPORT.md).
+- [b/g tokens of FAED in 11×41 and 41×11 grids](../_work/checkerboard_token_routes_2026-09-16/REPORT.md).
 
-## Digitos, zeros e codificacoes
+## Digits, zeros and encodings
 
-- [Alfabeto desconhecido e códigos ASCII decimais — 16/09/2026](../_work/substituted_codepoints_2026-09-16/REPORT.md).
-- [Assinaturas de compactação com dígitos desconhecidos](../_work/substituted_format_headers_2026-09-16/REPORT.md).
-- [Bases primas com palavras concatenadas (busca parcial)](../_work/prime_joined_words_2026-09-16/REPORT.md).
-- [Brotli e cabeçalhos Zstandard na conversão decimal](../_work/brotli_decimal_2026-09-16/REPORT.md).
-- [Codificações sem zero, sem escolha de palavras da comunidade — 17/09/2026](../_work/zero_free_numerals_2026-09-17/REPORT.md).
-- [Códigos decimais sem limite de letras zeráveis — 16/09/2026](../_work/unbounded_zero_codepoints_2026-09-16/REPORT.md).
-- [DBBI como escalar secp256k1 com zeros ocultos](../_work/dbbi_curve_zero_2026-09-16/REPORT.md).
-- [DBBI e FAED como um único número](../_work/joined_fields_2026-09-16/REPORT.md).
-- [DBBI nas células zero, primos das cores e listas de somas](../_work/zero_cells_prime_sums_2026-09-16/REPORT.md).
-- [DBBI/FAED como dados compactados — 11/09/2026](../_work/compressed_payload_2026-09-11/REPORT.md).
-- [FAED/base 127: busca concluída](../_work/radix127_completion_2026-09-16/REPORT.md).
-- [Fluxos zlib após substituição decimal](../_work/substituted_zlib_2026-09-16/REPORT.md).
-- [Inteiro decimal com qualquer ocorrência zerável](../_work/unbounded_zero_integer_2026-09-16/REPORT.md).
-- [Inteiro decimal zerável com restrições de palavras](../_work/unbounded_integer_words_2026-09-16/REPORT.md).
-- [Leitura decimal com zeros e UTF‑8 — 16/09/2026](../_work/utf8_decimal_2026-09-16/REPORT.md).
-- [Leitura decimal em EBCDIC 1141 — 16/09/2026](../_work/ebcdic_decimal_2026-09-16/REPORT.md).
-- [Listas como sementes e como ordem de colunas](../_work/feedback_decimal_2026-09-15/REPORT.md).
-- [Remoção opcional de símbolos e zeros na conversão decimal](../_work/optional_null_decimal_2026-09-16/REPORT.md).
-- [RSA por caractere com os dígitos desconhecidos](../_work/rsa_substituted_digits_2026-09-16/REPORT.md).
-- [SalPhaseIon: listas, chaves decimais e alfabetos de nove símbolos](../_work/decimal_keystream_2026-09-15/REPORT.md).
-- [Somas dos sete anéis da matriz — 2026-09-16](../_work/ring_sum_decimal_2026-09-16/REPORT.md).
-- [Substituição decimal desconhecida e segmentação](../_work/substituted_decimal_2026-09-15/REPORT.md).
-- [Zeragem de qualquer símbolo — 15/09/2026](../_work/zero_symbol_2026-09-15/REPORT.md).
+- [Unknown alphabet and decimal ASCII codes — 16/09/2026](../_work/substituted_codepoints_2026-09-16/REPORT.md).
+- [Compression signatures with unknown digits](../_work/substituted_format_headers_2026-09-16/REPORT.md).
+- [Prime bases with concatenated words (partial search)](../_work/prime_joined_words_2026-09-16/REPORT.md).
+- [Brotli and Zstandard headers in the decimal conversion](../_work/brotli_decimal_2026-09-16/REPORT.md).
+- [Zero-free encodings, without a community word choice — 17/09/2026](../_work/zero_free_numerals_2026-09-17/REPORT.md).
+- [Decimal codes without a zeroable-letter limit — 16/09/2026](../_work/unbounded_zero_codepoints_2026-09-16/REPORT.md).
+- [DBBI as a secp256k1 scalar with hidden zeros](../_work/dbbi_curve_zero_2026-09-16/REPORT.md).
+- [DBBI and FAED as a single number](../_work/joined_fields_2026-09-16/REPORT.md).
+- [DBBI in the zero cells, primes of the colors and lists of sums](../_work/zero_cells_prime_sums_2026-09-16/REPORT.md).
+- [DBBI/FAED as compressed data — 11/09/2026](../_work/compressed_payload_2026-09-11/REPORT.md).
+- [FAED/base 127: search completed](../_work/radix127_completion_2026-09-16/REPORT.md).
+- [zlib streams after decimal substitution](../_work/substituted_zlib_2026-09-16/REPORT.md).
+- [Decimal integer with any zeroable occurrence](../_work/unbounded_zero_integer_2026-09-16/REPORT.md).
+- [Zeroable decimal integer with word restrictions](../_work/unbounded_integer_words_2026-09-16/REPORT.md).
+- [Decimal reading with zeros and UTF‑8 — 16/09/2026](../_work/utf8_decimal_2026-09-16/REPORT.md).
+- [Decimal reading in EBCDIC 1141 — 16/09/2026](../_work/ebcdic_decimal_2026-09-16/REPORT.md).
+- [Lists as seeds and as column order](../_work/feedback_decimal_2026-09-15/REPORT.md).
+- [Optional removal of symbols and zeros in the decimal conversion](../_work/optional_null_decimal_2026-09-16/REPORT.md).
+- [RSA per character with the unknown digits](../_work/rsa_substituted_digits_2026-09-16/REPORT.md).
+- [SalPhaseIon: lists, decimal keys and nine-symbol alphabets](../_work/decimal_keystream_2026-09-15/REPORT.md).
+- [Sums of the seven rings of the matrix — 2026-09-16](../_work/ring_sum_decimal_2026-09-16/REPORT.md).
+- [Unknown decimal substitution and segmentation](../_work/substituted_decimal_2026-09-15/REPORT.md).
+- [Zeroing of any symbol — 15/09/2026](../_work/zero_symbol_2026-09-15/REPORT.md).
 
-## Matriz, cores e geometria
+## Matrix, colors and geometry
 
-- [Blocos modulares: formatos de chave e autenticação de amostras](../_work/rsa_color_candidates_2026-09-16/REPORT.md).
-- [Capitalização dos títulos — 2026-09-16](../_work/title_position_masks_2026-09-16/REPORT.md).
-- [Chaves das cores com transporte decimal](../_work/color_carry_2026-09-16/REPORT.md).
-- [Contagens das cores como índices primos — 16/09/2026](../_work/count_prime_matrix_2026-09-16/REPORT.md).
-- [Continuação da receita de X — 11/09/2026](../_work/blue_hex_2026-09-11/REPORT.md).
-- [DBBI como produtos internos das linhas ou colunas](../_work/dbbi_gram_2026-09-16/REPORT.md).
-- [DBBI como SHA256 das somas da matriz](../_work/dbbi_matrix_hash_2026-09-16/REPORT.md).
-- [DBBI como tabela de distâncias: contradição de paridade](../_work/dbbi_distance_parity_2026-09-16/REPORT.md).
-- [Exclusão das 14 somas decimais, sem escolher os primos ou a ordem](../_work/symbolic_color_sums_2026-09-16/REPORT.md).
-- [Fatores primos das cores como pesos da matriz — 16/09/2026](../_work/color_factor_sums_2026-09-16/REPORT.md).
-- [Frequências inteiras primas como pesos das cores](../_work/frequency_primes_2026-09-16/REPORT.md).
-- [Listas de somas dos campos DBBI e FAED](../_work/matrix_sum_words_2026-09-16/REPORT.md).
-- [Matriz como expoentes de um produto de primos](../_work/prime_product_matrix_2026-09-16/REPORT.md).
-- [Pista imprevista, cores e primos — 11/09/2026](../_work/matrix_hint_2026-09-11/REPORT.md).
-- [Primos das cores e RSA por caractere](../_work/rsa_color_blocks_2026-09-16/REPORT.md).
-- [Primos das cores: blocos modulares com vários bytes](../_work/rsa_color_multibyte_2026-09-16/REPORT.md).
-- [Primos em faixas convencionais de azul e amarelo](../_work/wavelength_primes_2026-09-16/REPORT.md).
-- [SalPhaseIon: execução da investigação de cores, primos e somas](../_work/prime_geometry_2026-09-11/REPORT.md).
-- [Somas das cores como chave decimal: todos os pesos inteiros](../_work/color_residue_2026-09-16/REPORT.md).
-- [Somas diagonais: inversão aritmética com alfabeto desconhecido](../_work/diagonal_sum_inverse_2026-09-17/REPORT.md).
+- [Modular blocks: key formats and authentication of samples](../_work/rsa_color_candidates_2026-09-16/REPORT.md).
+- [Capitalization of the titles — 2026-09-16](../_work/title_position_masks_2026-09-16/REPORT.md).
+- [Keys of the colors with decimal carry](../_work/color_carry_2026-09-16/REPORT.md).
+- [Counts of the colors as prime indices — 16/09/2026](../_work/count_prime_matrix_2026-09-16/REPORT.md).
+- [Continuation of X's recipe — 11/09/2026](../_work/blue_hex_2026-09-11/REPORT.md).
+- [DBBI as inner products of the rows or columns](../_work/dbbi_gram_2026-09-16/REPORT.md).
+- [DBBI as SHA256 of the matrix sums](../_work/dbbi_matrix_hash_2026-09-16/REPORT.md).
+- [DBBI as a distance table: parity contradiction](../_work/dbbi_distance_parity_2026-09-16/REPORT.md).
+- [Exclusion of the 14 decimal sums, without choosing the primes or the order](../_work/symbolic_color_sums_2026-09-16/REPORT.md).
+- [Prime factors of the colors as weights of the matrix — 16/09/2026](../_work/color_factor_sums_2026-09-16/REPORT.md).
+- [Prime integer frequencies as weights of the colors](../_work/frequency_primes_2026-09-16/REPORT.md).
+- [Lists of sums of the DBBI and FAED fields](../_work/matrix_sum_words_2026-09-16/REPORT.md).
+- [Matrix as exponents of a product of primes](../_work/prime_product_matrix_2026-09-16/REPORT.md).
+- [Unforeseen clue, colors and primes — 11/09/2026](../_work/matrix_hint_2026-09-11/REPORT.md).
+- [Primes of the colors and RSA per character](../_work/rsa_color_blocks_2026-09-16/REPORT.md).
+- [Primes of the colors: modular blocks with several bytes](../_work/rsa_color_multibyte_2026-09-16/REPORT.md).
+- [Primes in the conventional blue and yellow ranges](../_work/wavelength_primes_2026-09-16/REPORT.md).
+- [SalPhaseIon: execution of the investigation of colors, primes and sums](../_work/prime_geometry_2026-09-11/REPORT.md).
+- [Sums of the colors as a decimal key: all integer weights](../_work/color_residue_2026-09-16/REPORT.md).
+- [Diagonal sums: arithmetic inversion with an unknown alphabet](../_work/diagonal_sum_inverse_2026-09-17/REPORT.md).
 
-## Primos, bases e RSA
+## Primes, bases and RSA
 
-- [Bases primas como alfabetos — 2026-09-16](../_work/prime_alphabet_words_2026-09-16/REPORT.md).
-- [Bases primas na entrada e limites da saída em base 127](../_work/source_prime_radix_2026-09-16/REPORT.md).
-- [Conclusão dos sessenta casos RSA inconclusivos — 16/09/2026](../_work/rsa_pending_dfa_2026-09-16/REPORT.md).
-- [FAED como lista de números em bases primas: prefixos](../_work/positional_prime_prefix_2026-09-16/REPORT.md).
-- [Linhas da matriz interpretadas em bases primas](../_work/positional_prime_bases_2026-09-16/REPORT.md).
-- [Lista posicional em bases primas: qualquer ordem das linhas](../_work/positional_prime_order_2026-09-16/REPORT.md).
-- [Potências inteiras antes da conversão em bytes](../_work/integer_power_2026-09-15/REPORT.md).
-- [Primos como códigos de caracteres — 16/09/2026](../_work/prime_codepoints_2026-09-16/REPORT.md).
-- [Priorização por linguagem nos cinco modelos parciais — 2026-09-16](../_work/prime_radix_beam_2026-09-16/REPORT.md).
-- [Valores ASCII primos da URL e reinserção na matriz](../_work/url_prime_reinsertion_2026-09-16/REPORT.md).
+- [Prime bases as alphabets — 2026-09-16](../_work/prime_alphabet_words_2026-09-16/REPORT.md).
+- [Prime bases on the input and output bounds in base 127](../_work/source_prime_radix_2026-09-16/REPORT.md).
+- [Conclusion of the sixty inconclusive RSA cases — 16/09/2026](../_work/rsa_pending_dfa_2026-09-16/REPORT.md).
+- [FAED as a list of numbers in prime bases: prefixes](../_work/positional_prime_prefix_2026-09-16/REPORT.md).
+- [Rows of the matrix interpreted in prime bases](../_work/positional_prime_bases_2026-09-16/REPORT.md).
+- [Positional list in prime bases: any order of the rows](../_work/positional_prime_order_2026-09-16/REPORT.md).
+- [Integer powers before the conversion into bytes](../_work/integer_power_2026-09-15/REPORT.md).
+- [Primes as character codes — 16/09/2026](../_work/prime_codepoints_2026-09-16/REPORT.md).
+- [Language prioritization in the five partial models — 2026-09-16](../_work/prime_radix_beam_2026-09-16/REPORT.md).
+- [Prime ASCII values of the URL and reinsertion into the matrix](../_work/url_prime_reinsertion_2026-09-16/REPORT.md).
 
-## Operacoes, fluxos e transposicoes
+## Operations, streams and transpositions
 
-- [DBBI como chave de transposição de FAED](../_work/dbbi_columnar_2026-09-16/REPORT.md).
-- [XOR repetido após a conversão decimal](../_work/xor_period_2026-09-15/REPORT.md).
+- [DBBI as a transposition key of FAED](../_work/dbbi_columnar_2026-09-16/REPORT.md).
+- [XOR repeated after the decimal conversion](../_work/xor_period_2026-09-15/REPORT.md).
 
-## Midia e assinaturas
+## Media and signatures
 
-- [Assinaturas do prêmio: nonces pequenos, relacionados ou recorrentes — 17/09/2026](../_work/prize_nonce_2026-09-17/REPORT.md).
-- [Contêiner do áudio Decentraland — 2026-09-16](../_work/mp3_container_2026-09-16/REPORT.md).
-- [Correção do teste histórico de recuperação de assinaturas](../_work/signature_audit_2026-09-16/REPORT.md).
+- [Signatures of the prize: small, related or recurring nonces — 17/09/2026](../_work/prize_nonce_2026-09-17/REPORT.md).
+- [Decentraland audio container — 2026-09-16](../_work/mp3_container_2026-09-16/REPORT.md).
+- [Correction of the historical signature-recovery test](../_work/signature_audit_2026-09-16/REPORT.md).

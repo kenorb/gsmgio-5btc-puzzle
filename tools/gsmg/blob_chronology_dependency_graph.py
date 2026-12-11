@@ -9,14 +9,14 @@ separate date fields per node (`observed_at`, `probably_authored_at`,
 `first_publicly_seen`) so a directly-observed capture time is never
 conflated with an inferred authorship bound; and no guessed timestamp
 anywhere -- every date or bound below is copied verbatim from an existing
-FINDINGS.md phase or doc/GSMG_*.md audit, cited on the node/edge itself.
+FINDINGS.md phase or docs/GSMG_*.md audit, cited on the node/edge itself.
 This is a synthesis pass over already-documented facts, not a new
 cryptanalytic or provenance investigation: it does not decode anything and
 touches no password material.
 
 IMPORTANT disambiguation this module is careful about throughout: "puzzle
 Phase 2/3/3.2" (the three solved AES-256-CBC boundaries, per
-doc/GSMG_PUZZLE.md) is completely unrelated to this project's own sequential
+docs/GSMG_PUZZLE.md) is completely unrelated to this project's own sequential
 FINDINGS.md phase numbering (e.g. "FINDINGS Phase 25", "FINDINGS Phase
 244"). Node ids use `solved_phaseN` for the former; every citation string
 below spells out "FINDINGS Phase N" for the latter to keep the two apart.
@@ -118,7 +118,7 @@ NODES = {
                 "from the community fork's public README and independently re-derived "
                 "end-to-end (rank 1, no ciphertext consulted until ranking frozen) in "
                 "FINDINGS Phase 341.",
-        "citation": "doc/GSMG_PUZZLE.md:90,103; FINDINGS Phase 341 (2026-08-20)",
+        "citation": "docs/GSMG_PUZZLE.md:90,103; FINDINGS Phase 341 (2026-08-20)",
     },
     "solved_phase3": {
         "type": "solved_boundary", "label": "Puzzle Phase 3 boundary (7-part chain)",
@@ -127,7 +127,7 @@ NODES = {
         "observed_at": None, "first_publicly_seen": None,
         "probably_authored_at": {"not_before": "2019-04-20"},
         "note": "Same reconstruction/re-verification note as solved_phase2.",
-        "citation": "doc/GSMG_PUZZLE.md:90,104,107; FINDINGS Phase 341 (2026-08-20)",
+        "citation": "docs/GSMG_PUZZLE.md:90,104,107; FINDINGS Phase 341 (2026-08-20)",
     },
     "solved_phase3_2": {
         "type": "solved_boundary", "label": "Puzzle Phase 3.2 boundary (Beaufort THEMATRIXHASYOU)",
@@ -136,7 +136,7 @@ NODES = {
         "observed_at": None, "first_publicly_seen": None,
         "probably_authored_at": {"not_before": "2019-04-20"},
         "note": "Same reconstruction/re-verification note as solved_phase2.",
-        "citation": "doc/GSMG_PUZZLE.md:108-109; FINDINGS Phase 341 (2026-08-20)",
+        "citation": "docs/GSMG_PUZZLE.md:108-109; FINDINGS Phase 341 (2026-08-20)",
     },
     # -- page revisions ------------------------------------------------------
     "page_favicon_2019": {
@@ -149,7 +149,7 @@ NODES = {
         "note": "SHA-256 934f46d6a0a168a7ca2af725604d7e1dab8ee825ad0d7c682dbb252cc2be1423; "
                 "8 days after the documented 2019-04-20 puzzle launch. Only one capture "
                 "exists, so branding-vs-puzzle-era origin is not chronologically decidable.",
-        "citation": "FINDINGS Phase 241 (2026-08-11); doc/GSMG_FACT_LEDGER.md F-FAV-005",
+        "citation": "FINDINGS Phase 241 (2026-08-11); docs/GSMG_FACT_LEDGER.md F-FAV-005",
     },
     "page_salph_v1": {
         "type": "page_revision", "label": "SalPhaseIon/Cosmic Duality HTML variant 1",
@@ -165,7 +165,7 @@ NODES = {
                 "screenshot and exact route, ~2 years earlier. Corrected by Phase 345 after "
                 "Phase 344 conflated 'earliest archived capture' with 'earliest sighting'. "
                 "Original authorship date remains undocumented either way.",
-        "citation": "FINDINGS Phase 244, 249 (2026-08-11/12); doc/GSMG_FACT_LEDGER.md F-OBJ-003",
+        "citation": "FINDINGS Phase 244, 249 (2026-08-11/12); docs/GSMG_FACT_LEDGER.md F-OBJ-003",
     },
     "page_salph_v2": {
         "type": "page_revision", "label": "SalPhaseIon/Cosmic Duality HTML variant 2",
@@ -243,7 +243,7 @@ NODES = {
         "probably_authored_at": "2019-04-01",
         "note": "Pre-rabbit April-Fools puzzle caption + two binary payloads, from creator "
                 "user9815232. Earliest documented creator-authored puzzle artifact.",
-        "citation": "doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md:79",
+        "citation": "docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md:79",
     },
     "tg_hint_1_4_21": {
         "type": "telegram_artifact", "label": "Creator hint: 'another door on {1},{4},{21}'",
@@ -264,7 +264,7 @@ NODES = {
         "first_publicly_seen": "2021-12-26",
         "probably_authored_at": "2021-12-26",
         "note": "Follow-up to tg_hint_1_4_21.",
-        "citation": "doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md:213; FINDINGS.md Phase 2 writeup",
+        "citation": "docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md:213; FINDINGS.md Phase 2 writeup",
     },
     "tg_nonchat_artifact": {
         "type": "telegram_artifact", "label": "Creator-authored non-chat raw bit string",
@@ -275,7 +275,7 @@ NODES = {
         "probably_authored_at": "2023-02-24T01:20:03Z",
         "note": "A community member independently reacted to it one day later "
                 "(message 8448, 2023-02-25).",
-        "citation": "doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md:233-238,252",
+        "citation": "docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md:233-238,252",
     },
     # -- repository appearances --------------------------------------------
     "repo_naddiseo": {
@@ -323,7 +323,7 @@ NODES = {
                 "Cosmic Duality. Which text to hash, and which door to insert it into is not "
                 "currently public knowledge...' -- names the phase but not yet its exact "
                 "reachable route. Author Richard Eames ('Naddiseo'), a community researcher "
-                "per doc/GSMG_PUZZLE.md, not the puzzle creator.",
+                "per docs/GSMG_PUZZLE.md, not the puzzle creator.",
         "citation": "this repo's own git history, commit 9d99692 (2021-03-20 14:24:27 -0600), "
                     "'Update README.md'; verified directly via `git show 9d99692`",
     },
@@ -339,7 +339,7 @@ NODES = {
                 "99bd811 (10:37:57 -0400) adds a 668x619 screenshot, sha256 "
                 "a3810ba24250c5a04908e1281c2202e73f7487f9d19f41bfd2c3e55fa9be57ed -- "
                 "independently re-hashed directly from this repo's git history, and the same "
-                "hash doc/GSMG_SALPHASEION_RESPONSIVE_WRAP_AUDIT.md already cites and used "
+                "hash docs/GSMG_SALPHASEION_RESPONSIVE_WRAP_AUDIT.md already cites and used "
                 "for DBBI/FAED pixel-offset analysis (FAED ending at logical offset 765). "
                 "8382341 (10:50:27 -0400) records 'SHA256(GSMGIO5BTCPUZZLECHALLENGE1"
                 "GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe) = 89727c59...52f6a32' and the resulting "
@@ -349,7 +349,7 @@ NODES = {
                 "postdating it as Phase 344 originally reported.",
         "citation": "this repo's own git history, commits 99bd811 and 8382341 (2021-05-07); "
                     "verified directly via `git show` and independent sha256 re-hash; "
-                    "corroborated by doc/GSMG_SALPHASEION_RESPONSIVE_WRAP_AUDIT.md",
+                    "corroborated by docs/GSMG_SALPHASEION_RESPONSIVE_WRAP_AUDIT.md",
     },
     # -- clues ---------------------------------------------------------------
     "clue_book_pages_57_58": {
@@ -422,15 +422,15 @@ EDGES = [
      "citation": "2026-01-05 < 2026-02-07"},
 
     # published_before (solved-chain positive control -- structural/logical
-    # ordering per doc/GSMG_PUZZLE.md's stage design, not date-based: no
+    # ordering per docs/GSMG_PUZZLE.md's stage design, not date-based: no
     # exact authorship date is documented for any of the three, so the
     # consistency checker must accept this without treating missing dates
     # as a violation)
     {"src": "solved_phase2", "dst": "solved_phase3", "type": "published_before",
-     "citation": "doc/GSMG_PUZZLE.md: Phase 3 content is reached only via the Phase 2 "
+     "citation": "docs/GSMG_PUZZLE.md: Phase 3 content is reached only via the Phase 2 "
                  "answer -- structural dependency, no independent authorship dates documented"},
     {"src": "solved_phase3", "dst": "solved_phase3_2", "type": "published_before",
-     "citation": "doc/GSMG_PUZZLE.md: Phase 3.2 is reached only via Phase 3 -- structural "
+     "citation": "docs/GSMG_PUZZLE.md: Phase 3.2 is reached only via Phase 3 -- structural "
                  "dependency, no independent authorship dates documented"},
     {"src": "solved_phase3_2", "dst": "blob_p32trailing", "type": "published_before",
      "citation": "P32TRAILING is embedded inside the Phase 3.2 plaintext itself, so it "
@@ -458,7 +458,7 @@ EDGES = [
      "citation": "tools/gsmg/data.py:URLBLOB_B64 comment: byte-for-byte match against the "
                  "fork's demos.js literal, independently cross-checked"},
     {"src": "repo_route_hash_2021_05", "dst": "page_salph_v1", "type": "same_authenticated_object",
-     "citation": "doc/GSMG_SALPHASEION_RESPONSIVE_WRAP_AUDIT.md: pixel analysis of the same "
+     "citation": "docs/GSMG_SALPHASEION_RESPONSIVE_WRAP_AUDIT.md: pixel analysis of the same "
                  "screenshot locates FAED ending at logical offset 765, matching the known "
                  "DBBI/FAED structure",
      "note": "content correspondence only (screenshot vs. archived raw HTML bytes), not a "

@@ -1,112 +1,112 @@
-# Execução do plano: dependências de X e três consequências
+# Plan execution: X's dependencies and three consequences
 
-11/09/2026. **Primeira rodada do [plano](../../docs/historico/notes/NEXT_STAGE_PLAN.md) executada; nenhuma abertura validada de SMALL, TAIL32 ou COSMIC.** Foram concluídos os controles de símbolos/cores, a conferência com o script original, três modelos delimitados, duas extrações textuais e seus testes AES. A busca FAED/base127 permaneceu no ponto salvo, conforme o plano.
+11/09/2026. **First round of the [plan](../../docs/historico/notes/NEXT_STAGE_PLAN.md) executed; no validated opening of SMALL, TAIL32 or COSMIC.** The symbol/color controls, the check against the original script, three bounded models, two textual extractions and their AES tests were completed. The FAED/base127 search remained at the saved point, as planned.
 
-## 1. O que as fontes sustentam
+## 1. What the sources support
 
-A [tabela de operações e fontes](OPERATIONS_AND_SOURCES.md) relaciona as escolhas da receita de X às mensagens originais. As dicas sustentam cores, primos, zeragem, lista de somas e referência ao Arquiteto. Elas não determinam, nas fontes consultadas, o XOR, os módulos 38/15/9, a disposição triangular dos pesos e a conversão final módulo 26.
+The [table of operations and sources](OPERATIONS_AND_SOURCES.md) relates X's recipe choices to the original messages. The clues support colors, primes, zeroing, the sum list and the reference to the Architect. They do not determine, in the sources consulted, the XOR, the moduli 38/15/9, the triangular arrangement of the weights and the final conversion modulo 26.
 
-As dimensões `91=14×13/2` e `570=38×15` são exatas. Isso torna as formas de matriz possíveis, sem provar sua escolha. Os bits das células não coloridas da matriz inicial não são consultados pelo script de X.
+The dimensions `91=14×13/2` and `570=38×15` are exact. This makes the matrix forms possible, without proving their choice. The bits of the uncolored cells of the initial matrix are not queried by X's script.
 
-## 2. Mapa das dependências e controles executados
+## 2. Map of the dependencies and controls executed
 
-O [mapa completo](dependencies.json) registra, para cada uma das 114 letras das três saídas, as posições de DBBI, a linha de FAED, a soma, a chave, o XOR e o resto módulo 26. Os índices de posições de entrada/saída são base 1; as coordenadas `r/c` dos objetos de cor são base 0.
+The [complete map](dependencies.json) records, for each of the 114 letters of the three outputs, the DBBI positions, the FAED row, the sum, the key, the XOR and the remainder modulo 26. The input/output position indices are base 1; the `r/c` coordinates of the color objects are base 0.
 
-Foram feitas **5.288 alterações unitárias**, uma posição por vez para cada um dos outros oito símbolos, mantendo as demais entradas e a receita fixas. As **602.832 previsões analíticas** de saída concordaram com o recálculo integral.
+**5.288 unit mutations** were made, one position at a time to each of the other eight symbols, keeping the remaining inputs and the recipe fixed. The **602.832 analytical output predictions** agreed with the full recomputation.
 
-| Campo | Alterações testadas | Preservam os três fragmentos originais | Preservam as três saídas completas |
+| Field | Mutations tested | Preserve the three original fragments | Preserve the three complete outputs |
 |---|---:|---:|---:|
 | DBBI | 728 | 48 | 0 |
 | FAED | 4.560 | 3.361 | 3 |
 
-Os fragmentos são `SENDTHE`, `BLUE` e `TOSETHEX`, em seus deslocamentos publicados. A extensão posterior `NET` não foi acrescentada ao critério. Eles ocupam, na união das três saídas, apenas as linhas 10–19 de FAED. Logo, **420 das 570 posições de FAED não influenciam esses fragmentos**, sob esta receita. Não é uma estimativa estatística: decorre das dependências por linha.
+The fragments are `SENDTHE`, `BLUE` and `TOSETHEX`, at their published offsets. The later extension `NET` was not added to the criterion. They occupy, in the union of the three outputs, only rows 10–19 of FAED. Therefore, **420 of the 570 positions of FAED do not influence these fragments**, under this recipe. This is not a statistical estimate: it follows from the per-row dependencies.
 
-Também foram examinadas **135 trocas de uma célula azul por uma amarela**, preservando as quantidades 15/9. Oito trocas conservam os três fragmentos; nenhuma conserva as três saídas completas. A saída sem máscara é invariável sob todas as trocas, como o código prevê.
+**135 swaps of a blue cell for a yellow one** were also examined, preserving the quantities 15/9. Eight swaps keep the three fragments; none keeps the three complete outputs. The output without the mask is invariant under all swaps, as the code predicts.
 
-O módulo 26 também esconde diferenças: houve 44 eventos de mudança de XOR sem mudança da letra nos controles de DBBI e 85 nos de FAED. Esses números contam posições de saída afetadas por uma alteração, não entradas distintas nem soluções.
+The modulo 26 also hides differences: there were 44 events of XOR change without letter change in the DBBI controls and 85 in the FAED ones. These numbers count output positions affected by a mutation, not distinct inputs nor solutions.
 
-O [verificador independente](independent_verification.json) executou as funções do script original de X para conferir **todas as 5.288 alterações e todas as 135 trocas**. Não encontrou divergência.
+The [independent verifier](independent_verification.json) ran the functions of X's original script to check **all 5.288 mutations and all 135 swaps**. It found no divergence.
 
-Artefatos: [especificação](spec.json), [estado original](baseline.json), [parâmetros e posições zeradas](parameters.json), [alterações unitárias](unit_mutations.jsonl), [trocas de cores](color_swaps.json), [contagens](summary.json).
+Artifacts: [specification](spec.json), [original state](baseline.json), [parameters and zeroed positions](parameters.json), [unit mutations](unit_mutations.jsonl), [color swaps](color_swaps.json), [counts](summary.json).
 
-## 3. Uma colisão explícita mostra a informação que as somas descartam
+## 3. An explicit collision shows the information the sums discard
 
-Foi construída outra entrada, alterando **quatro posições de DBBI e 442 de FAED**, que conserva **as duas chaves, as duas listas de somas, todos os XORs e as três saídas completas**.
+Another input was constructed, changing **four DBBI positions and 442 FAED ones**, that preserves **both keys, both sum lists, all the XORs and the three complete outputs**.
 
-Em FAED, inverter a ordem dos símbolos dentro dos grupos de cada linha que têm a mesma elegibilidade espacial para a máscara conserva as duas somas. Em DBBI, um ciclo de quatro arestas não amarelas com incrementos alternados `+1,-1,+1,-1` conserva a soma de cada vértice. Os valores continuam entre 1 e 9. O exemplo e as posições estão em [aggregate_collision.json](aggregate_collision.json); as funções originais confirmaram a colisão.
+In FAED, reversing the order of the symbols within each row's groups that have the same spatial eligibility for the mask preserves both sums. In DBBI, a cycle of four non-yellow edges with alternating increments `+1,-1,+1,-1` preserves each vertex's sum. The values remain between 1 and 9. The example and the positions are in [aggregate_collision.json](aggregate_collision.json); the original functions confirmed the collision.
 
-A matriz linear das somas de DBBI tem posto 14. Acrescentando as somas das arestas amarelas removidas, o posto é 22 para 91 variáveis: nulidade racional 69. Isso não conta diretamente as soluções discretas em `1..9`; o exemplo anterior comprova pelo menos uma colisão discreta. [Cálculo dos postos](ranks.json).
+The linear matrix of DBBI's sums has rank 14. Adding the sums of the removed yellow edges, the rank is 22 for 91 variables: rational nullity 69. This does not directly count the discrete solutions in `1..9`; the previous example proves at least one discrete collision. [Rank computation](ranks.json).
 
-**Interpretação limitada:** somar é uma operação que perde informação, e pode ser intencional num puzzle. A colisão não refuta a receita. Ela mostra por que recuperar os mesmos fragmentos ou até as saídas completas não verifica a ordem de todos os símbolos. Uma consequência externa, como uma abertura AES correta, continua necessária.
+**Bounded interpretation:** summing is an operation that loses information, and it may be intentional in a puzzle. The collision does not refute the recipe. It shows why recovering the same fragments or even the complete outputs does not verify the order of all the symbols. An external consequence, such as a correct AES opening, remains necessary.
 
-## 4. Três modelos testados, sem ajustar alfabetos ao resultado
+## 4. Three models tested, without fitting alphabets to the result
 
-O conjunto foi salvo com `--prepare` antes de executar `--test`. A terceira sequência de letras já havia sido vista na auditoria; nenhuma hipótese foi ajustada para melhorá-la.
+The set was saved with `--prepare` before running `--test`. The third letter sequence had already been seen in the audit; no hypothesis was adjusted to improve it.
 
-| Modelo | Regra fixa | Novidade em relação aos testes recentes |
+| Model | Fixed rule | Novelty relative to the recent tests |
 |---|---|---|
-| H1 | Fazer OR dos valores efetivamente zerados em cada linha de FAED. Os valores permitidos são os pesos `1,2,4,8`; o resultado é um dígito hexadecimal | Usa o conjunto de valores removidos como bits; não é uma permutação de alfabeto dos tokens de DBBI |
-| H2 | As colunas `2,6,13,14`, em ordem espacial, recebem bits `8,4,2,1`; cada posição efetivamente zerada liga seu bit | Usa ocupação das quatro colunas, sem buscar ordens alternativas |
-| H3 | Aplicar simultaneamente as duas zeragens de X: soma azul de FAED XOR chave amarela de DBBI | Testa o quarto estado, ausente das três saídas publicadas |
+| H1 | OR the values effectively zeroed in each row of FAED. The allowed values are the weights `1,2,4,8`; the result is a hexadecimal digit | Uses the set of removed values as bits; it is not an alphabet permutation of DBBI's tokens |
+| H2 | The columns `2,6,13,14`, in spatial order, receive bits `8,4,2,1`; each effectively zeroed position turns on its bit | Uses the occupancy of the four columns, without searching for alternative orders |
+| H3 | Apply simultaneously X's two zeroings: blue sum of FAED XOR yellow key of DBBI | Tests the fourth state, absent from the three published outputs |
 
-H1/H2 foram representados com as 38 linhas completas ou todas as 14 linhas selecionadas pela máscara, como texto hex ou seus bytes decodificados. As posições não selecionadas são omitidas por essa hipótese de extração, não declaradas irrelevantes ao puzzle. H3 foi representado em bytes, texto hex e letras minúsculas pelo módulo 26 original. São **11 materiais**.
+H1/H2 were represented with the 38 complete rows or all 14 rows selected by the mask, as hex text or their decoded bytes. The unselected positions are omitted by this extraction hypothesis, not declared irrelevant to the puzzle. H3 was represented as bytes, hex text and lowercase letters by the original modulo 26. There are **11 materials**.
 
-A identidade do quarto estado foi conferida em todas as 38 posições:
+The identity of the fourth state was checked at all 38 positions:
 
 ```text
 quarto_XOR = XOR_base XOR XOR_azul XOR XOR_amarelo
 ```
 
-Isso é consequência algébrica do próprio modelo, não uma confirmação externa. Sua sequência completa de letras foi:
+This is an algebraic consequence of the model itself, not an external confirmation. Its complete letter sequence was:
 
 ```text
 olupuerolqlzosdtdixqyoasaicjfgudfcvzwq
 ```
 
-Não forneceu uma instrução legível. Os três modelos continuam condicionados às escolhas não autenticadas da receita original.
+It did not provide a readable instruction. The three models remain conditioned to the unauthenticated choices of the original recipe.
 
-## 5. Últimas palavras e montagem de senha
+## 5. Last words and password assembly
 
-A [análise textual](FRONTEIRA_TEXTUAL.md) fixa duas alternativas, sem varrer tamanhos de sufixos: a oração do puzzle iniciada por `REINSERTING`, imediatamente antes de `SELECT`, e a última oração antes de Neo se dirigir à porta esquerda no roteiro de 27/10/2001. A identificação da fronteira correta continua aberta. O roteiro é anterior à montagem final do filme. [Fonte primária consultada](https://www.horrorlair.com/movies/scripts/matrixreloaded.pdf).
+The [textual analysis](FRONTEIRA_TEXTUAL.md) fixes two alternatives, without sweeping suffix sizes: the puzzle's sentence started by `REINSERTING`, immediately before `SELECT`, and the last sentence before Neo heads to the left door in the 27/10/2001 script. The identification of the correct boundary remains open. The script predates the film's final cut. [Primary source consulted](https://www.horrorlair.com/movies/scripts/matrixreloaded.pdf).
 
-Cada material foi testado sozinho via SHA256 ou na composição provisória:
+Each material was tested alone via SHA256 or in the provisional composition:
 
 ```text
 SHA256(material + lista_das_14_somas_de_DBBI + últimas_palavras)
 ```
 
-A lista foi serializada em decimal concatenado ou separado por vírgulas; a ordem dos componentes segue a hipótese sugerida pelo texto das dicas. Não houve busca de permutações. O digest hexadecimal minúsculo foi usado como senha.
+The list was serialized as concatenated decimal or comma-separated; the order of the components follows the hypothesis suggested by the clues' text. There was no permutation search. The lowercase hexadecimal digest was used as the password.
 
-As **55 senhas distintas** não coincidem com nenhuma das **31.214 senhas indexadas** nos seis arquivos das campanhas recentes consultadas. Isso não prova ausência de repetição em todo o histórico do projeto. [Escopo da comparação](prior_overlap.json).
+The **55 distinct passwords** do not coincide with any of the **31.214 indexed passwords** in the six files of the recent campaigns consulted. This does not prove absence of repetition across the whole project history. [Comparison scope](prior_overlap.json).
 
-## 6. Resultado criptográfico e verificação
+## 6. Cryptographic result and verification
 
-| Modelo | Senhas | Tentativas AES | Padding válido |
+| Model | Passwords | AES attempts | Valid padding |
 |---|---:|---:|---:|
 | H1 | 20 | 120 | 1 |
 | H2 | 20 | 120 | 0 |
 | H3 | 15 | 90 | 0 |
 | Total | **55** | **330** | **1** |
 
-As tentativas cobrem os três blobs originais, EVP-SHA256 e EVP-MD5. O único plaintext com padding tem 37,68% de ASCII; não forneceu texto validado, formato comum examinado ou stream zlib/gzip completo. Não se infere que todo plaintext correto precise ser ASCII.
+The attempts cover the three original blobs, EVP-SHA256 and EVP-MD5. The only plaintext with padding has 37,68% ASCII; it provided no validated text, examined common format or complete zlib/gzip stream. It is not inferred that every correct plaintext must be ASCII.
 
-Foram conferidos **7.769 escalares distintos**, incluindo hashes, janelas de 32 bytes em ambas as ordens e hex64, sem corresponder ao alvo ou sua negação. A conferência adicional não encontrou WIF válida.
+**7.769 distinct scalars** were checked, including hashes, 32-byte windows in both orders and hex64, without matching the target or its negation. The additional check found no valid WIF.
 
-A execução independente regenerou os 11 materiais e as 55 senhas usando as funções originais de X, repetiu **todos os 330 testes AES, inclusive as falhas**, e confrontou o plaintext completo e os escalares. PyCryptodome e coincurve concordaram com Node. O controle positivo da fase 3.2 passou.
+The independent run regenerated the 11 materials and the 55 passwords using X's original functions, repeated **all 330 AES tests, including the failures**, and compared the complete plaintext and the scalars. PyCryptodome and coincurve agreed with Node. The phase 3.2 positive control passed.
 
-Artefatos: [especificação das consequências](consequence_spec.json), [linhas e nibbles](nibble_rows.json), [quarto estado](fourth_rail.json), [pré-imagens e senhas](consequence_passwords.jsonl), [todas as decisões AES](consequence_aes.jsonl), [resumo](consequence_summary.json), [verificação independente](consequence_verification.json).
+Artifacts: [consequences specification](consequence_spec.json), [rows and nibbles](nibble_rows.json), [fourth state](fourth_rail.json), [pre-images and passwords](consequence_passwords.jsonl), [all AES decisions](consequence_aes.jsonl), [summary](consequence_summary.json), [independent verification](consequence_verification.json).
 
-## 7. Decisão após a rodada
+## 7. Decision after the round
 
-**SalPhaseIon → SMALL permanece o alvo principal.** Nenhum dos três modelos forneceu uma nova instrução verificável ou abriu os blobs. O resultado elimina somente as fórmulas e serializações declaradas; não elimina toda interpretação de cores, primos ou somas.
+**SalPhaseIon → SMALL remains the main target.** None of the three models provided a new verifiable instruction or opened the blobs. The result eliminates only the declared formulas and serializations; it does not eliminate every interpretation of colors, primes or sums.
 
-Novas variações de alfabetos derivadas apenas dos fragmentos de X perdem prioridade. O próximo trabalho deve buscar uma fonte que determine a projeção entre cores e somas, especialmente o contexto da pista imprevista mencionada na resposta #6509, ou uma regra que explique o restante das saídas e tenha consequência independente. A fronteira textual fica documentada como ambígua, sem promover Hope ou as quebras de linha do README a solução.
+New alphabet variations derived only from X's fragments lose priority. The next work should look for a source that determines the projection between colors and sums, especially the context of the unforeseen clue mentioned in reply #6509, or a rule that explains the rest of the outputs and has an independent consequence. The textual boundary is documented as ambiguous, without promoting Hope or the README's line breaks to a solution.
 
-FAED/base127 continua parcial no estado anterior de 177 candidatos. Nenhuma nova evidência nesta rodada selecionou uma máscara, portanto sua enumeração não foi retomada. Nenhum processo ficou rodando em segundo plano.
+FAED/base127 remains partial at the previous state of 177 candidates. No new evidence in this round selected a mask, therefore its enumeration was not resumed. No process was left running in the background.
 
-## Reprodução
+## Reproduction
 
-Na raiz do repositório, com Node:
+At the repository root, with Node:
 
 ```powershell
 node solver/recipe_dependency_audit.cjs
@@ -114,4 +114,4 @@ node solver/recipe_consequences.cjs --prepare
 node solver/recipe_consequences.cjs --test
 ```
 
-Os comandos usam somente arquivos locais e recriam os artefatos destas experiências. Código: [auditoria](../../solver/recipe_dependency_audit.cjs), [consequências e AES](../../solver/recipe_consequences.cjs). Os resultados independentes desta execução estão preservados separadamente; os comandos acima não repetem a conferência Python nem baixam o roteiro.
+The commands use only local files and recreate the artifacts of these experiments. Code: [audit](../../solver/recipe_dependency_audit.cjs), [consequences and AES](../../solver/recipe_consequences.cjs). The independent results of this execution are preserved separately; the commands above do not repeat the Python verification nor download the script.

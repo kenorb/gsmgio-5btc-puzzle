@@ -4,7 +4,7 @@
   "locked_at": "2026-09-07",
   "faed_ascii_sha256": "066191b4aafc114fbca7f0d168382f40129c4ff18490375b689741081d5ef3c2",
   "paths": {
-    "protocol": "doc/Brainstorms/2026-09-07 - Phase 484D Powered Width-7 Raw-Symbol VIC Real Protocol.md",
+    "protocol": "docs/Brainstorms/2026-09-07 - Phase 484D Powered Width-7 Raw-Symbol VIC Real Protocol.md",
     "runner": "tools/gsmg/phase484d_width7_real_audit.py",
     "verifier": "tools/gsmg/phase484d_verify_run.py",
     "width7_solver": "tools/gsmg/phase484c_width7_raw_symbol_vic_solver.py",

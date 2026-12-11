@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact check of the endgame map's registered identifications U1-U5.
 
-Registry: doc/GSMG_ENDGAME_OPERAND_CONSUMER_MAP.md, section "Untested identifications,
+Registry: docs/GSMG_ENDGAME_OPERAND_CONSUMER_MAP.md, section "Untested identifications,
 registered before any check" (map SHA-256 f9e9d4a8792c6f2f024e74e5b0a0eab3d6e7b082a7a224e96e9880ac60ce2ab2
 when the check was first run). Base strings and forms are exactly the registered ones: no case
 variants, no scenes, no paraphrases beyond the list.
@@ -31,7 +31,7 @@ from cb_common import (  # noqa: E402
 )
 from first_hint_hash_audit import HALVING_ADDRESS, PRIZE_ADDRESS, p2pkh_addresses  # noqa: E402
 
-MAP = Path(__file__).resolve().parents[2] / "doc/GSMG_ENDGAME_OPERAND_CONSUMER_MAP.md"
+MAP = Path(__file__).resolve().parents[2] / "docs/GSMG_ENDGAME_OPERAND_CONSUMER_MAP.md"
 RESULT = Path(__file__).resolve().parent / "endgame_map_u1_u5_result.json"
 
 REGISTRY = {

@@ -32,7 +32,7 @@ relative to the unfractionated original? dbbi/faed's ALREADY near-English
 code-IC under their established best escape pairs is itself potential
 evidence against a fractionation layer -- exactly the same logic already used
 in this project to disfavor a VIC-style additive keystream on dbbi
-(doc/GSMG_PUZZLE.md's Kasiski/Friedman work: "chain addition would smooth IC
+(docs/GSMG_PUZZLE.md's Kasiski/Friedman work: "chain addition would smooth IC
 toward uniform; dbbi shows no such smoothing") -- this script checks that
 directly for fractionation specifically, rather than assuming the analogy
 holds.

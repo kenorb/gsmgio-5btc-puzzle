@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A1+A2 from doc/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
+"""A1+A2 from docs/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
 Expansion.md (ranked #1 by expected impact): sliding raw-key windows plus
 byte-order/packing transforms.
 

@@ -1,95 +1,101 @@
-# Exclusão das 14 somas decimais, sem escolher os primos ou a ordem
+# Exclusion of the 14 decimal sums, without choosing the primes or the order
 
-16/09/2026. **Nenhuma senha ou chave final validada.** Foi excluída uma
-interpretação direta de `matrixsumlist`, com alcance maior que a antiga
-busca baseada em `a=1,…,i=9` e `g=0/7`.
+16/09/2026. **No final password or key validated.** A direct
+interpretation of `matrixsumlist` was excluded, with a broader scope than
+the old search based on `a=1,…,i=9` and `g=0/7`.
 
-## Modelo coberto
+## Covered model
 
-- Um inteiro uniforme `p≥2` para todas as células azuis e outro `q≥2`
-  para todas as amarelas. Isso inclui todos os pares de primos, sem teto
-  arbitrário escolhido para a busca.
-- Cada célula sem cor recebe o valor associado ao seu bit original;
-  os pesos de preto e branco são independentemente 0 ou 1. A célula
-  quase branca segue o bit original, sem peso separado.
-- Somam-se as 14 linhas ou as 14 colunas. Cada soma é escrita em decimal
-  mínimo, sem zeros à esquerda, e as 14 representações são concatenadas.
-- Os dígitos positivos podem corresponder a **qualquer bijeção fixa** das
-  letras `a..i`. Até duas dessas letras também podem representar zero,
-  independentemente em cada ocorrência.
-- Usa-se DBBI ou FAED completo, em qualquer sentido. A extensão final
-  cobre **qualquer permutação das 14 somas**.
+- One uniform integer `p≥2` for all blue cells and another `q≥2` for all
+  yellow ones. This includes all pairs of primes, with no arbitrary
+  ceiling chosen for the search.
+- Each colorless cell receives the value associated with its original
+  bit; the black and white weights are independently 0 or 1. The
+  near-white cell follows the original bit, with no separate weight.
+- The 14 rows or the 14 columns are summed. Each sum is written in
+  minimal decimal, without leading zeros, and the 14 representations are
+  concatenated.
+- The positive digits may correspond to **any fixed bijection** of the
+  letters `a..i`. Up to two of those letters may also represent zero,
+  independently at each occurrence.
+- Complete DBBI or FAED is used, in any sense. The final extension
+  covers **any permutation of the 14 sums**.
 
-Não foram presumidos os valores dos primos, a bijeção de dígitos ou qual
-letra seria zerada. A prova usa condições necessárias e pode admitir
-combinações numericamente impossíveis; excluir até essa versão relaxada
-exclui o modelo declarado.
+The values of the primes, the digit bijection or which letter would be
+zeroed were not assumed. The proof uses necessary conditions and may
+admit numerically impossible combinations; excluding even that relaxed
+version excludes the declared model.
 
-## Por que o teste é finito
+## Why the test is finite
 
-Para cada linha ou coluna, a soma é `a·p + b·q + c`, com os coeficientes
-determinados pela matriz. Há triplas de coeficientes que se repetem;
-elas necessariamente produzem números iguais e blocos de mesmo tamanho.
+For each row or column, the sum is `a·p + b·q + c`, with the
+coefficients determined by the matrix. There are coefficient triples
+that repeat; they necessarily produce equal numbers and blocks of the
+same size.
 
-Substituímos as letras zeráveis por um símbolo comum. Essa normalização
-perde informação, mas preserva a igualdade obrigatória entre blocos
-iguais, mesmo se dois zeros foram representados por letras diferentes.
-O maior par de substrings iguais e não sobrepostas limita o número de
-dígitos de qualquer soma repetida.
+We replaced the zeroable letters with a common symbol. That
+normalization loses information, but preserves the mandatory equality
+between equal blocks, even if two zeros were represented by different
+letters. The largest pair of equal, non-overlapping substrings bounds
+the number of digits of any repeated sum.
 
-Se esse comprimento máximo é `R`, uma tripla repetida impõe
-`a·p+b·q+c ≤ 10^R−1`. Usando `p,q≥2`, obtemos limites explícitos para
-cada peso. O comprimento total fornece outro limite: se um peso aparece
-em `k` somas e possui `D` dígitos, a concatenação tem pelo menos
-`k·D + (14−k)` caracteres. Ambos são limites derivados do campo completo.
+If that maximum length is `R`, a repeated triple imposes
+`a·p+b·q+c ≤ 10^R−1`. Using `p,q≥2`, we obtain explicit bounds for each
+weight. The total length provides another bound: if a weight appears in
+`k` sums and has `D` digits, the concatenation has at least
+`k·D + (14−k)` characters. Both are bounds derived from the complete
+field.
 
-Com os pesos limitados, cada uma das 14 somas tem um comprimento máximo.
-Em grande parte dos casos, nem a soma desses máximos atinge os 91 ou 570
-caracteres observados.
+With the weights bounded, each of the 14 sums has a maximum length.
+In most cases, even the sum of those maxima does not reach the observed
+91 or 570 characters.
 
-## Resultados e extensão para qualquer ordem
+## Results and extension to any order
 
-Há 46 conjuntos de até duas letras zeráveis, oito perfis da matriz e
-dois campos. Com os dois sentidos do campo e das somas, são **2.944
-configurações**:
+There are 46 sets of up to two zeroable letters, eight profiles of the
+matrix and two fields. With the two senses of the field and of the
+sums, there are **2,944 configurations**:
 
-- **2.896** falham somente pelo comprimento máximo.
-- As **48** restantes falham na segmentação com igualdade dos blocos
-  repetidos. A busca completa percorreu 620 nós, sem sobreviventes.
+- **2,896** fail by the maximum length alone.
+- The remaining **48** fail in the segmentation with equality of the
+  repeated blocks. The complete search walked 620 nodes, with no
+  survivors.
 
-Uma segunda implementação reconstruiu os coeficientes e os limites,
-calculou as repetições por dicionários de substrings e refez a segmentação
-em largura. Concordou em todos os casos. Foram conferidas 2.046 strings
-binárias curtas por enumeração para cada uma das duas rotinas, além de
-24 controles com somas plantadas, bijeção invertida e dois aliases de zero.
+A second implementation reconstructed the coefficients and the bounds,
+computed the repetitions by substring dictionaries and redid the
+breadth segmentation. It agreed in all cases. 2,046 short binary strings
+were checked by enumeration for each of the two routines, plus 24
+controls with planted sums, inverted bijection and two zero aliases.
 
-A ordem também pode ser removida da hipótese. Das **736 combinações** de
-campo, aliases e perfil, 724 já falham pelo comprimento. Nas 12 restantes,
-foram enumerados todos os posicionamentos possíveis dos grupos de blocos
-repetidos que poderiam alcançar o comprimento necessário. Seus intervalos
-precisam ser disjuntos, independentemente da permutação das somas.
+The order can also be removed from the hypothesis. Of the **736
+combinations** of field, aliases and profile, 724 already fail by
+length. In the remaining 12, all possible placements of the groups of
+repeated blocks that could reach the required length were enumerated.
+Their intervals must be disjoint, regardless of the permutation of the
+sums.
 
-**Nenhuma das 12 combinações admite esse posicionamento.** Os demais
-blocos foram até relaxados para usar toda a sua capacidade máxima, sem
-exigir que preenchessem lacunas corretamente. Duas implementações
-independentes — máscaras de bits com busca em profundidade e intervalos
-com busca em largura — enumeraram os mesmos posicionamentos e chegaram
-ao mesmo negativo. Oito controles de posições, 24 de empacotamento e um
-caso positivo plantado passaram. Inverter o campo preserva os mesmos
-comprimentos, igualdades e relações de sobreposição.
+**None of the 12 combinations admits such a placement.** The remaining
+blocks were even relaxed to use their full maximum capacity, without
+requiring them to fill gaps correctly. Two independent implementations —
+bitmasks with depth-first search and intervals with breadth-first search
+— enumerated the same placements and reached the same negative. Eight
+position controls, 24 packing controls and one planted positive case
+passed. Reversing the field preserves the same lengths, equalities and
+overlap relations.
 
-Assim, nenhuma bijeção dos nove dígitos, nenhum par de pesos inteiros
-`≥2`, nenhum conjunto de até duas letras zeráveis e nenhuma ordem das
-14 somas resolve DBBI ou FAED **por essa concatenação decimal direta**.
-Nenhum candidato foi produzido para AES ou para chave privada.
+Thus, no bijection of the nine digits, no pair of integer weights `≥2`,
+no set of up to two zeroable letters and no order of the 14 sums solves
+DBBI or FAED **by that direct decimal concatenation**. No candidate was
+produced for AES or for a private key.
 
-## Limites e reprodução
+## Limits and reproduction
 
-Continuam fora do modelo: somas usadas como chave de outra transformação,
-combinar linhas e colunas em uma lista de 28 valores, outras bases,
-operações posicionais, pesos independentes para a célula quase branca,
-três ou mais letras zeráveis, separadores, padding e substituição variável
-por posição. O resultado não exclui outras leituras de `matrixsumlist`.
+Still outside the model: sums used as the key of another transformation,
+combining rows and columns into a list of 28 values, other bases,
+positional operations, independent weights for the near-white cell,
+three or more zeroable letters, separators, padding and variable
+substitution by position. The result does not rule out other readings of
+`matrixsumlist`.
 
 ```powershell
 node solver/color_sum_symbolic.cjs
@@ -97,18 +103,18 @@ node solver/verify_color_sum_symbolic.cjs
 node solver/color_sum_any_order.cjs
 ```
 
-[Especificação](spec.json), [controles](controls.json), [casos](cases.json),
-[resumo](summary.json), [verificação independente](verification.json),
-[posicionamentos para qualquer ordem](any_order_cases.json),
-[verificação para qualquer ordem](any_order_verification.json).
+[Specification](spec.json), [controls](controls.json), [cases](cases.json),
+[summary](summary.json), [independent verification](verification.json),
+[placements for any order](any_order_cases.json),
+[verification for any order](any_order_verification.json).
 
-Programas:
-[gerador](../../solver/color_sum_symbolic.cjs),
-[verificador independente](../../solver/verify_color_sum_symbolic.cjs),
-[extensão de ordem](../../solver/color_sum_any_order.cjs).
+Programs:
+[generator](../../solver/color_sum_symbolic.cjs),
+[independent verifier](../../solver/verify_color_sum_symbolic.cjs),
+[order extension](../../solver/color_sum_any_order.cjs).
 
-SHA256 dos casos originais:
+SHA256 of the original cases:
 `8af07e3d7e630e9470a11604a465658fd6f35ac8172b7f239aeda7370c6a27a9`.
-SHA256 dos casos para qualquer ordem:
+SHA256 of the cases for any order:
 `e830fa9c6111bc79d998ec17261205bd89edcaf5b9572688cc21a22e9a918453`.
-Os manifests de verificação registram os hashes dos três programas.
+The verification manifests record the hashes of the three programs.

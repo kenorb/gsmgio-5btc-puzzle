@@ -1,5 +1,5 @@
 """Synthetic-control calibration harness for quadgram_solver.py's checkerboard
-recovery hill-climb (doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md, path #4:
+recovery hill-climb (docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md, path #4:
 "Calibrated Recovery of the Raw Checkerboard Alphabet").
 
 Question: the 2026-07-12 hill-climb against real `dbbi` (60,000 restarts x

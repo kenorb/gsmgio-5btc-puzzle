@@ -1,131 +1,138 @@
-# Inteiro decimal zerável com restrições de palavras
+# Zeroable decimal integer with word constraints
 
-**Resultado: a senha final continua desconhecida.** Dez dos dezesseis modelos
-terminaram; seis continuam parciais. A união de todas as saídas encontradas tem
-100.404 candidatos. Nenhum abriu um bloco de forma validada ou produziu a chave
-pública do prêmio nas formas de senha e escalar declaradas abaixo.
+**Result: the final password remains unknown.** Ten of the sixteen
+models finished; six remain partial. The union of all found outputs has
+100,404 candidates. None opened a blob in a validated way or produced
+the prize public key in the password and scalar forms declared below.
 
-## Hipótese e limites
+## Hypothesis and limits
 
-O ponto de partida é o mesmo da investigação anterior: cada ocorrência de
-`a..i` pode representar seu valor `1..9` ou zero, independentemente das outras.
-Todo o campo decimal é convertido em um inteiro e depois em bytes big-endian
-sem zeros à esquerda. Isso permite longos prefixos decimais zerados. DBBI e
-FAED são examinados em seus sentidos original e invertido.
+The starting point is the same as the previous investigation: each
+occurrence of `a..i` may represent its value `1..9` or zero,
+independently of the others. The whole decimal field is converted into
+an integer and then into big-endian bytes without leading zeros. This
+allows long zeroed decimal prefixes. DBBI and FAED are examined in their
+original and reversed senses.
 
-Esta rodada acrescenta um filtro: cada sequência máxima de letras ASCII deve
-constar no corpus de palavras, com no máximo 32 letras e apenas `a` ou `i`
-como palavras de uma letra. Há dois vocabulários, ambos derivados do arquivo
-Norvig já preservado no repositório:
+This round adds a filter: each maximal run of ASCII letters must appear
+in the word corpus, with at most 32 letters and only `a` or `i` as
+one-letter words. There are two vocabularies, both derived from the
+Norvig file already preserved in the repository:
 
-- Completo: 333.296 entradas.
-- Contagem de pelo menos um milhão no corpus: 26.264 entradas.
+- Complete: 333,296 entries.
+- Count of at least one million in the corpus: 26,264 entries.
 
-O corpus inclui abreviações, siglas e ruído de páginas web. Portanto,
-compatibilidade com ele não demonstra inglês coerente.
+The corpus includes abbreviations, acronyms and web page noise.
+Therefore, compatibility with it does not demonstrate coherent English.
 
-Também há dois modelos de caixa: mistura livre dentro de cada palavra ou
-somente minúsculas, inicial maiúscula ou maiúsculas em cada palavra. Dígitos
-`0..9`, TAB/LF/CR e os caracteres ` !"'(),-./:;?` separam palavras. Sequências
-compostas apenas desses separadores e dígitos também são admitidas. Não foram
-incluídos nomes ausentes do corpus, palavras concatenadas que não constem
-nele, Unicode, outra substituição de dígitos ou uma cifra adicional.
+There are also two case models: free mixing within each word, or only
+lowercase, initial capital or capitals in each word. Digits `0..9`,
+TAB/LF/CR and the characters ` !"'(),-./:;?` separate words. Runs made
+only of those separators and digits are also admitted. Names absent from
+the corpus, concatenated words not present in it, Unicode, another digit
+substitution or an additional cipher were not included.
 
-A pista do criador sobre caracteres zerados motiva examinar zeros. A escolha
-deste modelo numérico e do filtro lexical é do solver; não é uma instrução
-confirmada do criador.
+The creator's hint about zeroed characters motivates examining zeros.
+The choice of this numeric model and of the lexical filter is the
+solver's; it is not a confirmed instruction from the creator.
 
-## Resultados exatos e parciais
+## Exact and partial results
 
-Os números da tabela são candidatos por modelo, com sobreposição entre
-colunas. O asterisco indica uma busca **parcial**, limitada por nós/tempo.
+The table numbers are candidates per model, with overlap between
+columns. The asterisk indicates a **partial** search, limited by
+nodes/time.
 
-| Campo/sentido | Frequentes, caixa livre | Completo, caixa livre | Frequentes, caixa por palavra | Completo, caixa por palavra |
+| Field/sense | Frequent, free case | Complete, free case | Frequent, per-word case | Complete, per-word case |
 |---|---:|---:|---:|---:|
-| DBBI original | 547 | 25.962 | 41 | 243 |
-| DBBI invertido | 147 | 3.208 | 30 | 106 |
-| FAED original | 3.944* | 9.020* | 2.222 | 19.916* |
-| FAED invertido | 3.579* | 8.430* | 5.766 | 18.901* |
+| DBBI original | 547 | 25,962 | 41 | 243 |
+| DBBI reversed | 147 | 3,208 | 30 | 106 |
+| FAED original | 3,944* | 9,020* | 2,222 | 19,916* |
+| FAED reversed | 3,579* | 8,430* | 5,766 | 18,901* |
 
-Os oito modelos DBBI terminaram. Os dois modelos FAED com vocabulário de
-maior contagem e caixa por palavra também terminaram. Cada modelo completo
-cobre `2^91` ou `2^570` atribuições, por intervalos e não por enumeração de
-cada atribuição. Os outros seis modelos FAED não estão esgotados.
+The eight DBBI models finished. The two FAED models with the
+higher-count vocabulary and per-word case also finished. Each complete
+model covers `2^91` or `2^570` assignments, by intervals and not by
+enumerating each assignment. The other six FAED models are not
+exhausted.
 
-Dois casos inicialmente limitados foram continuados apenas nas máscaras
-pendentes: DBBI original/completo/caixa livre e FAED invertido/frequentes/caixa
-por palavra. Ambos terminaram. Seus arquivos antigos permanecem como
-histórico; os arquivos `_resumed.json.gz` substituem seu estado atual.
+Two initially limited cases were continued only on the pending masks:
+DBBI original/complete/free case and FAED reversed/frequent/per-word
+case. Both finished. Their old files remain as history; the
+`_resumed.json.gz` files replace their current state.
 
-Os dezesseis estados atuais contêm 2.754.072 certificados terminais, incluindo
-exclusões, candidatos e máscaras pendentes. A maior saída encontrada tem
-192 bytes, mas contém sequências curtas de siglas e pontuação. A maior
-sequência contínua de letras entre os 100.404 candidatos tem apenas seis
-letras. Não surgiu uma instrução reconhecível nos candidatos inspecionados;
-essa avaliação visual não substitui a autenticação.
+The sixteen current states contain 2,754,072 terminal certificates,
+including exclusions, candidates and pending masks. The largest found
+output has 192 bytes, but contains short runs of acronyms and
+punctuation. The longest continuous run of letters among the 100,404
+candidates has only six letters. No recognizable instruction emerged in
+the inspected candidates; that visual assessment does not replace
+authentication.
 
-## Método e conferência
+## Method and check
 
-O produtor calcula o menor inteiro maior ou igual a um limite cujo texto
-seja aceito por um autômato de palavras. Se esse inteiro ultrapassa o limite
-superior de uma máscara decimal, a máscara inteira é excluída. Distâncias
-até palavras terminais permitem decidir se um prefixo pode ser completado
-com o número de bytes restante.
+The producer computes the smallest integer greater than or equal to a
+bound whose text is accepted by a word automaton. If that integer
+exceeds the upper bound of a decimal mask, the whole mask is excluded.
+Distances to terminal words allow deciding whether a prefix can be
+completed with the remaining number of bytes.
 
-Uma implementação Python separada reconstrói os vocabulários e usa um teste
-de existência com limites inferior e superior em bytes, sem chamar o
-algoritmo de sucessor. Ela verifica cada exclusão, cada candidato, cobertura
-disjunta das máscaras e contagens, inclusive nos arquivos parciais. Também
-reconstrói as três listas de candidatos preservadas. Os 18 registros incluem
-os dois estados antigos continuados; correspondem a 16 modelos distintos.
+A separate Python implementation reconstructs the vocabularies and uses
+an existence test with lower and upper bounds in bytes, without calling
+the successor algorithm. It verifies each exclusion, each candidate,
+disjoint coverage of the masks and counts, including in the partial
+files. It also reconstructs the three preserved candidate lists. The 18
+records include the two continued old states; they correspond to 16
+distinct models.
 
-Os controles do produtor incluem comparação com enumeração integral em
-campos curtos e vinte recuperações plantadas, como `The 42`, `THE` e `Hi!`.
-A conferência independente compara seu teste de intervalos com enumeração
-literal em 479 intervalos por combinação de vocabulário e caixa.
+The producer's controls include comparison with full enumeration on
+short fields and twenty planted recoveries, such as `The 42`, `THE` and
+`Hi!`. The independent check compares its interval test with literal
+enumeration on 479 intervals per vocabulary and case combination.
 
-## Autenticação dos candidatos encontrados
+## Authentication of the found candidates
 
-As três listas de candidatos foram unidas sem duplicatas. Cada uma das
-100.404 saídas foi testada diretamente como senha e como SHA256 hexadecimal:
-200.808 senhas distintas.
+The three candidate lists were merged without duplicates. Each of the
+100,404 outputs was tested directly as a password and as a hexadecimal
+SHA256: 200,808 distinct passwords.
 
-- SMALL, TAIL32 e COSMIC, com EVP-SHA256 e EVP-MD5: **1.204.848 decisões AES**.
-- 4.778 paddings válidos, sem conteúdo autenticado. A maior proporção de
-  ASCII imprimível/TAB/LF/CR foi 59,49%.
-- **200.808 escalares** sem correspondência com a chave pública do prêmio
-  ou sua negação. O conjunto inclui SHA256 das senhas; corpos inteiros de
-  32 bytes ou 64 dígitos hexadecimais seriam incluídos se encontrados.
+- SMALL, TAIL32 and COSMIC, with EVP-SHA256 and EVP-MD5:
+  **1,204,848 AES decisions**.
+- 4,778 valid paddings, with no authenticated content. The largest
+  proportion of printable/TAB/LF/CR ASCII was 59.49%.
+- **200,808 scalars** with no match against the prize public key or its
+  negation. The set includes SHA256 of the passwords; whole 32-byte
+  bodies or 64 hexadecimal digits would have been included if found.
 
-PyCryptodome reproduziu todas as decisões AES e corpos com padding; coincurve
-reproduziu as comparações de pontos. A fase 3.2, o gerador da curva e o HASH160
-do alvo foram controles positivos. Não houve movimentação de fundos.
+PyCryptodome reproduced all AES decisions and padded bodies; coincurve
+reproduced the point comparisons. Phase 3.2, the curve generator and the
+HASH160 of the target were positive controls. No funds were moved.
 
-Isso autentica negativamente somente os candidatos **encontrados**, nas
-formas declaradas. Não testa todas as composições possíveis com últimas
-palavras, inversão dos bytes decodificados ou resultados dos ramos pendentes.
+This negatively authenticates only the **found** candidates, in the
+declared forms. It does not test all possible compositions with last
+words, reversal of the decoded bytes or results of the pending branches.
 
-## Artefatos
+## Artifacts
 
-- [Especificação de caixa livre](spec.json) e [resultados iniciais](summary.json).
-- [Especificação de caixa por palavra](wordcase_spec.json) e [resultados](wordcase_summary.json).
-- [Continuações concluídas](resume_summary.json) e [estado atual consolidado](latest_summary.json).
-- [Conferência dos intervalos e candidatos](verification.json).
-- [Autenticação](oracles.json) e [conferência independente](oracle_verification.json).
-- [Candidatos de caixa livre](candidates.json), [caixa por palavra](wordcase_candidates.json)
-  e [continuações](resume_candidates.json).
+- [Free-case specification](spec.json) and [initial results](summary.json).
+- [Per-word-case specification](wordcase_spec.json) and [results](wordcase_summary.json).
+- [Concluded continuations](resume_summary.json) and [consolidated current state](latest_summary.json).
+- [Check of the intervals and candidates](verification.json).
+- [Authentication](oracles.json) and [independent check](oracle_verification.json).
+- [Free-case candidates](candidates.json), [per-word case](wordcase_candidates.json)
+  and [continuations](resume_candidates.json).
 
-Programas: [busca lexical](../../solver/unbounded_integer_words.cjs),
-[caixa por palavra](../../solver/unbounded_integer_wordcase.cjs),
-[continuação](../../solver/unbounded_integer_words_resume.cjs) e
-[autenticação](../../solver/unbounded_integer_words_oracles.cjs).
-As conferências Python foram executadas inline; árvores e parâmetros de
-entrada estão preservados para reprodução. Os programas recusam sobrescrever
-os resultados existentes.
+Programs: [lexical search](../../solver/unbounded_integer_words.cjs),
+[per-word case](../../solver/unbounded_integer_wordcase.cjs),
+[continuation](../../solver/unbounded_integer_words_resume.cjs) and
+[authentication](../../solver/unbounded_integer_words_oracles.cjs).
+The Python checks were run inline; trees and input parameters are
+preserved for reproduction. The programs refuse to overwrite existing
+results.
 
-SHA256 de `oracles.json`:
+SHA256 of `oracles.json`:
 `163333a4ab2e8d9bd9dddd885d297a6dba6dec404e2918f86ab520d28f24dd5d`.
 
-A transformação pretendida para `matrixsumlist`, a senha dos blocos ainda
-fechados e a chave final continuam sem identificação. Não há processo desta
-rodada em execução; os seis modelos parciais têm suas máscaras preservadas.
+The intended transformation for `matrixsumlist`, the password of the
+still-closed blobs and the final key remain unidentified. No process of
+this round is running; the six partial models have their masks
+preserved.

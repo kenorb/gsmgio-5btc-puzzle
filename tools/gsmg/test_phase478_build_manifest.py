@@ -294,13 +294,13 @@ def test_build_manifest_entries_skips_files_with_zero_candidates():
 
 
 def test_build_manifest_entries_preserves_ineligible_entries():
-    ann = _basic_annotation(eligible=False, eligible_reason="doc/FOO.md: superseded")
+    ann = _basic_annotation(eligible=False, eligible_reason="docs/FOO.md: superseded")
     sources = {"a.py": _basic_source()}
     candidates = {"a.py": [_basic_candidate()]}
     entries = build_manifest_entries(sources, candidates, {"a.py": ann})
     assert len(entries) == 1
     assert entries[0]["eligible"] is False
-    assert entries[0]["eligible_reason"] == "doc/FOO.md: superseded"
+    assert entries[0]["eligible_reason"] == "docs/FOO.md: superseded"
 
 
 def test_build_manifest_entries_strips_snapshot_prefix_from_call_sites():

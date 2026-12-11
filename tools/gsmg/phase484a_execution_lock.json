@@ -3,7 +3,7 @@
   "status": "locked-before-holdout",
   "locked_at": "2026-09-07",
   "paths": {
-    "protocol": "doc/Brainstorms/2026-09-06 - Phase 484A Raw-Symbol VIC Order Solver Protocol.md",
+    "protocol": "docs/Brainstorms/2026-09-06 - Phase 484A Raw-Symbol VIC Order Solver Protocol.md",
     "solver": "tools/gsmg/phase484a_raw_symbol_vic_solver.py",
     "runner": "tools/gsmg/phase484a_holdout_gate.py",
     "verifier": "tools/gsmg/phase484a_verify_run.py",

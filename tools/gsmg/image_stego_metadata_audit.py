@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item 3 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 3): a generic
+"""Item 3 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 3): a generic
 stego/metadata pass on the repo's own image files, using standard tooling
 rather than the manual pixel-parsing this project has relied on elsewhere
 (the spiral mask).
@@ -29,7 +29,7 @@ reimplements their core technique directly and narrowly:
 
 Six images match Phase 5's original scope (`puzzle.png`, `phase2.png`,
 `phase3.png`, `SalPhaseIonCosmicDuality.png`, `theseedisplanted.png`,
-`photo_2020-04-26_09-24-30.jpg`); `doc/img/gsmg_stage0_original_telegram.jpg`
+`photo_2020-04-26_09-24-30.jpg`); `docs/img/gsmg_stage0_original_telegram.jpg`
 is added because it's the one genuinely *original* creator-posted JPEG in
 the repo (message `28507`, distinct in bytes/resolution from the later
 served PNG) -- the strongest real candidate for camera/app export metadata,

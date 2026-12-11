@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rabbit / CryptoJS cipher-axis backfill over the existing candidate corpus.
 
-Recorded as a hypothesis in doc/GSMG_TELEGRAM_UPDATE_REVIEW_2026_10_07.md (photo 75068). No candidate is
+Recorded as a hypothesis in docs/GSMG_TELEGRAM_UPDATE_REVIEW_2026_10_07.md (photo 75068). No candidate is
 added: the corpus is the project's existing one, frozen by digest:
   extended_cipher_recheck.load_curated_candidates() (curated tier)
   + wordlists/gsmg/medium_curated_all.txt + wordlists/gsmg/last_command.txt

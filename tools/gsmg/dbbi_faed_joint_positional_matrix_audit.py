@@ -2,7 +2,7 @@
 """Candidate family -- joint DBBI x FAED positional co-occurrence matrix (2026-08-16).
 
 Executes idea 2 from
-doc/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md, unblocked
+docs/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md, unblocked
 by that doc's dedup check: the closed six-lane audit
 (`dbbi_faed_six_lane_audit.py`) scores 8 per-lane/per-column equality and
 residual measures, none of which build or sum a joint co-occurrence matrix,

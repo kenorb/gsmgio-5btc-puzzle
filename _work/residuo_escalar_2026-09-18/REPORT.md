@@ -1,85 +1,84 @@
-# O resíduo como escalar direto, em bases 2–19
+# The residue as a direct scalar, in bases 2–19
 
-**Estado: negativo.** Nenhuma chave validada. Resultado de uma continuação independente; o que o
-coordenador verificou está marcado como tal.
+**Status: negative.** No validated key. Result of an independent continuation; what the
+coordinator verified is marked as such.
 
-## A hipótese e como ela difere do histórico
+## The hypothesis and how it differs from the history
 
-O resíduo, lido como **inteiro posicional**, seria o próprio escalar da chave de `1GSMG…`. Isso é
-diferente do que `source_prime_radix_2026-09-16` fechou: aquele report exigia que todos os bytes da
-conversão caíssem em 0–127 (hipótese **textual**) e, por isso, nunca chegou a acionar comparação de
-chave privada. Seu negativo é sobre linguagem, não sobre chave.
+The residue, read as a **positional integer**, would be the key scalar of `1GSMG…` itself. This is
+different from what `source_prime_radix_2026-09-16` closed: that report required all bytes of the
+conversion to fall in 0–127 (a **textual** hypothesis) and, for that reason, never got to trigger
+private-key comparison. Its negative is about language, not about a key.
 
-Também é objeto distinto do MITM histórico sobre os 64 tokens `b`/`g` de `dbbi` (§4-B): ali o material
-é `dbbi` inteiro sob bijeções 16!, aqui são os resíduos L83/L84.
+It is also a distinct object from the historical MITM over the 64 `b`/`g` tokens of `dbbi` (§4-B): there the material
+is `dbbi` as a whole under 16! bijections, here it is the L83/L84 residues.
 
-## Modelo
+## Model
 
-Para cada base `b` de 2 a 19: resíduo L83 (60) ou L84 (61), em ordem original ou com os símbolos
-invertidos; cada letra `a…i` recebe um dígito de `0…b−1`, **constante em todas as ocorrências**;
-**colisões permitidas** (duas letras podendo receber o mesmo dígito) e zeros à esquerda livres — o que
-torna o espaço mais amplo que uma substituição bijetiva. Lê-se como inteiro posicional, reduz-se
-mod `n` e aceita-se **apenas igualdade exata** de ponto: `kG = P` ou `kG = −P`.
+For each base `b` from 2 to 19: residue L83 (60) or L84 (61), in original order or with the symbols
+reversed; each letter `a…i` receives a digit from `0…b−1`, **constant across all occurrences**;
+**collisions allowed** (two letters may receive the same digit) and leading zeros free — which
+makes the space broader than a bijective substitution. It is read as a positional integer, reduced
+mod `n`, and **only exact point equality** is accepted: `kG = P` or `kG = −P`.
 
-São **72 configurações** (18 bases × 2 resíduos × 2 sentidos).
+There are **72 configurations** (18 bases × 2 residues × 2 directions).
 
-## A álgebra que torna isso viável — verificada pelo coordenador
+## The algebra that makes this feasible — verified by the coordinator
 
-O que evita testar trilhões de escalares um a um é a decomposição por pesos posicionais. Para cada
-símbolo `c`, com `L` o comprimento:
+What avoids testing trillions of scalars one by one is the decomposition by positional weights. For each
+symbol `c`, with `L` the length:
 
 ```
 W[c] = Σ b^(L−1−i)  sobre as posições i onde s[i] = c     (mod n)
 k    = Σ d[c] · W[c]                                       (mod n)
 ```
 
-e portanto `kG = Σ d[c] · (W[c]·G)`, o que permite separar os nove símbolos em dois grupos e casar
-pontos (encontro no meio). Assim `b⁹` atribuições custam `b⁴ + 2·b⁵` pontos.
+and therefore `kG = Σ d[c] · (W[c]·G)`, which allows splitting the nine symbols into two groups and matching
+points (meet in the middle). Thus `b⁹` assignments cost `b⁴ + 2·b⁵` points.
 
-**Conferi essa identidade**: `k = Σ d[c]·W[c] mod n` bate com Horner puro em **5000/5000** casos
-aleatórios, nas bases 2–19 e nos quatro resíduos.
+**I checked this identity**: `k = Σ d[c]·W[c] mod n` matches pure Horner on **5000/5000** random
+cases, in bases 2–19 and over the four residues.
 
-*(Meu primeiro teste deu 1071/2000 por bug meu: para base > 10 eu montava a string com `str(d[c])`, e um
-dígito 12 vira dois caracteres. Refeito com Horner, que é inequívoco.)*
+*(My first test gave 1071/2000 due to my own bug: for base > 10 I built the string with `str(d[c])`, and a
+digit 12 becomes two characters. Redone with Horner, which is unambiguous.)*
 
-## Resultados (aceitos do relato)
+## Results (accepted from the report)
 
-| Medida | Principal | Verificador |
+| Measure | Main | Verifier |
 |---|---|---|
-| Configurações concluídas | 72 | 72 |
-| Pares configuração/atribuição cobertos | 3.148.621.119.756 | mesmo conjunto |
-| Pontos do lado esquerdo gerados | 2.250.660 | 36.533.196 |
-| Pontos consultados (dois sinais) | 73.066.392 | 4.501.320 |
-| Conferências por multiplicação escalar | 9.552 | 5.148 |
-| **Correspondências** | **0** | **0** |
+| Configurations completed | 72 | 72 |
+| Configuration/assignment pairs covered | 3.148.621.119.756 | same set |
+| Left-side points generated | 2.250.660 | 36.533.196 |
+| Points queried (two signs) | 73.066.392 | 4.501.320 |
+| Checks by scalar multiplication | 9.552 | 5.148 |
+| **Matches** | **0** | **0** |
 
-Duas implementações em C com construção e busca diferentes (incrementos com transporte e tabela hash
-contra Horner com vetor ordenado e busca binária); ambas usam OpenSSL para a aritmética, então a
-independência está na estrutura, não na biblioteca. **Controles:** 22 positivos em cada programa,
-incluindo dígitos repetidos, zeros à esquerda, os dois sinais e inteiros maiores que `n` (que exercitam
-a redução modular); mais 80.780 atribuições enumeradas literalmente em oito instâncias pequenas, com
-comparação do **conjunto completo** de soluções, e duas instâncias com alvo fora do conjunto admissível,
-corretamente rejeitadas.
+Two C implementations with different construction and search (carry increments and a hash table
+versus Horner with a sorted vector and binary search); both use OpenSSL for the arithmetic, so the
+independence is in the structure, not in the library. **Controls:** 22 positives in each program,
+including repeated digits, leading zeros, both signs and integers larger than `n` (which exercise
+the modular reduction); plus 80.780 assignments enumerated literally in eight small instances, with
+comparison of the **complete set** of solutions, and two instances with a target outside the
+admissible set, correctly rejected.
 
-A contagem de 3,1 trilhões é **cobertura combinatória**, não número de multiplicações escalares nem de
-chaves distintas — há colisões e sobreposição entre bases e variantes. O relato declara isso.
+The count of 3,1 trillion is **combinatorial coverage**, not a number of scalar multiplications nor of
+distinct keys — there are collisions and overlap between bases and variants. The report states this.
 
-## Por que só `1GSMG…` — ressalva correta, conferida aqui
+## Why only `1GSMG…` — correct caveat, checked here
 
-O método exige o **ponto público completo** do alvo. `1GSMG…` já gastou, então sua pubkey está
-publicada e consta do kit. **`17ucy…` nunca gastou**, logo sua pubkey é desconhecida e o encontro no
-meio simplesmente não se aplica a ele. Conferi: a ressalva do relato é correta e não é uma omissão de
-escopo.
+The method requires the target's **complete public point**. `1GSMG…` has already spent, so its pubkey is
+published and is in the kit. **`17ucy…` has never spent**, so its pubkey is unknown and the meet in the
+middle simply does not apply to it. I checked: the report's caveat is correct and is not a scope omission.
 
-## Alcance
+## Scope
 
-**Exclui:** o resíduo ser *diretamente* o escalar de `1GSMG…`, em qualquer base de 2 a 19, sob qualquer
-atribuição global de dígitos (com colisões) e nos dois sinais.
+**Excludes:** the residue being *directly* the scalar of `1GSMG…`, in any base from 2 to 19, under any
+global digit assignment (with collisions) and in both signs.
 
-**Não exclui:** bases acima de 19 (a faixa 2–19 é escopo escolhido, não deduzido das pistas); dígitos
-variáveis por ocorrência; SHA256 ou outra derivação a partir do resíduo; uso como chave AES, semente ou
-material de outra camada; `matrixsumlist` como operador; permutações de posições, recortes ou inversão
-de **bytes** (inverter símbolos não é inverter bytes); e o alvo `17ucy…`.
+**Does not exclude:** bases above 19 (the 2–19 range is a chosen scope, not deduced from the clues); digits
+varying per occurrence; SHA256 or another derivation from the residue; use as AES key, seed or
+material of another layer; `matrixsumlist` as an operator; permutations of positions, cutouts or reversal
+of **bytes** (reversing symbols is not reversing bytes); and the target `17ucy…`.
 
-Também **não decide L83 versus L84** — o argumento que fundamenta essa escolha está em
+It also **does not decide L83 versus L84** — the argument grounding that choice is in
 [`DISCRIMINANT.md`](../l83_cosmic_2026-09-18/DISCRIMINANT.md).

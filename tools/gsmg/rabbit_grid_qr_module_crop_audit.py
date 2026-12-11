@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is the Stage-0 14x14 grid (`follow_the_white_rabbit.png`) an enlarged crop
 of the real embedded QR code in the footer of the same puzzle page
-(`doc/img/gsmg_puzzle_stage1.png`)?
+(`docs/img/gsmg_puzzle_stage1.png`)?
 
 Both artifacts are real, independently confirmed structures in this
 project's own material (grid_spiral.py's spiral decode; the QR's clean

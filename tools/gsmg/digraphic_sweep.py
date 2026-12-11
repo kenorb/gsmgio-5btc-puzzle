@@ -1,5 +1,5 @@
 """Digraphic-cipher-over-the-25-code-alphabet path
-(doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md, item #3), run after the checkerboard
+(docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md, item #3), run after the checkerboard
 recovery calibration (see FINDINGS.md Phase 20) corroborated that plain
 monoalphabetic substitution under `{b,e}`/`build_board_9ary` is very unlikely to
 be dbbi's construction. Existing checkerboard solvers assume each complete code
@@ -21,7 +21,7 @@ keyword problem):
   elsewhere in this project, plus "matrix" and "duality" (the two words the
   doc calls out by name as this path's own motivation) and the one verified,
   already-confirmed-genuine screenplay extraction (the Phase 2/3 URL slug,
-  itself a real Merovingian/Matrix Reloaded quote -- see doc/GSMG_PUZZLE.md).
+  itself a real Merovingian/Matrix Reloaded quote -- see docs/GSMG_PUZZLE.md).
 - topology fixed to `top_first` (the one validated 3.2.2 layout) -- not swept.
 - standard pair ciphers require an even number of ciphertext symbols. Odd
   segmented streams are therefore not repaired by injecting a ciphertext

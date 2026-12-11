@@ -1,91 +1,91 @@
-# Assinaturas do prêmio: nonces pequenos, relacionados ou recorrentes
+# Prize signatures: small, related or recurring nonces
 
-**17/09/2026 — nenhuma chave recuperada.** Esta abordagem usa as assinaturas
-públicas do próprio endereço do prêmio. Não depende de interpretações da
-comunidade sobre DBBI, FAED, Bifid ou marcadores primos.
+**17/09/2026 — no key recovered.** This approach uses the public signatures
+of the prize address itself. It does not depend on community interpretations of
+DBBI, FAED, Bifid or prime markers.
 
-## Fonte e validação
+## Source and validation
 
-As transações
+The transactions
 [88cdb3…9df3](https://mempool.space/tx/88cdb3cdca12b471551b1b26188508a14ca5fd8a415223ffb7c190381c9b9df3)
-e [2aa9a4…1b13](https://mempool.space/tx/2aa9a4a90be819d5122d70c993280785a0508f163521e7b38cebb4db0b071b13)
-possuem três entradas cada assinadas pela chave pública do prêmio. Os dados
-foram obtidos pela API pública do mempool.space; o contrato dos endpoints
-é documentado na [API Esplora](https://github.com/Blockstream/esplora/blob/master/API.md).
+and [2aa9a4…1b13](https://mempool.space/tx/2aa9a4a90be819d5122d70c993280785a0508f163521e7b38cebb4db0b071b13)
+each have three inputs signed by the prize public key. The data
+was obtained through the public mempool.space API; the endpoints'
+contract is documented in the [Esplora API](https://github.com/Blockstream/esplora/blob/master/API.md).
 
-O extrator conferiu os TXIDs a partir dos bytes brutos, versão, entradas,
-saídas, sequências, locktime, DER, tipo SIGHASH_ALL, chave pública e hash160.
-Reconstruiu a preimagem legacy de cada assinatura e validou todas as seis
-com Node/OpenSSL. coincurve/libsecp256k1 repetiu a validação. Não houve
-criação ou transmissão de transação.
+The extractor checked the TXIDs from the raw bytes, version, inputs,
+outputs, sequences, locktime, DER, SIGHASH_ALL type, public key and hash160.
+It reconstructed the legacy pre-image of each signature and validated all six
+with Node/OpenSSL. coincurve/libsecp256k1 repeated the validation. There was no
+creation or transmission of a transaction.
 
-Os dados públicos necessários estão no [fixture compacto](inputs/spec.json).
-O conjunto validado de paginação local contém 126 transações distintas; a
-pesquisa criptográfica usa apenas os dois gastos acima. Os rascunhos locais
-`transactions_all.json` e `spending_transactions.json` não são fontes
-validadas e não foram usados no extrator.
+The required public data is in the [compact fixture](inputs/spec.json).
+The validated local pagination set contains 126 distinct transactions; the
+cryptographic search uses only the two spendings above. The local drafts
+`transactions_all.json` and `spending_transactions.json` are not validated
+sources and were not used in the extractor.
 
-## Valores pequenos e diferenças/somas pequenas
+## Small values and small differences/sums
 
-Para uma assinatura ECDSA `(r,s)` da mensagem `z`, com chave pública `Q`, o
-ponto do nonce é calculável sem conhecer a chave privada:
+For an ECDSA signature `(r,s)` of the message `z`, with public key `Q`, the
+nonce point is computable without knowing the private key:
 
 ```text
 R = s⁻¹ (zG + rQ) = kG
 ```
 
-Foram construídos seis `R` e as 30 somas/diferenças entre pares. Isso inclui
-as possibilidades de sinal introduzidas pela normalização de `s`. Todos
-os 36 pontos foram reconstruídos independentemente por libsecp256k1 e
-coincidiram com a implementação Go.
+The six `R` and the 30 pairwise sums/differences were constructed. This includes
+the sign possibilities introduced by the normalization of `s`. All
+36 points were independently reconstructed with libsecp256k1 and
+matched the Go implementation.
 
-Baby-step/giant-step examinou o intervalo assinado
-`−2^40 < k < 2^40` para cada ponto: seis nonces pequenos, 15 diferenças e
-15 somas pequenas. **Nenhuma correspondência.** O teste preliminar com
-limite 2^32 também foi negativo. O limite maior usa 1.048.576 baby steps e
-2.097.151 giant steps por alvo; não significa gerar individualmente cada
-escalar desse intervalo.
+Baby-step/giant-step examined the signed interval
+`−2^40 < k < 2^40` for each point: six small nonces, 15 differences and
+15 small sums. **No match.** The preliminary test with
+bound 2^32 was also negative. The larger bound uses 1.048.576 baby steps and
+2.097.151 giant steps per target; it does not mean generating individually every
+scalar of that interval.
 
-Na busca, toda coordenada X é preservada. Uma coincidência de X é apenas
-um filtro: ambos os sinais são conferidos como pontos completos antes de
-aceitar o logaritmo. Controles recuperaram uma chave com nonce pequeno e
-quatro casos de sinais de nonces grandes cuja diferença era conhecida.
-Onze controles cobrem zero, sinais e bordas; quatro valores fora do limite
-foram rejeitados.
+In the search, every X coordinate is preserved. An X coincidence is only
+a filter: both signs are checked as complete points before
+accepting the logarithm. Controls recovered a key with a small nonce and
+four cases of signs of large nonces whose difference was known.
+Eleven controls cover zero, signs and edges; four out-of-bound
+values were rejected.
 
-**Limite da conferência:** o percurso completo de BSGS a 40 bits não foi
-repetido em outra biblioteca. Foram conferidos independentemente seus 36
-alvos e usados os controles de cobertura/reconstrução acima.
+**Verification limit:** the full 40-bit BSGS run was not
+repeated in another library. Its 36 targets were checked independently and the
+coverage/reconstruction controls above were used.
 
-## Recorrência afim de nonces grandes
+## Affine recurrence of large nonces
 
-Foi testada também a hipótese `k_next = A*k + B mod n`, onde `n` é a ordem
-secp256k1, com o multiplicador desconhecido `A` compartilhado pelas duas
-transações. Cada transação pode começar com semente e incremento `B`
-diferentes. Cada lote precisa conter três saídas consecutivas do gerador.
+The hypothesis `k_next = A*k + B mod n` was also tested, where `n` is the secp256k1
+order, with the unknown multiplier `A` shared by the two
+transactions. Each transaction may start with different seed and increment `B`.
+Each batch must contain three consecutive outputs of the generator.
 
-Como cada nonce é uma função linear da chave privada `d`,
-`k(d) = z/s + (r/s)*d`, igualar as razões entre diferenças consecutivas
-dos dois lotes produz um polinômio de grau no máximo dois em `d`. É
-possível resolver todas as raízes no corpo finito, sem adivinhar `A`.
+Since each nonce is a linear function of the private key `d`,
+`k(d) = z/s + (r/s)*d`, equating the ratios between consecutive differences
+of the two batches produces a polynomial of degree at most two in `d`. It is
+possible to solve all the roots in the finite field, without guessing `A`.
 
-Todas as ordens dos três elementos em cada lote e todas as normalizações
-de sinal foram incluídas: `3! × 3! × 2^6 = 2.304` casos. Houve 1.200 casos
-com raízes, totalizando **100 candidatos distintos de chave**. Nenhum
-gerou a chave pública do prêmio. Não houve polinômio identicamente nulo
-que deixasse um conjunto indeterminado de chaves.
+All orders of the three elements in each batch and all sign
+normalizations were included: `3! × 3! × 2^6 = 2.304` cases. There were 1.200 cases
+with roots, totaling **100 distinct key candidates**. None
+generated the prize public key. There was no identically zero
+polynomial that would leave an undetermined set of keys.
 
-Um controle com multiplicador grande desconhecido e incrementos distintos
-recuperou a chave escolhida. A conferência Python independente verificou
-a cobertura dos 2.304 casos, os coeficientes por avaliação, o número exato
-de raízes usando o discriminante e todos os pontos públicos candidatos.
+A control with a large unknown multiplier and distinct increments
+recovered the chosen key. The independent Python verification checked
+the coverage of the 2.304 cases, the coefficients by evaluation, the exact
+number of roots using the discriminant and all the candidate public points.
 
-Isso não exclui geradores não lineares, saltos entre saídas, multiplicadores
-diferentes entre lotes ou recorrências módulo outro inteiro.
+This does not exclude non-linear generators, jumps between outputs,
+different multipliers between batches or recurrences modulo another integer.
 
-## Reprodução e checkpoints
+## Reproduction and checkpoints
 
-Na raiz do repositório, extraia o fixture para uma pasta nova:
+At the repository root, extract the fixture into a new folder:
 
 ```powershell
 @'
@@ -100,7 +100,7 @@ node solver/prize_signature_inputs.cjs _work/prize_nonce_repro _work/prize_nonce
 node solver/prize_nonce_recurrence.cjs _work/prize_nonce_repro/inputs/signatures.json _work/prize_nonce_repro/recurrence
 ```
 
-Para BSGS, Go 1.26.3 e secp256k1/v4 4.4.1, já disponíveis no ambiente:
+For BSGS, Go 1.26.3 and secp256k1/v4 4.4.1, already available in the environment:
 
 ```powershell
 Set-Location solver/prize_nonce_bsgs
@@ -108,12 +108,12 @@ go run . -in ../../_work/prize_nonce_repro/inputs/signatures.json -out ../../_wo
 go vet ./...
 ```
 
-O [resumo](summary.json) reúne os resultados e hashes do código. A
-[verificação independente](independent_verification.json) delimita
-precisamente o que foi repetido por outra implementação. `go vet` e a
-compilação passaram; os controles relevantes executam dentro da busca.
-Não há processo desta campanha ainda em execução.
+The [summary](summary.json) gathers the results and code hashes. The
+[independent verification](independent_verification.json) precisely delimits
+what was repeated by another implementation. `go vet` and the
+build passed; the relevant controls run within the search.
+No process of this campaign is still running.
 
-Os testes eliminam três falhas específicas de geração de nonce dentro
-dos limites acima. Não demonstram que a chave é irrecuperável e não
-resolvem a senha AES final do puzzle.
+The tests eliminate three specific nonce-generation failures within
+the bounds above. They do not demonstrate that the key is unrecoverable and do not
+solve the puzzle's final AES password.

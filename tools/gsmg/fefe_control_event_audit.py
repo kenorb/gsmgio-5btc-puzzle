@@ -16,8 +16,8 @@ from first_piece_prime_sum_reconstruction import first_primes
 from phase525_dbbi_selection_a_reconstruction import enumerate_complete_parses, is_prime
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-30 - FEFE Control Event Protocol.md"
-FOLLOWUP_PROTOCOL = ROOT / "doc/Brainstorms/2026-09-30 - FEFE Prime Location Followup.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-30 - FEFE Control Event Protocol.md"
+FOLLOWUP_PROTOCOL = ROOT / "docs/Brainstorms/2026-09-30 - FEFE Prime Location Followup.md"
 DEFAULT_RESULT = Path(__file__).with_name("fefe_control_event_result.json")
 FOLLOWUP_RESULT = Path(__file__).with_name("fefe_control_prime_location_followup.json")
 MODELS = (

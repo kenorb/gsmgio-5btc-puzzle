@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reconstructs and closes a community lead flagged but never actually
 checked by this project: message 17790 (2023-12-19, solver "Legik",
-`doc/telegram_shortlist_fullsize/17790.txt`), captioned "it turned out
+`docs/telegram_shortlist_fullsize/17790.txt`), captioned "it turned out
 something like the Bacon cipher" against DBBI, with an attached data file
 containing four derived strings (`one`, `one9`, `one2`, `oneAB`). The
 shortlist triage flagged this message by keyword but the actual claim was
@@ -52,7 +52,7 @@ import data  # noqa: E402
 DBBI = data.DBBI if hasattr(data, "DBBI") else None
 FAED = data.FAED
 
-# Legik's original attachment (doc/telegram_shortlist_fullsize/17790.txt),
+# Legik's original attachment (docs/telegram_shortlist_fullsize/17790.txt),
 # reproduced verbatim for the self-test's ground truth.
 LEGIK_ONE = (
     "dbbibfbhccbegbihabebeihbeggegebebbgehhebhhfbabfdhbeffcdbbfcccg"

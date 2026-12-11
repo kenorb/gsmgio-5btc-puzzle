@@ -70,7 +70,7 @@
 **Scope note.** "Surviving topology" is read here as the specific,
 already-narrowed tie this project has open: Phase 101's three
 `thispassword` roles (`password_for_faed`, `faed_answer_is_password`,
-`password_for_salph_blob`), which `doc/GSMG_TOPOLOGY_AUDIT.md`'s T1 row
+`password_for_salph_blob`), which `docs/GSMG_TOPOLOGY_AUDIT.md`'s T1 row
 calls "a genuine three-way unresolved tie... no edge here has a standing
 default." Step 1's evidence classes (literal DOM bytes, solved-stage
 grammar, creator reply edges) are specifically the evidence relevant to

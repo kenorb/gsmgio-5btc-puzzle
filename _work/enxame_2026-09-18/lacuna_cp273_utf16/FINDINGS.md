@@ -1,102 +1,102 @@
-# Frente `lacuna_cp273_utf16` — visões cp273 e UTF-16 sobre o corpus da §3.11
+# Front `lacuna_cp273_utf16` — cp273 and UTF-16 views over the §3.11 corpus
 
-**Resultado: negativo.** Zero hits e zero candidatos depois da triagem, nos 1.894.673
-conteúdos únicos do corpus da §3.11. Fecha a lacuna declarada em `ENDGAME.md` §3.13.
+**Result: negative.** Zero hits and zero candidates after triage, on the 1,894,673
+unique contents of the §3.11 corpus. It closes the gap declared in `ENDGAME.md` §3.13.
 Script: [`solver/enxame_2026_09_18/lacuna_cp273_utf16/scan.py`](../../../solver/enxame_2026_09_18/lacuna_cp273_utf16/scan.py).
-Saídas locais: `summary.json`, `controls.json` e `candidates.jsonl` (9 MB, 13.970 artefatos
-triados, ignorado pelo git).
+Local outputs: `summary.json`, `controls.json`, and `candidates.jsonl` (9 MB, 13,970 triaged
+artifacts, ignored by git).
 
-## Hipótese e contra-hipótese
+## Hypothesis and counter-hypothesis
 
-Algum conteúdo já guardado no corpus da §3.11 teria hex64, WIF, blob openssl aninhado, texto
-ASCII de 48 B ou mais, ou sinal `G.semantic` visível apenas numa destas visões: cp273 inversa
-(a direção autêntica da fase 3.2), cp273 direta, UTF-16 LE ou UTF-16 BE. A contra-hipótese era
-que o corpus fosse padding aleatório e que nenhuma visão bijetiva por byte criasse estrutura.
-A contra-hipótese se confirmou.
+Some content already stored in the §3.11 corpus would have hex64, WIF, a nested openssl blob, ASCII
+text of 48 B or more, or a `G.semantic` signal visible only in one of these views: inverse cp273
+(the authentic direction of phase 3.2), direct cp273, UTF-16 LE, or UTF-16 BE. The counter-hypothesis was
+that the corpus was random padding and that no byte-bijective view would create structure.
+The counter-hypothesis was confirmed.
 
-## Fato observado e cobertura
+## Observed fact and coverage
 
-- **Recoleta.** A recoleta usou cópia fiel das duas funções `collect()`
-  (`retro_dois_alvos.py`, `v4_rodada_dois_alvos.py`), com leitura em streaming e deduplicação
-  por bytes. O corpus não foi gravado.
-- **v4 (operador ensinado).** Recoletados 1.448.949 conteúdos e 120.664.743 janelas. Os 25
-  arquivos do `v4_resultado.json` batem arquivo por arquivo. O único arquivo extra,
-  `critico_sete_final/pads_o5up.jsonl.gz` (117.794 conteúdos), é posterior ao v4. Descontado
-  ele, a reconciliação com 1.331.155 é exata.
-- **Retro.** Recoletados 837.728 conteúdos. Os arquivos de fora do operador ensinado somam
-  693.556, todos anteriores à retro. A diferença de 830 para os 694.386 históricos vem de
-  arquivos que ainda eram escritos durante a retro, que os leu pela metade. Como esses arquivos
-  só recebem acréscimos, o conteúdo daquela hora está contido no atual. A cobertura depende de
-  nenhum arquivo ter sido apagado desde então.
-- **União varrida.** 1.894.673 conteúdos únicos e 211.776.899 B: 445.724 só da retro, 1.056.945
-  só do v4 e 392.004 nos dois. Impressões do multiconjunto (Σ sha256 mod 2²⁵⁶): retro `d7e164e5…`,
+- **Re-collection.** The re-collection used a faithful copy of the two `collect()` functions
+  (`retro_dois_alvos.py`, `v4_rodada_dois_alvos.py`), with streaming reads and deduplication
+  by bytes. The corpus was not written to disk.
+- **v4 (taught operator).** Re-collected 1,448,949 contents and 120,664,743 windows. The 25
+  files of `v4_resultado.json` match file by file. The only extra file,
+  `critico_sete_final/pads_o5up.jsonl.gz` (117,794 contents), is later than v4. Discounting
+  it, the reconciliation with 1,331,155 is exact.
+- **Retro.** Re-collected 837,728 contents. The files outside the taught operator sum
+  693,556, all earlier than the retro. The difference of 830 from the historical 694,386 comes from
+  files that were still being written during the retro, which read them halfway. Since those files
+  only receive appends, the content of that hour is contained in the current one. The coverage depends on
+  no file having been deleted since then.
+- **Swept union.** 1,894,673 unique contents and 211,776,899 B: 445,724 from the retro only, 1,056,945
+  from v4 only, and 392,004 in both. Multiset fingerprints (Σ sha256 mod 2²⁵⁶): retro `d7e164e5…`,
   v4 `e6a434d5…`.
-- **Visões.** Foram seis instâncias por conteúdo:
-  - cp273 inversa, pelo `cp273_inverse_view` do oráculo duplo;
-  - cp273 direta, pelo `decode(cp273).encode(latin-1)`;
-  - UTF-16 LE e UTF-16 BE, cada uma nos alinhamentos 0 e 1.
-- **Busca em cada visão.** hex64 em todo offset de nibble; WIF com checksum; conferência dos dois
-  alvos pelo kit; `G.semantic` com as subcausas; trechos ASCII de 48 B ou mais; `Salted__` e
-  `U2FsdGVk` em qualquer offset.
-- **Resultados.**
-  - Nas seis visões novas: 0 hex64, 0 WIF e 0 blob aninhado. Os trechos ASCII de 48 B ou mais
-    foram 60, todos coincidentes com texto já legível na visão original.
-  - Na visão original, refeita em todo offset como folga: 710.313 hex64 e 3 WIF, com 706.250
-    escalares válidos e **0 hits**.
-  - A única subcausa nova foi `sem:ebcdic`, em 13.970 conteúdos. Todos foram triados como
-    artefato por duas regras:
-    - na cp273 direta, um byte da imagem de a–z corresponde exatamente a uma minúscula ASCII da
-      original, com prova nos 256 bytes;
-    - na cp273 inversa, a original já era texto legível.
-  - Restaram 0 conteúdos a examinar.
+- **Views.** There were six instances per content:
+  - inverse cp273, through the `cp273_inverse_view` of the double oracle;
+  - direct cp273, through `decode(cp273).encode(latin-1)`;
+  - UTF-16 LE and UTF-16 BE, each at alignments 0 and 1.
+- **Search in each view.** hex64 at every nibble offset; WIF with checksum; check of the two
+  targets by the kit; `G.semantic` with its sub-causes; ASCII stretches of 48 B or more; `Salted__` and
+  `U2FsdGVk` at any offset.
+- **Results.**
+  - In the six new views: 0 hex64, 0 WIF, and 0 nested blob. The ASCII stretches of 48 B or more
+    numbered 60, all coinciding with text already legible in the original view.
+  - In the original view, redone at every offset as slack: 710,313 hex64 and 3 WIF, with 706,250
+    valid scalars and **0 hits**.
+  - The only new sub-cause was `sem:ebcdic`, on 13,970 contents. All were triaged as
+    artifacts by two rules:
+    - in direct cp273, one byte of the image of a–z corresponds exactly to a lowercase ASCII of the
+      original, with proof on the 256 bytes;
+    - in inverse cp273, the original was already legible text.
+  - 0 contents remained to examine.
 
-## Fato novo sobre o corpus
+## New fact about the corpus
 
-O `collect()` da §3.11 recolhe todo campo `hex`, `plain_hex`, `plaintext_hex` e `pt_hex` de
-`_work/**`, o que inclui materiais de decodificadores e pré-imagens de senha. Por isso o rótulo
-"694.386 plaintexts" é impreciso: o corpus é de **conteúdos hex**, e só parte deles é plaintext AES.
+The `collect()` of §3.11 gathers every `hex`, `plain_hex`, `plaintext_hex`, and `pt_hex` field of
+`_work/**`, which includes decoder materials and password pre-images. That is why the label
+"694,386 plaintexts" is imprecise: the corpus is of **hex contents**, and only part of them is AES plaintext.
 
-## Controles
+## Controls
 
-Todos passaram pelo mesmo `processar()` da varredura.
+All went through the same `processar()` of the sweep.
 
-1. O self-test do kit abre a fase 2 só por EVP-SHA256 e reproduz o checkerboard da 3.2.2.
-2. Uma chave sintética em hex64, em WIF não comprimido e em WIF comprimido foi plantada em cada
-   família de visão, nos dois alinhamentos (24 casos). Todas foram recuperadas no formato e no
-   offset esperados. Sem o alvo plantado, os mesmos casos deram 0.
-3. Texto ASCII de 82 B e blob aninhado, cru e em base64, em cada família e alinhamento (24
-   casos): todos detectados.
-4. No plaintext autêntico da fase 3.2 (sha256 `b82afeb8…`), `ebcdic_sig` vale 1,0. Na visão
-   inversa, o trecho ASCII de 1.548 B no offset 442 cobre os 1.539 B do Beaufort.
-5. A visão UTF-16 vetorizada coincidiu com o codec Python em 1.600 comparações.
+1. The kit self-test opens phase 2 only by EVP-SHA256 and reproduces the 3.2.2 checkerboard.
+2. A synthetic key in hex64, in uncompressed WIF, and in compressed WIF was planted in each
+   view family, at both alignments (24 cases). All were recovered in the expected format and
+   offset. Without the planted target, the same cases gave 0.
+3. ASCII text of 82 B and a nested blob, raw and in base64, in each family and alignment (24
+   cases): all detected.
+4. On the authentic phase 3.2 plaintext (sha256 `b82afeb8…`), `ebcdic_sig` equals 1.0. In the
+   inverse view, the ASCII stretch of 1,548 B at offset 442 covers the 1,539 B of the Beaufort.
+5. The vectorized UTF-16 view coincided with the Python codec on 1,600 comparisons.
 
-Nulo: N/A. A cobertura é determinística e finita, e nenhum motivo sobreviveu à triagem.
+Null: N/A. The coverage is deterministic and finite, and no signal survived the triage.
 
 ## Hashes
 
-| Arquivo | sha256 |
+| File | sha256 |
 |---|---|
 | `scan.py` | `c1c264e44a53c39b8a41cb73c2e552d5cc4f998e3b6e7e15ecad0f36163a58c5` |
 | kit `gsmg_common.py` | `3810cbafa1936652bd6c30fc36b908453036d7d685ecd7f3ec0b33dba9cc1e67` |
 | `summary.json` | `f64a8e5da4c52aad4258473d3d0ac3b492b37227dcc1b2b7695077e914a3e958` |
 | `candidates.jsonl` | `9346b0994041a276a7b0425113aca5c2c4046e4e1d168a15a5d0855b1e2b01a6` |
 
-Execução em 72,8 s com 6 processos, sobre HEAD `5f12b71`. O `candidates.jsonl` é determinístico:
-duas execuções deram arquivos idênticos byte a byte.
+Run in 72.8 s with 6 processes, over HEAD `5f12b71`. The `candidates.jsonl` is deterministic:
+two runs gave byte-identical files.
 
-## Limites
+## Limits
 
-- (a) As janelas raw32 dentro das visões transcodificadas não foram varridas; as da visão
-  original são as da §3.11.
-- (b) Na UTF-16, code units acima de 0xFF viram 0x00, então texto não latino não é examinado.
-- (c) Bytes sem imagem cp273 viram `?`.
-- (d) A cobertura da retro depende de nenhum arquivo ter sido apagado desde 2026-09-17 23:34 UTC.
-- (e) O oráculo cobre só P2PKH dos dois alvos, e esta frente não tentou nenhum AES.
-- (f) O escopo é só o corpus da §3.11. Os corpora da §3.12 e da §3.13 já tinham passado pela
-  cp273 inversa.
+- (a) The raw32 windows inside the transcoded views were not swept; those of the original
+  view are the §3.11 ones.
+- (b) In UTF-16, code units above 0xFF become 0x00, so non-Latin text is not examined.
+- (c) Bytes without a cp273 image become `?`.
+- (d) The retro coverage depends on no file having been deleted since 2026-09-17 23:34 UTC.
+- (e) The oracle covers only P2PKH of the two targets, and this front attempted no AES.
+- (f) The scope is only the §3.11 corpus. The corpora of §3.12 and §3.13 had already gone through the
+  inverse cp273.
 
-## Inferência e próxima pergunta
+## Inference and next question
 
-Nenhuma das representações examinadas esconde estrutura no corpus da §3.11. Os sinais
-encontrados são consequência algébrica da bijeção cp273 aplicada a conteúdos que já eram texto.
-Dentro deste escopo, nenhuma pergunta nova sai daqui sem insumo novo do criador.
+None of the examined representations hides structure in the §3.11 corpus. The signals
+found are an algebraic consequence of the cp273 bijection applied to contents that were already text.
+Within this scope, no new question arises from here without new input from the creator.

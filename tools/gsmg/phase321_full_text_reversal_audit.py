@@ -2,10 +2,10 @@
 """Candidate family -- full Phase 3.2.1 plaintext read in reverse (2026-08-15).
 
 Executes the idea from
-doc/Brainstorms/2026-08-15 - Phase 3 Part 5-6 Riddle Close Read.md's "Open
+docs/Brainstorms/2026-08-15 - Phase 3 Part 5-6 Riddle Close Read.md's "Open
 item" section: the authenticated Phase 3.2.1 plaintext ends `CIAO BELLA O`,
 whose word order community solvers have long read as `O BELLA CIAO` ("oh
-beautiful, goodbye") -- see doc/GSMG_BYE_CIAO_PROVENANCE_AUDIT.md. That
+beautiful, goodbye") -- see docs/GSMG_BYE_CIAO_PROVENANCE_AUDIT.md. That
 local, 3-word reversal has never been extended to the full message. This
 project's own history shows the "read the whole stream in reverse" trick is
 a real, previously-used mechanism here (FINDINGS.md Phase 7's 2023-02-23

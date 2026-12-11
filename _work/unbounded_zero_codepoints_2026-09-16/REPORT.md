@@ -1,150 +1,152 @@
-# Códigos decimais sem limite de letras zeráveis — 16/09/2026
+# Decimal codes with no limit on zeroable letters — 16/09/2026
 
-**Nenhuma senha final encontrada.** Foi removida a restrição anterior de
-uma ou duas letras zeráveis. Nesta rodada, cada ocorrência de qualquer
-uma das nove letras pode valer zero ou seu dígito positivo. Todas as
-`9!` bijeções de a,...,i em 1,...,9 são admitidas. Isso contém qualquer
-escolha de subconjunto de letras zeráveis, sem enumerar os subconjuntos.
+**No final password found.** The previous constraint of one or two
+zeroable letters was removed. In this round, each occurrence of any of
+the nine letters may be zero or its positive digit. All `9!` bijections
+from a,...,i to 1,...,9 are admitted. This contains any choice of
+zeroable-letter subset, without enumerating the subsets.
 
-## Domínio e classificação exata
+## Domain and exact classification
 
-As treze tabelas são as dez de [primos por caractere](../prime_codepoints_2026-09-16/REPORT.md)
-e três de códigos ASCII diretos: letras/espaço, ASCII 32–126, ou esse
-repertório mais TAB/LF/CR. Cada tabela é testada com decimal mínimo ou
-preenchido até três dígitos, DBBI/FAED completos e os dois sentidos.
-Não há remoção de símbolos, transposição ou offsets de primos adicionais.
+The thirteen tables are the ten from
+[per-character primes](../prime_codepoints_2026-09-16/REPORT.md)
+and three of direct ASCII codes: letters/space, ASCII 32–126, or that
+repertoire plus TAB/LF/CR. Each table is tested with minimal decimal or
+padded to three digits, complete DBBI/FAED and both senses. There is no
+symbol removal, transposition or additional prime offsets.
 
-**104 modelos × 362.880 mapas = 37.739.520 decisões.** Há 95 modelos
-incompatíveis e nove compatíveis. Todas as decisões foram reproduzidas
-por uma implementação com crivo independente, códigos/fontes revertidos,
-estados como conjuntos e outra enumeração de permutações. O produtor teve
-1.716 controles; os nove primeiros caminhos e todas as 3.600 contagens
-imprimíveis foram recodificados/recontados independentemente.
+**104 models × 362,880 maps = 37,739,520 decisions.** There are 95
+incompatible models and nine compatible ones. All decisions were
+reproduced by an implementation with an independent sieve, reversed
+codes/sources, states as sets and another permutation enumeration. The
+producer had 1,716 controls; the nine first paths and all 3,600
+printable counts were independently re-encrypted/recounted.
 
-| Tabela e formato compatíveis | Campo/sentido | Mapas compatíveis |
+| Compatible table and format | Field/sense | Compatible maps |
 |---|---|---:|
-| A=p1,...,Z=p26; espaço=0; mínimo | DBBI original/inverso e FAED original/inverso | 362.880 em cada um dos quatro casos |
-| A=p1,...,Z=p26; espaço=000; preenchido | FAED original/inverso | 362.880 em cada caso |
-| ASCII 32–126; mínimo | DBBI original | 3.600 |
-| ASCII/TAB/LF/CR; mínimo | DBBI original | 42.960 |
-| ASCII/TAB/LF/CR; mínimo | DBBI inverso | 31.800 |
+| A=p1,...,Z=p26; space=0; minimal | DBBI original/reversed and FAED original/reversed | 362,880 in each of the four cases |
+| A=p1,...,Z=p26; space=000; padded | FAED original/reversed | 362,880 in each case |
+| ASCII 32–126; minimal | DBBI original | 3,600 |
+| ASCII/TAB/LF/CR; minimal | DBBI original | 42,960 |
+| ASCII/TAB/LF/CR; minimal | DBBI reversed | 31,800 |
 
-Os seis casos de espaço=0/000 aceitam a saída degenerada composta
-inteiramente de espaços. Isso explica a compatibilidade universal, sem
-fornecer uma mensagem. As outras tabelas de primos são incompatíveis.
+The six space=0/000 cases accept the degenerate output made entirely of
+spaces. This explains the universal compatibility, without providing a
+message. The other prime tables are incompatible.
 
-**FAED não admite concatenação de códigos ASCII nos modelos testados,
-mesmo permitindo zero em qualquer ocorrência de qualquer letra.** O mapa
-fixo a=1,...,i=9 tampouco aceita os modelos ASCII de DBBI; isso está
-registrado no campo `knownMapCompatible` dos resultados.
+**FAED admits no concatenation of ASCII codes in the tested models,
+even allowing zero at any occurrence of any letter.** The fixed map
+a=1,...,i=9 likewise does not accept the ASCII models of DBBI; this is
+recorded in the `knownMapCompatible` field of the results.
 
-## Quantas letras precisam poder valer zero na exceção de primos?
+## How many letters must be able to be zero in the primes exception?
 
-Para a tabela A=2,...,Z=101 e espaço=0, decimal mínimo, o mínimo é
-**cinco letras zeráveis em FAED**, nos dois sentidos, permitindo qualquer
-bijeção positiva. A prova anterior excluía até duas. Agora foram
-examinadas todas as combinações de três e quatro:
+For the table A=2,...,Z=101 and space=0, minimal decimal, the minimum is
+**five zeroable letters in FAED**, in both senses, allowing any positive
+bijection. The previous proof excluded up to two. All combinations of
+three and four were now examined:
 
-- três: 30.481.920 configurações por sentido;
-- quatro: 45.722.880 configurações por sentido.
+- three: 30,481,920 configurations per sense;
+- four: 45,722,880 configurations per sense.
 
-As **152.409.600 negativas adicionais** foram refeitas com códigos
-revertidos e outra enumeração de mapas. Para cinco, uma testemunha
-recodificada prova existência em cada sentido; o mapa a=1,...,i=9 com
-`adfhi` zeráveis já basta. Isso não esgota os caminhos nem os mapas com
-cinco letras. As testemunhas não são frases reconhecíveis.
+The **152,409,600 additional negatives** were redone with reversed codes
+and another map enumeration. For five, a re-encrypted witness proves
+existence in each sense; the map a=1,...,i=9 with `adfhi` zeroable
+already suffices. This does not exhaust the paths nor the maps with five
+letters. The witnesses are not recognizable phrases.
 
-Com esse mapa fixo, todos os 126 conjuntos de cinco letras, nos dois
-sentidos, falham no filtro de palavras declarado, respeitando os espaços
-realmente decodificados. Foram 252 decisões, conferidas por dois métodos.
-Outros mapas positivos ou conjuntos maiores não passaram por esse filtro.
+With that fixed map, all 126 sets of five letters, in both senses, fail
+the declared word filter, respecting the actually decoded spaces. There
+were 252 decisions, checked by two methods. Other positive maps or
+larger sets did not go through that filter.
 
-No formato preenchido até três dígitos, **todas as nove letras precisam
-ser zeráveis**. O único código de primo com primeiro dígito não zero é
-101. Uma letra não zerável que inicia um bloco teria, então, de ser a
-letra de 1 e reaparecer na terceira posição. Cada uma das nove letras
-inicia algum bloco com outra letra na terceira posição, em ambos os
-sentidos. Dezoito blocos comprovam a contradição. Outra implementação
-recalculou os primos e todos os pares; zerar tudo prova suficiência,
-produzindo apenas espaços.
+In the padded-to-three-digits format, **all nine letters must be
+zeroable**. The only prime code with a non-zero first digit is 101.
+A non-zeroable letter that starts a block would then have to be the
+letter of 1 and reappear in the third position. Each of the nine letters
+starts some block with another letter in the third position, in both
+senses. Eighteen blocks prove the contradiction. Another implementation
+recomputed the primes and all pairs; zeroing everything proves
+sufficiency, producing only spaces.
 
-## Caminhos imprimíveis de DBBI
+## Printable paths of DBBI
 
-Os 3.600 mapas admitem uma soma exata de
-**23.750.997.348.188.160 caminhos**. Essa soma não é uma contagem de textos
-distintos e não representa tentativas de senha. Os caminhos foram
-contados por DP; não foram enumerados por completo. As 3.600 saídas
-imprimíveis antigas continuam contidas no novo domínio, e há saídas novas.
+The 3,600 maps admit an exact total of
+**23,750,997,348,188,160 paths**. That total is not a count of distinct
+texts and does not represent password attempts. The paths were counted
+by DP; they were not fully enumerated. The 3,600 old printable outputs
+remain contained in the new domain, and there are new outputs.
 
-Foi examinado o texto completo como representação de uma chave de 32 bytes:
-32 bytes ASCII imprimíveis diretos, Base64 padrão ou URL, com/sem padding,
-incluindo as restrições dos bits não usados do último caractere. As
-**18.000 decisões de formato são negativas**, também em uma DP Python
-independente. Hexadecimal de 64 caracteres e WIF de 51/52 caracteres
-exigiriam no mínimo 128/102/104 dígitos decimais ASCII; DBBI tem 91.
-Isso não exclui uma senha que precise ser passada por SHA256.
+The complete text was examined as the representation of a 32-byte key:
+32 direct printable ASCII bytes, standard or URL Base64, with/without
+padding, including the constraints of the unused bits of the last
+character. The **18,000 format decisions are negative**, also in an
+independent Python DP. 64-character hexadecimal and 51/52-character WIF
+would require at least 128/102/104 ASCII decimal digits; DBBI has 91.
+This does not rule out a password that needs to be passed through
+SHA256.
 
-Uma prova de comprimento também exclui a saída direta de 32 bytes para
-**qualquer byte ASCII 0–127**, incluindo todos os controles: cada código
-de três dígitos começa com 1, que só pode vir de uma letra do mapa. A
-maior frequência de uma letra em DBBI é 25. Assim, 32 códigos ocupariam
-no máximo `2×32+25 = 89` dígitos, menos que os 91 observados. Zeros
-opcionais não criam novos dígitos 1. A prova foi conferida em Python e Node;
-não cobre bytes 128–255 nem hashes de textos maiores.
+A length proof also excludes the direct 32-byte output for **any ASCII
+byte 0–127**, including all controls: each three-digit code starts with
+1, which can only come from a letter of the map. The largest frequency
+of a letter in DBBI is 25. Thus, 32 codes would occupy at most
+`2×32+25 = 89` digits, less than the observed 91. Optional zeros do not
+create new 1 digits. The proof was checked in Python and Node; it does
+not cover bytes 128–255 nor hashes of larger texts.
 
-Para selecionar senhas, foi aplicado um filtro de palavras: cada trecho
-máximo A–Z/a–z deve pertencer ao vocabulário Norvig, com até 32 letras e
-palavras de uma letra limitadas a A/I. Dígitos, espaços e pontuação
-realmente decodificados separam os trechos; exige-se ao menos uma palavra.
-A DP escolhe o maior número de letras em palavras, depois menos
-não-letras, depois maior probabilidade de unigramas. Outro algoritmo
-por palavras inteiras confere a contagem e o ótimo.
+To select passwords, a word filter was applied: each maximal A–Z/a–z run
+must belong to the Norvig vocabulary, with up to 32 letters and
+one-letter words limited to A/I. Actually decoded digits, spaces and
+punctuation separate the runs; at least one word is required. The DP
+chooses the largest number of letters in words, then fewer
+non-letters, then higher unigram probability. Another whole-word
+algorithm checks the count and the optimum.
 
-O vocabulário amplo aceita 106 mapas, mas inclui siglas e sequências
-incoerentes. Uma restrição heurística a 26.264 entradas com frequência
-de corpus >=1.000.000 aceita apenas dois mapas, também sem frase
-reconhecível. Os filtros não são uma definição completa de inglês e não
-excluem nomes, termos raros ou outras línguas.
+The broad vocabulary accepts 106 maps, but includes acronyms and
+incoherent sequences. A heuristic restriction to 26,264 entries with
+corpus frequency >=1,000,000 accepts only two maps, also with no
+recognizable phrase. The filters are not a complete definition of
+English and do not exclude names, rare terms or other languages.
 
-## Autenticação da amostra selecionada
+## Authentication of the selected sample
 
-Os melhores textos dos dois filtros dão **107 candidatos distintos**.
-Foram usadas cinco formas de caixa/espaçamento, resultando em 387 materiais
-e 774 senhas diretas/SHA256-hex. Nos três blobs, EVP-SHA256 e EVP-MD5:
-**4.644 decisões AES**, doze paddings aceitos e nenhum resultado
-autenticado. A maior fração textual foi 43,04%.
+The best texts of the two filters give **107 distinct candidates**.
+Five case/spacing forms were used, resulting in 387 materials and 774
+direct/SHA256-hex passwords. Against the three blobs, EVP-SHA256 and
+EVP-MD5: **4,644 AES decisions**, twelve accepted paddings and no
+authenticated result. The largest textual fraction was 43.04%.
 
-**19.562 escalares distintos** não corresponderam à chave pública do
-prêmio nem ao seu negativo. Incluem SHA256 das senhas, janelas de 32 bytes
-dos materiais e SHA256/janelas dos corpos com padding, nos dois sentidos
-de bytes. PyCryptodome e coincurve reproduziram todos os testes, com
-controle conhecido da fase 3.2 e controles da curva. Os demais caminhos
-e as testemunhas degeneradas não foram testados como senhas.
+**19,562 distinct scalars** did not match the prize public key nor its
+negative. They include SHA256 of the passwords, 32-byte windows of the
+materials and SHA256/windows of the padded bodies, in both byte senses.
+PyCryptodome and coincurve reproduced all tests, with the known phase
+3.2 control and curve controls. The remaining paths and the degenerate
+witnesses were not tested as passwords.
 
-## Evidências
+## Evidence
 
-- [Especificação](spec.json), [classificação](results.json), [resumo](summary.json),
-  [verificação integral](verification.json).
-- [Contagens/caminhos imprimíveis](printable_candidates.json),
-  [formatos de chave](keyformats.json), [conferência Python](keyformat_verification.json).
-- [Limite para 32 bytes ASCII](ascii32_length_certificate.json),
-  [conferência independente](ascii32_length_verification.json).
-- [Limiar mínimo de cinco letras](prime_zero_threshold.json),
-  [filtro no mapa fixo](prime_known_five_words_summary.json).
-- [Prova do formato preenchido](padded_prime_alias_certificate.json),
-  [verificação independente](padded_prime_alias_verification.json).
-- [Filtro amplo](word_filter_summary.json), [filtro comum](common_word_filter_summary.json),
-  [amostra selecionada](selected_candidates.json).
-- [Testes criptográficos](candidate_auth.json), [conferência independente](candidate_auth_verification.json).
+- [Specification](spec.json), [classification](results.json), [summary](summary.json),
+  [full verification](verification.json).
+- [Printable counts/paths](printable_candidates.json),
+  [key formats](keyformats.json), [Python check](keyformat_verification.json).
+- [Bound for 32 ASCII bytes](ascii32_length_certificate.json),
+  [independent check](ascii32_length_verification.json).
+- [Minimum threshold of five letters](prime_zero_threshold.json),
+  [filter on the fixed map](prime_known_five_words_summary.json).
+- [Proof of the padded format](padded_prime_alias_certificate.json),
+  [independent verification](padded_prime_alias_verification.json).
+- [Broad filter](word_filter_summary.json), [common filter](common_word_filter_summary.json),
+  [selected sample](selected_candidates.json).
+- [Cryptographic tests](candidate_auth.json), [independent check](candidate_auth_verification.json).
 
-Programas principais: `unbounded_zero_codepoints.cjs`,
+Main programs: `unbounded_zero_codepoints.cjs`,
 `verify_unbounded_zero_codepoints.cjs`, `unbounded_zero_keyformats.cjs`,
-`unbounded_zero_words.cjs`, `prime_zero_threshold.cjs` e
-`unbounded_zero_oracles.cjs`, todos em `solver/`. As restrições dos filtros
-e os escopos de amostragem constam dos artefatos; resultados compatíveis
-não são considerados senhas recuperadas.
+`unbounded_zero_words.cjs`, `prime_zero_threshold.cjs` and
+`unbounded_zero_oracles.cjs`, all in `solver/`. The filter constraints
+and the sampling scopes are stated in the artifacts; compatible results
+are not considered recovered passwords.
 
-SHA256 das decisões:
+SHA256 of the decisions:
 `eb787a11752b920dbbb4b361b59fca99ec213604e590671a6d23276807a74aec`.
-SHA256 da autenticação:
+SHA256 of the authentication:
 `2b362e9764d481a5d496ea2c3ef45eace3d804478cdd6798319295d88ba47d47`.

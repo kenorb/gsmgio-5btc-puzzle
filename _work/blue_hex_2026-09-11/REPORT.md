@@ -1,148 +1,148 @@
-# Continuação da receita de X — 11/09/2026
+# Continuation of X's recipe — 11/09/2026
 
-**Resultado: nenhuma abertura validada de SMALL, TAIL32 ou COSMIC.** Foram
-testadas 5.346 senhas distintas, com 32.076 tentativas AES. A conferência
-cruzada reproduziu todos os sucessos e insucessos de padding. Os 129 resultados
-com padding não forneceram texto coerente, chave do prêmio ou formato binário
-validado nos verificadores empregados.
+**Result: no validated opening of SMALL, TAIL32 or COSMIC.** 5,346 distinct
+passwords were tested, with 32,076 AES attempts. The cross-check
+reproduced all the padding successes and failures. The 129 results
+with padding yielded no coherent text, prize key or validated binary
+format in the verifiers employed.
 
-Esta rodada parte do script original de X, recuperado no export do Telegram:
+This round starts from X's original script, recovered from the Telegram export:
 [original_dbbi_sum_faed.py](../endgame_review_2026-09-11/original_dbbi_sum_faed.py),
-mensagem #63518, 22/05/2026. Seus três fragmentos são reproduzíveis; a leitura
-`SEND THE BLUE TO SET HEX` é uma interpretação do participante, sem endosso
-demonstrado do criador. `NET` é uma extensão posterior da comunidade.
+message #63518, 22/05/2026. Its three fragments are reproducible; the reading
+`SEND THE BLUE TO SET HEX` is a participant's interpretation, with no demonstrated
+endorsement from the creator. `NET` is a later community extension.
 
-## Duas construções de alfabeto hexadecimal
+## Two hexadecimal alphabet constructions
 
-As posições azuis em leitura por linhas, contando a primeira célula como 1, são:
+The blue positions in row-major reading, counting the first cell as 1, are:
 
 ```text
 6,17,25,36,47,58,88,99,118,126,129,163,170,185,193
 ```
 
-Em bytes hexadecimais:
+In hexadecimal bytes:
 
 ```text
 061119242f3a5863767e81a3aab9c1
 ```
 
-**Construção A:** a ordem de primeira ocorrência dos dígitos é
-`061924f3a587ebc`; falta somente `d`. Acrescentá-lo fornece o alfabeto
-`061924f3a587ebcd`. A tokenização gulosa de `dbbi`, usando `b/g` como prefixos
-de tokens de dois caracteres, produz 64 tokens de 16 tipos. Associar esses
-tipos ao alfabeto azul dá uma hipótese concreta de 64 dígitos hexadecimais.
+**Construction A:** the first-occurrence order of the digits is
+`061924f3a587ebc`; only `d` is missing. Appending it gives the alphabet
+`061924f3a587ebcd`. The greedy tokenization of `dbbi`, using `b/g` as prefixes
+of two-character tokens, produces 64 tokens of 16 types. Mapping those
+types to the blue alphabet gives a concrete hypothesis of 64 hexadecimal digits.
 
-O candidato canônico, com tipos ordenados por primeira ocorrência, foi:
+The canonical candidate, with types ordered by first occurrence, was:
 
 ```text
 0619244f31a5ff1af87ef6eaa72abc90afbb406b4443bf7874f04199bd37775f
 ```
 
-Foram examinadas 144 combinações: ordem das células por linha, coluna ou
-espiral conhecida da URL; percurso normal ou invertido; índices por linhas
-com base 0 ou 1; dígitos ausentes acrescentados antes ou depois; três ordens
-de tipos de token; sequência de tokens normal ou invertida. As três ordens
-de tipos são primeira ocorrência, lexicográfica e símbolos simples antes
-dos pares em ordem lexicográfica. Não houve busca pelas 16! substituições.
+144 combinations were examined: cell order by row, column or the
+URL's known spiral; forward or reversed traversal; row
+indices with base 0 or 1; missing digits appended before or after; three orders
+of token types; token sequence forward or reversed. The three type
+orders are first occurrence, lexicographic and single symbols before
+the pairs in lexicographic order. There was no search over the 16! substitutions.
 
-**Construção B:** os primos dessa lista azul são `17,47,163,193`. A redução
-usada pelo próprio X, `(p-1)%9+1`, fornece **`8,2,1,4`**. Eles correspondem
-às letras `h,b,a,d` na escala `a=1..i=9`, e são exatamente os quatro pesos
-binários que permitem obter todos os números de 0 a 15 por somas de subconjuntos.
+**Construction B:** the primes of that blue list are `17,47,163,193`. The reduction
+used by X himself, `(p-1)%9+1`, gives **`8,2,1,4`**. They correspond
+to the letters `h,b,a,d` on the `a=1..i=9` scale, and they are exactly the four binary
+weights that allow obtaining all the numbers from 0 to 15 by subset sums.
 
-Enumerando as máscaras binárias de 0 a 15 e associando o primeiro peso ao bit
-menos significativo, surge o alfabeto `082a193b4c6e5d7f`. Seu candidato canônico é:
+Enumerating the binary masks from 0 to 15 and assigning the first weight to the least
+significant bit, the alphabet `082a193b4c6e5d7f` emerges. Its canonical candidate is:
 
 ```text
 082a1993b24c332436e538544e14d7a043dd908d999bd3e6e93092aadfbeeec3
 ```
 
-Foram testadas todas as 24 permutações desses quatro pesos, as mesmas três
-ordens de tipos e os dois sentidos da sequência: mais 144 mapeamentos.
-A igualdade com os pesos binários é um fato aritmético. Interpretá-la como
-instrução para essa substituição continua sendo hipótese.
+All 24 permutations of those four weights were tested, the same three
+type orders and the two directions of the sequence: 144 more mappings.
+The equality with the binary weights is an arithmetic fact. Interpreting it as
+an instruction for that substitution remains a hypothesis.
 
-Não confundir o índice azul `163` **por linhas, base 1**, com o índice `163`
-**da espiral, base 0**, anteriormente associado ao pixel `FEFEFE`: são
-convenções e células distintas.
+Do not confuse the blue index `163` **by rows, base 1**, with the index `163`
+**of the spiral, base 0**, previously associated with the pixel `FEFEFE`: they are
+distinct conventions and cells.
 
-Em ambas as construções, cada candidato foi testado como senha em hex
-minúsculo, hex maiúsculo e 32 bytes crus; também como SHA256 hexadecimal
-de cada uma dessas três formas. Os bytes, sua inversão e hashes derivados
-foram confrontados com a chave pública do prêmio e sua negação. Nenhum bateu.
+In both constructions, each candidate was tested as password in lowercase
+hex, uppercase hex and raw 32 bytes; also as hexadecimal SHA256
+of each of those three forms. The bytes, their reversal and derived hashes
+were checked against the prize's public key and its negation. None matched.
 
-## Valores descartados pelo módulo 26
+## Values discarded by mod 26
 
-A receita de X soma os pesos de `dbbi` e as linhas de 15 símbolos de `faed`,
-aplica XOR e transforma cada resultado em letra com `valor % 26`.
+X's recipe sums the weights of `dbbi` and the 15-symbol rows of `faed`,
+applies XOR and turns each result into a letter with `value % 26`.
 
-Foram preservadas 17 listas numéricas: duas chaves de 14 somas, duas listas
-de 38 somas de `faed`, suas contribuições removidas, XOR bruto/resto/quociente
-das três saídas e duas concatenações das três saídas. Cada lista foi
-serializada em bytes, hex minúsculo/maiúsculo, decimal concatenado e decimal
-com vírgulas. Após deduplicação: 81 materiais e 162 senhas, incluindo SHA256.
-O teste foi negativo nas formas declaradas. Não foi realizada uma busca
-por cortes ou permutações dessas listas.
+17 numeric lists were preserved: two keys of 14 sums, two lists
+of 38 sums of `faed`, their removed contributions, raw/remainder/quotient XOR
+of the three outputs and two concatenations of the three outputs. Each list was
+serialized as bytes, lowercase/uppercase hex, concatenated decimal and comma-separated
+decimal. After deduplication: 81 materials and 162 passwords, including SHA256.
+The test was negative on the declared forms. No search was made
+over cuts or permutations of these lists.
 
-As listas completas estão em [rail_values/lists.json](rail_values/lists.json);
-a receita e o escopo, em [rail_values/spec.json](rail_values/spec.json).
+The full lists are in [rail_values/lists.json](rail_values/lists.json);
+the recipe and the scope, in [rail_values/spec.json](rail_values/spec.json).
 
-## Candidatos como parte da senha
+## Candidates as part of the password
 
-A página também sugere uma montagem de respostas seguida de SHA256. Por
-isso, os 288 valores hexadecimais distintos das duas construções foram
-testados na ordem hipotética:
+The page also suggests an assembly of answers followed by SHA256. For
+that reason, the 288 distinct hexadecimal values of the two constructions were
+tested in the hypothetical order:
 
 ```text
 SHA256(dbbi_mapeado + soma_da_matriz + faed + últimas_palavras)
 ```
 
-As opções foram limitadas a três representações da matriz (total 101,
-somas das linhas concatenadas ou somas das colunas concatenadas), duas de
-`faed` (literal e dígitos `a=1..i=9`) e duas leituras antes de `SELECT` no
-texto já decifrado: `to` ou
+The options were limited to three representations of the matrix (total 101,
+concatenated row sums or concatenated column sums), two of
+`faed` (literal and digits `a=1..i=9`) and two readings before `SELECT` in the
+already decrypted text: `to` or
 `reinsertingtheprimebasicsafterwhichyouwillberequiredto`.
-Todos os componentes foram concatenados sem separadores, com letras
-minúsculas. O SHA256 hexadecimal foi usado como senha.
+All components were concatenated without separators, in lowercase
+letters. The hexadecimal SHA256 was used as password.
 
-Isso gerou 3.456 senhas adicionais. **O teste pressupõe essas leituras de
-`faed` e das últimas palavras; não resolve nem elimina suas outras leituras.**
-Os componentes efetivos e cada pré-imagem estão em
-[composite/spec.json](composite/spec.json) e
+This generated 3,456 additional passwords. **The test presupposes those readings of
+`faed` and of the last words; it neither solves nor eliminates their other readings.**
+The effective components and each pre-image are in
+[composite/spec.json](composite/spec.json) and
 [composite/passwords.jsonl](composite/passwords.jsonl).
 
-## Resultados e controles
+## Results and controls
 
-| Família | Senhas distintas na família | Tentativas AES | Paddings válidos |
+| Family | Distinct passwords in the family | AES attempts | Valid paddings |
 |---|---:|---:|---:|
-| Dígitos azuis como alfabeto | 864 | 5.184 | 16 |
-| Pesos binários dos primos azuis | 864 | 5.184 | 32 |
-| Somas, XOR, restos e quocientes de X | 162 | 972 | 6 |
-| Concatenação com matriz, `faed` e últimas palavras | 3.456 | 20.736 | 75 |
-| **Total, também deduplicado entre famílias** | **5.346** | **32.076** | **129** |
+| Blue digits as alphabet | 864 | 5,184 | 16 |
+| Binary weights of the blue primes | 864 | 5,184 | 32 |
+| Sums, XOR, remainders and quotients of X | 162 | 972 | 6 |
+| Concatenation with matrix, `faed` and last words | 3,456 | 20,736 | 75 |
+| **Total, also deduplicated across families** | **5,346** | **32,076** | **129** |
 
-Cada senha foi testada nos **três blobs originais**, com AES-256-CBC e
-EVP_BytesToKey SHA256/MD5. Não foram usados os 35 blocos da cadeia comunitária.
-Sob saída aleatória, seriam esperados aproximadamente 125,8 eventos de
-padding nesse volume; os 129 observados não constituem evidência de abertura.
-Essa comparação é apenas uma referência de contagem, não um teste de
-independência entre candidatos.
+Each password was tested on the **three original blobs**, with AES-256-CBC and
+EVP_BytesToKey SHA256/MD5. The 35 blocks of the community chain were not used.
+Under random output, approximately 125.8 padding events would be expected at
+that volume; the 129 observed do not constitute evidence of an opening.
+That comparison is only a counting reference, not a test of
+independence between candidates.
 
-O maior percentual de bytes ASCII imprimíveis, incluindo TAB/LF/CR, foi
-50,63%. Além dessa triagem, houve busca da chave alvo e sua negação em
-janelas binárias BE/LE, candidatos hexadecimais e derivados. Os 129
-plaintexts completos foram examinados também para WIFs com checksum e
-formatos binários comuns. Dois pares `1f8b` casuais foram encontrados,
-mas ambos falharam como gzip por método de compressão inválido. Não houve
-stream zlib/gzip completo nem ocorrência da chave pública alvo.
+The highest percentage of printable ASCII bytes, including TAB/LF/CR, was
+50.63%. Beyond that triage, there was a search for the target key and its negation in
+BE/LE binary windows, hexadecimal candidates and derivatives. The 129
+full plaintexts were also examined for checksummed WIFs and
+common binary formats. Two casual `1f8b` pairs were found,
+but both failed as gzip due to an invalid compression method. There was no
+complete zlib/gzip stream nor occurrence of the target public key.
 
-Controles: fase 3.2 original aberta com sua senha conhecida; 12 recuperações
-AES de mensagens binárias de comprimentos relevantes nos dois KDFs; chave
-pública conhecida do escalar 1. Python/PyCryptodome/coincurve e Node/OpenSSL
-concordaram nas verificações cruzadas. O verificador reproduziu **todas as
-32.076 tentativas**, inclusive as que falharam, e os 129 plaintexts completos.
+Controls: original phase 3.2 opened with its known password; 12 AES
+recoveries of binary messages of relevant lengths on both KDFs; known
+public key of scalar 1. Python/PyCryptodome/coincurve and Node/OpenSSL
+agreed on the cross-checks. The verifier reproduced **all
+32,076 attempts**, including the failed ones, and the 129 full plaintexts.
 
-Reproduzir as duas famílias de alfabetos e conferir todas as senhas salvas:
+Reproduce the two alphabet families and check all the saved passwords:
 
 ```powershell
 node solver/blue_hex_constraints.cjs
@@ -150,20 +150,20 @@ node solver/blue_hex_constraints.cjs --prime-bits
 node solver/verify_blue_hex.cjs
 ```
 
-Arquivos de auditoria: [verification.json](verification.json),
+Audit files: [verification.json](verification.json),
 [independent_checks.json](independent_checks.json),
-[prime_bits/independent_checks.json](prime_bits/independent_checks.json) e
+[prime_bits/independent_checks.json](prime_bits/independent_checks.json) and
 [binary_format_checks.json](binary_format_checks.json).
 
-## Consequência para a prioridade
+## Consequence for priority
 
-**SalPhaseIon → SMALL permanece a frente escolhida**, com TAIL32 e COSMIC
-testados em paralelo. A receita original de X continua reproduzível, mas
-nenhuma das consequências criptográficas examinadas nesta rodada a validou.
-Os negativos não descartam todo uso de cores/primos, todo alfabeto de
-`dbbi`, nem uma interpretação ainda desconhecida de `faed`.
+**SalPhaseIon → SMALL remains the chosen front**, with TAIL32 and COSMIC
+tested in parallel. X's original recipe remains reproducible, but
+none of the cryptographic consequences examined in this round validated it.
+The negatives do not rule out every use of colors/primes, every alphabet of
+`dbbi`, nor a still unknown interpretation of `faed`.
 
-Antes de ampliar substituições, falta explicar a escolha dos prefixos `b/g`
-e uma regra que fixe o valor de cada token a partir das pistas. Primeira
-ocorrência e ordem alfabética são convenções de teste, não respostas já
-deduzidas do puzzle. Os casos acima ficam registrados para não repeti-los.
+Before enlarging the substitutions, it remains to explain the choice of the `b/g`
+prefixes and a rule that fixes the value of each token from the clues. First
+occurrence and alphabetical order are testing conventions, not answers already
+deduced from the puzzle. The cases above are recorded so as not to repeat them.

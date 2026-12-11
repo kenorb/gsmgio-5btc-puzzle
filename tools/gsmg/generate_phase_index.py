@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate doc/GSMG_PHASE_INDEX.md from the canonical findings store.
+"""Generate docs/GSMG_PHASE_INDEX.md from the canonical findings store.
 
 Per-phase files under tools/gsmg/findings are canonical; FINDINGS.md is their
 generated compatibility concatenation. This script reads through the shared
@@ -31,7 +31,7 @@ PHASE_ID_MARKER_RE = re.compile(r"^<!--\s*phase_id:\s*(\S+)\s*-->\s*$")
 #                           for a same-day/later correction that changed a
 #                           heading's original claim without editing the
 #                           heading itself (see GSMG_PHASE_TEMPLATE.md).
-#   audit_doc_override   -- exact doc/GSMG_*.md filename to use instead of
+#   audit_doc_override   -- exact docs/GSMG_*.md filename to use instead of
 #                           find_audit_doc()'s keyword match, for a phase
 #                           whose own text names a different canonical doc.
 GENERIC_MARKER_RE = re.compile(r"^<!--\s*([a-z_]+):\s*(.+?)\s*-->\s*$")
@@ -255,10 +255,10 @@ def main():
     if args.check:
         current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
         if current != content:
-            print("[!] doc/GSMG_PHASE_INDEX.md is stale; re-run without --check",
+            print("[!] docs/GSMG_PHASE_INDEX.md is stale; re-run without --check",
                   file=sys.stderr)
             return 1
-        print(f"[*] doc/GSMG_PHASE_INDEX.md is up to date ({len(rows)} phases)")
+        print(f"[*] docs/GSMG_PHASE_INDEX.md is up to date ({len(rows)} phases)")
         return 0
 
     OUTPUT.write_text(content, encoding="utf-8")

@@ -15,7 +15,7 @@ from phase386_btcseed_bifid_faed_decode_audit import build_grid, bifid_decrypt
 from phase525_dbbi_selection_a_reconstruction import enumerate_complete_parses, is_prime
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOCOL = ROOT / 'doc/Brainstorms/2026-10-07 - Telegram DBBI Mirror Replay Protocol.md'
+PROTOCOL = ROOT / 'docs/Brainstorms/2026-10-07 - Telegram DBBI Mirror Replay Protocol.md'
 OUTPUT = ROOT / '_work/telegram_2026_10_07/structural_replay.json'
 TRIALS = 9999
 CENTERS = (2, 3, 4)

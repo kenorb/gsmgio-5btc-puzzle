@@ -1,121 +1,121 @@
-# L84 escolhido: teste das consequências de 16/7
+# L84 chosen: testing the consequences of 16/7
 
-17/09/2026. A pedido do usuário, a leitura de **84 posições lógicas** foi
-adotada como premissa para executar os próximos passos. **Os testes não
-produziram senha validada nem chave do prêmio.**
+17/09/2026. At the user's request, the reading of **84 logical positions** was
+adopted as a premise for executing the next steps. **The tests produced
+no validated password and no prize key.**
 
-## Escolha fixada
+## Fixed choice
 
-DBBI é segmentado em 84 tokens, com `b` ou `be` nas 23 posições primas.
-Há 16 `b`, sete `be` e 61 símbolos fora dessas posições. Na figura,
-FEFEFE conta como azul; omitem-se os eventos 22 e 25, conservando um
-representante de cada byte 1–23. É a seleção A do atlas da comunidade.
+DBBI is segmented into 84 tokens, with `b` or `be` at the 23 prime positions.
+There are 16 `b`, seven `be` and 61 symbols outside those positions. In the figure,
+FEFEFE counts as blue; events 22 and 25 are omitted, keeping one
+representative of each byte 1–23. This is selection A of the community atlas.
 
-Não foi necessário resolver a ambiguidade com L83 para executar esta
-rodada: L84/A foi fixado explicitamente. A justificativa dessa escolha
-continua sendo uma hipótese. A análise anterior está no
-[report do export novo](../prime_host_delta_2026-09-17/REPORT.md).
+It was not necessary to resolve the ambiguity with L83 to run this
+round: L84/A was fixed explicitly. The justification of this choice
+remains a hypothesis. The previous analysis is in the
+[report of the new export](../prime_host_delta_2026-09-17/REPORT.md).
 
-As sete posições amarelas são:
+The seven yellow positions are:
 
-| Unidade contada, origem 1 | Posições |
+| Counted unit, origin 1 | Positions |
 | --- | --- |
-| Entre os 23 marcadores | 5, 9, 10, 15, 18, 19, 22 |
-| Entre os 84 tokens lógicos | 11, 23, 29, 47, 61, 67, 79 |
+| Among the 23 markers | 5, 9, 10, 15, 18, 19, 22 |
+| Among the 84 logical tokens | 11, 23, 29, 47, 61, 67, 79 |
 
-Essas duas listas têm funções distintas nos testes abaixo.
+These two lists have distinct functions in the tests below.
 
-## Testes executados
+## Tests executed
 
-**1. Entrelaçamento da frase conhecida.** Os ordinais entre os 23
-marcadores selecionam estas palavras da mensagem já decifrada da fase 3.2:
+**1. Interleaving of the known phrase.** The ordinals among the 23
+markers select these words from the already decrypted phase 3.2 message:
 
 ```text
 TO PRIVATE KEYS BETTER THEY ALSO TO
 ```
 
-O atlas informa que concatenações permutadas já foram tentadas. Aqui a
-operação foi outra: emitir uma letra de cada palavra, sucessivamente,
-saltando palavras esgotadas. Foram cobertas todas as 5.040 ordens dos
-sete lugares, com todas as palavras normais ou todas invertidas, em
-minúsculas e maiúsculas. As duas ocorrências de `TO` e outras coincidências
-reduzem isso a **10.080 materiais distintos**.
+The atlas reports that permuted concatenations have already been tried. Here the
+operation was different: emit one letter of each word, successively,
+skipping exhausted words. All 5.040 orders of the
+seven places were covered, with all words normal or all reversed, in
+lowercase and uppercase. The two occurrences of `TO` and other coincidences
+reduce this to **10.080 distinct materials**.
 
-**2. Os sete D e os trechos vizinhos em FAED.** A construção comunitária
-usa o quadrado `dbifhcegaklmnopqrstuvwxyz` e Bifid com período completo.
-Nos 285 pares da saída, 83 segundas letras pertencem a `a–g`.
-As posições lógicas amarelas selecionam sete dessas âncoras, todas `d`,
-nos pares **39, 91, 113, 164, 207, 224 e 269**.
+**2. The seven Ds and the neighboring stretches in FAED.** The community
+construction uses the square `dbifhcegaklmnopqrstuvwxyz` and Bifid with full period.
+Among the 285 pairs of the output, 83 second letters belong to `a–g`.
+The yellow logical positions select seven of these anchors, all `d`,
+at the pairs **39, 91, 113, 164, 207, 224 and 269**.
 
-A seleção foi reproduzida e a transformação inteira foi recodificada
-para os 570 símbolos originais. Isso confere a implementação; não prova
-que o autor tenha usado esse quadrado ou Bifid.
+The selection was reproduced and the whole transformation was recoded
+back to the 570 original symbols. This checks the implementation; it does not prove
+that the author used that square or Bifid.
 
-As 83 âncoras delimitam 84 intervalos. Testaram-se os intervalos antes e
-depois dos sete D, nas representações de pares de entrada, pares de saída
-e segundas letras de saída. Concatenar ou entrelaçar os sete intervalos,
-nas 5.040 ordens e duas orientações globais, em duas caixas, produziu
-**3.360 materiais novos distintos**. Intervalos vazios foram preservados.
-Serializações dos pares selecionados, posições e valores das letras
-acrescentaram **99 materiais**.
+The 83 anchors delimit 84 intervals. The intervals before and
+after the seven Ds were tested, in the representations of input pairs, output pairs
+and output second letters. Concatenating or interleaving the seven intervals,
+in the 5.040 orders and two global orientations, in two cases, produced
+**3.360 new distinct materials**. Empty intervals were preserved.
+Serializations of the selected pairs, positions and letter values
+added **99 materials**.
 
-**3. A grade 7×12 de L84.** Duas vistas foram usadas: primeiro caractere
-de cada token; ou zero nos 23 lugares primos e o símbolo original nos
-demais lugares. Em cada vista, testaram-se sete linhas contíguas
-entrelaçadas e sete colunas intercaladas concatenadas, com todas as
-permutações e duas orientações globais.
+**3. The 7×12 grid of L84.** Two views were used: first character
+of each token; or zero at the 23 prime places and the original symbol at the
+remaining places. In each view, seven contiguous interleaved rows
+and seven concatenated interspersed columns were tested, with all
+permutations and two global orientations.
 
-Cada resultado foi interpretado com `a=1 … i=9`, permitindo cada `g`
-independentemente como 0 ou 7, seguido da conversão do inteiro decimal
-para bytes big-endian mínimos. **Todos os 40.320 modelos foram concluídos;
-nenhum admite uma saída inteiramente de sete bits.** A conferência
-independente reconstruiu cada modelo e verificou a exclusão de todas as
-máscaras por intervalos aritméticos, em 123.556 nós.
+Each result was interpreted with `a=1 … i=9`, allowing each `g`
+independently as 0 or 7, followed by conversion of the decimal integer
+to minimal big-endian bytes. **All 40.320 models were completed;
+none admits an output entirely of seven bits.** The independent
+verification reconstructed each model and checked the exclusion of all the
+masks by arithmetic intervals, over 123.556 nodes.
 
-## Verificação dos resultados
+## Verification of the results
 
-Os **13.539 materiais** não coincidem com os materiais da rodada
-imediatamente anterior. Esse controle de duplicação não representa uma
-auditoria de todos os testes históricos da comunidade.
+The **13.539 materials** do not coincide with the materials of the round
+immediately preceding. This duplication control does not constitute an
+audit of all the community's historical tests.
 
-Cada material foi testado diretamente e como SHA256 hexadecimal
-minúsculo: **27.078 casos de senha, 162.468 decisões AES**, nos três
-blocos originais e com EVP-SHA256/EVP-MD5. Houve 609 saídas com padding,
-nenhuma com texto reconhecível ou cabeçalho de contêiner aninhado. A maior
-fração de caracteres imprimíveis foi 0,519; padding não foi considerado
-uma solução.
+Each material was tested directly and as lowercase SHA256 hexadecimal:
+**27.078 password cases, 162.468 AES decisions**, on the three
+original blobs and with EVP-SHA256/EVP-MD5. There were 609 outputs with padding,
+none with recognizable text or a nested container header. The largest
+fraction of printable characters was 0,519; padding was not considered
+a solution.
 
-PyCryptodome reproduziu todas as decisões e os corpos completos. Com
-coincurve, **640.486 escalares distintos** foram comparados ao ponto
-público do prêmio e à sua negação, sem correspondência. O escopo inclui
-SHA256 e SHA256 duplo dos materiais, senhas e saídas com padding;
-materiais de 32 bytes/hex64; e todas as janelas de 32 bytes das saídas
-com padding, nas duas ordens dos bytes.
+PyCryptodome reproduced all the decisions and the complete bodies. With
+coincurve, **640.486 distinct scalars** were compared against the prize
+public point and its negation, with no match. The scope includes
+SHA256 and double SHA256 of the materials, passwords and outputs with padding;
+32-byte/hex64 materials; and all the 32-byte windows of the outputs
+with padding, in both byte orders.
 
-Controles: recuperação da fase 3.2 conhecida; 5.040 permutações únicas;
-inversão do entrelaçamento de comprimentos diferentes; recuperação de
-um texto plantado na conversão decimal de 84 dígitos; e recodificação
-integral do Bifid condicional.
+Controls: recovery of the known phase 3.2; 5.040 unique permutations;
+inversion of the interleaving of different lengths; recovery of
+a planted text in the 84-digit decimal conversion; and full recoding
+of the conditional Bifid.
 
-[Especificação](run1/spec.json) · [Resumo](run1/summary.json) ·
-[Controles](run1/controls.json) · [Conferência independente](run1/independent_verification.json).
+[Specification](run1/spec.json) · [Summary](run1/summary.json) ·
+[Controls](run1/controls.json) · [Independent verification](run1/independent_verification.json).
 
-## Reprodução e limite
+## Reproduction and limit
 
-O script usa Node e as entradas públicas do repositório. A comparação
-de duplicação também requer `materials.json` da rodada anterior, gerado
-por `solver/prime_host_delta.cjs`. Use um destino novo:
+The script uses Node and the repository's public inputs. The duplication
+comparison also requires the previous round's `materials.json`, generated
+by `solver/prime_host_delta.cjs`. Use a new destination:
 
 ```powershell
 node solver/prime_host_l84_followthrough.cjs _work/prime_host_l84_repro/run1
 ```
 
-As verificações independentes desta rodada foram executadas por Python
-inline; o report e os hashes ficaram preservados, mas não foi criado
-um programa Python versionado. Os arquivos volumosos de materiais,
-modelos e saídas permanecem locais.
+This round's independent checks were run via inline Python; the report and
+the hashes were preserved, but no versioned
+Python program was created. The bulky files of materials,
+models and outputs remain local.
 
-**Adotar L84/A permitiu testar o ramo, mas não o tornou uma solução.**
-Os negativos cobrem apenas as seleções, entrelaçamentos, conversões e
-derivações de senha descritos aqui. Não descartam outras operações sobre
-os 84 tokens nem demonstram que o puzzle seja insolúvel.
+**Adopting L84/A allowed testing the branch, but did not make it a solution.**
+The negatives cover only the selections, interleavings, conversions and
+password derivations described here. They do not rule out other operations on
+the 84 tokens nor demonstrate that the puzzle is unsolvable.

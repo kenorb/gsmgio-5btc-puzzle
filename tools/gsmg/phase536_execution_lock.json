@@ -2,7 +2,7 @@
   "phase": 536,
   "files_sha256": {
     "tools/gsmg/phase536_prime_scaffold_numeric_text.py": "8ac5b494461611e62a8b8586da45e058ae5b5d567ef62a85725b90682e106a94",
-    "doc/Brainstorms/2026-09-20 - Phase 536 Prime Scaffold Numeric Text Generator Protocol.md": "d280f3253a017098e93b19176a33c5801e4b10434a9500ef50cc3c16cea37508",
+    "docs/Brainstorms/2026-09-20 - Phase 536 Prime Scaffold Numeric Text Generator Protocol.md": "d280f3253a017098e93b19176a33c5801e4b10434a9500ef50cc3c16cea37508",
     "tools/gsmg/data.py": "591016b8364bedca014849228d987bcb6989d3a0f046dcdd4a0335ec717d70a2",
     "tools/gsmg/phase525_dbbi_selection_a_reconstruction.py": "d701f68c54b63bf3f5eb2b510fd6641f25e0a807844e50fb3d43c973ec55c842",
     "tools/gsmg/phase482a_faed_frequency_signature_audit.py": "36ef1cefbc2af9b1b39e00a5bab0c361be48d0aba267e806dd5f49ff7510ae0a",
@@ -12,7 +12,7 @@
     "README.md": "442270a145641d6f75337bf0e12338889d22f029dc613d13f0a4d651875dae6a",
     "wordlists/gsmg/matrix_architect_scene_through_choice_words.txt": "c90e0dcef0ed5c0beee47240a0be4b6a4f991b9135a7e1f6a04d92036352eb38",
     "wordlists/gsmg/cosmic_duality_book_full_text.txt": "69e8021309957a204628c3c0045108b8f69f50b0a1da7a76abfe6783b36d4c3d",
-    "doc/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html": "647744a2957219a4084ede994719124e7445bab1dfdeb68258fbeff2615a8d43",
+    "docs/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html": "647744a2957219a4084ede994719124e7445bab1dfdeb68258fbeff2615a8d43",
     "tools/gsmg/test_phase536_prime_scaffold_numeric_text.py": "27c41e33e02741d9794a54ee9204d6ed1a8a0fdd3768b5c5162d18505a2d4fb5"
   },
   "targets": [

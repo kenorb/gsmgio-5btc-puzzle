@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 416: sealed-target blinded reconstruction of P32TRAILING.
 
-See ``doc/Brainstorms/2026-08-25 - Phase 416 P32TRAILING Sealed-Target
+See ``docs/Brainstorms/2026-08-25 - Phase 416 P32TRAILING Sealed-Target
 Blinded Reconstruction Pre-Registration.md`` for the frozen protocol this
 module implements. Supersedes Phase 415
 (``phase415_p32trailing_blinded_reconstruction_audit``), which closed

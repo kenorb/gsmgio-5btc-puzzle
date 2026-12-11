@@ -1,46 +1,46 @@
-# Potências inteiras antes da conversão em bytes
+# Integer powers before the conversion into bytes
 
-**Nenhuma senha nem chave final recuperada.** A referência a primos motivou
-a hipótese `N = P^e`. Não existe uma instrução primária que confirme esse
-uso. Para não escolher apenas alguns primos, foram cobertos todos os
-expoentes inteiros possíveis no modelo.
+**No final password or key recovered.** The reference to primes motivated
+the hypothesis `N = P^e`. There is no primary instruction confirming that
+use. To avoid picking only a few primes, all possible integer exponents
+were covered in the model.
 
-## Modelo e resultado
+## Model and result
 
-DBBI ou FAED inteiro, em ordem original ou com todos os símbolos invertidos,
-é um decimal com `a=1..i=9`. Qualquer um dos nove símbolos, isoladamente,
-pode representar zero ou seu dígito em cada ocorrência. Procuramos uma
-potência exata `N=P^e`, com `e>=2` e todos os bytes mínimos big-endian de
-`P` menores que 128. Isso inclui controles ASCII e é mais permissivo que
-exigir uma frase imprimível.
+DBBI or FAED as a whole, in original order or with all symbols inverted,
+is a decimal with `a=1..i=9`. Any one of the nine symbols, individually,
+may represent zero or its digit at each occurrence. We search for an exact
+power `N=P^e`, with `e>=2` and all minimal big-endian bytes of
+`P` below 128. This includes ASCII controls and is more permissive than
+requiring a printable phrase.
 
-Como todos os números possíveis são maiores que 1, `P>=2`. Logo basta
-examinar `e<=floor(log2(max N))`: 301 em DBBI e 1.892 em FAED. Foram
-**39.438 casos completos, 42.960 nós e 41.199 certificados de exclusão**,
-sem candidatos, casos parciais ou tentativas AES.
+Since all possible numbers are greater than 1, `P>=2`. Hence it suffices
+to examine `e<=floor(log2(max N))`: 301 in DBBI and 1,892 in FAED. There were
+**39,438 full cases, 42,960 nodes and 41,199 exclusion certificates**,
+with no candidates, partial cases or AES attempts.
 
-O buscador calcula raízes inteiras por Newton e descarta intervalos que
-não contêm uma potência com raiz em sete bits. Um verificador separado,
-que não importa essas funções, usa busca binária para as raízes e contagem
-dos inteiros admissíveis. Ele confirmou cada certificado, a cobertura
-integral das máscaras e o conjunto completo de expoentes.
+The searcher computes integer roots by Newton and discards intervals that
+do not contain a power with a seven-bit root. A separate verifier,
+which does not import those functions, uses binary search for the roots and arithmetic
+counting of the admissible integers. It confirmed each certificate, the full
+coverage of the masks and the complete set of exponents.
 
-O buscador passou 22.450 controles de raiz, 12 mensagens plantadas e 36
-comparações com enumeração direta. O verificador passou outros 22.240
-controles de raiz, 65.536 contagens pequenas e 300 verificações de largura.
+The searcher passed 22,450 root controls, 12 planted messages and 36
+comparisons with direct enumeration. The verifier passed another 22,240
+root controls, 65,536 small counts and 300 width checks.
 
-## Limites e reprodução
+## Limits and reproduction
 
-Não foram excluídas exponenciação modular/RSA, separação em blocos,
-transposição, outras bases, outros alfabetos ou plaintext binário. O
-resultado não autoriza concluir que os números primos sejam irrelevantes.
+Modular exponentiation/RSA, block splitting,
+transposition, other bases, other alphabets or binary plaintext were not excluded. The
+result does not authorize concluding that the prime numbers are irrelevant.
 
 ```powershell
 node solver/integer_power_constraints.cjs run
 node solver/verify_integer_power.cjs
 ```
 
-Entradas e hashes: [spec.json](spec.json). Contagens: [summary.json](summary.json).
-Conferência independente: [verification.json](verification.json).
-Programas: [buscador](../../solver/integer_power_constraints.cjs) e
-[verificador](../../solver/verify_integer_power.cjs).
+Inputs and hashes: [spec.json](spec.json). Counts: [summary.json](summary.json).
+Independent check: [verification.json](verification.json).
+Programs: [searcher](../../solver/integer_power_constraints.cjs) and
+[verifier](../../solver/verify_integer_power.cjs).

@@ -13,7 +13,7 @@ mapping+escape-pair search from 90 combinations per keyword down to 2 (just the
 e1/e2 order), and forces a 7-top + 9 + 9 = 25 symbol code table (pad25(), a classic
 I/J-merged Polybius-style alphabet) instead of pad28()'s 26-letters-plus-2-dots.
 
-See doc/GSMG_PUZZLE.md's "Cosmic Duality" section for the full derivation.
+See docs/GSMG_PUZZLE.md's "Cosmic Duality" section for the full derivation.
 
 Usage:
     python3 tools/gsmg/cosmic_sweep_9ary.py --wordlist wordlists/gsmg/phrases.txt

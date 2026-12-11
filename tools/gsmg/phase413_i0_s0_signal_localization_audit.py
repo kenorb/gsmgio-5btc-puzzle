@@ -3,7 +3,7 @@
 
 Implements, without widening, the protocol frozen in:
 
-    doc/Brainstorms/2026-08-25 - Phase 413 I0 vs S0 Signal Localization
+    docs/Brainstorms/2026-08-25 - Phase 413 I0 vs S0 Signal Localization
     Pre-Registration.md
 
 This is a diagnostic audit of an already-executed result (Phase 412's

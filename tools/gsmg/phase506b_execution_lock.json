@@ -13,7 +13,7 @@
   "allowed_pair_indices": [29, 1, 14, 24, 32],
   "sources_sha256": {
     "tools/gsmg/phase506b_top5_faed_width19.py": "944583186405dd0b97bd8fe032eb0d2b368af9c8d74f11e9dfd6dcfa7906efdd",
-    "doc/Brainstorms/2026-09-14 - Phase 506B Top-Five Full Width19 Runs.md": "ac5ac11e7a41fdd083a63f6d10161364ba9f6246e04523d6746c16637d84fb40",
+    "docs/Brainstorms/2026-09-14 - Phase 506B Top-Five Full Width19 Runs.md": "ac5ac11e7a41fdd083a63f6d10161364ba9f6246e04523d6746c16637d84fb40",
     "tools/gsmg/data.py": "591016b8364bedca014849228d987bcb6989d3a0f046dcdd4a0335ec717d70a2",
     "wordlists/gsmg/cosmic_duality_book_full_text.txt": "69e8021309957a204628c3c0045108b8f69f50b0a1da7a76abfe6783b36d4c3d",
     "tools/gsmg/data_files/english_quadgrams.txt": "b461953d6ad3b5e1f0f07c133102b7656a205529cb8697a8ecda8d45311f7a55",

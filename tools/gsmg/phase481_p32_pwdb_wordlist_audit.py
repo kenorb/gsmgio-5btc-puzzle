@@ -6,7 +6,7 @@ User-directed continuation of Phase 480: same target, same crypto profile,
 same frozen validators (strict PKCS#7 + strong-text/structural-binary
 promotion) -- only the candidate universe changes, from Phase 480's four
 derived address constructions to a fixed, hash-pinned external wordlist file.
-See doc/Brainstorms/2026-09-06 - Phase 481 P32TRAILING Pwdb Wordlist Password
+See docs/Brainstorms/2026-09-06 - Phase 481 P32TRAILING Pwdb Wordlist Password
 Audit Protocol.md.
 
 Unlike Phase 480 (8 fixed materials), this candidate universe is 10,000,000
@@ -39,7 +39,7 @@ from data import PHASE32_BLOB_B64, PHASE32_PASSWORD, PHASE32_PLAINTEXT_PREFIX  #
 PHASE = 481
 PROTOCOL = (
     REPO_ROOT
-    / "doc/Brainstorms/2026-09-06 - Phase 481 P32TRAILING Pwdb Wordlist Password Audit Protocol.md"
+    / "docs/Brainstorms/2026-09-06 - Phase 481 P32TRAILING Pwdb Wordlist Password Audit Protocol.md"
 )
 DEFAULT_LOCK = SCRIPT_DIR / "phase481_execution_lock.json"
 DEFAULT_RESULT = SCRIPT_DIR / "phase481_result.json"

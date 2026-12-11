@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 544 -- rail-feasible lexicon scan of the BTCSEED Bifid decode.
 
-Protocol: doc/Brainstorms/2026-09-21 - Phase 544 Rail-Feasible Lexicon Scan
+Protocol: docs/Brainstorms/2026-09-21 - Phase 544 Rail-Feasible Lexicon Scan
 Protocol.md (written before the real tail was scored).
 
 Modes
@@ -34,7 +34,7 @@ from phase386_btcseed_bifid_faed_decode_audit import build_grid, bifid_decrypt  
 from phase396_p91_header_aware_block_audit import TARGET_KEYWORDS  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-21 - Phase 544 Rail-Feasible Lexicon Scan Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-21 - Phase 544 Rail-Feasible Lexicon Scan Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase544_rail_lexicon_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase544_rail_lexicon_result.json"
 DICT_PATH = Path("/usr/share/dict/words").resolve()

@@ -35,7 +35,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 PROTOCOL_PATH = (
     REPO_ROOT
-    / "doc/Brainstorms/2026-09-20 - Phase 533 P32 Dual Source-Code Prime Weave Protocol.md"
+    / "docs/Brainstorms/2026-09-20 - Phase 533 P32 Dual Source-Code Prime Weave Protocol.md"
 )
 LOCK_PATH = SCRIPT_DIR / "phase533_execution_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase533_p32_dual_source_prime_weave_result.json"

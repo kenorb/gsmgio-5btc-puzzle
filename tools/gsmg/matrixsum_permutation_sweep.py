@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """`matrixsumlist` as a self-derived permutation key, per
-doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md's "matrixsumlist as a Self-Derived
+docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md's "matrixsumlist as a Self-Derived
 Permutation" section.
 
 The existing instruction pipeline (matrix_instruction_sweep.py) computes

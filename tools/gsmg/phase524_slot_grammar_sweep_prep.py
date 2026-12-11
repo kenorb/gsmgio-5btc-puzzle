@@ -3,7 +3,7 @@
 preparation and result-verification helpers.
 
 `--prepare` freezes the exact GPU input; the sweep itself is run with
-`tools/gpu_oracle` (see doc/GSMG_PHASE524_SLOT_GRAMMAR_SWEEP.md); `--verify`
+`tools/gpu_oracle` (see docs/GSMG_PHASE524_SLOT_GRAMMAR_SWEEP.md); `--verify`
 summarizes the GPU output against the frozen input; `--classify-weak`
 re-derives each weak-tier hit's body from its recorded (passphrase, KDF, blob)
 row -- the GPU tool never stores weak bodies -- confirms the recomputed

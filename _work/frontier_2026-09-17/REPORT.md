@@ -1,259 +1,256 @@
-# Sessão 2026-09-17 — fronteira comunitária refutada, duas rodadas multi-agente e correção do oráculo
+# Session 2026-09-17 — community frontier refuted, two multi-agent rounds and the oracle fix
 
-**Nenhuma senha final. Nenhuma privkey. O prêmio segue intacto** (`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`,
-1,25635374 BTC, 126 tx, mempool vazio em 2026-09-17).
+**No final password. No privkey. The prize remains untouched** (`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`,
+1.25635374 BTC, 126 tx, empty mempool on 2026-09-17).
 
-Esta sessão fez três coisas, nesta ordem: (1) testou com oráculo duro as alegações mais recentes da
-comunidade (issues #99, #108, #110, #111 do repositório original, jul–set/2026); (2) atacou, em duas
-rodadas multi-agente com crítico adversarial, nove famílias que os registros marcavam como não
-cobertas; (3) descobriu e corrigiu um buraco de oráculo que atravessava todas as campanhas anteriores.
-Tudo abaixo é reproduzível a partir dos scripts preservados nesta pasta.
+This session did three things, in this order: (1) tested with a hard oracle the latest claims from the
+community (issues #99, #108, #110, #111 of the original repository, Jul–Sep/2026); (2) attacked, in two
+multi-agent rounds with an adversarial critic, nine families that the records marked as not
+covered; (3) discovered and fixed an oracle hole that ran through all previous campaigns.
+Everything below is reproducible from the scripts preserved in this folder.
 
-## 0. Integridade dos dados atacados
+## 0. Integrity of the attacked data
 
-- `dbbi`, `faed`, SMALL e COSMIC do README são **byte a byte** os da página ao vivo
-  `gsmg.io/89727c…` (baixada nesta sessão; `Last-Modified` 2026-08-15 23:16:42, inalterado).
-- Raiz do site: sha256 igual à captura de 2026-09-08. Nenhum byte novo de puzzle.
-- Kit `gsmg_common.py`: self-test verde (BTCSEED, z-method, espiral, checkerboard 3.2.2, KDF).
+- `dbbi`, `faed`, SMALL and COSMIC from the README are **byte for byte** those of the live page
+  `gsmg.io/89727c…` (downloaded in this session; `Last-Modified` 2026-08-15 23:16:42, unchanged).
+- Site root: sha256 equal to the 2026-09-08 capture. No new puzzle bytes.
+- Kit `gsmg_common.py`: self-test green (BTCSEED, z-method, spiral, checkerboard 3.2.2, KDF).
 
-## 1. Alegações da comunidade (jul–set/2026) — todas caem
+## 1. Community claims (Jul–Sep/2026) — all fall
 
 Script: [`solver/verify_community_claims_2026_09.py`](../../solver/verify_community_claims_2026_09.py).
 
-| Issue | Alegação | Resultado |
+| Issue | Claim | Result |
 |---|---|---|
-| **#108** ("[SOLVED] dois typos no blob SMALL") | a página teria `R` na posição 18 e `k` na 51 do base64; corrigindo para `J`/`s` o blob abriria | **REFUTADA com precisão de caractere.** O blob publicado (site ao vivo, README e 6 capturas) **já** tem `J` em 18 e `s` em 51 e **já** tem o salt `3ab585348552415d` que a issue chama de "corrigido". Não houve alteração nenhuma; o "decrypt" é a Chain1 conhecida, que abre só sob EVP-**MD5** com pad `0x01` e ASCII 0,38 (falso-positivo), e não abre sob EVP-SHA256, o KDF de todos os blobs autenticados. |
-| **#111** (FirstHalf/BetterHalf/`Reduction(SOURCE_4)`) | `gros_decrypted.bin` (2432 B) daria FH = `8048c428…`, `gros[1161:1177] = 3be6ecf1…` | **NÃO REPRODUZÍVEL.** 2432 é exatamente o tamanho do **ciphertext** da fase 3.2; nenhum blob publicado pode gerar um plaintext de 2432 B (exigiria ct ≥ 2448). Usando o cosmic comunitário (1327 B) os valores não batem. As 5 aberturas com padding válido sob `sha256^k("theseedisplanted")` são ruído (ASCII ≈ 0,38). `SOURCE_4` é apenas a 2ª linha base64 do SMALL. |
-| **#110 / #99** (12 endereços extraídos de `cosmic_decrypted.bin`) | `CC[X*32+16:X*32+32] ‖ BE32(X)` → P2PKH | Operam sobre o mesmo cosmic de 1327 B da cadeia comunitária, cuja abertura nunca foi autenticada (pad `0x01` + MD5 + máscara construída). Os endereços não são o prêmio. |
+| **#108** ("[SOLVED] two typos in the SMALL blob") | the page would have `R` at position 18 and `k` at 51 of the base64; correcting to `J`/`s` the blob would open | **REFUTED with character precision.** The published blob (live site, README and 6 captures) **already** has `J` at 18 and `s` at 51 and **already** has the salt `3ab585348552415d` that the issue calls "corrected". Nothing was changed; the "decrypt" is the known Chain1, which opens only under EVP-**MD5** with pad `0x01` and ASCII 0.38 (false positive), and does not open under EVP-SHA256, the KDF of all authenticated blobs. |
+| **#111** (FirstHalf/BetterHalf/`Reduction(SOURCE_4)`) | `gros_decrypted.bin` (2432 B) would give FH = `8048c428…`, `gros[1161:1177] = 3be6ecf1…` | **NOT REPRODUCIBLE.** 2432 is exactly the size of the **ciphertext** of phase 3.2; no published blob can yield a 2432 B plaintext (it would require ct ≥ 2448). Using the community cosmic (1327 B) the values do not match. The 5 openings with valid padding under `sha256^k("theseedisplanted")` are noise (ASCII ≈ 0.38). `SOURCE_4` is just the 2nd base64 line of the SMALL. |
+| **#110 / #99** (12 addresses extracted from `cosmic_decrypted.bin`) | `CC[X*32+16:X*32+32] ‖ BE32(X)` → P2PKH | They operate on the same 1327 B community cosmic of the community chain, whose opening was never authenticated (pad `0x01` + MD5 + constructed mask). The addresses are not the prize. |
 
-Consequência: o "insumo novo" externo de 2026 não move o mapa. A fronteira continua sendo
-decodificar `dbbi`/`faed` → senha(s) → abrir SMALL/TAIL32/COSMIC.
+Consequence: the external "new input" of 2026 does not move the map. The frontier remains
+decoding `dbbi`/`faed` → password(s) → opening SMALL/TAIL32/COSMIC.
 
-## 2. Rodada 1 — seis famílias não cobertas (6 agentes + crítico)
+## 2. Round 1 — six uncovered families (6 agents + critic)
 
-Cada agente escreveu a hipótese em prosa antes de codar, usou o kit e o oráculo duro (privkey vs
-pubkey on-chain; plaintext ≥ 85 % ASCII ou WIF/hex64), rodou controle positivo e nulo casado.
-Resultado bruto em `rodada1_resultado_bruto.json`; scripts em `rodada1_scripts/`; logs em `rodada1_logs/`.
+Each agent wrote the hypothesis in prose before coding, used the kit and the hard oracle (privkey vs
+on-chain pubkey; plaintext ≥ 85 % ASCII or WIF/hex64), ran a matched positive control and null.
+Raw result in `rodada1_resultado_bruto.json`; scripts in `rodada1_scripts/`; logs in `rodada1_logs/`.
 
-| Família | Hipótese (resumo) | n_tests | Veredito do crítico |
+| Family | Hypothesis (summary) | n_tests | Critic's verdict |
 |---|---|---|---|
-| TAIL32 por tabuleiro | a frase "Raising the stakes… on a sad board but as wide as the first one seen" é especificação de tabuleiro (largura 14/8, Polybius sem escapes) para o material de senha do TAIL32 | 21.244 senhas / 127.464 AES | **CONFIRMADO NEGATIVO**. A frase é autodescritiva do tabuleiro 3.2.2 (8 casas úteis, 2 mortas). O `.`-em-8-e-22 (distância 14) é forçado pelo layout 8+10+10, não é pista. |
-| Seleção de 256 bits do `faed` | subconjunto principiado de posições (primos, coloridas, `g`/`i`, múltiplos, pares i/i+285) materializado como chave crua | 3,77 M privkey + ~17 k AES | **NEGATIVO PARCIAL**: fechado no braço privkey (o braço certo para "regular private key"); braço AES ~200× mais fino e denominador mal reportado. |
-| Cor como seletor sobre `dbbi` em primos (24 = 24) | os 24 símbolos de `dbbi` em posições primas alinhados às 24 células coloridas; cor = zerar/sinal/bit | 2,73 M + 724 k AES | **CONFIRMADO NEGATIVO** (z de padding +1,02 e +2,23, dentro da calibração). |
-| Inversão yin-yang / "Infrared" | complemento da matriz, azul↔amarelo, canais de cor como números | 945 k AES | **NEGATIVO PARCIAL** — mas trouxe o único fato novo da rodada (ver §4). |
-| "our first hint is your last command" como gramática | composição (primeiro hint × forma × último comando openssl × forma × ordem) | 7,34 M AES | **CONFIRMADO NEGATIVO**. `\n` final na senha refutado no openssl 3.5.7; `enter` dentro do base64 refutado estruturalmente (CT de 110 B). |
-| "SEVEN INTERTWINED PASSWORDS" literal | 7 componentes nomeados pelo puzzle por concatenação, XOR de sha256, sha256 encadeado (+ entrelaçamento round-robin, rodado pelo crítico) | 6,68 M + 2,40 M AES | **CONFIRMADO NEGATIVO**. "23/16/7" não têm referente objetivo nos dados (inventário de ~30 contagens). |
+| TAIL32 by board | the phrase "Raising the stakes… on a sad board but as wide as the first one seen" is a board specification (width 14/8, Polybius without escapes) for the TAIL32 password material | 21,244 passwords / 127,464 AES | **CONFIRMED NEGATIVE**. The phrase is self-descriptive of the 3.2.2 board (8 useful cells, 2 dead). The `.`-at-8-and-22 (distance 14) is forced by the 8+10+10 layout, it is not a clue. |
+| 256-bit selection of `faed` | principled subset of positions (primes, colored, `g`/`i`, multiples, pairs i/i+285) materialized as raw key | 3.77 M privkey + ~17 k AES | **PARTIAL NEGATIVE**: closed on the privkey arm (the right arm for "regular private key"); AES arm ~200× thinner and denominator misreported. |
+| Color as selector over `dbbi` at primes (24 = 24) | the 24 symbols of `dbbi` at prime positions aligned with the 24 colored cells; color = zero/flag/bit | 2.73 M + 724 k AES | **CONFIRMED NEGATIVE** (padding z +1.02 and +2.23, within calibration). |
+| Yin-yang inversion / "Infrared" | complement of the matrix, blue↔yellow, color channels as numbers | 945 k AES | **PARTIAL NEGATIVE** — but it brought the only new fact of the round (see §4). |
+| "our first hint is your last command" as grammar | composition (first hint × form × last openssl command × form × order) | 7.34 M AES | **CONFIRMED NEGATIVE**. Trailing `\n` in the password refuted on openssl 3.5.7; `enter` inside the base64 refuted structurally (110 B CT). |
+| "SEVEN INTERTWINED PASSWORDS" literal | 7 components named by the puzzle by concatenation, XOR of sha256, chained sha256 (+ round-robin interlacing, run by the critic) | 6.68 M + 2.40 M AES | **CONFIRMED NEGATIVE**. "23/16/7" have no objective referent in the data (inventory of ~30 counts). |
 
-Calibração independente do crítico (720 k senhas aleatórias): z de padding por sub-família entre
-−1,2 e +2,1 é ruído normal; `printable` máximo por acaso ≈ 0,60 (p99,9 = 0,53). Todos os
-`best_readable` da rodada (0,47–0,61) ficaram dentro desse teto.
+Independent calibration by the critic (720 k random passwords): padding z per sub-family between
+−1.2 and +2.1 is normal noise; maximum `printable` by chance ≈ 0.60 (p99.9 = 0.53). All the
+`best_readable` of the round (0.47–0.61) fell under that ceiling.
 
-## 3. Rodada 2 — as três segundas rodadas que o crítico priorizou (3 agentes + crítico)
+## 3. Round 2 — the three second rounds the critic prioritized (3 agents + critic)
 
-Resultado bruto em `rodada2_resultado_bruto.json`; scripts em `rodada2_scripts/`; logs em `rodada2_logs/`.
+Raw result in `rodada2_resultado_bruto.json`; scripts in `rodada2_scripts/`; logs in `rodada2_logs/`.
 
-### 3.1 Montagem do ciphertext × corpus histórico — **REFUTADA, cobertura completa**
+### 3.1 Ciphertext montage × historical corpus — **REFUTED, full coverage**
 
-A única hipótese que, se verdadeira, resgataria todos os negativos anteriores: o `enter` binário
-entre as duas linhas base64 do SMALL marcaria uma reordenação dos 5 blocos de CT.
+The only hypothesis that, if true, would rescue all previous negatives: the binary `enter`
+between the two base64 lines of the SMALL would mark a reordering of the 5 CT blocks.
 
-- Corpus regenerado com o coletor de `tail32_history.py`: **466.310 senhas-base → 1.272.149 formas**
-  (idêntico ao run de 2026-09-02; classe identidade do TAIL32 reproduz bit a bit os 9.967 paddings).
-- Cobertura **completa**: 120 permutações × 4 combos salt/CT (SMALL↔TAIL32 cruzados) × 2 KDF ×
-  1.272.149 formas = **1,22 bilhão de testes lógicos**, realizados como 203,5 M checagens de padding
-  (truque: em CBC o padding do último bloco depende só do par (último, anterior) → 20 classes por chave).
-  797.172 sobreviventes → 12,75 M montagens decifradas com oráculo estendido; 339,5 M janelas de 32 B
-  varridas por privkey.
-- Controles: fase 2 real (41 blocos) embaralhada → o pipeline recupera a ordem **exata** e o plaintext;
-  blob sintético de 5 blocos → uma única permutação semântica = a verdadeira; senha errada → 0.
-- Nulo: 100 réplicas × 60 k formas aleatórias; taxa real 0,0039165 vs 1/255; máx |z| por classe 2,57,
-  abaixo da média do nulo (2,91).
-- **O crítico foi além**: oráculo **por bloco** (`critic2/blockscan.py`), agnóstico a IV, ordem e
-  padding — conta, entre os 25 candidatos `D_i⊕iv` e `D_i⊕C_j`, quantos são 100 % limpos; chave certa
-  dá ≥ 4 qualquer que seja o IV. Corpus inteiro, **10.177.192 pares chave×CT: 0 com ≥ 2 limpos**
-  (esperado por acaso 7e-5), 49 com 1 (esperado 54,1).
+- Corpus regenerated with the collector of `tail32_history.py`: **466,310 base passwords → 1,272,149 forms**
+  (identical to the 2026-09-02 run; TAIL32 identity class reproduces the 9,967 paddings bit for bit).
+- **Complete** coverage: 120 permutations × 4 salt/CT combos (SMALL↔TAIL32 crossed) × 2 KDF ×
+  1,272,149 forms = **1.22 billion logical tests**, realized as 203.5 M padding checks
+  (trick: in CBC the padding of the last block depends only on the pair (last, previous) → 20 classes per key).
+  797,172 survivors → 12.75 M decrypted montages with the extended oracle; 339.5 M 32 B windows
+  swept for privkey.
+- Controls: real phase 2 (41 blocks) shuffled → the pipeline recovers the **exact** order and the plaintext;
+  synthetic 5-block blob → a single semantic permutation = the true one; wrong password → 0.
+- Null: 100 replicas × 60 k random forms; real rate 0.0039165 vs 1/255; max |z| per class 2.57,
+  below the null's mean (2.91).
+- **The critic went further**: **per-block** oracle (`critic2/blockscan.py`), agnostic to IV, order and
+  padding — it counts, among the 25 candidates `D_i⊕iv` and `D_i⊕C_j`, how many are 100 % clean; the right key
+  gives ≥ 4 regardless of the IV. Whole corpus, **10,177,192 key×CT pairs: 0 with ≥ 2 clean**
+  (expected by chance 7e-5), 49 with 1 (expected 54.1).
 
-**Conclusão dura:** os ~700 mil negativos históricos são negativos de **senha**, não de montagem,
-para qualquer ordem de blocos e qualquer IV. O `enter` não é marca de reordenação.
+**Hard conclusion:** the ~700 k historical negatives are negatives of **password**, not of montage,
+for any block order and any IV. The `enter` is not a reordering mark.
 
-### 3.2 Números das cores como parâmetro + célula 163 como ponteiro — **CONFIRMADO NEGATIVO**
+### 3.2 Color numbers as parameter + cell 163 as pointer — **CONFIRMED NEGATIVE**
 
-479/484 (somas dos primos < 91 por cor), 22, 5, 963, 9, 15, `3F48CC`, `FFF200`, 47, 54, 101 como
-largura/rotação/decimação sobre `dbbi`/`faed`; 163/102/72 como início de janela de chave e corte
-"half/better half"; 15 variantes da URL com os bits azuis zerados ("zeroed out" onde as cores estão —
-nunca antes rodado). 21.997 senhas, 132.252 AES, 986.874 checks de privkey, 100 réplicas de nulo:
-tudo dentro do nulo (z −1,59 a −0,43). O crítico fechou também 163 como ponteiro nos **192 bits** da
-espiral (140 senhas, 0). Os agentes nem o crítico alegam significância estatística para 479/484
-(p = 0,43 após look-elsewhere); foi rodado pelo texto do hint.
+479/484 (sums of the primes < 91 per color), 22, 5, 963, 9, 15, `3F48CC`, `FFF200`, 47, 54, 101 as
+width/rotation/decimation over `dbbi`/`faed`; 163/102/72 as key-window start and "half/better half" cut;
+15 URL variants with the blue bits zeroed ("zeroed out" where the colors are — never run before). 21,997 passwords, 132,252 AES, 986,874 privkey checks, 100 null replicas:
+everything within the null (z −1.59 to −0.43). The critic also closed 163 as pointer on the **192 bits** of the
+spiral (140 passwords, 0). Neither the agents nor the critic claim statistical significance for 479/484
+(p = 0.43 after look-elsewhere); it was run because of the hint's text.
 
-### 3.3 Re-execução das seis famílias com oráculo estendido — **CONFIRMADO NEGATIVO**
+### 3.3 Re-run of the six families with the extended oracle — **CONFIRMED NEGATIVE**
 
-Os 66.945 plaintexts com padding válido da rodada 1 (66.933 + 12 do caminho `-K` nunca contados)
-foram regenerados com contagens **idênticas** por script e varridos por: `Salted__`/`U2FsdGVk`
-(blob aninhado — o que "SIXTEEN ENCRYPTIONS" prevê), base64 puro, privkey em toda janela de 32 B
-(33 M janelas), hex64/WIF, `sha256(plaintext)`/`sha256d` como privkey, e `Salted__` em **qualquer**
-offset. **71.409 plaintexts únicos: 0 em tudo.** Máximo `printable` 0,608. Os 9.967 plaintexts
-históricos de 2026-09-02 (`tail32_history.jsonl`) receberam a mesma varredura retroativa: 0.
+The 66,945 plaintexts with valid padding of round 1 (66,933 + 12 from the `-K` path never counted)
+were regenerated with **identical** per-script counts and swept by: `Salted__`/`U2FsdGVk`
+(nested blob — what "SIXTEEN ENCRYPTIONS" predicts), pure base64, privkey at every 32 B window
+(33 M windows), hex64/WIF, `sha256(plaintext)`/`sha256d` as privkey, and `Salted__` at **any**
+offset. **71,409 unique plaintexts: 0 on everything.** Maximum `printable` 0.608. The 9,967 historical plaintexts
+of 2026-09-02 (`tail32_history.jsonl`) received the same retroactive sweep: 0.
 
-## 4. O único fato novo e a correção do kit
+## 4. The only new fact and the kit fix
 
-- **`#FEFEFE` é uma célula inteira** (25×25 px, cor deliberada, exatamente 625 px em três capturas
-  idênticas), não "um pixel". A imagem tem **25** marcas, não 24: 15 azuis + 9 amarelas na moldura
-  8k+7 (LSB de cada byte da URL) **mais** a célula (7,4) = índice espiral 163 = byte 20, bit 3 — a
-  única marca fora da moldura de verificação. Isso enfraquece o pareamento "24 primos < 91 = 24
-  células" em que várias famílias se apoiaram. Como ponteiro (símbolos e bits), já está fechado (§3.2).
-- **Buraco de oráculo corrigido em `gsmg_common.py`**: `nested_blob(p)` (True para `Salted__` cru ou
-  base64 `U2FsdGVk`; 0 falsos positivos em 200 k aleatórios) entrou em `semantic()`;
-  `try_password_all()` agora varre privkey em todo padding válido e devolve o plaintext em `hex`
-  (antes os plaintexts eram descartados e não podiam ser varridos retroativamente).
-- **`checkerboard_encode()`** (inverso exato de `checkerboard_decode`, validado contra os 149 dígitos
-  da fase 3.2.2) entrou no kit com assert no self-test. Permite re-codificar qualquer texto em
-  qualquer tabuleiro para gerar material numérico.
-- Subproduto reutilizável: corpus de 71.409 plaintexts únicos com padding válido
-  (`rodada2_logs/rerun_ext__*`); qualquer oráculo futuro pode ser testado sobre ele em ~90 s.
+- **`#FEFEFE` is a whole cell** (25×25 px, deliberate color, exactly 625 px in three identical captures),
+  not "a pixel". The image has **25** marks, not 24: 15 blue + 9 yellow on the 8k+7 frame (LSB of each byte of the URL) **plus** the cell (7,4) = spiral index 163 = byte 20, bit 3 — the
+  only mark outside the verification frame. This weakens the pairing "24 primes < 91 = 24
+  cells" on which several families relied. As a pointer (symbols and bits), it is already closed (§3.2).
+- **Oracle hole fixed in `gsmg_common.py`**: `nested_blob(p)` (True for raw `Salted__` or
+  base64 `U2FsdGVk`; 0 false positives in 200 k random) entered `semantic()`;
+  `try_password_all()` now sweeps privkey at every valid padding and returns the plaintext in `hex`
+  (before, plaintexts were discarded and could not be swept retroactively).
+- **`checkerboard_encode()`** (exact inverse of `checkerboard_decode`, validated against the 149 digits
+  of phase 3.2.2) entered the kit with an assert in the self-test. It allows re-encoding any text on
+  any board to generate numeric material.
+- Reusable by-product: corpus of 71,409 unique plaintexts with valid padding
+  (`rodada2_logs/rerun_ext__*`); any future oracle can be tested on it in ~90 s.
 
-## 4b. `dbbi` como chave privada hex sob bijeção: as 16! bijeções esgotadas (0 hits)
+## 4b. `dbbi` as hex private key under bijection: the 16! bijections exhausted (0 hits)
 
-O sinal estrutural mais forte da página é que `dbbi` (91 símbolos), tokenizado com `b` e `g`
-como prefixos, dá **64 tokens de 16 tipos** (p = 0,05 % sob nulo que preserva contagens): a forma
-exata de uma chave de 32 bytes em hex. Até aqui só 7 mapas "naturais" token→dígito tinham sido
-testados (2026-09-08). Esta rodada esgotou **todas as 16! = 20.922.789.888.000 bijeções**, nas duas
-leituras que o criador autoriza — "Regular Bitcoin Private key" e "brute forcing might be required" —
-usando a linearidade da chave nos tokens:
+The strongest structural signal of the page is that `dbbi` (91 symbols), tokenized with `b` and `g`
+as prefixes, gives **64 tokens of 16 types** (p = 0.05 % under a count-preserving null): the exact
+shape of a 32-byte hex key. Until now only 7 "natural" token→digit maps had been
+tested (2026-09-08). This round exhausted **all 16! = 20,922,789,888,000 bijections**, on the two
+readings the creator authorizes — "Regular Bitcoin Private key" and "brute forcing might be required" —
+using the linearity of the key in the tokens:
 
-`d = Σ_t π(t)·W_t (mod n)`, com `W_t = Σ 16^(63−j)` sobre as posições `j` do token `t`, logo
-`pub = Σ_t π(t)·(W_t·G)`. Meet-in-the-middle no grupo da curva: lado A = 7 tokens (57.657.600
-somas, tabela ordenada por x-low64 + bitmap de 2³² bits, 14 s), lado B = 9 tokens (4.151.347.200
-folhas × 2 sinais, uma adição jacobiana por folha, inversão em lote de Montgomery, 20 CPUs,
-~15 min por ordem). Cada colisão de 64 bits é reconstruída em π, convertida em `d` e verificada
-por `d·G == pub`. Código: `solver/mitm16_dbbi_hex/` (Go + dcrd/secp256k1; `make_config.py` gera os
-pesos e o controle).
+`d = Σ_t π(t)·W_t (mod n)`, with `W_t = Σ 16^(63−j)` over the positions `j` of token `t`, hence
+`pub = Σ_t π(t)·(W_t·G)`. Meet-in-the-middle on the curve group: side A = 7 tokens (57,657,600
+sums, table sorted by x-low64 + 2³²-bit bitmap, 14 s), side B = 9 tokens (4,151,347,200
+leaves × 2 signs, one Jacobian addition per leaf, Montgomery batch inversion, 20 CPUs,
+~15 min per order). Each 64-bit collision is reconstructed into π, converted to `d` and verified
+by `d·G == pub`. Code: `solver/mitm16_dbbi_hex/` (Go + dcrd/secp256k1; `make_config.py` generates the
+weights and the control).
 
-| Execução | Alvo | Candidatos de 64 bits | Verificados | Tempo |
+| Run | Target | 64-bit candidates | Verified | Time |
 |---|---|---|---|---|
-| **Controle** (bijeção aleatória plantada, seed 163) | pub da chave plantada | **1** | **1 = a chave plantada** `b06a811c…773c`, π idêntica | 915 s |
-| `fwd` (dígito 0 = 1.º token) | pub do prêmio e −pub | 0 | 0 | 971 s |
-| `rev` (dígitos invertidos) | idem | 0 | 0 | 895 s |
-| `byterev` (bytes invertidos) | idem | 0 | 0 | 923 s |
-| `byterev_swap` (bytes invertidos, nibbles trocados) | idem | 0 | 0 | 929 s |
+| **Control** (planted random bijection, seed 163) | pub of the planted key | **1** | **1 = the planted key** `b06a811c…773c`, identical π | 915 s |
+| `fwd` (digit 0 = 1st token) | prize pub and −pub | 0 | 0 | 971 s |
+| `rev` (inverted digits) | same | 0 | 0 | 895 s |
+| `byterev` (inverted bytes) | same | 0 | 0 | 923 s |
+| `byterev_swap` (inverted bytes, swapped nibbles) | same | 0 | 0 | 929 s |
 
-Cobertura: 4 ordens × 2 sinais × 16! = **1,67 × 10¹⁴ chaves lógicas**, exaustiva (não amostrada).
-Falsas colisões esperadas por acaso ≈ 0,013 por ordem; observadas 0. **Veredito:** sob a
-tokenização `b/g`, `dbbi` **não** é uma chave privada em hex sob nenhuma bijeção, em nenhuma
-dessas ordens. A leitura irmã — `dbbi` como **senha** sha256-hex do SMALL (a página diz `shabef`
-= sha256 logo antes do blob) — não tem estrutura linear e exige força bruta AES nas mesmas 16!
-bijeções: o kernel OpenCL foi construído e validado ponta a ponta (`solver/gpu_aes16_dbbi_hex/`,
-controles A e B exatos, blob aninhado incluído), mas rende 44 M/s sustentados nesta RTX 5060 →
-**132 h por variante**; não foi disparado (decisão do usuário; `python launch.py` retoma por checkpoint).
+Coverage: 4 orders × 2 signs × 16! = **1.67 × 10¹⁴ logical keys**, exhaustive (not sampled).
+Expected false collisions by chance ≈ 0.013 per order; observed 0. **Verdict:** under the
+`b/g` tokenization, `dbbi` is **not** a hex private key under any bijection, in any
+of these orders. The sister reading — `dbbi` as **password** sha256-hex of the SMALL (the page says `shabef`
+= sha256 right before the blob) — has no linear structure and requires brute-force AES over the same 16!
+bijections: the OpenCL kernel was built and validated end to end (`solver/gpu_aes16_dbbi_hex/`,
+controls A and B exact, nested blob included), but yields 44 M/s sustained on this RTX 5060 →
+**132 h per variant**; it was not launched (user's decision; `python launch.py` resumes from checkpoint).
 
-## 4c. Rodada de premissas: cifra, `-pass file:`, espectro, Unicode, forense de bytes (0 hits)
+## 4c. Premises round: cipher, `-pass file:`, spectrum, Unicode, byte forensics (0 hits)
 
-A pedido do usuário ("sem seguir a comunidade, tente caminhos diferentes"), cinco agentes
-questionaram premissas que nenhuma campanha havia tocado, em vez de decodificar `dbbi`/`faed`.
-Resultado bruto em `rodada3_resultado_bruto.json`; scripts em `rodada3_scripts/`; logs em
-`rodada3_logs/`. O crítico reproduziu cada cadeia com o kit e com o `openssl` 3.5.7 real.
+At the user's request ("without following the community, try different paths"), five agents
+questioned premises no campaign had touched, instead of decoding `dbbi`/`faed`.
+Raw result in `rodada3_resultado_bruto.json`; scripts in `rodada3_scripts/`; logs in
+`rodada3_logs/`. The critic reproduced each chain with the kit and with the real `openssl` 3.5.7.
 
-| Premissa atacada | Cobertura | Resultado |
+| Premise attacked | Coverage | Result |
 |---|---|---|
-| **A cifra é aes-256-cbc** (o `Salted__` só prova `-pass`) | corpus histórico de 1.272.149 formas × 3 blobs × 16 cifras/modos (aes-128/192/256-cbc, ecb, cfb, ofb, ctr, chacha20, bf, des-ede3, cast5, rc2, camellia, seed, idea, sm4) × 2 KDF = **122.126.304 testes**; controle por cifra com o CLI real (32/32) | 0 hits; 359.520 paddings vs 359.194 esperados; máx |z| 2,95 no envelope do nulo (2,99); fluxo: printable máx 0,675 vs 0,65 do nulo |
-| **A senha é texto digitado** (`-kfile`/`-pass file:` usa a 1.ª linha de um ARQUIVO) | 89 arquivos públicos (site, arquivo, Wayback, Decentraland), 138 chunks PNG e frames ID3, 934 materiais, 7 leituras de "1.ª linha" validadas contra o `openssl` real, digests dos bytes; mais 128.345 linhas de 57 arquivos de texto → **127.842 formas, 767.052 decifrações, 64.653 privkeys** | 0 hits; paddings no nulo (z < 1,6). Todo PNG dá `\x89PNG`; a fonte TTF é recusada (1.ª linha começa com NUL) |
-| **"Infrared" é tema, não operação** (a–i ↔ IR, R, O, Y, G, B, I, V, UV; valores em nm/THz; `len(faed)=570` = amarelo em nm) | 13 tabelas nomeadas + 1.152 combinações, 4 ordens, IR/UV zerados ou não, listas/somas/z-method → **11.879.120 testes**, nulo de 100 embaralhamentos | 0 hits; 39.310 paddings vs 39.311 esperados; tudo dentro de ±1,4σ |
-| **A senha é ASCII** (☯, trigramas, 陰陽/阴阳/太極/음양, taijitu, emojis do criador, UTF-8/UTF-16, NFC/NFD, combinações com os tokens) | agente morreu a 3,6 %; o crítico completou: **223 bases, 754.446 senhas únicas, 4.526.676 AES, 266.108 privkeys** | 0 hits; z +0,55; printable máx 0,595 |
-| **Os plaintexts autênticos escondem algo nos bytes** (fases 2, 3, 3.2; HTMLs) | todo byte fora de ASCII, whitespace/Bacon, trailing, BOM/zero-width, estrutura de linhas, o segmento EBCDIC cru, typos do Arquiteto como senha (630 bases × 6 formas) → **8.537.880 testes** | 0 anomalias exploráveis: só CRLF e o segmento EBCDIC; o segmento é bijeção exata cp273 de a–z; o `enter` do SalPhaseIon está inline numa única linha de 2.149 B |
+| **The cipher is aes-256-cbc** (the `Salted__` only proves `-pass`) | historical corpus of 1,272,149 forms × 3 blobs × 16 ciphers/modes (aes-128/192/256-cbc, ecb, cfb, ofb, ctr, chacha20, bf, des-ede3, cast5, rc2, camellia, seed, idea, sm4) × 2 KDF = **122,126,304 tests**; per-cipher control with the real CLI (32/32) | 0 hits; 359,520 paddings vs 359,194 expected; max |z| 2.95 within the null's envelope (2.99); stream: max printable 0.675 vs 0.65 of the null |
+| **The password is typed text** (`-kfile`/`-pass file:` uses the 1st line of a FILE) | 89 public files (site, archive, Wayback, Decentraland), 138 PNG chunks and ID3 frames, 934 materials, 7 "1st line" readings validated against the real `openssl`, digests of the bytes; plus 128,345 lines of 57 text files → **127,842 forms, 767,052 decryptions, 64,653 privkeys** | 0 hits; paddings in the null (z < 1.6). Every PNG gives `\x89PNG`; the TTF font is rejected (1st line starts with NUL) |
+| **"Infrared" is a theme, not an operation** (a–i ↔ IR, R, O, Y, G, B, I, V, UV; values in nm/THz; `len(faed)=570` = yellow in nm) | 13 named tables + 1,152 combinations, 4 orders, IR/UV zeroed or not, lists/sums/z-method → **11,879,120 tests**, null of 100 shufflings | 0 hits; 39,310 paddings vs 39,311 expected; everything within ±1.4σ |
+| **The password is ASCII** (☯, trigrams, 陰陽/阴阳/太極/음양, taijitu, creator's emojis, UTF-8/UTF-16, NFC/NFD, combinations with the tokens) | agent died at 3.6 %; the critic completed it: **223 bases, 754,446 unique passwords, 4,526,676 AES, 266,108 privkeys** | 0 hits; z +0.55; max printable 0.595 |
+| **The authentic plaintexts hide something in the bytes** (phases 2, 3, 3.2; HTMLs) | every byte outside ASCII, whitespace/Bacon, trailing, BOM/zero-width, line structure, the raw EBCDIC segment, Architect typos as password (630 bases × 6 forms) → **8,537,880 tests** | 0 exploitable anomalies: only CRLF and the EBCDIC segment; the segment is an exact cp273 bijection of a–z; the SalPhaseIon `enter` is inline in a single 2,149 B line |
 
-**Achado metodológico real (forense):** o plaintext autêntico da fase 3.2 tem `printable` 0,589
-por causa do segmento EBCDIC e **era descartado pelo oráculo histórico como ruído**. O kit ganhou
-`ebcdic_sig()` (fração dos bytes ≥ 0x80 na imagem cp273 de a–z; real ≈ 1,0, máximo em ruído 0,46)
-dentro de `semantic()`. O crítico re-varreu **431.164 plaintexts** com padding válido desta rodada
-com essa assinatura: 0.
+**Real methodological finding (forensics):** the authentic plaintext of phase 3.2 has `printable` 0.589
+because of the EBCDIC segment and **was discarded by the historical oracle as noise**. The kit gained
+`ebcdic_sig()` (fraction of bytes ≥ 0x80 in the cp273 image of a–z; real ≈ 1.0, maximum in noise 0.46)
+inside `semantic()`. The critic re-swept **431,164 plaintexts** with valid padding of this round
+with that signature: 0.
 
-**Inspeção visual (orquestrador):** QR do rodapé = URL do endereço no blockchain.com; faixa
-vermelha uniforme (os 15 pixels brancos são a última coluna da imagem); alfa uniforme; matriz com
-exatamente 5 cores; coelho = pixel-art simples; capa endossada = yin-yang de campos estelares com
-uma estrela branca e uma amarela. HTML da página final: título, dois `<h1>`, dois `<textarea>`,
-nada mais.
+**Visual inspection (orchestrator):** footer QR = URL of the address on blockchain.com; uniform
+red band (the 15 white pixels are the image's last column); uniform alpha; matrix with
+exactly 5 colors; rabbit = simple pixel-art; endorsed cover = yin-yang of star fields with
+one white star and one yellow one. HTML of the final page: title, two `<h1>`, two `<textarea>`,
+nothing else.
 
-Conclusão desta rodada: a cadeia "senha-texto + `openssl enc`" está esgotada nas três dimensões
-(senha, cifra, KDF) para todo o insumo público. Ficaram de fora, com prior baixa: `aria-256-cbc`
-(só via ctypes em libcrypto), o produto cifra × KDF fora de MD5/SHA256 nas 15 cifras novas, rc4 e
-des simples, capturas Wayback de imagens (CDX fora do ar).
+Conclusion of this round: the chain "text password + `openssl enc`" is exhausted in the three dimensions
+(password, cipher, KDF) for all public input. Left out, with low priority: `aria-256-cbc`
+(only via ctypes in libcrypto), the cipher × KDF product outside MD5/SHA256 on the 15 new ciphers, rc4 and
+simple des, Wayback captures of images (CDX down).
 
-## 4d. Lead novo do export de 17/09: `dbbi` segmentado por marcadores nos primos
+## 4d. New lead from the 17/09 export: `dbbi` segmented by markers at the primes
 
-O usuário forneceu ao agente paralelo um export do Telegram até 17/09 (1.209 mensagens, nenhuma do
-criador). Nele, o atlas comunitário (Doober, 15/09) traz uma regra que **reproduzi e verifiquei**:
-numerando as posições lógicas de `dbbi` a partir de 1, em posição **prima** consome-se `b` ou `be`
-do texto físico, nas demais um símbolo, e exige-se consumo integral dos 91 símbolos. Há exatamente
-**duas** segmentações (L83 e L84, que diferem só no `e` final) e **0 em 20.000 embaralhamentos**
-preservando contagens. Na L84: 23 primos, **16 `b` + 7 `be`**, os números do Arquiteto
-("twenty-three ciphers, sixteen encryptions and or seven intertwined passwords"). Os 23 tipos
-(b=0, be=1 → `00001000110000100110010`) coincidem posição a posição com as cores dos 25 eventos da
-matriz em ordem espiral (`BBBBYBBBYYBBBBYBBYYBWYYBY`, #FEFEFE contado como azul) omitindo os eventos
-22 e 25: é o passo `yellowblueprimes` do roadmap. Resíduo L84 (61):
+The user gave the parallel agent a Telegram export up to 17/09 (1,209 messages, none from the
+creator). In it, the community atlas (Doober, 15/09) carries a rule that **I reproduced and verified**:
+numbering the logical positions of `dbbi` from 1, at a **prime** position one consumes `b` or `be`
+from the physical text, at the others one symbol, and full consumption of the 91 symbols is required. There are exactly
+**two** segmentations (L83 and L84, which differ only in the final `e`) and **0 in 20,000 shufflings**
+preserving counts. In L84: 23 primes, **16 `b` + 7 `be`**, the Architect's numbers
+("twenty-three ciphers, sixteen encryptions and or seven intertwined passwords"). The 23 types
+(b=0, be=1 → `00001000110000100110010`) coincide position by position with the colors of the 25 events of the
+matrix in spiral order (`BBBBYBBBYYBBBBYBBYYBWYYBY`, #FEFEFE counted as blue) omitting events
+22 and 25: it is the `yellowblueprimes` step of the roadmap. L84 residue (61):
 `difhccgihaeeihggegebgehhehhfafdhffcdbfcccgfeggecdcifffgigeeae`.
 
-Testes rápidos do orquestrador sobre o resíduo, todos negativos: base 10 (a=1) e base 9 (a=0) →
-bytes, reversos; cada letra isolada como zero; keystream `matrixsumlist` (linhas, colunas, ambas,
-101; add/sub; mod 9/10) → bytes/decimal; resíduo cru/sha256 como senha; todas as grades exatas do
-resíduo e dos 84 tokens (marcadores = 0/2/5/25) contra as somas da matriz (nenhuma igualdade; o
-resíduo soma 337, a matriz 101); "coluna j = letra j do rótulo" em 7×13/13×7 e 15×38/38×15 (nenhum
-grupo idêntico para letras repetidas; coincidências mod 9 no nível do nulo). A campanha sobre o
-resíduo (decoders clássicos no resíduo, a regra aplicada a `faed`, `matrixsumlist` estrutural,
-marcadores/omissões) está registrada a seguir.
+Quick orchestrator tests on the residue, all negative: base 10 (a=1) and base 9 (a=0) →
+bytes, reversed; each letter alone as zero; `matrixsumlist` keystream (rows, columns, both,
+101; add/sub; mod 9/10) → bytes/decimal; raw residue/sha256 as password; all exact grids of the
+residue and of the 84 tokens (markers = 0/2/5/25) against the matrix sums (no equality; the
+residue sums 337, the matrix 101); "column j = letter j of the label" on 7×13/13×7 and 15×38/38×15 (no
+identical group for repeated letters; mod 9 coincidences at the null level). The campaign over the
+residue (classic decoders on the residue, the rule applied to `faed`, structural `matrixsumlist`,
+markers/omissions) is recorded below.
 
-**Campanha sobre o resíduo (4 agentes + crítico; scripts em `solver/primos_2026_09_17/`,
-bruto em `rodada4_resultado_bruto.json`):**
+**Campaign over the residue (4 agents + critic; scripts in `solver/primos_2026_09_17/`,
+raw in `rodada4_resultado_bruto.json`):**
 
-| Família | Cobertura | Resultado |
+| Family | Coverage | Result |
 |---|---|---|
-| Decoders clássicos no resíduo/sequências lógicas | checkerboard (todos os escapes 1–9 e 0–9, 27 alfabetos), Polybius/Bifid 3×3, a1z26/a0z25, bases 9/10→26/27/36/58, índices em 3 textos; 23.114 configurações × 200 embaralhamentos pareados; top-20 por família como senha/privkey | 0; contagens de p<0,005 = esperado por acaso |
-| A regra aplicada a `faed` | 4.248 variantes (81 pares, sufixos livres, triplas; primos 1/0-based, do fim, compostos, físicos) + 459 sobre pares + 810 após keystream | **nenhuma** segmentação; maior substring segmentável 18/570 |
-| `matrixsumlist` estrutural | resíduo nas células 0/1/coloridas/primas da matriz → somas; somas de todas as grades; somas da matriz como ordem de leitura; 60/61 como parâmetros → 48.508 senhas, 291 k AES, 81 k privkeys | 0; nenhuma lista iguala as somas da matriz |
-| Marcadores e omissões | eventos 22/25 como parâmetro/senha; 23 bits como seleção/XOR/permutação/número; 16/7/23 como partições, XOR-de-sha256, sha256 iterado; primos `be` como índices → 209 k testes | 0; 834 paddings, printable ≤ 0,532 |
-| Gramática das fases 2–3.2 (orquestrador, sugerida pelo crítico) | concatenações ordenadas de 1–3 tokens (roadmap, resíduos, bits, somas, URL) × separadores × caixa → **60.005 senhas-base**, 180 k formas × 3 blobs × 2 KDF, 120 k privkeys | 0 |
+| Classic decoders on the residue/logical sequences | checkerboard (all escapes 1–9 and 0–9, 27 alphabets), Polybius/Bifid 3×3, a1z26/a0z25, bases 9/10→26/27/36/58, indices in 3 texts; 23,114 configurations × 200 paired shufflings; top-20 per family as password/privkey | 0; counts of p<0.005 = expected by chance |
+| The rule applied to `faed` | 4,248 variants (81 pairs, free suffixes, triples; primes 1/0-based, from the end, composite, physical) + 459 over pairs + 810 after keystream | **none** segmentation; largest segmentable substring 18/570 |
+| Structural `matrixsumlist` | residue in the 0/1/colored/prime cells of the matrix → sums; sums of all grids; matrix sums as reading order; 60/61 as parameters → 48,508 passwords, 291 k AES, 81 k privkeys | 0; no list equals the matrix sums |
+| Markers and omissions | events 22/25 as parameter/password; 23 bits as selection/XOR/permutation/number; 16/7/23 as partitions, XOR-of-sha256, iterated sha256; `be` primes as indices → 209 k tests | 0; 834 paddings, printable ≤ 0.532 |
+| Grammar of phases 2–3.2 (orchestrator, suggested by the critic) | ordered concatenations of 1–3 tokens (roadmap, residues, bits, sums, URL) × separators × case → **60,005 base passwords**, 180 k forms × 3 blobs × 2 KDF, 120 k privkeys | 0 |
 
-**Crítico (reproduziu tudo):** especificidade da segmentação = **1 família em 2.925 regras**
-(letra × sufixo × 11 esquemas de posição × contador lógico/físico), 0/5.000 no nulo da regra e
-0/1.000 no nulo familiar; "First or zero" com base 0 **mata** a segmentação. Bits ↔ cores da
-matriz: só a ordem espiral casa, **p familiar 6,3 × 10⁻⁴**, mas ambas as segmentações (L83/L84)
-casam, então as cores **não desambiguam** e não trazem informação além da própria segmentação.
-Re-varredura dos 4.384 paddings distintos da rodada com o oráculo completo (inclusive cadeia
-aninhada: cada plaintext como senha): 0. Resíduo como chave periódica sobre `faed` (287.496
-segmentações tentadas): 0. **O resíduo de 61 símbolos é indistinguível de i.i.d.** (χ² p 0,11,
-autocorrelação p 0,20, bigramas p 0,67), o que mata decodificação textual por construção.
+**Critic (reproduced everything):** segmentation specificity = **1 family in 2,925 rules**
+(letter × suffix × 11 position schemes × logical/physical counter), 0/5,000 in the rule's null and
+0/1,000 in the familiar null; "First or zero" with base 0 **kills** the segmentation. Bits ↔ matrix
+colors: only the spiral order matches, **familiar p 6.3 × 10⁻⁴**, but both segmentations (L83/L84)
+match, so the colors **do not disambiguate** and carry no information beyond the segmentation itself.
+Re-sweep of the 4,384 distinct paddings of the round with the full oracle (including nested
+chain: each plaintext as password): 0. Residue as periodic key over `faed` (287,496
+segmentations attempted): 0. **The 61-symbol residue is indistinguishable from i.i.d.** (χ² p 0.11,
+autocorrelation p 0.20, bigrams p 0.67), which kills textual decoding by construction.
 
-**Achado metodológico (segundo desta sessão):** `solver/scorer.py` está contaminado pelo corpus
-do Telegram e aprendeu os quadgramas do próprio `dbbi` (DIFH = −5,13, GEHH = −4,49 vs
-THEQ = −4,06); a leitura identidade do resíduo pontua z = +6,9 com ele e z = 1,48 (p 0,07) com o
-scorer limpo (`clean_scorer.py`). Todo `english_score` histórico sobre saídas ricas em a–i está
-inflado e deve ser relido com o scorer limpo.
+**Methodological finding (second of the session):** `solver/scorer.py` is contaminated by the Telegram
+corpus and learned the quadgrams of `dbbi` itself (DIFH = −5.13, GEHH = −4.49 vs
+THEQ = −4.06); the identity reading of the residue scores z = +6.9 with it and z = 1.48 (p 0.07) with the
+clean scorer (`clean_scorer.py`). Every historical `english_score` over outputs rich in a–i is
+inflated and must be re-read with the clean scorer.
 
-**Veredito do lead:** como fato estrutural, vivo e intencional (o autor inseriu `b`/`be` nos
-primos). Como caminho para a senha, esgotado com o insumo atual: falta saber qual segmentação
-(L83/L84) é a pretendida e o que "zeroed out" zera; sem isso todo decoder novo sobre um resíduo
-i.i.d. é gasto sem prior.
+**Lead verdict:** as a structural fact, alive and intentional (the author inserted `b`/`be` at the
+primes). As a path to the password, exhausted with the current input: it is unknown which segmentation
+(L83/L84) is intended and what "zeroed out" zeroes; without that, every new decoder over an i.i.d. residue is spend without priority.
 
-## 5. O que ficou declaradamente de fora
+## 5. What was explicitly left out
 
-- Candidatos das rodadas 1 (~17 M senhas, não logadas) × montagem do CT com o `blockscan`
-  (~10 min); prior baixo — a hipótese não tem nenhum indício positivo e caiu com cobertura completa
-  no corpus histórico.
-- Braço AES da família "seleção de 256 bits" (o braço privkey, que é o certo para o alvo, está fechado).
-- Concatenação ordenada de 7 sobre os 16 tokens b/g de `dbbi` (P(16,7) = 57,7 M ordens; 0,4 % coberto).
-- Encriptação aninhada com `openssl -nosalt` (sem header não há oráculo; intestável por construção).
-- `dbbi` (tokens b/g) como **senha** sha256-hex do SMALL sob as 16! bijeções: kernel pronto e
-  validado, 132 h de GPU por variante (fwd/minúsculo/SMALL); reverso, maiúsculo, TAIL32 e COSMIC
-  são só parametrização. Não disparado.
+- Candidates of rounds 1 (~17 M passwords, not logged) × CT montage with the `blockscan`
+  (~10 min); low priority — the hypothesis has no positive hint at all and fell with full coverage
+  on the historical corpus.
+- AES arm of the "256-bit selection" family (the privkey arm, which is the right one for the target, is closed).
+- Ordered concatenation of 7 over the 16 b/g tokens of `dbbi` (P(16,7) = 57.7 M orders; 0.4 % covered).
+- Nested encryption with `openssl -nosalt` (without a header there is no oracle; untestable by construction).
+- `dbbi` (b/g tokens) as **password** sha256-hex of the SMALL under the 16! bijections: kernel ready and
+  validated, 132 h of GPU per variant (fwd/lowercase/SMALL); reverse, uppercase, TAIL32 and COSMIC
+  are only parameterization. Not launched.
 
-## 6. Estado do endgame após esta sessão
+## 6. Endgame state after this session
 
-Nove famílias negativas consecutivas em dois dias, ~40 M decifrações AES + ~1,3 bilhão de testes
-lógicos de montagem + ~350 M janelas de privkey, todas com nulo casado e verificação adversarial
-independente, e as três alegações comunitárias mais recentes refutadas com precisão de caractere.
-A regra de parada do projeto (5 negativas com nulo ⇒ esperar insumo novo) está satisfeita com folga.
+Nine consecutive negative families in two days, ~40 M AES decryptions + ~1.3 billion logical
+montage tests + ~350 M privkey windows, all with matched null and independent adversarial verification,
+and the three latest community claims refuted with character precision. The project's stopping rule
+(5 negatives with null ⇒ wait for new input) is satisfied with room to spare.
 
-O gargalo continua sendo **informação, não busca**: o roadmap `yellowblueprimes → matrixsumlist →
-lastwordsbeforearchichoice → yinyang` é o único fio, e o próprio criador (2026-07-12) disse que
-"close friends have the best chance… NOTE: that is a hint" e que a resposta está num laptop
-escondido. Sem uma senha ou operação **nova** vinda do criador, re-testar corpora contra variantes
-de oráculo, montagem ou parâmetro está esgotado.
+The bottleneck remains **information, not search**: the roadmap `yellowblueprimes → matrixsumlist →
+lastwordsbeforearchichoice → yinyang` is the only thread, and the creator himself (2026-07-12) said that
+"close friends have the best chance… NOTE: that is a hint" and that the answer is on a hidden
+laptop. Without a **new** password or operation from the creator, re-testing corpora against oracle,
+montage or parameter variants is exhausted.

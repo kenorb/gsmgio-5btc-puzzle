@@ -6,7 +6,7 @@ continuation brainstorm's 100-item idea bank, the strongest genuinely
 untested residual once Phases 397-406 closed the ranked queue and its
 first four follow-up gaps.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`, "Idea bank E: P91 as a key for Q472":
 
 ```text

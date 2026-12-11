@@ -4,7 +4,7 @@ continuation brainstorm -- the one construction that makes the
 `98*2=196=14*14` arithmetic coincidence testable against real structure
 rather than left as bare factorization.
 
-**Origin:** `doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
+**Origin:** `docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation
 Brainstorm.md`, Priority 3, frozen by the user as an exact contract before
 this script was written:
 

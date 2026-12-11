@@ -4,7 +4,7 @@
 > `tools/gsmg/findings/P*.md`, ordered by `manifest.json`. Rebuild this file
 > with `python3 tools/gsmg/findings_store.py build`; do not edit it directly.
 
-Run date: 2026-07-03. Companion to [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md).
+Run date: 2026-07-03. Companion to [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md).
 
 ## TL;DR
 
@@ -221,7 +221,7 @@ happened since on the wider community's GitHub activity:
 - The main community repo (`puzzlehunt/gsmgio-5btc-puzzle`) has a burst of new issues
   in the last month, several from the last few days. On inspection, **all of the
   "solved"/"breakthrough" ones are fabricated or spam**, matching the exact pattern
-  already documented in [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)'s "What's been tried" section:
+  already documented in [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)'s "What's been tried" section:
   - **#97 "Prize Claim" (2026-07-02)**: "proves" ownership of two addresses
     (`1JG648y...`, `145ZQ9s...`) that are **not the actual puzzle address**
     (`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`), then asks for the prize to be sent to a
@@ -250,7 +250,7 @@ happened since on the wider community's GitHub activity:
     Nothing has actually been solved.
   - **#92 "Seeking reproducible definition of ca / cosmic_A..." (2026-06-04,
     marcofortina)** looked like the one genuine, serious thread — a well-defined
-    `cosmic_A`/`ca` XOR-operand gap, already flagged in [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)'s "still
+    `cosmic_A`/`ca` XOR-operand gap, already flagged in [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)'s "still
     open" section. Follow-up comments (through 2026-06-11) show marcofortina ran a
     broad OSINT sweep (65 forks, 82 issues, Wayback CDX) and found **no public
     reproducible definition** of `ca`/`cosmic_A`/`row1-row4`/`K_I1`. A second
@@ -260,7 +260,7 @@ happened since on the wider community's GitHub activity:
     repo — one of them on issue #69, already flagged above as a fake "SOLVED" post)
     making unverifiable, hand-wavy claims with no code or artifact ever shown, then
     amplified verbatim by other accounts months apart. Naddiseo (a credible source
-    cited elsewhere in [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)) publicly dismissed a closely related post
+    cited elsewhere in [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)) publicly dismissed a closely related post
     in the same thread as *"soup. Complete Nonsense"* and warned *"Large Language
     Models like ChatGPT and Claude cannot solve this puzzle."* A separate, carefully
     hedged post (issue #82) independently found no transformation over the public
@@ -662,7 +662,7 @@ tail-fill preset is functionally identical, exactly as observed for 3.2.2 itself
 
 ## Phase 10 — full OCR transcription of the physical "Cosmic Duality" book (2026-07-15)
 
-The 2026-07-12 book review (see [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)) was a manual visual scan for
+The 2026-07-12 book review (see [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)) was a manual visual scan for
 hidden/planted content (anomalies, marginalia) across 73 photographed pages and
 concluded negative. It never produced a machine-readable transcript, so the book's
 *normal* text had never been mechanically mined for candidate riddle phrases the way
@@ -1028,7 +1028,7 @@ hash-literals + AES-blob-split-around-abba(enter)`, 1,075 characters, exact matc
 
 ## Phase 17 — independent verification of a second, deeper code-review pass (2026-07-24)
 
-Another agent ran a broader review ([doc/GSMG_SCRIPT_CODE_REVIEW.md](../../doc/GSMG_SCRIPT_CODE_REVIEW.md)) covering all
+Another agent ran a broader review ([docs/GSMG_SCRIPT_CODE_REVIEW.md](../../docs/GSMG_SCRIPT_CODE_REVIEW.md)) covering all
 25 scripts and fixed 7 categories of issue: dangling-escape silent truncation,
 explicit-empty-scope-expands-to-default (same class as the Phase 15 KDF bug),
 invalid-option silent fallbacks, fork-vs-spawn global-mutation fragility, an
@@ -1036,7 +1036,7 @@ OpenSSL digest-history correction, AES-hit terminology (plausibility candidate,
 not authenticated positive), plus per-script fixes (chain_addition_sweep.py
 progress math -- same bug independently caught in Phase 16;
 lastcommand_probe.py blob over-scoping; dual_ternary_sweep.py duplicate
-periodicity streams; quadgram_solver.py doc/path issues; door_prime_passport_
+periodicity streams; quadgram_solver.py docs/path issues; door_prime_passport_
 probe.py hits-file collision with cosmic_sweep.py; matrix_instruction_sweep.py
 dedup-scope labeling; grid_spiral.py path portability). Added
 `tools/gsmg/test_cb_common.py` (9 tests) as permanent regression coverage.
@@ -1141,7 +1141,7 @@ significant, so the rough old Friedman estimate near 9 is not evidence for more
 autokey/Vigenère expansion.
 
 Detailed scopes, null-model requirements, and stopping conditions are recorded in
-[doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md](../../doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md). No new AES hit was found in this
+[docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md](../../docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md). No new AES hit was found in this
 planning/statistical phase.
 
 ### Phase 19 implementation audit and corrected result
@@ -1319,7 +1319,7 @@ hits**. This path is closed.
 
 Autokey continuation stays paused. Priority per user instruction: determine
 whether the 2026-07-12 quadgram-hillclimb negative on `dbbi` (see
-doc/GSMG_PUZZLE.md) is actually *meaningful*, before pursuing the bounded
+docs/GSMG_PUZZLE.md) is actually *meaningful*, before pursuing the bounded
 5x5 digraphic-cipher path (doc item #3) any further. `dbbi` decodes to only
 63 letters using 19/25 code types under `{b,e}` -- confirmed directly
 (`segment_codes`/`natural_code_index` on the real `DBBI` string) -- a genuinely
@@ -1538,7 +1538,7 @@ the bounded 5x5 digraphic-cipher path (doc item #3).
 
 ## Phase 21 -- Digraphic cipher over the 25-code alphabet: implemented, CLOSED NEGATIVE (2026-07-24)
 
-Doc item #3 (doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md): tests whether a
+Doc item #3 (docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md): tests whether a
 second digraphic layer (Playfair, Two-square, Four-square, or Bifid -- the
 four standard 5x5-square families) was applied over the 25-code alphabet,
 which would explain monoalphabetic quadgram hill-climbing failing even if
@@ -1796,7 +1796,7 @@ raw chat archive actually contains.
 ## Phase 24 -- Prefix/header boundary hypothesis (path 4, 2026-07-24)
 
 `dbbi` and `faed` are literally the first 4 symbols of their own streams.
-That naming convention is confirmed legitimate (doc/GSMG_PUZZLE.md), but does
+That naming convention is confirmed legitimate (docs/GSMG_PUZZLE.md), but does
 not by itself confirm or rule out the same 4 symbols also being functionally
 special within the cipher (a header/selector) -- no prior sweep tested this.
 
@@ -2194,7 +2194,7 @@ Corrected a provenance-count error in earlier documentation: the export has
 stated 444-message count was incorrect.
 
 The resulting ledger is in
-[doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md). Its central finding is that the
+[docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md). Its central finding is that the
 creator's statements form a dependency chain rather than a wordlist:
 
 ```
@@ -2256,7 +2256,7 @@ URL's ASCII LSBs, but the creator-clued polarity interpretation is not.
 
 Added assertion-backed
 `tools/gsmg/first_piece_color_reconstruction.py` and the complete provenance
-table in [doc/GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md](../../doc/GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md). Directly applying
+table in [docs/GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md](../../docs/GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md). Directly applying
 `{1,4,21}` to the 24 objects gives `ggn`/`BBY` (one-based) or `s.t`/`BYY`
 (zero-based), neither self-validating; that later hint's indexed object
 remains unresolved.
@@ -2297,7 +2297,7 @@ This is a strong checkpoint, not yet a complete solve. The next operation,
 `lastwordsbeforearchichoice`, still needs the exact Architect transcript frozen
 and a bounded forward/backward, zero/one-based extraction with indices
 `23,16,7`. Full checkpoint and next-test rules:
-[doc/GSMG_MATRIXSUMLIST_CHECKPOINT.md](../../doc/GSMG_MATRIXSUMLIST_CHECKPOINT.md).
+[docs/GSMG_MATRIXSUMLIST_CHECKPOINT.md](../../docs/GSMG_MATRIXSUMLIST_CHECKPOINT.md).
 
 ## Phase 33 -- Architect-choice extraction: `BUT/HYE -> EOL` (2026-07-25)
 
@@ -2426,7 +2426,7 @@ project-wide multiple-testing burden is unaccounted for, and there is no
 semantic or cryptographic validation. No AES escalation.
 
 Full reasoning and exact scopes:
-[doc/GSMG_NON_BLOB_LOCK_AUDIT.md](../../doc/GSMG_NON_BLOB_LOCK_AUDIT.md).
+[docs/GSMG_NON_BLOB_LOCK_AUDIT.md](../../docs/GSMG_NON_BLOB_LOCK_AUDIT.md).
 
 **Verdict:** local creator-grounded interpretations of `H` are exhausted
 without a new lock. At this point primary-evidence recovery of the purportedly
@@ -2925,7 +2925,7 @@ claimed -- `{g,i}` (already separately tested and negative via chain-
 addition/autokey, Phase 16/38) is the one clear exception.
 
 By this project's own escape-*character*-density heuristic (target 47%,
-[doc/GSMG_PUZZLE.md:452-458](../../doc/GSMG_PUZZLE.md), itself a raw-character-frequency metric,
+[docs/GSMG_PUZZLE.md:452-458](../../docs/GSMG_PUZZLE.md), itself a raw-character-frequency metric,
 confirmed from source -- not the same thing as the 21.54% escape-*code*-
 fraction figure, which is a related but distinct statistic): `{b,e}`
 matches DBBI almost exactly (47.3%); FAED's best pair `{g,i}` only reaches
@@ -4340,7 +4340,7 @@ not present in the dialogue/count clue. No AES escalation follows.
 ## Phase 59 -- Stage 3 OCR pass over the Stage 2 media shortlist (2026-07-26)
 
 `tools/gsmg/telegram_shortlist_ocr.py` processed all 50 items frozen in
-[doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md](../../doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md) (40 images OCR'd via the same
+[docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md](../../docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md) (40 images OCR'd via the same
 grayscale/autocontrast/invert-if-dark preprocessing as
 `extract_cosmic_duality_screenshots.py`, 7 text attachments read directly, 3
 MIDI/video files logged out of scope). No item supplies a creator-authored
@@ -4527,7 +4527,7 @@ should be migrated to JSON message IDs/from IDs when revisited.
 
 ## Phase 63 -- consolidated creator clue, confirmation, and praise index (2026-07-26)
 
-The existing [doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md) is an analytical
+The existing [docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md) is an analytical
 dependency ledger, not a complete message-ID lookup. In particular, it does
 not centrally list creator replies such as `Good point`, `very specific`,
 `getting close`, `Bingo`, explicit refutations, or the creator's July 2026
@@ -4535,7 +4535,7 @@ return after the old transcript cutoff.
 
 Added:
 
-- [doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md](../../doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md);
+- [docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md](../../docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md);
 - `tools/gsmg/telegram_creator_clue_index_audit.py`.
 
 The JSON-backed audit starts from the stable creator ID `user9815232` and
@@ -4701,7 +4701,7 @@ bit plane, or expand into ciphers without new creator evidence.
 
 A systematic review of all 395 creator text messages not covered by Phase
 63's index (out of 482 total) added eight further records and one
-correction to [doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md](../../doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md) and
+correction to [docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md](../../docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md) and
 `tools/gsmg/telegram_creator_clue_index_audit.py` (71 -> 80 records). Most
 promising-looking candidates did not survive reading their surrounding
 conversation and were excluded: `"Only -41,-17 matters"` (an unrelated
@@ -4962,7 +4962,7 @@ reading.
 ## Phase 71 -- Stage-1 icon overlap + visible-rebus correction (2026-07-26)
 
 The user asked whether combining the 8 small Stage-1 icons
-(`doc/img/gsmg_icon_*.png`) could yield a number from colliding white
+(`docs/img/gsmg_icon_*.png`) could yield a number from colliding white
 regions. The first audit also tested the icons' visible text, but
 mis-transcribed lowercase `lo` as uppercase `IO` and therefore reported a
 false 3-clean/1-broken split. This section supersedes that result.
@@ -5087,7 +5087,7 @@ into the image's embedded literal QR code, where 127 is the max 7-bit ASCII
 value.
 
 Every numeric claim was independently recomputed from
-`doc/img/gsmg_puzzle_stage1.png` (1048x1556, confirmed the same file cited
+`docs/img/gsmg_puzzle_stage1.png` (1048x1556, confirmed the same file cited
 elsewhere in this project) using a from-scratch PNG chunk/zlib/scanline
 parser, not trusted from the message text:
 
@@ -5179,7 +5179,7 @@ Audited `gsmg-archive.org` and HosterjackAGV's
   independent evidence.
 
 Full provenance, caveats, and source-inventory results are in
-[doc/GSMG_EXTERNAL_ARCHIVE_AUDIT.md](../../doc/GSMG_EXTERNAL_ARCHIVE_AUDIT.md). Mechanical assertions are encoded in
+[docs/GSMG_EXTERNAL_ARCHIVE_AUDIT.md](../../docs/GSMG_EXTERNAL_ARCHIVE_AUDIT.md). Mechanical assertions are encoded in
 `tools/gsmg/external_archive_lead_audit.py`.
 
 **Verdict:** external-archive recovery is complete and yielded no missing
@@ -5564,7 +5564,7 @@ At the measured 72-operation throughput, those boundaries are approximately
 can use its own checkpoint/hit/API-queue files without modifying the
 648-candidate loader or colliding with Phase 78's completed checkpoint.
 Full methodology and exact hashes are in
-[doc/GSMG_MEDIUM_CANDIDATE_CURATION.md](../../doc/GSMG_MEDIUM_CANDIDATE_CURATION.md).
+[docs/GSMG_MEDIUM_CANDIDATE_CURATION.md](../../docs/GSMG_MEDIUM_CANDIDATE_CURATION.md).
 
 **Verdict:** this is a bounded expansion plan, not evidence that all 66,441
 strings are equally plausible. Tier 1 is the next defensible unattended
@@ -5969,7 +5969,7 @@ Phase 3.2 AES password (`data.py` `VERIFIED_PRIOR_COMMAND_HASHES
 ["phase32_clues"]` / `PHASE32_BLOB_B64`) -- while only his one specific
 book, *Looking Forward*, had ever gotten a dedicated candidate list
 (`wordlists/gsmg/looking_forward_candidates.txt`, 19 candidates, itself an
-unconfirmed community lead per [doc/GSMG_YIN_YANG_TRANSITION_AUDIT.md](../../doc/GSMG_YIN_YANG_TRANSITION_AUDIT.md)).
+unconfirmed community lead per [docs/GSMG_YIN_YANG_TRANSITION_AUDIT.md](../../docs/GSMG_YIN_YANG_TRANSITION_AUDIT.md)).
 His other books, documentaries, and coined terms had never been turned into
 candidates at all -- confirmed by grepping the whole repo for "fresco"
 before starting, which found real mentions only inside raw community-chat
@@ -8429,7 +8429,7 @@ corroboration it was initially described as.
 The creator's own messages (`9599`: "Once you hit a 'ying yang', you'll be
 able to solve it the same day"; `39224`: "when yingyang is reached, 2 hours
 max" / "It's the next phase" -- both already in
-[doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md)) establish only that reaching
+[docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md)) establish only that reaching
 yin-yang is a recognizable milestone shortly before completion. Neither
 message, nor any other creator text found so far, connects yin-yang to
 jointly solving DBBI and FAED specifically -- that link is the community's
@@ -8438,7 +8438,7 @@ jointly solving DBBI and FAED specifically -- that link is the community's
 ## Phase 123 -- FAED `{g,i}` VIC-style chain-addition reopening: full scope run, CLOSED NEGATIVE (2026-07-28)
 
 Executed the highest-priority reopening identified in
-[doc/GSMG_PHASE_REOPENING_REASSESSMENT.md](../../doc/GSMG_PHASE_REOPENING_REASSESSMENT.md): whether FAED, segmented under its
+[docs/GSMG_PHASE_REOPENING_REASSESSMENT.md](../../docs/GSMG_PHASE_REOPENING_REASSESSMENT.md): whether FAED, segmented under its
 own best-fit escape pair `{g,i}` (Phase 112: rank 1/36 by corrected code-IC),
 carries a VIC-cipher-style additive keystream layered on top of the
 checkerboard decode -- independent of, and in addition to, guessing the
@@ -8545,7 +8545,7 @@ priority still, motivated only thematically.
 ## Phase 124 -- bounded yin-yang artifact inventory: no promotable artifact (2026-07-28)
 
 Implemented Phases 1-2 of
-[doc/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md](../../doc/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md) as
+[docs/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md](../../docs/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md) as
 `tools/gsmg/yinyang_artifact_inventory_audit.py`. The script runs no cipher
 oracle and freezes exactly seven pre-registered families: `BUT/HYE`,
 selected/complement text, paired page objects, first-piece polarity, the
@@ -8590,7 +8590,7 @@ solved. The inventory therefore stops under its declared rule: **no retained
 artifact currently satisfies both the full evidence qualification and a
 surviving deterministic downstream operation.** No new cipher sweep follows.
 Full output and boundaries are recorded in
-[doc/GSMG_YINYANG_ARTIFACT_INVENTORY.md](../../doc/GSMG_YINYANG_ARTIFACT_INVENTORY.md).
+[docs/GSMG_YINYANG_ARTIFACT_INVENTORY.md](../../docs/GSMG_YINYANG_ARTIFACT_INVENTORY.md).
 
 <!-- index_note: counts corrected same-day by Phase 127; pattern/verdict unchanged -->
 ## Phase 125 -- black-rabbit negative-space audit: corrected adjacent pattern (2026-07-28)
@@ -8605,7 +8605,7 @@ Full output and boundaries are recorded in
 Implemented `tools/gsmg/black_rabbit_negative_space_audit.py` after a visual
 suggestion that the black cells below and right of the explicit white rabbit
 form a second rabbit. The script writes an annotated copy to
-`doc/img/gsmg_rabbit_hint_black_candidate_annotated.png`; it never modifies
+`docs/img/gsmg_rabbit_hint_black_candidate_annotated.png`; it never modifies
 the source image.
 
 The first implementation of this audit was wrong in exactly the way a visual
@@ -8673,7 +8673,7 @@ as an operation. Nothing here alone justifies a cipher/password sweep.
 > single preferred orientation once corrected.
 
 The Phase 125 cell pattern was not the user's intended shape. Their
-`doc/img/gsmg_rabbit_hint_254marker_fullres_edited.png` proposes a second
+`docs/img/gsmg_rabbit_hint_254marker_fullres_edited.png` proposes a second
 line-art rabbit/face directly beneath and right of the explicit profile
 rabbit, selectively drawing white over black cells and black over white cells.
 Implemented `tools/gsmg/black_rabbit_drawn_overlay_audit.py` to compare that
@@ -8689,7 +8689,7 @@ selects the same 180-degree orientation at `3.5x`, but improves F1 only to
 `0.473670`.
 
 The comparison image
-`doc/img/gsmg_rabbit_hint_black_drawn_fit_audit.png` marks overlap green,
+`docs/img/gsmg_rabbit_hint_black_drawn_fit_audit.png` marks overlap green,
 user-edit-only pixels magenta, and transformed-template-only pixels cyan. It
 shows a real partial alignment, especially around the central face/body, but
 also shows that most of the proposed second rabbit is supplied by the manual
@@ -8781,7 +8781,7 @@ more,” not “several holes.” Although Telegram records message `1710` as
 edited in 2024, creator messages `4094/4096` explicitly pointed back to it in
 2020 as the official hint omitted from GitHub, so the clue itself has strong
 first-party provenance. The user's
-`doc/img/gsmg_grid_bit1_bit0_split.png` is a useful visualization of the
+`docs/img/gsmg_grid_bit1_bit0_split.png` is a useful visualization of the
 already-established binary partition, but adds no new data to it.
 
 **Exactly reproduced, cell-for-cell:**
@@ -8810,7 +8810,7 @@ or also reshuffled). Neither figure is precise enough, on its own, to
 support a specific significance claim; both agree this configuration is
 unremarkable at roughly 1-in-10-to-12, not rare.
 
-Annotated maze at `doc/img/gsmg_rabbit_nest_maze_audit.png`: green marks the
+Annotated maze at `docs/img/gsmg_rabbit_nest_maze_audit.png`: green marks the
 unique shortest route, orange and cyan the two longer alternate exits
 (sharing most of the same corridor), magenta marks the mandatory yellow
 gateway, red marks the FEFE start.
@@ -9422,7 +9422,7 @@ on 2019-04-19 attaches
 guess.” The exported attachment is preserved as:
 
 ```text
-doc/img/gsmg_stage0_original_telegram.jpg
+docs/img/gsmg_stage0_original_telegram.jpg
 JPEG, 862x1280
 sha256 9e2a1473933636ea041581e4e0d795c75298b3a8fac52a21cc048e40e9d903a3
 ```
@@ -9798,7 +9798,7 @@ This one is thematically closer to home than an arbitrary word would be --
 `md5` is a real KDF digest option this project's own oracle has always
 tested (`cb_common.KDF_VARIANTS`, `sha256`/`md5`/`sha1`), because `openssl
 enc`'s default digest was MD5 until OpenSSL 1.1.0, before this puzzle's 2019
-launch ([doc/GSMG_SCRIPT_CODE_REVIEW.md:66-68](../../doc/GSMG_SCRIPT_CODE_REVIEW.md)). It still does not clear the
+launch ([docs/GSMG_SCRIPT_CODE_REVIEW.md:66-68](../../docs/GSMG_SCRIPT_CODE_REVIEW.md)). It still does not clear the
 bar for a lead, for two independent reasons: (1) unlike `EOL`->column 63,
 which was selected by an independent derivation chain before anyone looked
 at the data, column 32 has no such justification -- it was noticed only
@@ -9814,7 +9814,7 @@ choice this observation unlocks that was not already being tested.
 ## Phase 144 -- `-nopad` Tier-2 binary-key-material sweep: completed, clean negative (2026-08-05)
 
 Executes the one remaining bounded coverage item from
-[doc/GSMG_PHASE_REOPENING_REASSESSMENT.md](../../doc/GSMG_PHASE_REOPENING_REASSESSMENT.md) ("Secondary Background Coverage"):
+[docs/GSMG_PHASE_REOPENING_REASSESSMENT.md](../../docs/GSMG_PHASE_REOPENING_REASSESSMENT.md) ("Secondary Background Coverage"):
 the `-nopad` fixed-window sweep over the frozen Tier-2 puzzle-derived
 candidate set, which had completed only Tier 1 (Phase 100).
 
@@ -9856,7 +9856,7 @@ window/offset rule.
 Remaining unrun compute after this phase: only the FAED `{g,i}` large-
 dictionary autokey continuation `[54,250,338,905)`, which stays deprioritized
 (thematic motivation only; driver still lacks fingerprinted exact-resume
-hardening per [doc/GSMG_PHASE_REOPENING_REASSESSMENT.md](../../doc/GSMG_PHASE_REOPENING_REASSESSMENT.md)).
+hardening per [docs/GSMG_PHASE_REOPENING_REASSESSMENT.md](../../docs/GSMG_PHASE_REOPENING_REASSESSMENT.md)).
 
 ## Phase 145 -- non-standard N-escape checkerboard topology (N=3, N=4): calibrated, closed negative (2026-08-06)
 
@@ -9953,7 +9953,7 @@ target's own symbols, best-of-14-periods each): dbbi p=0.7785, faed p=0.4680
 
 This is also a clean result on independent logical grounds, matching this
 project's existing precedent for ruling out VIC-style additive keystreams on
-`dbbi` via IC smoothing ([doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)'s Kasiski/Friedman work): a
+`dbbi` via IC smoothing ([docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)'s Kasiski/Friedman work): a
 genuinely fractionated ciphertext should show a *degraded/scrambled* code-IC
 relative to a clean one, and both targets' raw code-IC is already
 essentially optimal under their established escape pairs (Phase 106/112) --
@@ -9977,7 +9977,7 @@ book's pages 57-58 (a copy has been ordered as of this writing, ETA
 
 ## Phase 147 -- `YOUWON` tail direct-key decode: external-catalog reading tested, closed negative (2026-08-06)
 
-An external write-up re-raised [doc/GSMG_EXTERNAL_ARCHIVE_AUDIT.md](../../doc/GSMG_EXTERNAL_ARCHIVE_AUDIT.md)'s
+An external write-up re-raised [docs/GSMG_EXTERNAL_ARCHIVE_AUDIT.md](../../docs/GSMG_EXTERNAL_ARCHIVE_AUDIT.md)'s
 `YOUWON` finding (Phase 74/75), proposing that the 64-character tail after
 `YOUWON` is a raw private key under an unspecified "custom 16-character
 alphabetic hex mapping (A-P or A-Z mod 16)" -- without running the
@@ -10019,7 +10019,7 @@ new, differently-motivated mapping.
 
 ## Phase 148 -- `SalPhaseIon -> APHELION` sub-anagram: base-rate downgraded, closed negative (2026-08-06)
 
-A same-day brainstorm pass (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section
+A same-day brainstorm pass (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section
 1) raised a heading reading not previously tried: `APHELION` (a body's
 farthest point from the sun, the natural counterpart to `perihelion`) fits
 as an 8-letter sub-anagram of `SalPhaseIon`'s 11-letter multiset, leaving
@@ -10064,7 +10064,7 @@ without an independent, creator-authored reason to prefer one over the rest.
 
 ## Phase 149 -- numeric-coincidence triage tool built and run: no signal above expected noise (2026-08-06)
 
-Brainstorm item 9 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 9)
+Brainstorm item 9 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 9)
 proposed a small triage script -- not a finding generator -- that checks
 every creator-confirmed "load-bearing" number already established elsewhere
 in this project (20 numbers: the spiral prime, matrixsumlist's three sums,
@@ -10106,7 +10106,7 @@ independent, creator-authored reason to prefer it.
 
 ## Phase 150 -- `matrixsumlist` self/fold consumer pairings + literal-index probe: closed negative (2026-08-06)
 
-Brainstorm item 2 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 2)
+Brainstorm item 2 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 2)
 targeted the still-open `matrixsumlist` consumer question from a genuinely
 new angle. `matrix_instruction_sweep.py` (Second Path) always paired DBBI's
 digit matrix against the known Phase 3.2.2 plaintext as the "plain" side.
@@ -10150,7 +10150,7 @@ outside {DBBI, FAED, VALIDATION_ANSWER, TARGET, Architect dialogue} entirely
 
 ## Phase 151 -- Trinity resurrection-speech "half and better half" reading: closed negative, notes an unresolved convergence (2026-08-06)
 
-Brainstorm item 7 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 7)
+Brainstorm item 7 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 7)
 proposed a semantic reading of "half and better half" -- the authenticated
 Phase 3.2.2 phrase Phase 78 already treats structurally (a 32|32-byte raw
 private-key shape) -- tied to Neo/Trinity as narrative counterparts. Bare
@@ -10276,7 +10276,7 @@ partially-closed ones.
 
 ## Phase 154 -- creator idiolect/OSINT pass: no new cryptanalytic lead, useful reframing context (2026-08-06)
 
-Brainstorm item 5 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 5)
+Brainstorm item 5 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 5)
 proposed two bounded, handle-level (explicitly not doxxing) checks: whether
 the creator's known handle appears attached to other puzzles/CTFs, and
 whether the creator's own Telegram messages contain meta-commentary about
@@ -10289,7 +10289,7 @@ oracle run -- it is pure context, logged as such.
 authorial-style commentary ("the way I", "my style", "inspired by", "another
 puzzle", "gsmg (stands|means)", personal-background phrases, etc.) -- a
 different extraction target than the project's existing coined-word/parallel-
-riddle scan ([doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md), already closed negative for a hidden
+riddle scan ([docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md), already closed negative for a hidden
 second riddle in chat). Two incidental hits, neither a design-process
 statement: message `9944` ("And I usually answer with 'no hints'" -- hint
 policy, not design) and message `7152` ("Some parts of cicada puzzles are
@@ -10327,7 +10327,7 @@ This is consistent with, not contradictory to, everything else already
 established here, and mildly lowers the prior on the remaining blocker being
 a sophisticated novel custom cipher rather than the "one microstep" of
 recognition the creator has repeatedly and directly claimed
-([doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md)). Not itself a lead to chase
+([docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md)). Not itself a lead to chase
 further.
 
 ## Phase 155 -- second Telegram corpus discovered ("Community & support group"), rechecked, new first-party context, bounded oracle test negative (2026-08-06)
@@ -10480,7 +10480,7 @@ Laravel-based subscription/trading-bot web app (`api/v1/subscriptions`,
 Phase 155's shutdown-retrospective context, not the puzzle). One capture
 (`/puzzle`, 2025-05-20) returned an actual PNG rather than the parking
 page: fetched and hash-compared -- **byte-identical** (`sha256
-38125bbd...`) to the already-known `puzzle.png` / `doc/img/
+38125bbd...`) to the already-known `puzzle.png` / `docs/img/
 gsmg_puzzle_stage1.png`. `slack-invite.gsmg.io` also resolves (found via
 `hostsearch`) but is likewise just the parking placeholder now; its only
 Wayback captures (2019, 2022) are a 301 redirect and static well-known
@@ -10512,8 +10512,8 @@ to every image in the repo rather than assuming the grid image is the only
 place such a marker could occur.
 
 `tools/gsmg/repo_wide_palette_anomaly_audit.py` computes a full color
-histogram for all 27 repo images (root + `doc/img/`, excluding the separate
-`doc/telegram_shortlist_*` community-screenshot corpus) and flags
+histogram for all 27 repo images (root + `docs/img/`, excluding the separate
+`docs/telegram_shortlist_*` community-screenshot corpus) and flags
 near-white/near-black grayscale minority colors -- the same structural shape
 as the original FEFEFE marker (a repeated-byte near-white value sitting
 inside an otherwise pure black/white/saturated palette).
@@ -10522,7 +10522,7 @@ inside an otherwise pure black/white/saturated palette).
 (root) is not a separate image from the "rabbit hint" grid -- it *is* the
 full original hosted asset: the same 14x14 blue/yellow grid with the rabbit
 silhouette, plus a footer (GSMG logo, title, QR code, prize address) below a
-red divider bar. Every `doc/img/gsmg_rabbit_hint*` file is a crop/rescale of
+red divider bar. Every `docs/img/gsmg_rabbit_hint*` file is a crop/rescale of
 this same source. That also resolves what looked like a second anomaly: the
 `#ff0000`/`#ed1c24` red pixels in the "_fullres" crops are the genuine red
 divider bar caught at the crop edge, not a community annotation.
@@ -10541,7 +10541,7 @@ anomaly exists anywhere in the repo's puzzle-native image material.
 
 - The five "Cosmic-Duality-era" images (`phase2.png`, `phase3.png`,
   `SalPhaseIonCosmicDuality.png`, `theseedisplanted.png`, plus their
-  `doc/img/` copies) are, per Phase 5, literal browser screenshots (hundreds
+  `docs/img/` copies) are, per Phase 5, literal browser screenshots (hundreds
   of anti-aliased colors from real UI chrome/text rendering, confirmed by
   direct inspection, not flat graphics) -- a minority-color test isn't
   meaningful there. They do show a small set of near-white grayscale pixels
@@ -10557,7 +10557,7 @@ anomaly exists anywhere in the repo's puzzle-native image material.
   `gsmg_stage0_original_telegram.jpg`) have 22,844 and 91,347 distinct
   colors respectively -- ordinary lossy-compression artifact noise, no
   clean palette to diff against.
-- `doc/img/gsmg_grid_bit1_bit0_split.png`, `gsmg_rabbit_hint_black_drawn_
+- `docs/img/gsmg_grid_bit1_bit0_split.png`, `gsmg_rabbit_hint_black_drawn_
   fit_audit.png`, `gsmg_rabbit_nest_maze_audit.png`, and the icon files are
   all this project's own derived audit/visualization outputs (bit-split
   diagrams, maze-solve overlays with intentional green/magenta/cyan marker
@@ -10687,7 +10687,7 @@ gaps behind Phase 150/153's "all four bullets now actually tested" claim.
 **Gap 1: Phase 153 asserted, without checking, that "the macro-clue token
 list" and "the ordered phase title list (8 items)" are the same object.**
 They aren't. The puzzle has its own genuine, sourced sequence of 8
-stage/phase names ([doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)'s solve chain: Stage 0, Stage 1,
+stage/phase names ([docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)'s solve chain: Stage 0, Stage 1,
 Phase 2, Phase 3, Phase 3.2, Phase 3.2.1, Phase 3.2.2, SalPhaseIon) --
 distinct from the macro clue's 8 *decoded fragments*. Phase 153 tested only
 the latter.
@@ -10752,7 +10752,7 @@ image_stego_metadata_audit.py` reimplements the two missing tools' core
 techniques directly: a magic-byte signature scan (binwalk) and generalized
 multi-channel/multi-bit-order LSB extraction scored by printable-ASCII
 ratio (zsteg). `/usr/bin/strings` is real and used directly. Audited
-Phase 5's original 6 images plus `doc/img/gsmg_stage0_original_telegram.jpg`
+Phase 5's original 6 images plus `docs/img/gsmg_stage0_original_telegram.jpg`
 (the one genuinely creator-original JPEG in the repo, added because it's a
 stronger EXIF candidate than the 4 confirmed browser-screenshot PNGs).
 
@@ -10849,10 +10849,10 @@ Wayback mirror (`gsmg-site-mirror/img/`, 394 URLs, fetched 2026-07-12) for
 genuinely served image assets never examined by any phase. Found several:
 
 - `follow_the_white_rabbit.png` -- confirmed byte-identical to
-  `doc/img/gsmg_rabbit_hint.png` (already in Phase 161's sweep). Already
+  `docs/img/gsmg_rabbit_hint.png` (already in Phase 161's sweep). Already
   covered.
 - The 8 icon files (`black_banking - war.png`, `blue_ca.png`, etc.) --
-  confirmed byte-identical to the already-tested `doc/img/gsmg_icon_*.png`
+  confirmed byte-identical to the already-tested `docs/img/gsmg_icon_*.png`
   copies. Already covered.
 - **7 genuinely new, never-checked served assets**: `background-full.jpg`
   (1920x1024), `background-full-1440.jpg` (1440x790, a responsive resize
@@ -10906,7 +10906,7 @@ incidental URL; previously it only existed in this project's wordlists as
 the literal candidate string `"passwordsgenerator"` (`chat_mined_words.txt`),
 never analyzed as a tool whose behavior might matter. (Phase 1 itself is
 already publicly solved -- `theflowerblossomsthroughwhatseemstobeaconcrete
-surface`, [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md) -- so this is a methodological find, not a
+surface`, [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md) -- so this is a methodological find, not a
 live phase-1 gap.)
 
 **What the tool actually does.** The domain no longer resolves (`SERVFAIL`
@@ -11024,7 +11024,7 @@ in priority by the medium-curated corpus sweeps), not silently dropped.
 **Provenance.** Item 2 of a fresh in-chat brainstorm (2026-08-07, prompted
 by the same "two sloppy days... zero polish" retrospective framing as
 Phase 163 -- this list was generated directly in conversation, not written
-to `doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md`): *"Try literal page text as
+to `docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md`): *"Try literal page text as
 key material with zero transformation. Not hashed, not derived -- raw
 UTF-8 bytes of some already-visible phrase, padded/truncated to key
 length."* Flagged at the time as "easy to dismiss as too naive to be the
@@ -11122,7 +11122,7 @@ answered from the actual code and corpus rather than from inference:
 2. **Does a genuine creator typo actually survive into a wordlist, or is
    this theoretical?** Checked with a concrete, already-known example:
    `salphation` -- the creator's own real chat misspelling of
-   `SalPhaseIon` (see [doc/GSMG_STAGE_INPUT_OUTPUT_SUMMARY.md](../../doc/GSMG_STAGE_INPUT_OUTPUT_SUMMARY.md)'s element-
+   `SalPhaseIon` (see [docs/GSMG_STAGE_INPUT_OUTPUT_SUMMARY.md](../../docs/GSMG_STAGE_INPUT_OUTPUT_SUMMARY.md)'s element-
    parse note) -- is present as a bare standalone token in
    `chat_mined_words.txt`, `chat_mined_lines.txt`, and (surviving into the
    curated tier) `medium_curated_tier1_primary.txt`/`medium_curated_all.
@@ -11148,7 +11148,7 @@ answered from the actual code and corpus rather than from inference:
    might you wonder 😉."* This is on-topic (a community member flagging a
    specific visible typo, the creator answering that exact flag), not a
    generic aside -- direct, first-party evidence against the premise's
-   motivating hope, consistent with the existing `doc/
+   motivating hope, consistent with the existing `docs/
    GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md` entry for this message
    ("Closes typo-mining").
 
@@ -11176,7 +11176,7 @@ the creator... When a leaf variant fails, it may be worth questioning an
 upstream link instead of just trying more variants at the same depth."*
 Unlike items 1-3, this isn't a code gap to close -- it's a question about
 where this project's own compute has actually been going, checked against
-[doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md).
+[docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md](../../docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md).
 
 **Checked the two most plausible upstream "prune points" concretely.**
 
@@ -11341,7 +11341,7 @@ thematic connection to astronomy, duality, yin-yang, or anything else
 established elsewhere in this project (unlike `APHELION`'s now-downgraded
 astronomical-duality resonance, Phase 148). `claudio` superficially recalls
 a name (`GalloClaudio64`) noted elsewhere in this project's provenance work
-as a non-credible solution submitter ([doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)), but that's an
+as a non-credible solution submitter ([docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)), but that's an
 unrelated community GitHub handle with no textual link to this heading --
 noted only to rule it out, not treated as a lead. None of the sub-anagram
 words carry thematic resonance either (`custodial`, `diastolic`,
@@ -11373,7 +11373,7 @@ The creator's authenticated macro tail supplies a conspicuous candidate `T`
 through "a **T**rue giveaway." This differs from Phase 96's `VAT` reading:
 that phase replaced the whole inner word `PHASE` to form `SALVATION`; this
 reading preserves every title letter and adds one letter to expose three
-literal concepts. Confirmed absent from every prior doc/script by a repo-wide
+literal concepts. Confirmed absent from every prior docs/script by a repo-wide
 search for `SaltPhaseIon`, `salt phase ion`, and salt-as-operand language.
 
 The reading produces a coherent clue cluster worth preserving:
@@ -12611,7 +12611,7 @@ paraphrase, not independently recovered Telegram text.
 The strings do not occur textually anywhere in the repository or mined chat.
 They are nevertheless a real, exactly reproducible raster extraction from
 the lossless 1048x1556 Stage-0 PNG.  `puzzle.png` and
-`doc/img/gsmg_puzzle_stage1.png` are byte-identical (SHA-256
+`docs/img/gsmg_puzzle_stage1.png` are byte-identical (SHA-256
 `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830`).
 Inside the normalized visible footer sources
 `GSMGIO5BTCPUZZLECHALLENGE` and
@@ -13093,7 +13093,7 @@ new clue specifically selecting one.
 ## Phase 195 -- first-piece Hamming/control-language audit: exact FE LSB mask and nibble structure verified; gray-weight match calibrated (2026-08-09)
 
 The first formal verification pass over
-[doc/GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md](../../doc/GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md) started at its strongest,
+[docs/GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md](../../docs/GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md) started at its strongest,
 least-interpretive layer. `tools/gsmg/first_piece_hamming_control_audit.py`
 composes the existing authenticated first-piece and footer-palette extractors;
 it does not resample coordinates, choose a new color, or run a password/cipher
@@ -13154,7 +13154,7 @@ and removal of one LSB from each of 24 ASCII bytes leaving 168 bits/21 bytes.
 The `G,G,n` secp256k1 interpretation remains an unverified semantic hypothesis.
 
 Full writeup:
-[doc/GSMG_FIRST_PIECE_HAMMING_CONTROL_AUDIT.md](../../doc/GSMG_FIRST_PIECE_HAMMING_CONTROL_AUDIT.md). The permanent late-stage
+[docs/GSMG_FIRST_PIECE_HAMMING_CONTROL_AUDIT.md](../../docs/GSMG_FIRST_PIECE_HAMMING_CONTROL_AUDIT.md). The permanent late-stage
 suite grows to 25 tests and passes in full. **Verdict:** promote the Hamming
 matrices, gray weights, FE LSB-mask behavior, exact decrement, `ggn`, and
 21-byte residual as structural facts. Retain “control language,” secp256k1,
@@ -13218,7 +13218,7 @@ any of the 23 prime positions, only prime 73 admits the relation (813 of
 7,354,710 assignments), but this is not the primary null because the image
 already fixes FEFE's position.
 
-Full report: [doc/GSMG_FIRST_PIECE_PRIME_SUM_VERIFICATION.md](../../doc/GSMG_FIRST_PIECE_PRIME_SUM_VERIFICATION.md).
+Full report: [docs/GSMG_FIRST_PIECE_PRIME_SUM_VERIFICATION.md](../../docs/GSMG_FIRST_PIECE_PRIME_SUM_VERIFICATION.md).
 **Verdict:** promote `400/401/73` and the selector-free `144/144/72`
 normalization as exact mechanics. Do not promote the latter as a password or
 second confirmation; conditioned correctly, it is a deterministic restatement
@@ -13271,7 +13271,7 @@ an independent random hit. The residual inventory also weakens the “seven
 passwords” framing: one plane is all zero, another all one, a third has 22/24
 ones, none supplies another prime, and neither packed traversal is plaintext.
 
-Full report: [doc/GSMG_FIRST_PIECE_BITPLANE_VERIFICATION.md](../../doc/GSMG_FIRST_PIECE_BITPLANE_VERIFICATION.md).
+Full report: [docs/GSMG_FIRST_PIECE_BITPLANE_VERIFICATION.md](../../docs/GSMG_FIRST_PIECE_BITPLANE_VERIFICATION.md).
 **Verdict:** promote the full inventory, exact 21-byte dimension, and bounded
 prime/staircase uniqueness. Do not promote a packed residual key, independent
 21 significance, or seven-password reading. Next: calibrate `{1,4,21} -> ggn`
@@ -13307,7 +13307,7 @@ introducing an absent scalar `k`, and selecting secp256k1. The identity
 `(n-k)G=-kG` is mathematically correct but generic to every cyclic group with
 generator order `n`; verifying it would not verify that `ggn` encodes it.
 
-Full report: [doc/GSMG_FIRST_PIECE_GGN_DISTINCTIVENESS_AUDIT.md](../../doc/GSMG_FIRST_PIECE_GGN_DISTINCTIVENESS_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_GGN_DISTINCTIVENESS_AUDIT.md](../../docs/GSMG_FIRST_PIECE_GGN_DISTINCTIVENESS_AUDIT.md).
 **Verdict:** retain the creator-grounded tuple, exact `ggn`, its unique
 location, and the bounded calibration as facts. Do not promote `ggn` to a
 secp256k1 instruction or run a key oracle from it without an independent clue
@@ -13353,7 +13353,7 @@ it back as a column vector, choosing multiplication, aligning total/row sums
 with columns, and interpreting/serializing the outputs as `FF67` are additional
 steps not selected by `matrixsumlist`. No blob/key oracle was run.
 
-Full report: [doc/GSMG_FIRST_PIECE_MATRIX_PRODUCT_AUDIT.md](../../doc/GSMG_FIRST_PIECE_MATRIX_PRODUCT_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_MATRIX_PRODUCT_AUDIT.md](../../docs/GSMG_FIRST_PIECE_MATRIX_PRODUCT_AUDIT.md).
 **Verdict:** promote the exact product and its bounded calibration as a strong
 recognition checkpoint. Do not promote `FF67` as a key prefix, salt, IV, or
 password until an independent instruction selects multiplication and a
@@ -13393,7 +13393,7 @@ reading direct/reverse gives eight outputs (`TIK/KIT`, `TBR/RBT`, `TRB/BRT`,
 p-value. `KIT` is a correct young-rabbit term, but componentwise subtraction,
 A1Z26, and reversal are not locally selected operations. No oracle was run.
 
-Full report: [doc/GSMG_FIRST_PIECE_SECOND_MATRIXSUMLIST_AUDIT.md](../../doc/GSMG_FIRST_PIECE_SECOND_MATRIXSUMLIST_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_SECOND_MATRIXSUMLIST_AUDIT.md](../../docs/GSMG_FIRST_PIECE_SECOND_MATRIXSUMLIST_AUDIT.md).
 **Verdict:** promote the literal 2x11 count matrix, `[43,25,18]`, the exact
 `[20,9,11]` difference, and its internal source correspondences. Retain `KIT`
 as a strong recognition hypothesis, not a password or downstream instruction,
@@ -13444,7 +13444,7 @@ Both copy the assigned blue stream's four-letter name because the mask begins
 also cannot preserve the third FEFE class without a new rail or explicit fold.
 No oracle was run.
 
-Full report: [doc/GSMG_FIRST_PIECE_EVENT_RAIL_PRESERVATION_AUDIT.md](../../doc/GSMG_FIRST_PIECE_EVENT_RAIL_PRESERVATION_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_EVENT_RAIL_PRESERVATION_AUDIT.md](../../docs/GSMG_FIRST_PIECE_EVENT_RAIL_PRESERVATION_AUDIT.md).
 **Verdict:** promote the exact 15/9-versus-14/8/1 distinction, token-preserving
 inventories, and all-event row buckets. Reject one-blue-per-row and the literal
 two-stream MUX as FEFE-preserving consumers. Do not flatten away event metadata.
@@ -13477,7 +13477,7 @@ Coordinates/dimensions scale by exactly three and count by nine, supporting
 the explicit RGB/location marker provenance. The repository-root `puzzle.png`
 is byte-identical to the authenticated full copy.
 
-Full report: [doc/GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md](../../doc/GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md](../../docs/GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md).
 **Verdict:** close Point 9 negative. FEFE has no source palette index or alpha
 coordinate. Any index obtained by converting the image to indexed color would
 be converter-generated, not authored puzzle data. Retain only the explicit RGB,
@@ -13520,7 +13520,7 @@ reassignments of the lower count multiset over fixed upper columns it occurs
 occurs 340 times, while the full recognized aggregate profile occurs 20
 (`5/693`). All rates are descriptive/post hoc; no oracle was run.
 
-Full report: [doc/GSMG_FIRST_PIECE_SHADOW_COLUMN_RAIL_AUDIT.md](../../doc/GSMG_FIRST_PIECE_SHADOW_COLUMN_RAIL_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_SHADOW_COLUMN_RAIL_AUDIT.md](../../docs/GSMG_FIRST_PIECE_SHADOW_COLUMN_RAIL_AUDIT.md).
 **Verdict:** close Point 17 absent a clue explicitly zipping rows, breaking
 ties, or naming rail consumers. Retain the row-local invariant-G `OCBe ->
 8,6,4` consumer as better grounded than ordinal cross-row pairing.
@@ -13564,7 +13564,7 @@ independent directions give eight equally natural permutations, with no
 selected winner or evidence that the invalid terminal means Enter/delimiter.
 
 Phase 191's already-negative direct `86420` oracle was not rerun. Full report:
-[doc/GSMG_FIRST_PIECE_EVEN_ODD_ALPHABET_GATE_AUDIT.md](../../doc/GSMG_FIRST_PIECE_EVEN_ODD_ALPHABET_GATE_AUDIT.md).
+[docs/GSMG_FIRST_PIECE_EVEN_ODD_ALPHABET_GATE_AUDIT.md](../../docs/GSMG_FIRST_PIECE_EVEN_ODD_ALPHABET_GATE_AUDIT.md).
 **Verdict:** retain `864`/`4,2`/FE-zero provenance and conditional arithmetic,
 but do not promote `86420` as an instruction, `13579` as a second rail, or `igecabdfh`
 as an alphabet. Reopen only with a clue selecting the heterogeneous join,
@@ -13599,7 +13599,7 @@ BATCH semantically coherent, but the authenticated decoded instruction
 vocabulary contains no literal `batch`, and no resolved operand grammar tells
 the solver to execute one.
 
-Full report: [doc/GSMG_FIRST_PIECE_BATCH_REBUS_GATE_AUDIT.md](../../doc/GSMG_FIRST_PIECE_BATCH_REBUS_GATE_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_BATCH_REBUS_GATE_AUDIT.md](../../docs/GSMG_FIRST_PIECE_BATCH_REBUS_GATE_AUDIT.md).
 **Verdict:** retain `BaTcH/BATCH` as a strong recognition/checkpoint rebus, but
 close Point 14 as an executable instruction. Reopen only if another clue
 selects inverse element lookup, value-before-count ordering, singleton H, or
@@ -13647,7 +13647,7 @@ J-drop/forward-tail candidate is `BATCHOEFPVDGIKLMNQRSUWXYZ`, but no clue
 selects it; arbitrary order of its 15 unused letters alone gives `15!` tails.
 The known-real Phase-3.2 board explicitly does not supply a reusable tail rule.
 
-Full report: [doc/GSMG_FIRST_PIECE_CEFE_CHECKERBOARD_GATE_AUDIT.md](../../doc/GSMG_FIRST_PIECE_CEFE_CHECKERBOARD_GATE_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_CEFE_CHECKERBOARD_GATE_AUDIT.md](../../docs/GSMG_FIRST_PIECE_CEFE_CHECKERBOARD_GATE_AUDIT.md).
 **Verdict:** retain `[84,58,26] -> [42,29,13]` and the 29/13 role matches as a
 recognition hypothesis. Close Point 16 as a source/consumer chain and Point 18
 as an alphabet. Reopen only with a native/explicit CE selector and complete
@@ -13682,7 +13682,7 @@ consumer. The brainstorm's modulo read is incorrect: `(247,61,146) mod26 =
 (13,9,16)` gives `NJQ` under A=0 or `MIP` under A=1, not `NIQ`. Difference,
 plus-list, and minus-list A=0 reads are `HLE/KZX/QTJ`, none selected.
 
-Full report: [doc/GSMG_FIRST_PIECE_OVERLAY_DNA_RGB_GATE_AUDIT.md](../../doc/GSMG_FIRST_PIECE_OVERLAY_DNA_RGB_GATE_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_OVERLAY_DNA_RGB_GATE_AUDIT.md](../../docs/GSMG_FIRST_PIECE_OVERLAY_DNA_RGB_GATE_AUDIT.md).
 **Verdict:** close all three gates and the ranked queue. Retain only the exact
 RGB difference/red-channel7 as a recognition coincidence. No visual,
 checkerboard, password, or cryptographic oracle was run.
@@ -13720,7 +13720,7 @@ p-value -- unlike `574061`, which is independently anchored by the
 `yellowblueprime` clue text rather than selected after the fact from a
 small ordering family.
 
-Full report: [doc/GSMG_FIRST_PIECE_BORDER_RASTER_SCAN_AUDIT.md](../../doc/GSMG_FIRST_PIECE_BORDER_RASTER_SCAN_AUDIT.md).
+Full report: [docs/GSMG_FIRST_PIECE_BORDER_RASTER_SCAN_AUDIT.md](../../docs/GSMG_FIRST_PIECE_BORDER_RASTER_SCAN_AUDIT.md).
 **Verdict:** close all three readings as negative controls. No side-based or
 raster traversal of this grid reproduces or rivals the spiral construction.
 Reopen only if another clue explicitly names one.
@@ -13729,7 +13729,7 @@ Reopen only if another clue explicitly names one.
 
 Three JPEGs downloaded through Telegram Desktop on 2026-08-08 were recovered
 from the downloads root and preserved byte-for-byte in
-`doc/telegram_vovam_deleted_thread/`:
+`docs/telegram_vovam_deleted_thread/`:
 
 ```text
 dacd8675a1d14c303fc908a7c934d0f514f9d8903b67fb60e3b196404d9fabb4  vovam_key_channels_green_annotated.jpg
@@ -13956,7 +13956,7 @@ base-38 interval; shift 7 is uniquely the one spanning both endpoints. That is
 a real internal property, but shift 7 is the mechanically available leftover
 bit count and the offset/base may have been chosen after viewing the range.
 
-This materially corrects only [doc/GSMG_PUZZLE.md](../../doc/GSMG_PUZZLE.md)'s 2026-07-12 technical
+This materially corrects only [docs/GSMG_PUZZLE.md](../../docs/GSMG_PUZZLE.md)'s 2026-07-12 technical
 claim that the checkpoint could not be regenerated. It does not reverse the
 separately established fabrication provenance. The same hash, XOR result, and
 two addresses recur through at least nine GitHub issues plus bitcointalk in a
@@ -13991,7 +13991,7 @@ derivation. What remains unverified is its interpretation: no independent
 creator clue selects the matrix consumer or authenticates those two fields as
 private keys, and no branch reaches the real prize address.
 
-Full report: [doc/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md](../../doc/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md).
+Full report: [docs/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md](../../docs/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md).
 
 **Verdict:** promote exact reproducibility of the complete published branch and
 retract only the project's representation-based claim that its checkpoint was
@@ -14004,7 +14004,7 @@ validation target.
 
 ## Phase 211 -- strict transition worksheet: five mandatory gates freeze promotion and reopening rules (2026-08-09)
 
-Created [doc/GSMG_STRICT_TRANSITION_WORKSHEET.md](../../doc/GSMG_STRICT_TRANSITION_WORKSHEET.md) to prevent exact but
+Created [docs/GSMG_STRICT_TRANSITION_WORKSHEET.md](../../docs/GSMG_STRICT_TRANSITION_WORKSHEET.md) to prevent exact but
 underdetermined side-readings from silently becoming instructions, passwords,
 or oracle candidates. Every proposed transition must now record:
 
@@ -14043,7 +14043,7 @@ than transform expansion.
 
 Implemented `tools/gsmg/matrixsumlist_provenance_refresh_audit.py` and recorded
 the source-by-source result in
-[doc/GSMG_MATRIXSUMLIST_PROVENANCE_REFRESH.md](../../doc/GSMG_MATRIXSUMLIST_PROVENANCE_REFRESH.md). This is an evidence audit, not
+[docs/GSMG_MATRIXSUMLIST_PROVENANCE_REFRESH.md](../../docs/GSMG_MATRIXSUMLIST_PROVENANCE_REFRESH.md). This is an evidence audit, not
 another transform sweep.
 
 The complete 57,729-message Telegram export contains 294 ordinary-text hits
@@ -14131,7 +14131,7 @@ transform or oracle is admitted. The transition remains evidence-blocked.
 
 Implemented `tools/gsmg/matrixsumlist_historical_code_audit.py` and recorded
 the source worksheet in
-[doc/GSMG_MATRIXSUMLIST_HISTORICAL_CODE_AUDIT.md](../../doc/GSMG_MATRIXSUMLIST_HISTORICAL_CODE_AUDIT.md). The audit freezes Telegram
+[docs/GSMG_MATRIXSUMLIST_HISTORICAL_CODE_AUDIT.md](../../docs/GSMG_MATRIXSUMLIST_HISTORICAL_CODE_AUDIT.md). The audit freezes Telegram
 message `60333` (2026-03-04 03:39:06), Denis's first publication of
 `ncsyangcahiriasogaleafayanestve`, as the historical cutoff. Later code is a
 control, not independent provenance.
@@ -14191,7 +14191,7 @@ binds it to the 31-character input.
 ## Phase 215 -- creator/operator vocabulary inventory: genuine precedents fix 0/7 `matrixsumlist` fields (2026-08-09)
 
 Implemented `tools/gsmg/creator_operator_vocabulary_audit.py` and recorded the
-source analysis in [doc/GSMG_CREATOR_OPERATOR_VOCABULARY_AUDIT.md](../../doc/GSMG_CREATOR_OPERATOR_VOCABULARY_AUDIT.md). No cipher,
+source analysis in [docs/GSMG_CREATOR_OPERATOR_VOCABULARY_AUDIT.md](../../docs/GSMG_CREATOR_OPERATOR_VOCABULARY_AUDIT.md). No cipher,
 password, or blob combinations were tested.
 
 The inventory admits an operator only when it produces an independently
@@ -14379,7 +14379,7 @@ assumed still closed:
 
 The historical Phase 33 rail-family result (BUT/HYE/EOL and related literal
 forms: 216 CBC keystrings, 306 Key-Wrap attempts, four blobs, zero hits;
-confirmed against [doc/GSMG_MATRIXSUMLIST_CHECKPOINT.md:193-194](../../doc/GSMG_MATRIXSUMLIST_CHECKPOINT.md)) is carried
+confirmed against [docs/GSMG_MATRIXSUMLIST_CHECKPOINT.md:193-194](../../docs/GSMG_MATRIXSUMLIST_CHECKPOINT.md)) is carried
 forward as frozen, not rerun. The circular `H | YE | BUT` construction and
 the post-hoc Phase 96 `VAT/SALVATION` rebus remain explicitly excluded, per
 Phase 217, and are not counted as evidence either way.
@@ -14965,7 +14965,7 @@ algorithm/normalization first); and checkerboard-keyword coverage of
 `ciaobella`/`ciaobellao` against P32TRAILING/URLBLOB (Phase 2 predates those
 blobs -- flagged as a residual gap, not closed).
 
-Full report: [doc/GSMG_CIAO_SELECTION_COVERAGE_AUDIT.md](../../doc/GSMG_CIAO_SELECTION_COVERAGE_AUDIT.md).
+Full report: [docs/GSMG_CIAO_SELECTION_COVERAGE_AUDIT.md](../../docs/GSMG_CIAO_SELECTION_COVERAGE_AUDIT.md).
 **Verdict:** no creator selection on either corpus; the `{b,e}` semantic
 argument is withdrawn; the direct-password gap for all five CIAO/BELLA
 candidates is now closed and negative. No decoder or autokey oracle is
@@ -15004,7 +15004,7 @@ jokes, an unrelated bitconnect-parody idea). The brainstorm report's
 general anti-bruteforce guidance (Phase 226/230), not a documented creator
 statement about this specific passage.
 
-Full report: [doc/GSMG_ARCHITECT_PASSAGE_RESIDUAL_AUDIT.md](../../doc/GSMG_ARCHITECT_PASSAGE_RESIDUAL_AUDIT.md).
+Full report: [docs/GSMG_ARCHITECT_PASSAGE_RESIDUAL_AUDIT.md](../../docs/GSMG_ARCHITECT_PASSAGE_RESIDUAL_AUDIT.md).
 **Verdict:** provenance split confirmed but inconclusive; KEY/NOTE/SELF
 family's direct-password gap closed and negative; theatrical-misdirection
 reading correctly stays inference-only. No decoder or oracle expansion is
@@ -15086,7 +15086,7 @@ This is a real descriptive asymmetry, not a decoder selector; completed
 structural checkpoint; `BUT/HYE -> BYE` remains a parked recognition
 checkpoint. No credential, DBBI/FAED decoder, autokey/chain-addition run, or
 blob oracle is authorized. Full report:
-[doc/GSMG_MACRO_MODEL_DISPOSITION_AUDIT.md](../../doc/GSMG_MACRO_MODEL_DISPOSITION_AUDIT.md).
+[docs/GSMG_MACRO_MODEL_DISPOSITION_AUDIT.md](../../docs/GSMG_MACRO_MODEL_DISPOSITION_AUDIT.md).
 
 ## Phase 237 -- legacy checkerboard-keyword gap closed on P32TRAILING/URLBLOB (2026-08-11)
 
@@ -15125,7 +15125,7 @@ cleanly and negatively. This does not refute the `BYE -> CIAO BELLA O`
 recognition checkpoint; it rules out one inherited consumer path. No
 password, plaintext, or authenticated consumer was found, and the row remains
 **Recognition checkpoint; parked**. Full report:
-[doc/GSMG_CHECKERBOARD_KEYWORD_BLOB_GAP_AUDIT.md](../../doc/GSMG_CHECKERBOARD_KEYWORD_BLOB_GAP_AUDIT.md).
+[docs/GSMG_CHECKERBOARD_KEYWORD_BLOB_GAP_AUDIT.md](../../docs/GSMG_CHECKERBOARD_KEYWORD_BLOB_GAP_AUDIT.md).
 
 ## Phase 238 -- page-syntax house-style audit: mixed grammar, no directional selector (2026-08-11)
 
@@ -15166,7 +15166,7 @@ creator-authenticated.
 style. It does not fix `matrixsumlist`, `thispassword`, the SHA operand, or
 `anstoo`; it supplies no reopen evidence for selected-31 and authorizes no
 transform or blob oracle. Full report:
-[doc/GSMG_PAGE_SYNTAX_HOUSE_STYLE_AUDIT.md](../../doc/GSMG_PAGE_SYNTAX_HOUSE_STYLE_AUDIT.md).
+[docs/GSMG_PAGE_SYNTAX_HOUSE_STYLE_AUDIT.md](../../docs/GSMG_PAGE_SYNTAX_HOUSE_STYLE_AUDIT.md).
 
 ## Phase 239 -- native favicon shadow audit: C9 source of rendered CE verified; G-layer and alpha consumers remain unselected (2026-08-11)
 
@@ -15220,7 +15220,7 @@ branding PNGs, not an asset creation timestamp. It does not authenticate
 structural provenance. Do not promote C9/CE, coordinate `(27,26)`, alpha E0,
 or its LSBs as operands or credentials. Reopen only with a source selecting
 alpha/traversal or an independently recognizable output. Full report:
-[doc/GSMG_NATIVE_FAVICON_SHADOW_AUDIT.md](../../doc/GSMG_NATIVE_FAVICON_SHADOW_AUDIT.md).
+[docs/GSMG_NATIVE_FAVICON_SHADOW_AUDIT.md](../../docs/GSMG_NATIVE_FAVICON_SHADOW_AUDIT.md).
 
 ## Phase 240 -- shadow/macro length and FAED factor calibration: nesting real but dependency-dense; width 38 not geometrically selected (2026-08-11)
 
@@ -15264,7 +15264,7 @@ texture. Do not call the DBBI/FAED factor legs symmetric or promote 38 as
 FAED's operational width: it is family-wise negative, phase-ordinary, and not
 the best divisor. No decode, transform, credential, or blob oracle is
 authorized. Full report:
-[doc/GSMG_SHADOW_MACRO_FAED_GEOMETRY_AUDIT.md](../../doc/GSMG_SHADOW_MACRO_FAED_GEOMETRY_AUDIT.md).
+[docs/GSMG_SHADOW_MACRO_FAED_GEOMETRY_AUDIT.md](../../docs/GSMG_SHADOW_MACRO_FAED_GEOMETRY_AUDIT.md).
 
 ## Phase 241 -- favicon Wayback chronology: sole post-launch capture authenticates bytes but cannot establish pre-puzzle origin (2026-08-11)
 
@@ -15279,7 +15279,7 @@ successful PNG capture, timestamped `20190428234709`, with CDX digest
 SHA-256
 `934f46d6a0a168a7ca2af725604d7e1dab8ee825ad0d7c682dbb252cc2be1423`.
 It is byte-for-byte identical to both the site's local Wayback mirror and the
-repository's pinned `doc/img/icons/favicon_small.png`. A non-`www` exact query
+repository's pinned `docs/img/icons/favicon_small.png`. A non-`www` exact query
 canonicalizes to the same row rather than adding another capture.
 
 Consequently all Phase-239 native measurements reproduce in the archived
@@ -15298,7 +15298,7 @@ evolution. The generic Adobe XMP toolkit version remains non-chronological.
 archive neither selects C9/CE as an operand nor supplies an alpha traversal or
 consumer, and no oracle is authorized. Reopen only with an independently
 dated pre-launch asset or an alternate historical version. Full report:
-[doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md](../../doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md).
+[docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md](../../docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md).
 
 ## Phase 242 -- SVG/PNG edge geometry: all 96 native C9 pixels lie on ordinary registered contours; zero residue (2026-08-11)
 
@@ -15328,7 +15328,7 @@ layout, components, coordinates, alphas, or CE slice as payload. No traversal,
 decode, credential, or blob oracle is authorized. Reopen only with stable
 off-contour residue in an independently sourced rendering or primary evidence
 selecting raster-edge traversal. Full report:
-[doc/GSMG_SVG_PNG_EDGE_GEOMETRY_AUDIT.md](../../doc/GSMG_SVG_PNG_EDGE_GEOMETRY_AUDIT.md).
+[docs/GSMG_SVG_PNG_EDGE_GEOMETRY_AUDIT.md](../../docs/GSMG_SVG_PNG_EDGE_GEOMETRY_AUDIT.md).
 
 ## Phase 243 -- DBBI/FAED boundary page-selector audit: textarea markup and CSS/JS boundary selectors exhausted, gap stays open for external selectors (2026-08-11)
 
@@ -15336,7 +15336,7 @@ selecting raster-edge traversal. Full report:
 structure, comments, whitespace, capitalization, or nearby labels -- supply a
 third, independent selector between FAED's IC-oracle-best `{g,i}` escape
 pair and the Architect-mirror-predicted `{h,e}` pair, per
-[G-ESC-001](../../doc/GSMG_OPEN_GAP_REGISTRY.md)? Pre-registered success
+[G-ESC-001](../../docs/GSMG_OPEN_GAP_REGISTRY.md)? Pre-registered success
 condition: a stable page-authored feature must distinguish DBBI from FAED
 *and* independently map to an escape pair or polarity -- offsets, DOM
 position, or generic ordering alone do not qualify.
@@ -15378,14 +15378,14 @@ Pre-registered condition: **not met**.
 **Disposition:** rejected (for this specific branch of G-ESC-001).
 
 **Facts affected:** extends `F-OBJ-003`'s scope note in
-[GSMG_FACT_LEDGER](../../doc/GSMG_FACT_LEDGER.md) rather than adding a new
+[GSMG_FACT_LEDGER](../../docs/GSMG_FACT_LEDGER.md) rather than adding a new
 row.
 
 **Supersedes/corrects:** none.
 
 **Artifacts:** `tools/gsmg/dbbi_faed_boundary_selector_audit.py` (self-test);
 full report:
-[doc/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md](../../doc/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md).
+[docs/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md](../../docs/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md).
 
 **Reopen condition:** because DBBI and FAED share one text node with no DOM
 boundary between them, the entire class of CSS ancestry/sibling/`:nth-*`
@@ -15439,14 +15439,14 @@ condition: **not met**.
 **Disposition:** rejected (for this specific branch of G-ESC-001).
 
 **Facts affected:** extends `F-OBJ-003` in
-[GSMG_FACT_LEDGER](../../doc/GSMG_FACT_LEDGER.md).
+[GSMG_FACT_LEDGER](../../docs/GSMG_FACT_LEDGER.md).
 
 **Supersedes/corrects:** none; completes the reopen-condition step Phase 243
 explicitly left unfetched.
 
 **Artifacts:** `tools/gsmg/dbbi_faed_boundary_selector_audit.py --live`;
 full report:
-[doc/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md](../../doc/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md).
+[docs/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md](../../docs/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md).
 
 **Reopen condition:** this exhausts the last concretely actionable,
 locally-executable step within G-ESC-001's page-boundary branch. The gap
@@ -15454,7 +15454,7 @@ now depends entirely on a genuinely external source -- a new creator
 message, a primary artifact outside this page, or a Wayback capture beyond
 the 5 already known and now fully diffed. `G-ESC-001`'s registry state moves
 from `open` to `parked`; with this change, no P0 gap in
-[GSMG_OPEN_GAP_REGISTRY](../../doc/GSMG_OPEN_GAP_REGISTRY.md) remains both
+[GSMG_OPEN_GAP_REGISTRY](../../docs/GSMG_OPEN_GAP_REGISTRY.md) remains both
 `open` and locally actionable -- the frontier is honestly exhausted pending
 new primary evidence.
 
@@ -15512,13 +15512,13 @@ it remains recognition-only context inside this provenance audit.
 **Disposition:** provenance-only (both facts).
 
 **Facts affected:** establishes `F-CREATOR-001` and `F-CREATOR-002` in
-[GSMG_FACT_LEDGER](../../doc/GSMG_FACT_LEDGER.md).
+[GSMG_FACT_LEDGER](../../docs/GSMG_FACT_LEDGER.md).
 
 **Supersedes/corrects:** none.
 
 **Artifacts:** `tools/gsmg/creator_personal_disclosures_audit.py`
 (self-test); full report:
-[doc/GSMG_CREATOR_PERSONAL_DISCLOSURES_AUDIT.md](../../doc/GSMG_CREATOR_PERSONAL_DISCLOSURES_AUDIT.md).
+[docs/GSMG_CREATOR_PERSONAL_DISCLOSURES_AUDIT.md](../../docs/GSMG_CREATOR_PERSONAL_DISCLOSURES_AUDIT.md).
 
 **Reopen condition:** a creator statement directly tying either fact to
 puzzle content -- a Dutch-language clue, a substance-referenced hint -- or an
@@ -15568,9 +15568,9 @@ row changes because the deleted-parent uncertainty remains and no new
 
 **Artifacts:** `tools/gsmg/telegram_creator_media_completeness_audit.py`
 (self-test plus frozen-count assertions); full report:
-[GSMG_TELEGRAM_CREATOR_MEDIA_COMPLETENESS_AUDIT](../../doc/GSMG_TELEGRAM_CREATOR_MEDIA_COMPLETENESS_AUDIT.md);
+[GSMG_TELEGRAM_CREATOR_MEDIA_COMPLETENESS_AUDIT](../../docs/GSMG_TELEGRAM_CREATOR_MEDIA_COMPLETENESS_AUDIT.md);
 exploratory context and E2 stopping rule in
-[2026-08-12 - What Evidence Could Define Matrixsumlist](../../doc/Brainstorms/2026-08-12%20-%20What%20Evidence%20Could%20Define%20Matrixsumlist.md).
+[2026-08-12 - What Evidence Could Define Matrixsumlist](../../docs/Brainstorms/2026-08-12%20-%20What%20Evidence%20Could%20Define%20Matrixsumlist.md).
 
 **Reopen condition:** an independent Telegram export restores one of the 39
 deleted parent records (especially support parent `28547`), exposes edit
@@ -15639,7 +15639,7 @@ until now.
 
 **Artifacts:** `tools/gsmg/architect_mirror_selector_audit.py` (self-test);
 full report:
-[doc/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md](../../doc/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md).
+[docs/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md](../../docs/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md).
 
 **Reopen condition:** a creator statement -- in a future export, or found
 in already-indexed material by a different search -- naming the
@@ -15648,7 +15648,7 @@ specifically, would reopen this. So would a creator reply or reaction on
 any solver message proposing the `HYE`/`BYE`/mirror reading. Neither
 currently exists in any available export. `G-ARCH-001` moves from `open`
 to `parked` in
-[GSMG_OPEN_GAP_REGISTRY](../../doc/GSMG_OPEN_GAP_REGISTRY.md).
+[GSMG_OPEN_GAP_REGISTRY](../../docs/GSMG_OPEN_GAP_REGISTRY.md).
 
 ## Phase 248 -- Architect visual and precedent-transfer selector audit: 88 creator media records and direct reuse language negative (2026-08-12)
 
@@ -15693,7 +15693,7 @@ conclusion by exhausting brainstorm lanes 4 and 5.
 **Artifacts:** extended
 `tools/gsmg/architect_mirror_selector_audit.py` (five-lane self-test and frozen
 media-ID regression); full report:
-[GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT](../../doc/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md).
+[GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT](../../docs/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md).
 
 **Reopen condition:** a new creator-authored media payload visually selects
 the edge/mirror operation, or a creator statement explicitly transfers a
@@ -15738,7 +15738,7 @@ the gap returns to `parked`.
 date and completes its previously unrun content comparison.
 
 **Artifacts:** `tools/gsmg/salphaseion_urlscan_history_audit.py`; full report:
-[GSMG_SALPHASEION_URLSCAN_HISTORY_AUDIT](../../doc/GSMG_SALPHASEION_URLSCAN_HISTORY_AUDIT.md).
+[GSMG_SALPHASEION_URLSCAN_HISTORY_AUDIT](../../docs/GSMG_SALPHASEION_URLSCAN_HISTORY_AUDIT.md).
 
 **Reopen condition:** a capture whose main-document hash differs from all 5
 authenticated Wayback variants, or an external creator/primary source that
@@ -15778,7 +15778,7 @@ distinct from Phase 103's still-open, still-unresolved `checksum` role for
 in Fresco's paid *The Best That Money Can't Buy* was not pursued (no
 authorized free source located) and is logged as an access limitation, not
 a negative result. Full report:
-[GSMG_DESIGNING_THE_FUTURE_SOURCE_AUDIT](../../doc/GSMG_DESIGNING_THE_FUTURE_SOURCE_AUDIT.md).
+[GSMG_DESIGNING_THE_FUTURE_SOURCE_AUDIT](../../docs/GSMG_DESIGNING_THE_FUTURE_SOURCE_AUDIT.md).
 
 **Facts affected:** extends `F-CHAIN-002`'s provenance; no new fact row.
 
@@ -15833,7 +15833,7 @@ Artifacts:
 - `tools/gsmg/first_piece_marker_numeric_control_audit.py`
 - `tools/gsmg/first_piece_native_matrixsumlist_audit.py`
 - `tools/gsmg/first_piece_g_operator_gate_audit.py`
-- [GSMG_FIRST_PIECE_MISSED_POINTS_AUDIT](../../doc/GSMG_FIRST_PIECE_MISSED_POINTS_AUDIT.md)
+- [GSMG_FIRST_PIECE_MISSED_POINTS_AUDIT](../../docs/GSMG_FIRST_PIECE_MISSED_POINTS_AUDIT.md)
 
 ## Phase 252 -- fresh-brainstorm residual audit: heading channel closed, Game of Logic recovered, historical TXT still gated (2026-08-13)
 
@@ -15871,7 +15871,7 @@ That lane remains externally blocked.
 **Verdict:** the locally executable heading and OCR residuals are disposed.
 Historical puzzle-era TXT and the physical-copy inspection remain explicit
 external gaps. Full report:
-[GSMG_FRESH_BRAINSTORM_RESIDUAL_AUDIT](../../doc/GSMG_FRESH_BRAINSTORM_RESIDUAL_AUDIT.md).
+[GSMG_FRESH_BRAINSTORM_RESIDUAL_AUDIT](../../docs/GSMG_FRESH_BRAINSTORM_RESIDUAL_AUDIT.md).
 
 ## Phase 253 -- bounded Blowfish/Camellia/SEED OpenSSL-container recheck: curated candidates clean (2026-08-13)
 
@@ -15959,7 +15959,7 @@ The Phase-253 SEED scope is separately fixed at 650 candidates, digest
 `IZLKESEEDQPPEN`. The self-test now pins the full source accounting, manifest,
 94 multi-source candidates, bucket totals, overlap metrics, evaluation totals,
 and both scope identities. Full report:
-[GSMG_648_WORDLIST_PROVENANCE_REVIEW](../../doc/GSMG_648_WORDLIST_PROVENANCE_REVIEW.md).
+[GSMG_648_WORDLIST_PROVENANCE_REVIEW](../../docs/GSMG_648_WORDLIST_PROVENANCE_REVIEW.md).
 
 ## Phase 255 -- excluded-wordlist coverage matrix: six small menu-gap lists closed negative (2026-08-13)
 
@@ -15999,7 +15999,7 @@ gross 1,373,040 figure is not presented as wholly novel coverage.
 lists. The remaining excluded volume does not warrant a broad menu sweep under
 the current weak Blowfish/Camellia prior and already-addressed SEED clues. Full
 matrix and reproduction commands:
-[GSMG_EXCLUDED_WORDLIST_COVERAGE_MATRIX](../../doc/GSMG_EXCLUDED_WORDLIST_COVERAGE_MATRIX.md).
+[GSMG_EXCLUDED_WORDLIST_COVERAGE_MATRIX](../../docs/GSMG_EXCLUDED_WORDLIST_COVERAGE_MATRIX.md).
 
 **Scope clarification.** The original 648-candidate corpus remains
 reproducibly frozen (`extended_cipher_recheck.CURATED_FILES` is untouched;
@@ -16007,7 +16007,7 @@ none of the six Phase 255 sources or the two Phase 253 SEED-specific leads
 were merged into it). Phase 255 improved *candidate-selection methodology and
 coverage documentation*, not the base wordlist itself, and "high value" is
 still undefined at the candidate level — the old file-level tiers are
-explicitly non-ordinal ([GSMG_648_WORDLIST_PROVENANCE_REVIEW](../../doc/GSMG_648_WORDLIST_PROVENANCE_REVIEW.md)).
+explicitly non-ordinal ([GSMG_648_WORDLIST_PROVENANCE_REVIEW](../../docs/GSMG_648_WORDLIST_PROVENANCE_REVIEW.md)).
 Some potentially valuable material also remains externally unavailable
 (the physical-book gatefold, historical DNS TXT records), and large
 raw/generated sources stay intentionally excluded. The defensible claim is:
@@ -16110,7 +16110,7 @@ level this registry operates at -- V2 replaces file-level tiers with
 candidate-level, rule-derived classification, not with human judgment of
 each string's individual merit. Full registry, rule table, promotion
 accounting, and backfill detail:
-[GSMG_V2_CANDIDATE_REGISTRY](../../doc/GSMG_V2_CANDIDATE_REGISTRY.md).
+[GSMG_V2_CANDIDATE_REGISTRY](../../docs/GSMG_V2_CANDIDATE_REGISTRY.md).
 
 ## Phase 257 -- V2 residual oracle backfill: 21-candidate targeted closure, zero hits (2026-08-13)
 
@@ -16145,7 +16145,7 @@ and rationale narrow.
 **Verdict:** every candidate V2 newly adds to the historical corpus now has
 current direct passphrase-oracle coverage across CBC, ECB, stream, and Key
 Wrap. No broad V2 rerun is needed. Full scope and reproduction:
-[GSMG_V2_RESIDUAL_ORACLE_BACKFILL](../../doc/GSMG_V2_RESIDUAL_ORACLE_BACKFILL.md).
+[GSMG_V2_RESIDUAL_ORACLE_BACKFILL](../../docs/GSMG_V2_RESIDUAL_ORACLE_BACKFILL.md).
 
 ## Phase 258 -- Phase-1 icon symbol layer: “opposites attract” established as instruction/illustration, no second key (2026-08-13)
 
@@ -16182,7 +16182,7 @@ an already-consumed Stage-1 illustration is a newly selected endgame output.
 **Verdict:** positive interpretive layer, negative second-payload/key claim.
 The most defensible new noun is `magnet`, but no creator-authored step selects
 it as output. Full provenance, artifact facts, scope, and reproduction:
-[GSMG_PHASE1_ICON_SYMBOL_LAYER_AUDIT](../../doc/GSMG_PHASE1_ICON_SYMBOL_LAYER_AUDIT.md).
+[GSMG_PHASE1_ICON_SYMBOL_LAYER_AUDIT](../../docs/GSMG_PHASE1_ICON_SYMBOL_LAYER_AUDIT.md).
 
 ## Phase 259 -- physical Cosmic Duality book pages 57-58 recovered: G-MSL-001's last uninspected source reviewed, negative (2026-08-13)
 
@@ -16226,7 +16226,7 @@ fixed after review.
 
 Independent review (2026-08-13) cross-checked this transcription against two
 already-existing sources and found it consistent, catching two OCR errors in
-prior partial coverage of this same content: `doc/telegram_shortlist_fullsize/60353.txt:1133`
+prior partial coverage of this same content: `docs/telegram_shortlist_fullsize/60353.txt:1133`
 already contained most of page 58's text (imperfectly -- "166" for `1656`,
 "188" for `585`, and a garbled, duplicated Muhammad quote), and
 `wordlists/gsmg/cosmic_duality_book_screenshot_ocr.txt:2841` already had the
@@ -16773,7 +16773,7 @@ family recorded above.
 ## Phase 270 -- P32 trailing blob as the Phase 3.2 sibling-output payload: role-separation hypothesis tested, 0 hits (2026-08-14)
 
 Filed from
-[doc/Brainstorms/2026-08-14 - P32 Trailing Sibling-Output Password Path.md](../../doc/Brainstorms/2026-08-14%20-%20P32%20Trailing%20Sibling-Output%20Password%20Path.md).
+[docs/Brainstorms/2026-08-14 - P32 Trailing Sibling-Output Password Path.md](../../docs/Brainstorms/2026-08-14%20-%20P32%20Trailing%20Sibling-Output%20Password%20Path.md).
 Phases 265/266/267-269 tested individual sentences/fragments/reuse from the
 Phase 2/3/3.2 decrypted chain as direct `P32_TRAILING` passwords. None of
 those audits treated the Phase 3.2.1 Beaufort speech and the Phase 3.2.2
@@ -16882,7 +16882,7 @@ new authenticated selector, not additional unbounded endpoint arithmetic.
 ## Phase 271 -- external fork re-audit (family 6, blob-literal/code-context archaeology): independent ~35,000-combination salt/cross-blob sweep and chess-board-construction lead both closed by a third party; several genuinely unexhausted leads surfaced (2026-08-14)
 
 Filed from
-[doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md](../../doc/Brainstorms/2026-08-14%20-%20P32%20New%20Attack%20Surfaces%20Beyond%20Text%20Recombination.md),
+[docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md](../../docs/Brainstorms/2026-08-14%20-%20P32%20New%20Attack%20Surfaces%20Beyond%20Text%20Recombination.md),
 family 6 (exact blob-literal and code-context archaeology). Phase 25 first
 confirmed `P32TRAILING`'s and `URLBLOB`'s provenance against the
 independently-maintained `HosterjackAGV/gsmg-5btc-puzzle` fork's
@@ -18172,7 +18172,7 @@ unbounded textual search this model was designed to avoid.
 ## Phase 290 -- P1A: canonical-sentinel oracle backfill for the DBBI/FAED brainstorm's already-materialized outputs (2026-08-15)
 
 `p1a_sentinel_backfill.py`. Closes the gap identified in
-`doc/Brainstorms/2026-08-15 - Passphrase Oracle False-Negative Surface.md`:
+`docs/Brainstorms/2026-08-15 - Passphrase Oracle False-Negative Surface.md`:
 several of the sixteen fresh DBBI/FAED brainstorm models (Phases 273-289)
 compute deterministic, fully-defined strings that were only ever checked
 against their own source data (self-referential equality, exact-target
@@ -18181,7 +18181,7 @@ lookup, etc.) and never run through this project's actual AES blob oracle
 promoting an *interpreted* result, but it does not by itself constitute an
 oracle check of the raw materialized bytes.
 
-`doc/Brainstorms/2026-08-15 - Canonical Sentinel Inventory (P0A).md` audited
+`docs/Brainstorms/2026-08-15 - Canonical Sentinel Inventory (P0A).md` audited
 all sixteen models' report objects and found 40 strings/digests, across
 three models, that are fully materialized without any unauthored index,
 alphabet, or gap choice, are not self-flagged degenerate or tautological,
@@ -18227,7 +18227,7 @@ separately, not yet done).
 ## Phase 291 -- Bounded primary-source delta search for DBBI/FAED: negative, branch formally parked (2026-08-15)
 
 Executes the source-archaeology posture from
-`doc/Brainstorms/2026-08-14 - DBBI FAED Post-Model Synthesis and Reopening Conditions.md`'s
+`docs/Brainstorms/2026-08-14 - DBBI FAED Post-Model Synthesis and Reopening Conditions.md`'s
 "Recommended next posture": prefer a genuinely new **reopening packet**
 (source, exact quote/bytes, selected model, fixed parameters, consumer,
 falsification rule) over another self-generated decoder family, and if none
@@ -18268,12 +18268,12 @@ is expected to be low-yield by construction; a future re-check should wait
 for a natural trigger (a new fork push, a new archive capture, or new
 creator-channel activity) rather than being scheduled on a fixed cadence.
 Work moves to the four already-scoped P32 family-10 leads in
-`doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md`.
+`docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md`.
 
 ## Phase 292 -- Candidate family 10 executed: four fork-surfaced residual leads against all four blobs, negative (2026-08-15)
 
 `tools/gsmg/p32_family10_fork_leads_audit.py` executes family 10 from
-`doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md`,
+`docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text Recombination.md`,
 surfaced by the `HosterjackAGV/gsmg-5btc-puzzle` fork's `docs/LOOSE-ENDS.md`
 (Phase 271). Each of the four leads pairs an artifact this project already
 has authenticated with one specific, narrow, previously-untested operation.
@@ -18342,7 +18342,7 @@ closed outright barring a new primary-source variant of either artifact.
 ## Phase 293 -- `mirror9` direct substitution on full DBBI/FAED: negative (2026-08-16)
 
 `dbbi_faed_mirror9_direct_substitution_audit.py` executes idea 3 from
-`doc/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md`, against
+`docs/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md`, against
 the full raw `DBBI`/`FAED` streams (idea 1's "remainder" framing was checked
 first in that same brainstorm session and found unexecutable -- no
 authenticated mapping exists from DBBI's raw positions to characters
@@ -18407,9 +18407,9 @@ operation on these identifiers beyond "try them literally."
 ## Phase 295 -- Full Phase 3.2.1 plaintext reversal: negative (2026-08-16)
 
 `phase321_full_text_reversal_audit.py` extends the authenticated `CIAO
-BELLA O` -> `O BELLA CIAO` tail reversal (`doc/GSMG_BYE_CIAO_PROVENANCE_AUDIT.md`)
+BELLA O` -> `O BELLA CIAO` tail reversal (`docs/GSMG_BYE_CIAO_PROVENANCE_AUDIT.md`)
 to the full Phase 3.2.1 monologue, per the open item flagged in
-`doc/Brainstorms/2026-08-15 - Phase 3 Part 5-6 Riddle Close Read.md`. The
+`docs/Brainstorms/2026-08-15 - Phase 3 Part 5-6 Riddle Close Read.md`. The
 "reverse the whole stream" trick is itself precedented in this project
 (Phase 7's 2023-02-23 binary message was only crackable reversed as one
 unit). The exact 331-word block is extracted mechanically from `README.md`
@@ -18440,9 +18440,9 @@ own authenticated boundary, not another arbitrary word/line split.
 ## Phase 296 -- QR finder-ring texture: reindex/dither/JPEG-origin trio, negative but sharpens the picture (2026-08-16)
 
 `qr_finder_ring_texture_reindex_dither_audit.py` executes ideas 3, 6, and 7
-from `doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture
+from `docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture
 Investigation.md` against the real pixel data in
-`doc/img/gsmg_puzzle_stage1.png`. This is image forensics on a
+`docs/img/gsmg_puzzle_stage1.png`. This is image forensics on a
 non-cryptographic artifact (the QR code's finder-pattern "eye" rings show a
 structured gray antialiasing-like texture of uncertain origin), not an AES
 blob attempt -- no oracle involved, exact pixel-level structural comparison
@@ -18494,7 +18494,7 @@ the falsification arguments above, not a parameter variant.
 ## Phase 297 -- Joint DBBI x FAED positional co-occurrence matrix: negative (2026-08-16)
 
 `dbbi_faed_joint_positional_matrix_audit.py` executes idea 2 from
-`doc/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md`, unblocked
+`docs/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md`, unblocked
 by that same brainstorm's dedup check (the closed six-lane audit's 8
 statistics are per-lane/per-column equality/residual measures, none of
 which build or sum a joint matrix -- this is a genuinely different
@@ -18530,13 +18530,13 @@ candidate-derivation rule from the matrix -- not a parameter variant of
 ## Phase 298 -- QR finder-ring texture: real free-generator comparison, mixed result (2026-08-16)
 
 `qr_finder_ring_texture_generator_comparison_audit.py` executes ideas 1/2
-(the last open item) from `doc/Brainstorms/2026-08-16 - QR Finder-Pattern
+(the last open item) from `docs/Brainstorms/2026-08-16 - QR Finder-Pattern
 Ring Texture Investigation.md`: fetch the puzzle's exact payload
 (`https://www.blockchain.com/btc/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`)
 through real free QR-generator services and check whether any reproduces
 the eyes-only gray antialiasing texture found in `gsmg_puzzle_stage1.png`'s
 finder squares. Output PNGs from 3 services were saved locally
-(`doc/img/qr_generator_comparison_*.png`) so the analysis is reproducible
+(`docs/img/qr_generator_comparison_*.png`) so the analysis is reproducible
 without a live network dependency.
 
 - **`api.qrserver.com`/goqr.me**: 1-bit indexed PNG output -- structurally
@@ -18596,7 +18596,7 @@ zero antialiasing (its border is disconnected into many small components,
 which the size/aspect-ratio component filter missed); direct pixel
 inspection corrected this -- it has ordinary edge AA like every other
 config, just distributed across more, smaller shapes. Three renders are
-saved as reproducible exemplars: `doc/img/qr_generator_comparison_qrcode_monkey_frame3_ball0.png`,
+saved as reproducible exemplars: `docs/img/qr_generator_comparison_qrcode_monkey_frame3_ball0.png`,
 `..._frame8_ball0.png`, `..._frame16_ball0.png`.
 `qr_finder_ring_texture_eye_style_sweep_audit.py` pins the 16/20-value
 catalog and the three exemplars' non-zero gray counts.
@@ -18615,7 +18615,7 @@ item) -- not another parameter sweep of this generator's style catalog.
 ## Phase 300 -- QR finder-ring texture: one-shot categorical-palette render, negative (2026-08-16)
 
 `qr_finder_ring_texture_categorical_render_audit.py` executes idea 4 of
-"Divergence pass 2" in `doc/Brainstorms/2026-08-16 - QR Finder-Pattern
+"Divergence pass 2" in `docs/Brainstorms/2026-08-16 - QR Finder-Pattern
 Ring Texture Investigation.md` -- a new framing distinct from Phases
 296/298/299 (which all asked what *mechanism* produced the texture): does
 the already-measured pixel data encode anything if rendered and inspected
@@ -18641,7 +18641,7 @@ consistently uses the 15/16 pair (a boundary-antialiasing asymmetry
 between edges, not a distinct shape), and the one cyan stripe is exactly
 the row-41 anomaly Phase 296 already found. A self-test pins the palette
 completeness, cross-eye identity, and the saved reference render
-(`doc/img/gsmg_puzzle_stage1_qr_finder_categorical_palette_render.png`).
+(`docs/img/gsmg_puzzle_stage1_qr_finder_categorical_palette_render.png`).
 
 **Verdict:** closed negative, one-shot as designed. This is the first
 result from "Divergence pass 2" (reading the texture as data rather than
@@ -18763,7 +18763,7 @@ pixel data) visualization was produced extrapolating the top band's real
 = exactly 3x the 7-row tile) via
 `qr_finder_ring_texture_center_square_continuation_render.py` --
 saved as
-`doc/img/gsmg_puzzle_stage1_qr_finder_center_square_pattern_continuation.png`,
+`docs/img/gsmg_puzzle_stage1_qr_finder_center_square_pattern_continuation.png`,
 filled region outlined in magenta and self-tested to confirm no real
 pixels were altered. The pattern continues with no new shape or
 discontinuity, mildly reinforcing the periodic-tiling-artifact reading;
@@ -18999,9 +18999,9 @@ this project's other parked P0 gaps. Does not reopen `G-MSL-001`'s
 ## Phase 309 -- Legik's "Bacon cipher" observation on DBBI: reconstructed and closed negative, three years unchecked (2026-08-17)
 
 Message `17790` (2023-12-19, solver "Legik",
-`doc/telegram_shortlist_fullsize/17790.txt`), captioned "it turned out
+`docs/telegram_shortlist_fullsize/17790.txt`), captioned "it turned out
 something like the Bacon cipher" against DBBI, sat in the Stage-2 media
-shortlist triage (`doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md`) flagged by keyword
+shortlist triage (`docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md`) flagged by keyword
 but never actually reproduced or checked -- `grep -i bacon` over the whole
 of this file returned zero hits before this phase.
 
@@ -19112,7 +19112,7 @@ transcribed from the user's own photographs of the physical copy -- a real
 artifact, not a plausibility guess, unlike Kahn's *The Codebreakers*) as a
 running (non-repeating) additive key over DBBI/FAED's checkerboard
 code-slot sequence. The book has only ever been searched for a hidden
-riddle *sentence* before now (`doc/Brainstorms/2026-08-15 - GSMG Media and
+riddle *sentence* before now (`docs/Brainstorms/2026-08-15 - GSMG Media and
 Citation Inventory.md`); this tests a structurally different question --
 the prose as raw key material, not as a source of a quotable line.
 
@@ -19181,10 +19181,10 @@ system (not the 11-letter one) is the correct 1553 target.
 
 ## Phase 313 -- "The Warning" (Logic) unused remainder: lexical test negative, structural fork-selection review inconclusive (2026-08-17)
 
-Follow-up to this puzzle's `doc/Brainstorms/2026-08-17 - The Warning (Logic) Phase 2-3
+Follow-up to this puzzle's `docs/Brainstorms/2026-08-17 - The Warning (Logic) Phase 2-3
 Meaning Close Read.md`, which established that Logic's "The Warning" is a
 *confirmed* creator source (its opening lines are the verified Stage 0/1 URL,
-icon-rebus answer, and Phase 1 form password -- `doc/GSMG_PUZZLE.md` lines
+icon-rebus answer, and Phase 1 form password -- `docs/GSMG_PUZZLE.md` lines
 78/91), and that the remainder of the song -- past that first Phase Two line
 -- has never been tried as password/key material anywhere in this project.
 Two independent readings were proposed and both were pursued per instruction.
@@ -19241,7 +19241,7 @@ on. The broader interpretive question stays open.
 
 ## Phase 314 -- Architect monologue's "no film equivalent" rows (6/7/14) as password material: negative (2026-08-18)
 
-Follow-up to `doc/Brainstorms/2026-08-17 - Architect Monologue vs Film
+Follow-up to `docs/Brainstorms/2026-08-17 - Architect Monologue vs Film
 Substitution Table.md`, which identifies rows 6, 7, 14, and 15 as the only
 sentences in the Phase 3.2 Architect monologue with zero counterpart
 anywhere in *The Matrix Reloaded* source -- pure creator voice layered onto
@@ -19284,7 +19284,7 @@ the same four sentences.
 
 ## Phase 315 -- Mr. Robot identity-theme show terms as password material: negative (2026-08-18)
 
-Follow-up to `doc/Brainstorms/2026-08-18 - Two Sloppy Days x Creator
+Follow-up to `docs/Brainstorms/2026-08-18 - Two Sloppy Days x Creator
 Background Profile Brainstorm.md` ideas 11-15, which established the
 creator's *Mr. Robot* engagement is personal and confirmed (msg `9592`'s
 direct 2023 quote hoping "the last scene of mr. Robot becomes a reality"),
@@ -19323,7 +19323,7 @@ numbers with a keyboard, so is deleting money(debt)" -- closely echoing
 *Mr. Robot*'s "5/9" debt-erasure hack premise in the creator's own words,
 predating this project's awareness of that thematic connection entirely.
 Combined with two already-catalogued-but-previously-unmotivated candidates
-from `doc/Brainstorms/2026-08-15 - GSMG Media and Citation Inventory.md`'s
+from `docs/Brainstorms/2026-08-15 - GSMG Media and Citation Inventory.md`'s
 "round 3" section -- "Proof of Keys" (Trace Mayer's campaign, launched 3
 Jan 2019, the same date as the already-confirmed *Times* headline this
 puzzle uses for Phase 3 part 6) and the QuadrigaCX collapse (Gerald Cotten
@@ -19403,7 +19403,7 @@ key without an unmotivated truncation choice).
 
 `tools/gsmg/dbbi_base9_bignum_audit.py` tests the closed set implied by
 this project's own already-documented "four unknowns" list
-(`doc/GSMG_PUZZLE.md`), which names the a-i digit mapping (a0i8 vs a1i9) as
+(`docs/GSMG_PUZZLE.md`), which names the a-i digit mapping (a0i8 vs a1i9) as
 a genuine open ambiguity: 2 digit mappings x 2 read directions = 4 base
 integers for DBBI. Each is checked as (1) a direct secp256k1 private key
 (reduced mod curve order, packed to 32 bytes) against both known project
@@ -19423,7 +19423,7 @@ signal for (`{b,e}` escape pair, rank 1/36).
 
 Creative idea from the same brainstorm: this puzzle's own Stage 0 already
 uses a spiral-read grid extraction (the "seed is planted" image decode,
-`doc/GSMG_PUZZLE.md` Stage 0) -- a device the creator is independently
+`docs/GSMG_PUZZLE.md` Stage 0) -- a device the creator is independently
 confirmed to reach for. `matrixsum_permutation_sweep.py` already fixes the
 only clue-supported bounded shapes this material may be reshaped into (raw
 DBBI 91=7x13/13x7; `{b,e}`-segmented DBBI 63=7x9/9x7; raw FAED 570=15x38/
@@ -19512,7 +19512,7 @@ P32TRAILING and SALPH remain open with no known password.
 Distinct mechanism from Phase 310/311 (which ADD a numeric key to the
 checkerboard code-slot sequence): this PERMUTES the same sequence via a
 keyed columnar transposition -- the real second stage of the historical
-WWI ADFGVX cipher, making concrete `doc/GSMG_PUZZLE.md`'s "unknown #4"
+WWI ADFGVX cipher, making concrete `docs/GSMG_PUZZLE.md`'s "unknown #4"
 (a transposition/over-encryption layer) as a specific historical recipe
 rather than an unspecified one. `tools/gsmg/dbbi_faed_adfgvx_transposition_audit.py`
 segments DBBI/FAED into their intrinsic 0-24 code-slot sequence (reusing
@@ -19577,7 +19577,7 @@ code at all (only secp256k1 EC math for a different problem), but its
 host-side Rust/CUDA scaffolding (cudarc wiring, build.rs nvcc pattern,
 checkpoint/output conventions, GPU launch pattern) was reusable. Built
 `tools/gpu_oracle/` (new Rust+CUDA project, full writeup in
-[GSMG_GPU_ORACLE](../../doc/GSMG_GPU_ORACLE.md)): a CUDA kernel implementing
+[GSMG_GPU_ORACLE](../../docs/GSMG_GPU_ORACLE.md)): a CUDA kernel implementing
 MD5/SHA-1/SHA-256, PBKDF2-HMAC-SHA256, legacy `EVP_BytesToKey`, and
 AES-128/192/256-CBC decrypt, gated by the same PKCS7 + printable-z-score +
 structural-binary-plaintext logic as `cb_common.py`. Validated via a
@@ -19610,7 +19610,7 @@ existing ledger fact).
 **Artifacts:** `tools/gpu_oracle/` (Rust+CUDA project);
 `tools/gsmg/macro_clue_permutation_combinations.py`;
 `wordlists/gsmg/macro_clue_permutation_combinations.txt`;
-[doc/GSMG_GPU_ORACLE.md](../../doc/GSMG_GPU_ORACLE.md).
+[docs/GSMG_GPU_ORACLE.md](../../docs/GSMG_GPU_ORACLE.md).
 
 **Reopen condition:** the fragment-combination result reopens only if a new
 creator-authored fragment surfaces (making it a 9+-fragment space) or if
@@ -19664,7 +19664,7 @@ this GPU tool, not new -- already closed by Phase 83/90 under the same
 **Supersedes/corrects:** none.
 
 **Artifacts:** `wordlists/gsmg/medium_curated_all.txt` (pre-existing,
-unchanged); [doc/GSMG_GPU_ORACLE.md](../../doc/GSMG_GPU_ORACLE.md) updated
+unchanged); [docs/GSMG_GPU_ORACLE.md](../../docs/GSMG_GPU_ORACLE.md) updated
 with this run.
 
 **Reopen condition:** only if Tier 1-3's own source material changes
@@ -19958,7 +19958,7 @@ restored:
 
 `/puzzle` is still a bare 1048x1556 RGBA PNG. Its SHA-256 is
 `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830`,
-byte-for-byte identical to `doc/img/gsmg_puzzle_stage1.png`. The two
+byte-for-byte identical to `docs/img/gsmg_puzzle_stage1.png`. The two
 textareas on the Phase 2/3 page and the two textareas on the
 SalPhaseIon/Cosmic Duality page are each byte-identical to the repository's
 archived payload after whitespace normalization (lengths 896, 5,484, 1,075,
@@ -20424,7 +20424,7 @@ subset size.
 
 ## Phase 335 -- Model 11 (81+10 FSM) report-plumbing fix closed; P0A/P1A sentinel backfill extended to 42 candidates: negative (2026-08-20)
 
-**Question:** the Canonical Sentinel Inventory (P0A, `doc/Brainstorms/2026-08-15
+**Question:** the Canonical Sentinel Inventory (P0A, `docs/Brainstorms/2026-08-15
 - Canonical Sentinel Inventory (P0A).md`) scored `dbbi_faed_fsm_audit.py`'s
 model (a fixed 81-state-table + 10-symbol-trailer Moore-machine serialization
 of DBBI, driven by FAED as the input tape) "conditionally eligible": its
@@ -20486,7 +20486,7 @@ there.
 
 ## Phase 336 -- B1 "half and better half" combine algebra, bounded pilot: negative (2026-08-20)
 
-**Question:** `doc/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
+**Question:** `docs/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
 Expansion.md` (a fresh brainstorm ranking un-executed detector-coverage
 ideas) ranks its B1 idea ("two-half algebra within one plaintext") #2 by
 expected impact: the existing oracle checks a decrypt's first two 32-byte
@@ -20806,7 +20806,7 @@ phase count. Does not change Phase 336/337/338's recorded dispositions.
 **Artifacts:** `tools/gsmg/half_better_half_algebra_audit.py`, `tools/gsmg/
 sliding_key_window_audit.py`, `tools/gsmg/embedded_key_format_scanner_
 audit.py` (all three: prize target added, fail-closed Bloom loading, live
-confirmation, digest enforcement, hit provenance); `doc/GSMG_HOME.md`
+confirmation, digest enforcement, hit provenance); `docs/GSMG_HOME.md`
 (phase count).
 
 **Reopen condition:** none specific -- this closes a correctness-debt gap
@@ -20887,7 +20887,7 @@ result -- each needs its own scoping decision before being run.
 
 ## Phase 341 -- Seed 1: solved-boundary rule audit with leave-one-out controls: positive, calibration-only disposition (2026-08-20)
 
-**Question:** `doc/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
+**Question:** `docs/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
 Portfolio.md`'s seed 1, ranked #1 in that note: do this project's
 candidate-construction habits (component order, connected/no-separator
 assembly, instruction-selected casing, literal-versus-prefix rules)
@@ -21253,7 +21253,7 @@ across exactly the three requested types (`contains`, `published_before`,
 fields -- `observed_at`, `probably_authored_at`, `first_publicly_seen` --
 each either an exact ISO string, a `{not_before/not_after}` bound, or `None`
 ("not documented"), never a guess; every node and edge carries an explicit
-citation to a FINDINGS.md phase number or a `doc/GSMG_*.md` file. The
+citation to a FINDINGS.md phase number or a `docs/GSMG_*.md` file. The
 restored (2026-08) live `gsmg.io` deployment is modeled per the user's
 explicit instruction as `attribution="unknown"` (Phase 329 left operator
 identity unresolved), never `"creator"`, and this is mechanically enforced,
@@ -21359,14 +21359,14 @@ this repo's own history (which includes the imported `puzzlehunt/gsmgio-
 99bd811:SalPhaselonCosmicDuality.png | sha256sum` independently
 recomputed the screenshot's hash rather than trusting the user's quoted
 value. Also checked whether this fact was already recorded anywhere in
-this repo (it was, partially: `doc/GSMG_SALPHASEION_RESPONSIVE_WRAP_
+this repo (it was, partially: `docs/GSMG_SALPHASEION_RESPONSIVE_WRAP_
 AUDIT.md` already cites the same screenshot commit and hash for an
 unrelated pixel-geometry analysis -- Phase 344's research pass simply
 never cross-referenced that doc).
 
 **Result:** every claim verified exactly as stated:
 - `9d99692` (Richard Eames / "Naddiseo", a community researcher per
-  `doc/GSMG_PUZZLE.md`, not the creator), 2021-03-20 14:24:27 -0600,
+  `docs/GSMG_PUZZLE.md`, not the creator), 2021-03-20 14:24:27 -0600,
   "Update README.md": adds "Hashing the text gets you to the next phase,
   SalPhaseIon & Cosmic Duality. Which text to hash, and which door to
   insert it into is not currently public knowledge...".
@@ -21514,7 +21514,7 @@ and the 14,551-item expanded corpus are completely unaffected -- only
 cross-check against `curated_candidate_corpus_audit.build()` was
 restored now that the drift blocking it is gone. Along the way, a
 second, unrelated issue was found and fixed with the user's explicit
-go-ahead (only this session was active at the time): `doc/GSMG_GPU_
+go-ahead (only this session was active at the time): `docs/GSMG_GPU_
 ORACLE.md`'s frontmatter used `result: infrastructure`, not a valid
 controlled-vocabulary value; changed `type: audit` -> `type: source`
 (which does not require `result`), matching the document's own prose
@@ -21544,7 +21544,7 @@ citations rather than retyped from memory: `https://gsmg.io/`; the exact
 SalPhaseIon route
 `https://gsmg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32`
 (from commit `8382341`, already independently re-verified in Phase 345);
-`https://github.com/HosterjackAGV/gsmg-5btc-puzzle` (per `doc/GSMG_
+`https://github.com/HosterjackAGV/gsmg-5btc-puzzle` (per `docs/GSMG_
 EXTERNAL_ARCHIVE_AUDIT.md`). One plain read-only HTTP GET per URL for
 the baseline (no JS engine, no form, nothing executed -- `urllib.
 request` only), recording raw SHA-256, a whitespace-normalized SHA-256
@@ -21631,7 +21631,7 @@ re-check -- not authorized to start by this result alone.
 **Question:** can an identical candidate and exact crypto configuration
 produce independently decrypted blobs with the same strong, predeclared
 structure, even though each body separately missed the earlier detectors?
-This is Seed 6 from `doc/Brainstorms/2026-08-20 - Post-Phase-340 Future
+This is Seed 6 from `docs/Brainstorms/2026-08-20 - Post-Phase-340 Future
 Search Portfolio.md`, authorized by the user after Phase 347's provenance
 baseline showed no movement. The purpose is to test exact cross-output
 structure before considering D1's substantially weaker aggregate-language
@@ -21841,7 +21841,7 @@ Contracts were frozen from primary implementations/specifications: [BIP
 Bitcoin Address Utility's `MiniKeyPair.cs`](https://github.com/casascius/Bitcoin-Address-Utility/blob/master/Model/MiniKeyPair.cs),
 [SLIP-0132](https://github.com/satoshilabs/slips/blob/master/slip-0132.md), and
 Bitcoin Core's [`descriptor.cpp`](https://github.com/bitcoin/bitcoin/blob/master/src/script/descriptor.cpp),
-[`descriptors.md`](https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md),
+[`descriptors.md`](https://github.com/bitcoin/bitcoin/blob/master/docs/descriptors.md),
 and [`walletdb.cpp`](https://github.com/bitcoin/bitcoin/blob/master/src/wallet/walletdb.cpp).
 A structurally valid unrelated object was predeclared as review material only;
 promotion required a scalar-bearing object to derive to the prize or Phase-331
@@ -21953,7 +21953,7 @@ falsified directly against the primary source, not merely under-tested.
 Negative; closes before requiring the more elaborate 6-step terminal-
 semantics audit that would otherwise have been Phase 351.
 
-**Facts affected:** adds F-CHAIN-018 (see `doc/GSMG_FACT_LEDGER.md`) --
+**Facts affected:** adds F-CHAIN-018 (see `docs/GSMG_FACT_LEDGER.md`) --
 Phase 2/Phase 3's authenticated plaintext contains no control bytes of any
 kind, closing the terminal-control-byte reading of "worst gear" and of the
 Phase 3->3.2 boundary.
@@ -22042,7 +22042,7 @@ media file that hasn't yet been run through the same toolkit.
 
 ## Phase 353 -- is the 14x14 rabbit grid an enlarged crop of the page's own QR code? Negative (2026-08-21)
 
-**Question:** the Stage-0 page (`doc/img/gsmg_puzzle_stage1.png`) contains
+**Question:** the Stage-0 page (`docs/img/gsmg_puzzle_stage1.png`) contains
 two black/white grid-like structures: the 14x14 `follow_the_white_rabbit.png`
 grid (spiral-decodes to `gsmg.io/theseedisplanted`, Phase-verified in
 `grid_spiral.py`) and, in the same page's footer, a real embedded QR code
@@ -22052,8 +22052,8 @@ actually an enlarged crop of some 14x14 region of the QR's own module
 matrix, under some rotation/reflection -- i.e. is one structure secretly
 derived from the other?
 
-**Frozen inputs:** `doc/img/gsmg_puzzle_stage1.png` (sha256
-`38125bbd...`, same file Phase 73 pinned) and `doc/img/gsmg_rabbit_hint.png`
+**Frozen inputs:** `docs/img/gsmg_puzzle_stage1.png` (sha256
+`38125bbd...`, same file Phase 73 pinned) and `docs/img/gsmg_rabbit_hint.png`
 (sha256 `5e8d84b8...`, byte-identical to the community-fork/mirror copy of
 `follow_the_white_rabbit.png`). The QR's real module matrix -- not a
 freshly-generated QR -- is extracted directly from the source PNG via
@@ -22121,7 +22121,7 @@ from three predeclared sides of the `#FAFAFA` ring predict the fourth, leaving
 a stable residual that is better defined than the full 345-pixel texture?
 
 **Frozen inputs:** exact RGB equality to `(250,250,250)` in the first 48x49
-finder box of pinned `doc/img/gsmg_puzzle_stage1.png` (SHA-256
+finder box of pinned `docs/img/gsmg_puzzle_stage1.png` (SHA-256
 `38125bbd...`). The other two eyes are used only to assert byte identity, not
 as independent samples. Four disjoint finder-relative bands contain all 345
 `#FAFAFA` pixels and define 749 prediction sites: top/bottom `7x34`, left
@@ -22173,7 +22173,7 @@ before either was used as evidence.
 **Artifacts:** `tools/gsmg/qr_fafafa_tile_predictability_audit.py` (pinned
 source hash, deterministic controls, planted positive, exact real tile/fold/
 confusion/residual self-tests); originating brainstorm:
-`doc/Brainstorms/2026-08-21 - QR FAFAFA Full-Mask Pattern Identification
+`docs/Brainstorms/2026-08-21 - QR FAFAFA Full-Mask Pattern Identification
 Brainstorm.md`.
 
 **Reopen condition:** an exact historical asset/render path reproducing the
@@ -22384,7 +22384,7 @@ plus exact byte verification; self-test now pins all twelve source-image copies.
 **Result:** 129 rasters received byte-exact search; 35 flat/lossless rasters
 also received full palette-remapped/symmetry search. **36 total hits in exactly
 three files:** twelve canonical module copies in `puzzle.png`, the same twelve
-in byte-identical `doc/img/gsmg_puzzle_stage1.png`, and twelve in this project's
+in byte-identical `docs/img/gsmg_puzzle_stage1.png`, and twelve in this project's
 derived `gsmg_puzzle_stage1_383838_highlighted_red.png`, which leaves those QR
 pixels unchanged. Every hit is byte-exact `(255,255,255)/(250,250,250)` in the
 identity orientation. **Zero independent files, zero palette-remapped hits,
@@ -22532,7 +22532,7 @@ is observed truth. Braille remains closed by Phase 355.
 **Artifacts:** `tools/gsmg/qr_fafafa_six_variant_atlas_audit.py` (pinned
 source and patch hashes, planted additive positive, exact atlas/fold/center/
 null self-tests); false-color counterfactual
-`doc/img/gsmg_qr_fafafa_phase360_center_prediction.png`; originating full-mask
+`docs/img/gsmg_qr_fafafa_phase360_center_prediction.png`; originating full-mask
 brainstorm.
 
 **Reopen/next condition:** test the frozen 11 held-out-error sites as one
@@ -22603,7 +22603,7 @@ without reopening Phase 305's negative irregular-row decoder family.
 **Artifacts:** `tools/gsmg/qr_fafafa_residual_identifiability_audit.py`
 (pinned signed residual, deterministic compactness controls, three exact center
 alternatives, self-tests); visualization
-`doc/img/gsmg_qr_fafafa_phase361_residual_and_ambiguity.png`.
+`docs/img/gsmg_qr_fafafa_phase361_residual_and_ambiguity.png`.
 
 **Reopen/next condition:** an evidenced generator or asset that independently
 forbids center interactions and selects one continuation; or an independently
@@ -22639,8 +22639,8 @@ lossless rasters also received equality-partition remap search. **144 total
 hits in exactly three files**, distributed identically in each: variant counts
 `12,3,6,12,3,12`, totaling the expected 48 patches across three finder eyes.
 The files are `puzzle.png`, byte-identical
-`doc/img/gsmg_puzzle_stage1.png`, and the later derived
-`doc/img/gsmg_puzzle_stage1_383838_highlighted_red.png`, which preserves the
+`docs/img/gsmg_puzzle_stage1.png`, and the later derived
+`docs/img/gsmg_puzzle_stage1_383838_highlighted_red.png`, which preserves the
 ring bytes. Every hit is byte-exact and in its source orientation. **Zero
 independent files and zero small-asset palette-remapped hits.**
 
@@ -22891,7 +22891,7 @@ source is known.
 **Artifacts:** `tools/gsmg/qr_fafafa_final_structural_closure_audit.py`
 (pinned source/order/results, planted repeated-tile control, 500 matched
 controls per family, self-test) and
-`doc/img/gsmg_qr_fafafa_phase365_final_closure.png`.
+`docs/img/gsmg_qr_fafafa_phase365_final_closure.png`.
 
 **Reopen/next condition:** only genuinely new external evidence -- a historical
 source/design bundle, exact earlier asset, or independently named generator or
@@ -22945,7 +22945,7 @@ chronologically impossible reading that `Bingo` endorsed Denis's later exact
 extraction.
 
 **Artifacts:** `tools/gsmg/eyes_transition_chronology_audit.py` and
-`doc/GSMG_EYES_TRANSITION_CHRONOLOGY_AUDIT.md`; permanent regression added to
+`docs/GSMG_EYES_TRANSITION_CHRONOLOGY_AUDIT.md`; permanent regression added to
 `tools/gsmg/test_recent_audits.py`. Creator clue ledger/index rows now record
 the exact temporal limit.
 
@@ -22989,7 +22989,7 @@ objects or select one cluster. The exact stop rule therefore fails at **5
 objects / 3 clusters**, not 1/1; no cipher or blob oracle is authorized.
 
 **Artifacts:** `tools/gsmg/snapshot_dependency_closure_audit.py` and
-`doc/GSMG_PRAISED_SNAPSHOT_DEPENDENCY_CLOSURE_AUDIT.md`; permanent regression
+`docs/GSMG_PRAISED_SNAPSHOT_DEPENDENCY_CLOSURE_AUDIT.md`; permanent regression
 added to `tools/gsmg/test_recent_audits.py` and message 53342's evidence-index
 scope corrected.
 
@@ -23073,14 +23073,14 @@ assumption about how these objects connect? "A phase closes one specific
 model under specific inputs, topology, and oracle. It does not necessarily
 close the underlying puzzle path."
 
-**Method:** built `doc/GSMG_FRONTIER_ASSUMPTION_LEDGER.md`, a per-phase
+**Method:** built `docs/GSMG_FRONTIER_ASSUMPTION_LEDGER.md`, a per-phase
 record (claim tested, authenticated inputs used, assumed edges, coverage
 scope, result, load-bearing assumptions) scoped to every phase making a
 real topological claim among the ten frontier objects/tokens (`DBBI`,
 `matrixsumlist`, `FAED`, `lastwordsbeforearchichoice`, `thispassword`,
 `SALPH`, `anstoo`, `COSMIC`, `P32TRAILING`, Architect/`BUT`/`HYE`/`BYE`/
 `CIAO`) -- not every phase that merely mentions one. Then
-`doc/GSMG_TOPOLOGY_AUDIT.md` scores eight named candidate topologies plus an
+`docs/GSMG_TOPOLOGY_AUDIT.md` scores eight named candidate topologies plus an
 explicit null topology against that ledger, on: authenticated tokens
 consumed, page/source order preserved, unsupported edges introduced,
 unresolved tokens left behind, compatibility with the Phase-341 solved-
@@ -23133,7 +23133,7 @@ directly tested and failed (Phases 104, 220, 238, and the 272-321 block).
 
 **Verdict:** not primarily an under-testing problem in the way "run more
 sweeps" would fix -- it is a premise-inheritance problem in exactly the
-place the user identified. `doc/GSMG_OPEN_GAP_REGISTRY.md`'s `G-YIN-001` row
+place the user identified. `docs/GSMG_OPEN_GAP_REGISTRY.md`'s `G-YIN-001` row
 is sharpened accordingly: its prior framing ("no operator is selected")
 narrowed the question to "which operator," which every one of the ~50
 tested phases already assumed the answer to; the actually-untested question
@@ -23147,8 +23147,8 @@ combinator; (2) transfer Phase 341's grammar forward to P32TRAILING, since
 its position is already authenticated and needs no new topology assumption;
 (3) do not add a 46th DBBI/FAED combinator without first doing (1).
 
-**Artifacts:** `doc/GSMG_FRONTIER_ASSUMPTION_LEDGER.md`,
-`doc/GSMG_TOPOLOGY_AUDIT.md`; `doc/GSMG_OPEN_GAP_REGISTRY.md`'s `G-YIN-001`
+**Artifacts:** `docs/GSMG_FRONTIER_ASSUMPTION_LEDGER.md`,
+`docs/GSMG_TOPOLOGY_AUDIT.md`; `docs/GSMG_OPEN_GAP_REGISTRY.md`'s `G-YIN-001`
 row updated with cross-references. No code changes -- this phase is a
 structural/evidentiary audit over already-completed phases, not a new
 cryptanalytic sweep.
@@ -23279,7 +23279,7 @@ each stream point toward two already-tracked, independent gaps
 
 **Artifacts:** `tools/gsmg/dbbi_faed_independent_consumer_audit.py`;
 permanent regression added to `tools/gsmg/test_recent_audits.py`.
-`doc/GSMG_TOPOLOGY_AUDIT.md` and `doc/GSMG_OPEN_GAP_REGISTRY.md`'s
+`docs/GSMG_TOPOLOGY_AUDIT.md` and `docs/GSMG_OPEN_GAP_REGISTRY.md`'s
 `G-YIN-001` row updated to record this as executed, not merely
 recommended.
 
@@ -23400,7 +23400,7 @@ should its possible operands -- including, but not limited to, `G-ARCH-001`
 > witness search, Phase 377 corrected twice same day, verdict: no direct
 > role-selecting witness found under three declared tests, no hard
 > contradiction detected under those checks, role remains underdetermined
-> and parked). See `doc/GSMG_TOPOLOGY_AUDIT.md`'s "Role discrimination
+> and parked). See `docs/GSMG_TOPOLOGY_AUDIT.md`'s "Role discrimination
 > result" and "Topology-identifiability result" sections. Not "not yet
 > run" as of this correction.
 
@@ -23409,9 +23409,9 @@ should its possible operands -- including, but not limited to, `G-ARCH-001`
 Phase-101 roles rather than a single asserted `G-ARCH-001` dependency;
 `Salted__` reworded to an OpenSSL envelope/passphrase-type fact, not a
 cipher-family selector); permanent regression added to
-`tools/gsmg/test_recent_audits.py`; `doc/GSMG_OPEN_GAP_REGISTRY.md`
+`tools/gsmg/test_recent_audits.py`; `docs/GSMG_OPEN_GAP_REGISTRY.md`
 (`G-ARCH-001` reverted to P1, `G-MSL-001` reverted to P0, both with
-corrected scope notes) and `doc/GSMG_TOPOLOGY_AUDIT.md` updated with the
+corrected scope notes) and `docs/GSMG_TOPOLOGY_AUDIT.md` updated with the
 corrected, softened frontier statement.
 
 ## Phase 373 -- `thispassword` role discrimination by calibrated topology scoring: inconclusive/model-dependent, corrected same-day (2026-08-22)
@@ -23533,7 +23533,7 @@ rule, no new "comparable" boundary was invented to force the gate closed.
 
 **Verdict: inconclusive/model-dependent.** `operand_ranking_licensed` is
 now `False` unconditionally (it requires both a calibration analog and
-modeling agreement; neither holds). `doc/GSMG_OPEN_GAP_REGISTRY.md`'s
+modeling agreement; neither holds). `docs/GSMG_OPEN_GAP_REGISTRY.md`'s
 statement that `thispassword` "structurally targets SALPH" is retracted.
 Phase 101's three `thispassword` roles remain unresolved. The script's
 self-test asserts the disagreement between the two modelings as a checked
@@ -23549,8 +23549,8 @@ corrected same-day: added `role_candidates_disputed()` alongside a fixed
 verdict changed to inconclusive/model-dependent,
 `operand_ranking_licensed` forced `False`); permanent regression
 `test_thispassword_role_topology_discrimination_audit` added to
-`tools/gsmg/test_recent_audits.py`; `doc/GSMG_OPEN_GAP_REGISTRY.md` and
-`doc/GSMG_TOPOLOGY_AUDIT.md` updated to remove the retracted "structurally
+`tools/gsmg/test_recent_audits.py`; `docs/GSMG_OPEN_GAP_REGISTRY.md` and
+`docs/GSMG_TOPOLOGY_AUDIT.md` updated to remove the retracted "structurally
 targets SALPH" statement.
 
 ## Phase 374 -- corrected-oracle backfill for Phase 11's frozen hash-duality family: 4,283,640 attempts, 0 hits (2026-08-22)
@@ -23607,7 +23607,7 @@ user's exact 5-stage plan:
 - **Stage 4 (ECB/stream/AES-Key-Wrap widening) NOT run.** Left as an
   explicitly separately-costed, not-yet-preregistered stage, consistent
   with the P0A/P1A brainstorm's own "bounded, disclosed contract" rule
-  (`doc/Brainstorms/2026-08-15 - Passphrase Oracle False-Negative
+  (`docs/Brainstorms/2026-08-15 - Passphrase Oracle False-Negative
   Surface.md`, "Reopening rules": an endpoint contract must be bounded
   and counted, and authorized separately, not silently absorbed into an
   unrelated fix).
@@ -23621,7 +23621,7 @@ gap Phase 11's own write-up overstated, still under CBC only.
 closes the FROZEN hash-duality candidate family's oracle coverage. It
 says nothing about, and does not validate, the inherited linear-chain
 topology edge this candidate family's own generation logic assumes
-(`doc/GSMG_TOPOLOGY_AUDIT.md`) -- Phases 369-373 already left that edge
+(`docs/GSMG_TOPOLOGY_AUDIT.md`) -- Phases 369-373 already left that edge
 unresolved (most recently, Phase 373's corrected verdict: `thispassword`'s
 own attachment is a genuine, uncalibrated three-way tie).
 
@@ -23773,7 +23773,7 @@ not yet git-committed -- the machine-readable ledger this phase was originally
 missing: `phase`, `matched_input`, `code_path`, `byte_impact`,
 `superseding_phase`, `disposition`, `reason` per lane, including every
 row this audit considered, not only reopenable ones); no scripts written
-(read-only documentation survey); `doc/GSMG_PHASE_INDEX.md` regenerated.
+(read-only documentation survey); `docs/GSMG_PHASE_INDEX.md` regenerated.
 
 ## Phase 376 -- topology-identifiability audit, Step 1: primary evidence frozen (2026-08-22)
 
@@ -23955,7 +23955,7 @@ exact 2026-08-22 five-step spec. Step 1 (Phase 376, sound, unchanged)
 froze primary evidence only; this phase runs Steps 2-5 against that
 frozen evidence, scoped to Phase 101's three unreconciled `thispassword`
 roles (`password_for_faed`, `faed_answer_is_password`,
-`password_for_salph_blob` -- see Phase 373, `doc/GSMG_TOPOLOGY_AUDIT.md`'s
+`password_for_salph_blob` -- see Phase 373, `docs/GSMG_TOPOLOGY_AUDIT.md`'s
 T1 row: "a genuine three-way unresolved tie... no edge here has a
 standing default"). The broader T0/T2/T8 macro-topology comparison in
 that same document is a separate, already-closed question -- its own
@@ -24106,7 +24106,7 @@ the KDF -- hex text instead of raw digest bytes, or a stripped literal
 instead of the exact bytes a real browser/terminal path would have
 produced? Prompted by a direct question about whether a wrong text
 encoding could hide a result, and by the precedent already on file: the
-community COSMIC construction (`doc/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md`)
+community COSMIC construction (`docs/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md`)
 was falsely rejected as a 64-character hex string and only reproduced when
 the same SHA-256 digest was supplied as 32 raw bytes.
 
@@ -24132,7 +24132,7 @@ encoding" sweep:
 
 UTF-16 (LE/BE, with/without BOM), Latin-1/CP1252, leading whitespace, and
 HTML-entity decoding were deliberately excluded: none has any puzzle-era
-evidence in this project (`FINDINGS.md`/`doc/GSMG_PUZZLE.md` grepped for
+evidence in this project (`FINDINGS.md`/`docs/GSMG_PUZZLE.md` grepped for
 "UTF-16", zero hits, despite that exact possibility being named in the
 Post-Phase-340 brainstorm's "concept only" Seed 7 entry). All 42 candidate
 strings are pure ASCII, where Latin-1/CP1252/UTF-8 are byte-identical
@@ -24164,7 +24164,7 @@ candidate families (e.g. the ad-hoc, unlogged 1141-offset check discussed
 
 **Facts affected:** no puzzle fact changes. Seed 7 moves from
 concept-only/genuinely-unrun to executed/negative in
-`doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
+`docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
 
 **Artifacts:** `tools/gsmg/input_byte_pathway_reconstruction_audit.py`.
 
@@ -24191,7 +24191,7 @@ concept-only/genuinely-unrun to executed/negative in
 >    199,584 is more accurately described as variant/blob applications
 >    for the families actually run.
 > 4. "Seed 7 moves ... to executed/negative" above contradicts
->    `doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`, which correctly recorded
+>    `docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`, which correctly recorded
 >    `partially-executed` (the brainstorm entry's `textContent`/selection,
 >    HTML-entity, and UTF-16 concepts remain genuinely unrun). The ledger
 >    was right; this sentence was wrong.
@@ -24286,7 +24286,7 @@ route around. Retention: CBC/ECB keep a body only on a valid PKCS7 pad;
 stream keeps every body unconditionally (no validity check exists for
 CFB/OFB/CTR); `printable_z_score` is deliberately not applied. Inspection:
 exactly the first two 32-byte chunks of each retained body (bytes 0:32,
-and 32:64 if present) -- mirroring `doc/GSMG_GPU_ORACLE.md`'s established
+and 32:64 if present) -- mirroring `docs/GSMG_GPU_ORACLE.md`'s established
 "unconditional raw-key Bloom check of the first two 32-byte chunks"
 convention, no sliding window. Validity: big-endian value in
 `[1, SECP256K1_ORDER)`. Acceptance: an EXACT hash160 match (compressed or
@@ -24344,11 +24344,11 @@ verified passing with no duplicate imports or test names.
 ## Phase 381 -- P32 Family 3: raw authenticated asset bytes as password material, negative (2026-08-23, corrected three times same-day, plus 2 non-blocking nits)
 
 **Question:** the backlog ledger's own top-ranked `genuinely-unrun` item
-(`doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`, "Recommended next bounded
+(`docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`, "Recommended next bounded
 experiment"): no prior phase has hashed the *raw on-disk bytes* of a
 puzzle asset -- as opposed to its pixel/visible content, already
 extensively covered by steganography/palette/alpha work -- as password
-preimage material. Source: `doc/Brainstorms/2026-08-14 - P32 New Attack
+preimage material. Source: `docs/Brainstorms/2026-08-14 - P32 New Attack
 Surfaces Beyond Text Recombination.md`, Candidate family 3.
 
 **Correction history (all three rounds same-day, before this entry was
@@ -24403,10 +24403,10 @@ entries where the real count (59 total minus 6 eligible) is 53; and
 `GSMG_HOME.md`/the backlog ledger described all 7 site assets as
 "independently verified pre-2023," which overstated 6 of them --
 `favicon_small.png` has a second, independently-recorded source (a live
-Wayback CDX capture, doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md); the
+Wayback CDX capture, docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_AUDIT.md); the
 other 6 rest on the local mirror tool's own `_manifest.json` alone, a
 single external source, not independently re-verified. For
-reproducibility, `doc/img/site_mirror/PROVENANCE.json` now pins that
+reproducibility, `docs/img/site_mirror/PROVENANCE.json` now pins that
 source manifest's own SHA-256 and the 6 accepted rows verbatim (orig
 URL, timestamp, mime, local path, byte count), cross-checked in
 `self_test()` against the actual committed files -- this makes the claim
@@ -24417,25 +24417,25 @@ provenance classes, matching the source document's own two non-excluded
 classes exactly:
 
 **Class A -- historical site-response bytes with pre-2023 provenance (7
-files):** `doc/img/icons/favicon_small.png` -- the one entry with a
+files):** `docs/img/icons/favicon_small.png` -- the one entry with a
 second, independently-recorded source: SHA-256 confirmed against a live
-Wayback CDX capture, 2019-04-28 (doc/GSMG_FAVICON_WAYBACK_CHRONOLOGY_
+Wayback CDX capture, 2019-04-28 (docs/GSMG_FAVICON_WAYBACK_CHRONOLOGY_
 AUDIT.md, recorded before this mirror was ever consulted). The other six
 rest on the local mirror tool's own `_manifest.json` alone (external, not
 part of this git repo), not independently re-verified against a second
 source -- stated precisely rather than overstated as "independently
-confirmed" the way round 1/2's write-ups did: `doc/img/icons/
+confirmed" the way round 1/2's write-ups did: `docs/img/icons/
 logo_medium.png` (old mirror fetch timestamp, shares an XMP export batch
-with favicon_small.png per Phase 162); `doc/img/gsmg_puzzle_stage1.png`
+with favicon_small.png per Phase 162); `docs/img/gsmg_puzzle_stage1.png`
 (2020-04-25 repo copy byte-identical to a 2025-05-20 Wayback capture of
 `beta.gsmg.io/puzzle` -- retrospective cross-observation stability across
 5+ years, not an independently-dated original capture); and, newly added
-in round 2 and committed to this repo under `doc/img/site_mirror/`
+in round 2 and committed to this repo under `docs/img/site_mirror/`
 (mirroring the source mirror's own relative paths, rather than read live
 from that external directory): `img/background-full.jpg`,
 `img/front_bg_1920.svg`, `img/front_bittrex.svg`, and
 `fonts/lato-regular-webfont.woff`, each per its mirror fetch timestamp
-above. `doc/img/site_mirror/PROVENANCE.json` (round 3) pins the source
+above. `docs/img/site_mirror/PROVENANCE.json` (round 3) pins the source
 manifest's SHA-256 and these 6 rows verbatim, making the claim
 reproducible without upgrading its strength.
 
@@ -24465,8 +24465,8 @@ site); the 53 pre-cutoff non-image/font mirror entries (out of Family
 authorship, no pre-2020 timestamp); `favicon.ico` (0 bytes);
 `photo_2020-04-26_09-24-30.jpg` (`G-X2SH-001`'s own documented chronology
 conflict); the 7 creator-media records dated on/after 2023-09; all 33
-`doc/telegram_shortlist_fullsize/*` community images and their
-thumbnails; the 3 `doc/telegram_vovam_deleted_thread/*_annotated.jpg`
+`docs/telegram_shortlist_fullsize/*` community images and their
+thumbnails; the 3 `docs/telegram_vovam_deleted_thread/*_annotated.jpg`
 files.
 
 Each of the 83 manifest files/payloads was tested in exactly the three
@@ -24517,10 +24517,10 @@ basenames as a set, verified by planting a duplicate row and confirming
 the check now raises. Neither affects the recorded result.
 
 **Facts affected:** no puzzle fact changes. Moves P32 Family 3 from
-`genuinely-unrun` to `executed` in `doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
+`genuinely-unrun` to `executed` in `docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
 
 **Artifacts:** `tools/gsmg/raw_asset_byte_password_audit.py`; 4 new
-committed assets under `doc/img/site_mirror/`; `doc/img/site_mirror/
+committed assets under `docs/img/site_mirror/`; `docs/img/site_mirror/
 PROVENANCE.json` (source manifest SHA-256 + 6 accepted rows); permanent
 regression `test_raw_asset_byte_password_audit` added to
 `tools/gsmg/test_recent_audits.py`, guarded by `skipUnless` on both
@@ -24617,9 +24617,9 @@ version/nLockTime/sequence/pubkey/sighash/repeated-r fingerprint audit is
 unblocked; a wallet-style match remains corroboration only, never ownership
 proof or password material by itself.
 
-**Artifacts:** `doc/GSMG_P32_FAMILY2_TRANSACTION_GRAPH_AUDIT.md`;
-`doc/evidence/GSMG_P32_FAMILY2_TRANSACTION_GRAPH.json`;
-`doc/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json`;
+**Artifacts:** `docs/GSMG_P32_FAMILY2_TRANSACTION_GRAPH_AUDIT.md`;
+`docs/evidence/GSMG_P32_FAMILY2_TRANSACTION_GRAPH.json`;
+`docs/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json`;
 `tools/gsmg/p32_transaction_graph_audit.py`.
 
 ## Phase 384 -- X2SH4Y0QB15 fork-resolution delta: B=25/H=42 retest, negative (2026-08-24)
@@ -24635,11 +24635,11 @@ own "worst gear" (reverse) instruction is applied; `B=-16` yields an
 invalid "61 minutes." Under the fork's values, that same reversal
 reproduces `51 52 28.0 N 4 24 23.2 E`, a real coordinate near a real
 SafeNet/Thales facility -- which is exactly the "established SafeNet
-reading" `doc/GSMG_PHASE2_DECENTRALAND_COORDINATE_AUDIT.md` already treats
+reading" `docs/GSMG_PHASE2_DECENTRALAND_COORDINATE_AUDIT.md` already treats
 as authoritative over the Decentraland reading, without ever recording that
 it only reproduces under these values. Phase 269's own password-candidate
 sweep, meanwhile, never tested material built from `B=25, H=42` -- full
-detail in `doc/GSMG_NADDISEO_SEMANTIC_CONCORDANCE.md`, Entry 1.
+detail in `docs/GSMG_NADDISEO_SEMANTIC_CONCORDANCE.md`, Entry 1.
 
 **Method:** wrote `tools/gsmg/x2sh4y0qb15_fork_resolution_delta_audit.py`,
 importing Phase 269's own `material_family`/oracle-calling code directly
@@ -24670,7 +24670,7 @@ already-solved or still-open password.
 **Facts affected:** no puzzle fact changes.
 
 **Artifacts:** `tools/gsmg/x2sh4y0qb15_fork_resolution_delta_audit.py`;
-`doc/GSMG_NADDISEO_SEMANTIC_CONCORDANCE.md` (Entry 1, the concordance this
+`docs/GSMG_NADDISEO_SEMANTIC_CONCORDANCE.md` (Entry 1, the concordance this
 phase closes the action item for).
 
 ## Phase 385 -- Post-Phase-340 Seed 10 completion: stream-mode and compression length envelopes (2026-08-24)
@@ -24680,7 +24680,7 @@ CBC/PKCS#7 row of its own declared ciphertext-length compatibility matrix
 (unpadded plaintext in `[C-16, C-1]` for a `C`-byte block-aligned
 ciphertext) and explicitly flagged the rest open: "compression and stream
 modes change the inference, so every row must name its cipher/mode/padding
-assumptions explicitly" (`doc/Brainstorms/2026-08-20 - Post-Phase-340
+assumptions explicitly" (`docs/Brainstorms/2026-08-20 - Post-Phase-340
 Future Search Portfolio.md`, section 10). The backlog ledger accordingly
 carried this item as `partially-executed`. Do the two unrun rows -- stream
 mode (no padding, exact-length match) and a compression layer ahead of
@@ -24750,7 +24750,7 @@ xprv/xpub (still excluded everywhere) or for the un-compressed baseline
 bookkeeping, not a candidate test against real ciphertext bytes.
 
 **Artifacts:** `tools/gsmg/phase385_stream_compression_length_envelope_audit.py`;
-updates `doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`'s Seed 10 entry.
+updates `docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`'s Seed 10 entry.
 
 ## Phase 386 -- the community "btcseed" Bifid-decode theory: mechanically real, improbability claims do not hold up, not promoted (2026-08-24)
 
@@ -24775,7 +24775,7 @@ but that sweep returns 1,828 hits and, per its own docstring, was scoped to
 a different question (31-character prime-walk consumption), not reviewed
 exhaustively for unrelated results. The only trace reaching this project's
 more closely-curated material is one tangential image caption in
-`doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md` (message `61439`), never followed
+`docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md` (message `61439`), never followed
 up. `bifid`/`btcseed` were never in the keyword list themselves.
 
 **Method:** wrote `tools/gsmg/phase386_btcseed_bifid_faed_decode_audit.py`,
@@ -24941,7 +24941,7 @@ cover that failure mode independently.
 the sole new reproducible checkpoint and remains unconfirmed; no registered
 gap closes.  The reaction cutoff remains unchanged.
 
-**Artifacts:** `doc/GSMG_TELEGRAM_RESIDUAL_DISCOVERY_AUDIT.md`;
+**Artifacts:** `docs/GSMG_TELEGRAM_RESIDUAL_DISCOVERY_AUDIT.md`;
 `tools/gsmg/telegram_stage1_residual_classification_audit.py`;
 `tools/gsmg/telegram_export_all_hit_context_clusters.py`;
 `tools/gsmg/telegram_export_technique_surprise_sweep.py`.
@@ -25049,7 +25049,7 @@ signatures, unusual SIGHASH flags, public-key encoding, `version`/
 
 **Method:** wrote `tools/gsmg/phase390_p32_transaction_fingerprint_audit.py`.
 Hand-parses the two raw transactions Phase 383 cross-source-verified
-(`doc/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json`) -- both are
+(`docs/evidence/GSMG_P32_FAMILY2_SIGNED_TRANSACTION_CACHE.json`) -- both are
 legacy version-2, non-SegWit, P2PKH-only, so no external library is needed.
 For each of the 6 total signing inputs (3 per transaction), splits the
 P2PKH scriptSig into its DER signature and public key, parses the DER
@@ -25196,7 +25196,7 @@ negative, and its remaining three pathways are confirmed inapplicable
 here.
 
 **Facts affected:** closes the last open item of Post-Phase-340 Seed 7 in
-`doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
+`docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
 
 **Artifacts:**
 `tools/gsmg/phase392_seed7_representation_residue_evidence_gate.py`.
@@ -25243,7 +25243,7 @@ Phase 394's authentication/control results. Do not widen or retune the gate
 post-hoc; any later claim should enter a separately declared evidence lane.
 
 **Artifacts:**
-`doc/GSMG_TELEGRAM_EXECUTABLE_RECIPE_RESIDUAL_AUDIT.md`;
+`docs/GSMG_TELEGRAM_EXECUTABLE_RECIPE_RESIDUAL_AUDIT.md`;
 `tools/gsmg/telegram_executable_recipe_residual_audit.py`.
 
 ## Phase 394 -- Phase-393 lead authentication: FEFE/GF(2) ordinary; BIP39 checksum expected and prize-address negative; exact claim oracle 0 hits (2026-08-24)
@@ -25317,7 +25317,7 @@ selection and its standard wallet outputs do not match the target. The exact
 literal claim residue is also closed negative. No registered gap closes.
 
 **Artifacts:**
-`doc/GSMG_TELEGRAM_EXECUTABLE_RECIPE_RESIDUAL_AUDIT.md`;
+`docs/GSMG_TELEGRAM_EXECUTABLE_RECIPE_RESIDUAL_AUDIT.md`;
 `tools/gsmg/phase394_telegram_recipe_leads_authentication_audit.py`.
 
 ## Phase 395 -- Telegram 66722's "dual-rail" convergence on offset 21: mostly a restatement of Phase 75, one modest un-pre-registered addition, closed negative (2026-08-25)
@@ -25447,7 +25447,7 @@ regression in `tools/gsmg/test_recent_audits.py`.
 ## Phase 397 -- BTCSEED/P91/Z brainstorm Priority 1: post-Z 59-byte control channel, closed negative (2026-08-25)
 
 **Question:** the 2026-08-25 BTCSEED/P91/Z continuation brainstorm
-(`doc/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation Brainstorm.md`)
+(`docs/Brainstorms/2026-08-25 - BTCSEED P91 Z Continuation Brainstorm.md`)
 identifies the one byte-perfect (not merely factorization-attractive)
 boundary in this branch: `decoded[98:]` (`Q472`, 472 characters) splits
 into 236 digraphs whose even-position "control" rail is drawn from the
@@ -26053,7 +26053,7 @@ regression in `tools/gsmg/test_recent_audits.py`.
 
 ## Phase 409 -- P32 Family 5: external community candidate mining, fabrication-checked: zero survivors after a bounded 15-query/12-source search (2026-08-25)
 
-**Question:** `doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces
+**Question:** `docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces
 Beyond Text Recombination.md`'s Candidate family 5 (Priority 9, lowest,
 "high noise, but occasionally real signal, and cheap to bound"): does
 any *external* (non-Telegram -- Phases 393/394 already fully mined the
@@ -26157,7 +26157,7 @@ closes the last finite backlog item and ranks future oracle KDF priority.
 `tools/gsmg/phase410_solved_vector_toolchain_provenance_audit.py`
 against a contract frozen before any code was written. Extracted the
 Phase 2 and Phase 3 ciphertexts directly from the two `<textarea>`
-elements of the authenticated Wayback HTML artifact `doc/html/
+elements of the authenticated Wayback HTML artifact `docs/html/
 choiceisanillusion...html` (file SHA-256 `647744a2957219a4084ede994719
 124e7445bab1dfdeb68258fbeff2615a8d43`, independently reproduced, not
 assumed), recording exact Base64 layout (line length, trailing-newline
@@ -26199,7 +26199,7 @@ found.
 executed. Standalone writeup with full provenance tiering (creator-
 authenticated vs. community-transcribed), the exact Base64-layout facts,
 and ranked (not exclusive) oracle guidance for `cb_common.KDF_VARIANTS`
-in [doc/GSMG_SOLVED_VECTOR_TOOLCHAIN_PROVENANCE_AUDIT.md](../../doc/GSMG_SOLVED_VECTOR_TOOLCHAIN_PROVENANCE_AUDIT.md).
+in [docs/GSMG_SOLVED_VECTOR_TOOLCHAIN_PROVENANCE_AUDIT.md](../../docs/GSMG_SOLVED_VECTOR_TOOLCHAIN_PROVENANCE_AUDIT.md).
 Per the user's own instruction, active searching pauses after this
 phase pending independent evidence -- this artifact organizes and ranks
 already-known evidence; it is not itself a new lead.
@@ -26207,7 +26207,7 @@ already-known evidence; it is not itself a new lead.
 **Artifacts:**
 `tools/gsmg/phase410_solved_vector_toolchain_provenance_audit.py`;
 `tools/gsmg/solved_vector_manifest.json` (machine-readable, content-
-digest-only manifest); `doc/GSMG_SOLVED_VECTOR_TOOLCHAIN_PROVENANCE_
+digest-only manifest); `docs/GSMG_SOLVED_VECTOR_TOOLCHAIN_PROVENANCE_
 AUDIT.md`; permanent regression in `tools/gsmg/test_recent_audits.py`.
 
 **Reopen condition:** a fourth authenticated solved AES boundary
@@ -26226,11 +26226,11 @@ populating T0-T5 from existing evidence, explicitly separating facts used
 to *construct* each theory from facts that could *confirm* it -- no new
 cipher execution.
 
-**Method:** read `doc/GSMG_TOPOLOGY_AUDIT.md` (the existing 9-topology
-structural comparison for DBBI/FAED), `doc/GSMG_OPEN_GAP_REGISTRY.md`,
+**Method:** read `docs/GSMG_TOPOLOGY_AUDIT.md` (the existing 9-topology
+structural comparison for DBBI/FAED), `docs/GSMG_OPEN_GAP_REGISTRY.md`,
 both DBBI/FAED object pages, and the full text of Phases 341, 371, 372,
 386-388, 396-410 in `tools/gsmg/FINDINGS.md`. Wrote
-`doc/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`, populating the user's six
+`docs/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`, populating the user's six
 theories (T0 statistical artifact, T1 independent consumers, T2 joint
 Yin/Yang generator, T3 BTCSEED typed stream, T4 matrix instruction
 pipeline, T5 solved-stage creator grammar) with the nine required fields
@@ -26260,9 +26260,9 @@ open gap, not by a limit of the grammar itself.
 
 **Disposition:** documentation-only deliverable, no promotion rule to
 trigger and no puzzle progress claimed. Cross-linked from
-`doc/GSMG_TOPOLOGY_AUDIT.md` (which this registry extends for the
+`docs/GSMG_TOPOLOGY_AUDIT.md` (which this registry extends for the
 BTCSEED-specific branch, without duplicating its T0/T3/T6 structural
-scoring) and `doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`'s related-documents
+scoring) and `docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`'s related-documents
 list. Per the user's own 2026-08-25 pause instruction, none of the six
 theories' reopen conditions are currently met, so this deliverable does
 not itself license new candidate generation -- the framework's own
@@ -26273,9 +26273,9 @@ deliberately not started here.
 **Facts affected:** none -- no unresolved blob was queried, no new
 transform was run.
 
-**Artifacts:** `doc/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`; cross-link
-additions to `doc/GSMG_TOPOLOGY_AUDIT.md` and
-`doc/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
+**Artifacts:** `docs/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`; cross-link
+additions to `docs/GSMG_TOPOLOGY_AUDIT.md` and
+`docs/GSMG_BRAINSTORM_BACKLOG_LEDGER.md`.
 
 **Reopen condition:** any of the six theories' individually listed reopen
 conditions in the registry itself (a demonstrated cross-stream
@@ -26298,7 +26298,7 @@ of T2 without decoding text or querying a cryptographic oracle?
 
 **Preregistration:** committed the complete protocol separately as
 `487c035` before implementing or computing any real score:
-`doc/Brainstorms/2026-08-25 - DBBI FAED Generative Model Comparison
+`docs/Brainstorms/2026-08-25 - DBBI FAED Generative Model Comparison
 Pre-Registration.md`. It freezes five models (`U0`, `S0`, `I0`, `S1`,
 `I1`), Krichevsky-Trofimov smoothing at `alpha=0.5`, contiguous five-fold
 splits (`19,18,18,18,18` for DBBI and `5x114` for FAED), gap-safe Markov
@@ -26368,7 +26368,7 @@ searching remains paused.
 `tools/gsmg/phase412_dbbi_faed_generative_model_comparison_audit.py`;
 the separately committed preregistration; permanent regression in
 `tools/gsmg/test_recent_audits.py`; interpretation update in
-`doc/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`.
+`docs/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`.
 
 **Reopen condition:** an independent, genuinely out-of-sample observation
 that distinguishes a specific generator, or a separately preregistered
@@ -26475,7 +26475,7 @@ as a localized artifact either.
 `tools/gsmg/phase413_i0_s0_signal_localization_audit.py`; the
 separately committed preregistration (`2591ac6`, `43344ef`); permanent
 regression in `tools/gsmg/test_recent_audits.py`; interpretation update
-in `doc/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`.
+in `docs/GSMG_SCIENTIFIC_THEORY_REGISTRY.md`.
 
 **Reopen condition:** external provenance or identification of the two
 independent consumers named in T1 (per the preregistration's own
@@ -27097,7 +27097,7 @@ constrain a FAED decoder or explicitly define the DBBI/FAED relationship.
 
 **Artifacts:** `phase424_semantic_checkpoint_consumer_audit.py`;
 `test_phase424_semantic_checkpoint_consumer_audit.py`; `phase424_result.json`;
-`doc/GSMG_PHASE424_SEMANTIC_CHECKPOINT_CONSUMER_AUDIT.md`; and the Phase-424
+`docs/GSMG_PHASE424_SEMANTIC_CHECKPOINT_CONSUMER_AUDIT.md`; and the Phase-424
 pre-registration worksheet.
 
 ## Phase 425 -- family-wide `BTCSEED` Bifid significance: positive checkpoint only, no decoder promotion (2026-08-27)
@@ -27138,8 +27138,8 @@ positions 7 onward.
 **Artifacts:** `phase425_btcseed_familywide_significance_audit.py`;
 `test_phase425_btcseed_familywide_significance_audit.py`;
 `phase425_result.json`;
-`doc/GSMG_PHASE425_BTCSEED_FAMILYWIDE_SIGNIFICANCE_AUDIT.md`; and the frozen
-pre-registration in `doc/Brainstorms/`.
+`docs/GSMG_PHASE425_BTCSEED_FAMILYWIDE_SIGNIFICANCE_AUDIT.md`; and the frozen
+pre-registration in `docs/Brainstorms/`.
 
 ## Phases 426–428 -- held-out `BTCSEED` continuation structure resolves to Bifid digraph mechanics (2026-08-27)
 
@@ -27181,8 +27181,8 @@ an independent clue selecting its operation.
 `phase427_btcseed_continuation_rail_attribution_audit.py`,
 `phase428_btcseed_continuation_digraph_attribution_audit.py`; their three JSON
 results; `test_phase426_btcseed_heldout_continuation_structure_audit.py`;
-`doc/GSMG_PHASE426_BTCSEED_HELDOUT_CONTINUATION_STRUCTURE_AUDIT.md`; and three
-frozen pre-registrations in `doc/Brainstorms/`.
+`docs/GSMG_PHASE426_BTCSEED_HELDOUT_CONTINUATION_STRUCTURE_AUDIT.md`; and three
+frozen pre-registrations in `docs/Brainstorms/`.
 
 ## Phase 429 -- reproducible `BTCSEED` Bifid alphabet-completion GPU search implementation (2026-08-27)
 
@@ -27219,8 +27219,8 @@ search was performed.
 
 **Artifacts:** `tools/bifid_gpu_search/`, including
 `phase429_full_result.json` and `phase429_terminal_checkpoint.json`;
-`doc/GSMG_PHASE429_BTCSEED_BIFID_GPU_SEARCH.md`, and the frozen Phase-429
-pre-registration in `doc/Brainstorms/`.
+`docs/GSMG_PHASE429_BTCSEED_BIFID_GPU_SEARCH.md`, and the frozen Phase-429
+pre-registration in `docs/Brainstorms/`.
 
 
 ## Phase 431 -- exact output-equivalence census for the Phase-430 `16!` family (2026-08-27)
@@ -27257,7 +27257,7 @@ nor its evidential scope.
 
 **Artifacts:** `phase431_bifid16_equivalence_class_audit.py`;
 `test_phase431_bifid16_equivalence_class_audit.py`; `phase431_result.json`;
-and `doc/GSMG_PHASE431_BIFID16_EQUIVALENCE_CLASS_AUDIT.md`.
+and `docs/GSMG_PHASE431_BIFID16_EQUIVALENCE_CLASS_AUDIT.md`.
 
 
 ## Phase 432 -- automatic deduplicated review of the live Phase-430 shortlist (2026-08-27)
@@ -27288,7 +27288,7 @@ already crowded out of its 1,000-row checkpoint.
 **Artifacts:** the Phase-432 frozen protocol;
 `phase432_bifid16_candidate_reviewer.py`;
 `test_phase432_bifid16_candidate_reviewer.py`; `phase432_live_review.json`;
-and `doc/GSMG_PHASE432_BIFID16_LIVE_CANDIDATE_REVIEW.md`.
+and `docs/GSMG_PHASE432_BIFID16_LIVE_CANDIDATE_REVIEW.md`.
 
 
 ## Phase 433 -- quadgram gain is selection-driven relabeling, not plaintext (2026-08-28)
@@ -27326,7 +27326,7 @@ selecting another operation.
 **Artifacts:** the frozen Phase-433 protocol;
 `phase433_quadgram_score_pathology_audit.py`;
 `test_phase433_quadgram_score_pathology_audit.py`; `phase433_result.json`;
-and `doc/GSMG_PHASE433_QUADGRAM_SCORE_PATHOLOGY_AUDIT.md`.
+and `docs/GSMG_PHASE433_QUADGRAM_SCORE_PATHOLOGY_AUDIT.md`.
 
 
 ## Phase 434 -- Architect instruction and coverage matrix: role declaration retained, source-bound operations still gated (2026-08-28)
@@ -27341,7 +27341,7 @@ and `doc/GSMG_PHASE433_QUADGRAM_SCORE_PATHOLOGY_AUDIT.md`.
 
 **Disposition:** `synthesis_complete_source_bound_operations_gated`. The historical Phase-270 brainstorm is preserved; this dated addendum supersedes only its stale coverage summary.
 
-**Artifacts:** `phase434_architect_instruction_coverage_matrix.py`; `test_phase434_architect_instruction_coverage_matrix.py`; `phase434_result.json`; and `doc/GSMG_PHASE434_ARCHITECT_INSTRUCTION_COVERAGE_MATRIX.md`.
+**Artifacts:** `phase434_architect_instruction_coverage_matrix.py`; `test_phase434_architect_instruction_coverage_matrix.py`; `phase434_result.json`; and `docs/GSMG_PHASE434_ARCHITECT_INSTRUCTION_COVERAGE_MATRIX.md`.
 
 ## Phase 435 -- doubled `BE REQUIRED` is exact but does not select an operation (2026-08-28)
 
@@ -27355,7 +27355,7 @@ None of the four registered nearby mechanisms independently requires exactly two
 
 **Disposition:** `real_textual_repetition_not_actionable_selector`. Only the exact-repetition gate passes; the unique-operation and registered-consumer gates fail. This closes the exact doubled-phrase reading. Reopening requires new evidence fixing both an operation and a two-marker consumer. The source-bound `AND/OR` string branch remains gated.
 
-**Artifacts:** the frozen Phase-435 protocol; `phase435_be_required_operator_selector_audit.py`; `test_phase435_be_required_operator_selector_audit.py`; `phase435_result.json`; and `doc/GSMG_PHASE435_BE_REQUIRED_OPERATOR_SELECTOR_AUDIT.md`.
+**Artifacts:** the frozen Phase-435 protocol; `phase435_be_required_operator_selector_audit.py`; `test_phase435_be_required_operator_selector_audit.py`; `phase435_result.json`; and `docs/GSMG_PHASE435_BE_REQUIRED_OPERATOR_SELECTOR_AUDIT.md`.
 
 
 ## Phase 436 -- `SOURCE CODES` referent eligibility audit: protocol invalid on nonexistent Phase-418 findings requirement (2026-08-28)
@@ -27366,7 +27366,7 @@ None of the four registered nearby mechanisms independently requires exactly two
 
 **Disposition:** `protocol_invalid_no_puzzle_result`. Zero password materials, zero oracle calls, and no GPU activity. Phase 437 corrects only the documentary assertion; all referents and eligibility gates remain unchanged.
 
-**Artifacts:** frozen Phase-436 protocol; `phase436_source_codes_referent_eligibility_audit.py`; `test_phase436_source_codes_referent_eligibility_audit.py`; `phase436_result.json`; and `doc/GSMG_PHASE436_SOURCE_CODES_REFERENT_ELIGIBILITY_AUDIT.md`.
+**Artifacts:** frozen Phase-436 protocol; `phase436_source_codes_referent_eligibility_audit.py`; `test_phase436_source_codes_referent_eligibility_audit.py`; `phase436_result.json`; and `docs/GSMG_PHASE436_SOURCE_CODES_REFERENT_ELIGIBILITY_AUDIT.md`.
 
 ## Phase 437 -- corrected `SOURCE CODES` eligibility audit: 11 referents, 0 eligible, two authenticated raw-source gaps remain gated (2026-08-28)
 
@@ -27380,7 +27380,7 @@ Two authenticated families are genuinely uncovered: the raw 1,539-byte Phase 3.2
 
 **Disposition:** `no_source_referent_passes_all_gates`. The raw/ciphertext gap is registered rather than overstated as closed, but no Cartesian-product sweep is licensed. The blue/yellow `AND/OR` string branch remains gated. Reopening requires new evidence that fixes both source representation and prime mechanics. Zero password materials, zero oracle calls, and no GPU activity.
 
-**Artifacts:** corrected Phase-437 protocol; `phase437_source_codes_referent_eligibility_corrected_audit.py`; `test_phase437_source_codes_referent_eligibility_corrected_audit.py`; `phase437_result.json`; and `doc/GSMG_PHASE437_SOURCE_CODES_REFERENT_ELIGIBILITY_CORRECTED_AUDIT.md`.
+**Artifacts:** corrected Phase-437 protocol; `phase437_source_codes_referent_eligibility_corrected_audit.py`; `test_phase437_source_codes_referent_eligibility_corrected_audit.py`; `phase437_result.json`; and `docs/GSMG_PHASE437_SOURCE_CODES_REFERENT_ELIGIBILITY_CORRECTED_AUDIT.md`.
 
 
 ## Phase 438 -- Phase 3.2 representation provenance: workflow privilege without downstream binding (2026-08-28)
@@ -27393,7 +27393,7 @@ Two authenticated families are genuinely uncovered: the raw 1,539-byte Phase 3.2
 
 **Disposition:** `workflow_privilege_without_downstream_binding`. The raw bytes are creator-delivered input, the lowercase ciphertext is a clue-selected derived intermediate, and the Architect letters are decoded output; none is selected as a later `SOURCE CODES` operand. This refines Phase 437s broad `authenticated` label without changing its gates: all three representations still fail `locally_selected` and `unique_representation`, and prime mechanics remain unfixed. Zero password materials, zero oracle calls, GPU untouched.
 
-**Artifacts:** frozen Phase-438 protocol; `phase438_phase32_representation_provenance_audit.py`; `test_phase438_phase32_representation_provenance_audit.py`; `phase438_result.json`; and `doc/GSMG_PHASE438_PHASE32_REPRESENTATION_PROVENANCE_AUDIT.md`.
+**Artifacts:** frozen Phase-438 protocol; `phase438_phase32_representation_provenance_audit.py`; `test_phase438_phase32_representation_provenance_audit.py`; `phase438_result.json`; and `docs/GSMG_PHASE438_PHASE32_REPRESENTATION_PROVENANCE_AUDIT.md`.
 
 
 ## Phase 439 -- historical web source referents: four genuine gaps registered, zero executable (2026-08-28)
@@ -27406,7 +27406,7 @@ Two authenticated families are genuinely uncovered: the raw 1,539-byte Phase 3.2
 
 **Disposition:** `new_source_referent_registered_but_ineligible`. Four genuine gaps are now explicit: raw seed HTML, raw choice HTML, their ordered full-response pair, and their ordered comment pair. Zero of eleven objects passes all eight gates. The comment pair comes closest but still fails local selection, operator, unit/boundary, and consumer; the full HTML families also fail stable representation. Creator message 28703 classifies the changing token as anti-bruteforce state, 28794 says broad GSMG scanning will not work, and 28812 says `/puzzle` contains all needed information. No extraction, password material, oracle, network, Docker, or GPU activity.
 
-**Artifacts:** frozen Phase-439 protocol; `phase439_historical_web_source_referent_audit.py`; `test_phase439_historical_web_source_referent_audit.py`; `phase439_result.json`; and `doc/GSMG_PHASE439_HISTORICAL_WEB_SOURCE_REFERENT_AUDIT.md`.
+**Artifacts:** frozen Phase-439 protocol; `phase439_historical_web_source_referent_audit.py`; `test_phase439_historical_web_source_referent_audit.py`; `phase439_result.json`; and `docs/GSMG_PHASE439_HISTORICAL_WEB_SOURCE_REFERENT_AUDIT.md`.
 
 
 ## Phase 440 -- source-comment prime readings: 32 variants, only inherited/flavor tokens (2026-08-28)
@@ -27419,7 +27419,7 @@ Two authenticated families are genuinely uncovered: the raw 1,539-byte Phase 3.2
 
 **Disposition:** `only_inherited_or_flavor_tokens`. The complete two-table result is preserved, but it supplies no evidence for choosing the comments, unit, base, direction, boundary, or rail. Phase 439 remains gated. Zero password materials, zero oracle calls, Docker and GPU untouched.
 
-**Artifacts:** frozen Phase-440 protocol; `phase440_source_comment_prime_reading.py`; `test_phase440_source_comment_prime_reading.py`; `phase440_result.json`; and `doc/GSMG_PHASE440_SOURCE_COMMENT_PRIME_READING.md`.
+**Artifacts:** frozen Phase-440 protocol; `phase440_source_comment_prime_reading.py`; `test_phase440_source_comment_prime_reading.py`; `phase440_result.json`; and `docs/GSMG_PHASE440_SOURCE_COMMENT_PRIME_READING.md`.
 
 
 ## Phase 441 -- completed Bifid-16 run: exact 16! negative, quadgram selection pathology confirmed (2026-08-28)
@@ -27434,7 +27434,7 @@ Two authenticated families are genuinely uncovered: the raw 1,539-byte Phase 3.2
 
 **Disposition:** `exact_16factorial_negative_quadgram_selection_pathology_confirmed`. All four frozen promotion gates fail. This closes the sealed Phase-430 family under its declared Bifid construction and score; reopening needs independently selected mechanics or held-out coherent language, not another score-only sweep. Zero password materials, zero oracle calls, no Docker mutation, and no new GPU work.
 
-**Artifacts:** frozen Phase-441 protocol; `phase432_final_review.json`; `phase441_completed_bifid16_run_analysis.py`; `test_phase441_completed_bifid16_run_analysis.py`; `phase441_result.json`; and `doc/GSMG_PHASE441_COMPLETED_BIFID16_RUN_ANALYSIS.md`.
+**Artifacts:** frozen Phase-441 protocol; `phase432_final_review.json`; `phase441_completed_bifid16_run_analysis.py`; `test_phase441_completed_bifid16_run_analysis.py`; `phase441_result.json`; and `docs/GSMG_PHASE441_COMPLETED_BIFID16_RUN_ANALYSIS.md`.
 
 ## Phase 442 -- `PRIME BASICS` representation precedent audit: raw block eliminated, one precedent-bound candidate negative (2026-08-28)
 
@@ -27490,7 +27490,7 @@ ciphertext).
 **Artifacts:** `phase442_prime_basics_representation_precedent_audit.py`;
 `test_phase442_prime_basics_representation_precedent_audit.py`;
 `phase442_result.json`; and
-`doc/GSMG_PHASE442_PRIME_BASICS_REPRESENTATION_PRECEDENT_AUDIT.md`.
+`docs/GSMG_PHASE442_PRIME_BASICS_REPRESENTATION_PRECEDENT_AUDIT.md`.
 
 **Correction:** Phase 443 identifies an omitted representation under Phase
 442's own stated precedent: decoded answer_321 is also a pure single-case
@@ -27527,7 +27527,7 @@ rules. No GPU work and no state mutation occurred.
 
 **Artifacts:** `phase443_answer321_prime_basics_followup.py`;
 `test_phase443_answer321_prime_basics_followup.py`; `phase443_result.json`;
-and `doc/GSMG_PHASE443_ANSWER321_PRIME_BASICS_FOLLOWUP.md`.
+and `docs/GSMG_PHASE443_ANSWER321_PRIME_BASICS_FOLLOWUP.md`.
 
 <!-- audit_doc_override: GSMG_P444_ANDOR.md -->
 ## Phase 444 -- source-bound Architect AND/OR rails negative (2026-08-29)
@@ -27570,7 +27570,7 @@ mutation occurred.
 **Artifacts:** frozen Phase-444 protocol;
 `phase444_source_bound_and_or_rail_audit.py`;
 `test_phase444_source_bound_and_or_rail_audit.py`; `phase444_result.json`;
-and `doc/GSMG_P444_ANDOR.md`.
+and `docs/GSMG_P444_ANDOR.md`.
 
 <!-- audit_doc_override: GSMG_P445_TRANSPORT.md -->
 ## Phase 445 -- `CODE YOU ... CARRY` transport audit: two native carriers, no established consumer binding (2026-08-29)
@@ -27606,7 +27606,7 @@ untouched.
 **Artifacts:** frozen Phase-445 protocol;
 `phase445_code_you_carry_transport_audit.py`;
 `test_phase445_code_you_carry_transport_audit.py`; `phase445_result.json`;
-and `doc/GSMG_P445_TRANSPORT.md`.
+and `docs/GSMG_P445_TRANSPORT.md`.
 
 <!-- audit_doc_override: GSMG_P446_P32_REOPENING_GATES.md -->
 ## Phase 446 -- P32 reopening-gate synthesis: one finite runnable residual, all other reopenings gated (2026-08-29)
@@ -27645,7 +27645,7 @@ zero oracle calls, Docker/GPU/network/external agents untouched.
 **Artifacts:** frozen Phase-446 protocol;
 `phase446_p32_reopening_gate_synthesis.py`;
 `test_phase446_p32_reopening_gate_synthesis.py`; `phase446_result.json`; and
-`doc/GSMG_P446_P32_REOPENING_GATES.md`.
+`docs/GSMG_P446_P32_REOPENING_GATES.md`.
 <!-- audit_doc_override: GSMG_P447_FINDINGS_STORE_MIGRATION.md -->
 ## Phase 447 -- canonical per-phase findings store with generated compatibility view (2026-08-29)
 
@@ -27684,7 +27684,7 @@ or external-agent activity.
 `test_findings_store.py`; `tools/gsmg/findings/README.md`;
 `tools/gsmg/findings/manifest.json`; 442 canonical phase fragments;
 generated `tools/gsmg/FINDINGS.md`; updated phase index; and
-`doc/GSMG_P447_FINDINGS_STORE_MIGRATION.md`.
+`docs/GSMG_P447_FINDINGS_STORE_MIGRATION.md`.
 <!-- audit_doc_override: GSMG_P448_BRUTEFORCE_ELIGIBILITY.md -->
 ## Phase 448 -- brute-force eligibility audit: no clue-supported finite search space (2026-08-29)
 
@@ -27718,7 +27718,7 @@ network/external agents untouched.
 **Artifacts:** frozen Phase-448 protocol;
 `phase448_bruteforce_eligibility_audit.py`;
 `test_phase448_bruteforce_eligibility_audit.py`; `phase448_result.json`; and
-`doc/GSMG_P448_BRUTEFORCE_ELIGIBILITY.md`.
+`docs/GSMG_P448_BRUTEFORCE_ELIGIBILITY.md`.
 <!-- audit_doc_override: GSMG_P449_G_ESC_PAIR_DISCRIMINATION.md -->
 ## Phase 449 -- G-ESC-001 pair discrimination: `{g,i}` is the working prior, gap remains unreconciled (2026-08-29)
 
@@ -27758,7 +27758,7 @@ validator. No passwords, oracle, GPU, Docker, network, or external agents.
 **Artifacts:** frozen Phase-449 protocol;
 `phase449_g_esc_pair_discrimination_audit.py`;
 `test_phase449_g_esc_pair_discrimination_audit.py`; `phase449_result.json`;
-and `doc/GSMG_P449_G_ESC_PAIR_DISCRIMINATION.md`.
+and `docs/GSMG_P449_G_ESC_PAIR_DISCRIMINATION.md`.
 <!-- audit_doc_override: GSMG_P450_G_PRIME_CONSUMER_SELECTOR_SWEEP.md -->
 ## Phase 450 -- G-PRIME-001 consumer/selector sweep: naive FEFE extension gives 100 not 73, no consumer or selector found in corpus (2026-08-29)
 
@@ -27793,7 +27793,7 @@ agents.
 **Artifacts:** frozen Phase-450 protocol;
 `phase450_g_prime_consumer_selector_audit.py`;
 `test_phase450_g_prime_consumer_selector_audit.py`; `phase450_result.json`;
-and `doc/GSMG_P450_G_PRIME_CONSUMER_SELECTOR_SWEEP.md`.
+and `docs/GSMG_P450_G_PRIME_CONSUMER_SELECTOR_SWEEP.md`.
 <!-- audit_doc_override: GSMG_P451_G_YIN_BTCSEED_TOPOLOGY_SYNTHESIS.md -->
 ## Phase 451 -- G-YIN-001/BTCSEED topology synthesis: no contradiction, T4 re-filing, gap disposition unchanged (2026-08-29)
 
@@ -27847,7 +27847,7 @@ stopped/not-promoted verdict; does not change `G-YIN-001`'s disposition.
 **Artifacts:** frozen Phase-451 protocol;
 `phase451_g_yin_btcseed_topology_synthesis.py`;
 `test_phase451_g_yin_btcseed_topology_synthesis.py`; `phase451_result.json`;
-and `doc/GSMG_P451_G_YIN_BTCSEED_TOPOLOGY_SYNTHESIS.md`.
+and `docs/GSMG_P451_G_YIN_BTCSEED_TOPOLOGY_SYNTHESIS.md`.
 <!-- audit_doc_override: GSMG_P452_G_ARCH_CROSS_GAP_DEPENDENCY_SYNTHESIS.md -->
 ## Phase 452 -- G-ARCH-001 cross-gap dependency synthesis: new G-ESC-001 cross-reference recorded, priority unchanged (2026-08-29)
 
@@ -27891,7 +27891,7 @@ Docker, network, or external agents.
 `phase452_g_arch_cross_gap_dependency_synthesis.py`;
 `test_phase452_g_arch_cross_gap_dependency_synthesis.py`;
 `phase452_result.json`; and
-`doc/GSMG_P452_G_ARCH_CROSS_GAP_DEPENDENCY_SYNTHESIS.md`.
+`docs/GSMG_P452_G_ARCH_CROSS_GAP_DEPENDENCY_SYNTHESIS.md`.
 <!-- audit_doc_override: GSMG_P453_FALSE_DISCOVERY_CALIBRATION.md -->
 ## Phase 453 -- symbolic false-discovery calibration: FF67 unusual but unselected; KIT null-sensitive; GGN/Roman common (2026-08-29)
 
@@ -27943,7 +27943,7 @@ oracle, GPU, Docker, network, external search, or external agents.
 **Artifacts:** Phase-453 protocol; `phase453_symbolic_manifest.json`;
 `phase453_false_discovery_calibration.py`;
 `test_phase453_false_discovery_calibration.py`; `phase453_result.json`; and
-`doc/GSMG_P453_FALSE_DISCOVERY_CALIBRATION.md`.
+`docs/GSMG_P453_FALSE_DISCOVERY_CALIBRATION.md`.
 
 **Reopen condition:** a corrected historical choice budget, omitted transform,
 new discovery family requiring a new null lane, or implementation/control
@@ -28007,7 +28007,7 @@ Manifest `0a3ccbed...30b44`; result `58b46ae9...bc654e`.
 `phase454_attachment_ledger.json`;
 `phase454_recipient_artifact_acquisition.py`;
 `test_phase454_recipient_artifact_acquisition.py`; `phase454_result.json`; and
-`doc/GSMG_P454_RECIPIENT_ARTIFACT_ACQUISITION.md`.
+`docs/GSMG_P454_RECIPIENT_ARTIFACT_ACQUISITION.md`.
 
 **Reopen condition:** a concrete new repository/ref/release, attachment,
 archive identifier, source-map route, recipient bundle, or independently
@@ -28054,7 +28054,7 @@ only that the seven authenticated type axes do not break the tie.
 `phase455_thispassword_typed_semantic_checksum.py`;
 `test_phase455_thispassword_typed_semantic_checksum.py`;
 `phase455_result.json` (`2470ab0b...dc821f`); and
-`doc/GSMG_P455_THISPASSWORD_TYPED_SEMANTIC_CHECKSUM.md`.
+`docs/GSMG_P455_THISPASSWORD_TYPED_SEMANTIC_CHECKSUM.md`.
 
 **Reopen condition:** a new authenticated attachment marker, creator
 statement, solved boundary with the same postpositive pattern, or primary
@@ -28102,7 +28102,7 @@ false; gap closures 0; password candidates 0; oracle calls 0; decryptions 0.
 (`3cee27de...cd9dc`); `phase456_seed1_unresolved_rule_transfer.py`;
 `test_phase456_seed1_unresolved_rule_transfer.py`; `phase456_result.json`
 (`51b5f351...3ac90`); and
-`doc/GSMG_P456_SEED1_UNRESOLVED_RULE_TRANSFER.md`.
+`docs/GSMG_P456_SEED1_UNRESOLVED_RULE_TRANSFER.md`.
 
 **Reopen condition:** a genuinely solved boundary with the same native input
 type, local operation instruction, and comparable output role—not a new
@@ -28158,7 +28158,7 @@ recovered. No gap changes, candidates, oracle calls, or decryptions.
 `phase457_mp3_frame_signal_audit.py`;
 `test_phase457_mp3_frame_signal_audit.py`; `phase457_result.json`
 (`ac2cb6f4...a758f3`); and
-`doc/GSMG_P457_DECENTRALAND_MP3_FRAME_SIGNAL_AUDIT.md`.
+`docs/GSMG_P457_DECENTRALAND_MP3_FRAME_SIGNAL_AUDIT.md`.
 
 **Stop rule:** do not carve or interpret more frames without an authenticated
 selector or a codec-matched registered null that yields a stable payload.
@@ -28167,7 +28167,7 @@ selector or a codec-matched registered null that yields a stable payload.
 
 **Question:** the reproducible Telegram view now extends through
 `ChatExport_2026-08-30` (id 70186,
-[GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE](../../doc/GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE.md)),
+[GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE](../../docs/GSMG_TELEGRAM_EXPORT_OVERLAY_BASELINE.md)),
 past Phase 247's `INDEXED_SOLVER_MAX_ID = 67263` cutoff. Phase 247 already
 checked ids 67269-68343 (952 messages, via `ChatExport_2026-08-09 (1)`) but
 only against `G-ARCH-001`'s three lanes; ids 68344-70186 (1,564 messages) are
@@ -28231,7 +28231,7 @@ full 67269-70186 span and to `G-YIN-001`/`G-ESC-001`/`G-MSL-001`/
 (synthetic self-test plus a `real_corpus_self_test()` asserting the exact
 frozen real-corpus counts below); `tools/gsmg/test_phase458_new_window_creator_sweep.py`;
 `tools/gsmg/phase458_result.json`; full report:
-[doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md](../../doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md).
+[docs/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md](../../docs/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md).
 
 **Reopen condition:** a future export extending past id 70186 with a
 creator-authored message, creator media, or a creator reply matching any of
@@ -28253,7 +28253,7 @@ not interpretable as evidence against specialization.
 **Disposition:** `protocol_invalid_token_boundary_confound`; no inference, no
 gap change. Raw artifacts are retained. Phase 460 independently freezes and
 executes the token-first correction. Full correction report:
-[doc/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md](../../doc/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md).
+[docs/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md](../../docs/GSMG_P459_DUAL_STREAM_ESCAPE_PAIR_CALIBRATION.md).
 
 <!-- audit_doc_override: GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md -->
 ## Phase 460 -- boundary-safe dual-stream calibration: small, null-common specialization advantage (2026-08-30)
@@ -28279,7 +28279,7 @@ null/held-out admission gate does not pass and remains deferred absent new
 primary evidence plus a new authenticated prediction. `G-ESC-001` and
 `G-YIN-001` remain parked; no pair, role, decoder, consumer, plaintext,
 password, or oracle result is promoted. Full report:
-[doc/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md](../../doc/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md).
+[docs/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md](../../docs/GSMG_P460_BOUNDARY_SAFE_DUAL_STREAM_CALIBRATION.md).
 <!-- audit_doc_override: GSMG_ROSE_PRIME_CLOSED_CYCLE_AUDIT.md -->
 ## Phase 461 -- rotated-prime orientation and `THEFLOWER` closed-loop checkpoint: unique in the frozen family, not a selected consumer (2026-09-01)
 
@@ -28318,13 +28318,13 @@ closes.
 second-prime matrix, flower-prefix, and `BLOSSOMS` boundary audits under one
 canonical scope statement.
 
-**Artifacts:** `doc/GSMG_ROSE_PRIME_CLOSED_CYCLE_AUDIT.md`;
+**Artifacts:** `docs/GSMG_ROSE_PRIME_CLOSED_CYCLE_AUDIT.md`;
 `tools/gsmg/rose_prime_closed_cycle_audit.py`;
 `tools/gsmg/test_rose_prime_closed_cycle_audit.py`; supporting reports
-`doc/GSMG_DENIS_ROTATION_GRILLE_AUDIT.md`,
-`doc/GSMG_SECOND_PRIME_MATRIXSUMLIST_AUDIT.md`,
-`doc/GSMG_FLOWER_PREFIX_CHECKPOINT_AUDIT.md`, and
-`doc/GSMG_BLOSSOMS_BOUNDARY_AUDIT.md`.
+`docs/GSMG_DENIS_ROTATION_GRILLE_AUDIT.md`,
+`docs/GSMG_SECOND_PRIME_MATRIXSUMLIST_AUDIT.md`,
+`docs/GSMG_FLOWER_PREFIX_CHECKPOINT_AUDIT.md`, and
+`docs/GSMG_BLOSSOMS_BOUNDARY_AUDIT.md`.
 
 **Reopen condition:** creator-authored or otherwise independent pre-discovery
 evidence selects the 90-degree turn and at least one other load-bearing
@@ -28358,7 +28358,7 @@ scale. Row-major order produces no primes in the corresponding family.
 
 **Supersedes/corrects:** none.
 
-**Artifacts:** `doc/GSMG_PERIODIC_GRILLE_FEFE_AUDIT.md`;
+**Artifacts:** `docs/GSMG_PERIODIC_GRILLE_FEFE_AUDIT.md`;
 `tools/gsmg/periodic_grille_fefe_audit.py`;
 `tools/gsmg/test_periodic_grille_fefe_audit.py`.
 
@@ -28393,7 +28393,7 @@ transition, password, or new cipher search licensed.
 
 **Supersedes/corrects:** none.
 
-**Artifacts:** `doc/GSMG_YOUWON_SALPH_103_ALIGNMENT_AUDIT.md`;
+**Artifacts:** `docs/GSMG_YOUWON_SALPH_103_ALIGNMENT_AUDIT.md`;
 `tools/gsmg/youwon_salph_103_alignment_audit.py`;
 `tools/gsmg/test_youwon_salph_103_alignment_audit.py`.
 
@@ -28436,7 +28436,7 @@ permutations, or the 49-cell grille.
 no new fact and no gap closure.
 
 **Artifacts:**
-`doc/GSMG_PHASE464_ROTATED_PRIME_PROVENANCE_AUDIT.md`;
+`docs/GSMG_PHASE464_ROTATED_PRIME_PROVENANCE_AUDIT.md`;
 `tools/gsmg/phase464_rotated_prime_provenance_audit.py`;
 `tools/gsmg/phase464_rotated_prime_provenance_manifest.json`;
 `tools/gsmg/phase464_manual_review.json`;
@@ -28461,7 +28461,7 @@ decoding. DBBI provides no joint support.
 **Disposition:** rejected for this exact running-key family. `THEFLOWER`
 remains a recognition checkpoint. Zero password candidates and oracle calls.
 
-**Artifacts:** `doc/GSMG_PHASE465_PHASE1_RUNNING_KEY_AUDIT.md`; protocol and
+**Artifacts:** `docs/GSMG_PHASE465_PHASE1_RUNNING_KEY_AUDIT.md`; protocol and
 manifest; `tools/gsmg/phase465_phase1_running_key_audit.py`;
 `tools/gsmg/phase465_result.json`; test.
 <!-- audit_doc_override: GSMG_PHASE466_PHASE1_CREDENTIAL_CRIB_AUDIT.md -->
@@ -28477,7 +28477,7 @@ zero matches. No partial mapping or downstream plaintext exists to promote.
 **Disposition:** exact-crib hypothesis rejected. Zero password candidates and
 oracle calls.
 
-**Artifacts:** `doc/GSMG_PHASE466_PHASE1_CREDENTIAL_CRIB_AUDIT.md`; protocol;
+**Artifacts:** `docs/GSMG_PHASE466_PHASE1_CREDENTIAL_CRIB_AUDIT.md`; protocol;
 `tools/gsmg/phase466_phase1_credential_crib_audit.py`;
 `tools/gsmg/phase466_result.json`; test.
 <!-- audit_doc_override: GSMG_PHASE467_CLOSED_SYSTEM_CONSTRAINT_CLOSURE.md -->
@@ -28503,7 +28503,7 @@ largest dependency leverage because it would also force asymmetric
 recovery, not cipher or password expansion. Zero candidate material,
 decryptions, oracle calls, or weighted scores.
 
-**Artifacts:** `doc/GSMG_PHASE467_CLOSED_SYSTEM_CONSTRAINT_CLOSURE.md`;
+**Artifacts:** `docs/GSMG_PHASE467_CLOSED_SYSTEM_CONSTRAINT_CLOSURE.md`;
 protocol; manifest; `phase467_closed_system_constraint_closure.py`;
 `phase467_result.json`; test.
 <!-- audit_doc_override: GSMG_PHASE468_KNOWN_PARTS_CROSS_REFERENCE.md -->
@@ -28578,8 +28578,8 @@ candidate).
 
 **Supersedes/corrects:** none.
 
-**Artifacts:** `doc/Brainstorms/2026-09-01 - Phase 468 Known-Parts Cross-Reference Protocol.md`;
-`doc/GSMG_PHASE468_KNOWN_PARTS_CROSS_REFERENCE.md`;
+**Artifacts:** `docs/Brainstorms/2026-09-01 - Phase 468 Known-Parts Cross-Reference Protocol.md`;
+`docs/GSMG_PHASE468_KNOWN_PARTS_CROSS_REFERENCE.md`;
 `tools/gsmg/phase468_known_parts_catalog.py`;
 `tools/gsmg/phase468_known_parts_cross_reference.py`;
 `tools/gsmg/phase468_manifest.json`;
@@ -28622,7 +28622,7 @@ used Phase 48's already-pinned exact position tuple directly.
 not `G-MSL-001`; further variants require unsupported route or serialization
 choices.
 
-**Artifacts:** `doc/GSMG_PHASE469_DBBI_MASK_WEIGHTED_SUM_AUDIT.md` and the
+**Artifacts:** `docs/GSMG_PHASE469_DBBI_MASK_WEIGHTED_SUM_AUDIT.md` and the
 Phase-469 protocol, script, manifest, lock, result, result record, and test.
 
 **Reopen condition:** authenticated evidence selects another route, numeric
@@ -28655,7 +28655,7 @@ leverage, revisiting only on a genuinely new eligible boundary or independent
 artifact. Zero password materials, hashes, decryptions, oracle calls, or
 rescans.
 
-**Artifacts:** `doc/GSMG_PHASE470_FRONTIER_ACTIONABILITY_AUDIT.md`; Phase-470
+**Artifacts:** `docs/GSMG_PHASE470_FRONTIER_ACTIONABILITY_AUDIT.md`; Phase-470
 protocol, script, manifest, execution lock, result, result record, and tests.
 
 **Reopen condition:** a new held input meets one selector's stated minimum
@@ -28693,7 +28693,7 @@ five bar-mets are recorded as unconfirmed degenerate coincidences.
 **Disposition:** bounded negative. Catalog batch items 1 and 3-7 executed;
 items 2/8/9/10 explicitly deferred and unlicensed. `G-MSL-001` unchanged.
 
-**Artifacts:** `doc/GSMG_PHASE471_DBBI_ROUTE_STRUCTURE_DIAGNOSTIC_AUDIT.md`
+**Artifacts:** `docs/GSMG_PHASE471_DBBI_ROUTE_STRUCTURE_DIAGNOSTIC_AUDIT.md`
 and the Phase-471 protocol, script, manifest, lock, result, result record,
 and test.
 
@@ -28729,7 +28729,7 @@ relationship under the complete registered route family and frozen mappings.
 Catalog item 8 is closed at this scope; item 9 remains separate; oracle feeding
 remains unlicensed. `G-MSL-001` unchanged.
 
-**Artifacts:** `doc/GSMG_PHASE472_DBBI_ROUTE_PLAINTEXT_ALIGNMENT_AUDIT.md`
+**Artifacts:** `docs/GSMG_PHASE472_DBBI_ROUTE_PLAINTEXT_ALIGNMENT_AUDIT.md`
 and the frozen protocol, script, manifest, execution lock, result, result
 record, and four-test unittest module.
 
@@ -28762,7 +28762,7 @@ offset-85 parity cell is the winner of a failed screen, not a selected clue.
 Phase-474 held-out validation is not licensed; targeting that observed cell
 would be post-hoc. Items 200-202 and `G-MSL-001` remain unchanged.
 
-**Artifacts:** `doc/GSMG_PHASE473_DBBI_M91_CYCLIC_CLASS_ASSOCIATION_AUDIT.md`
+**Artifacts:** `docs/GSMG_PHASE473_DBBI_M91_CYCLIC_CLASS_ASSOCIATION_AUDIT.md`
 and the frozen protocol, script, manifest, lock, result, result record, and
 four-test unittest module.
 
@@ -28800,7 +28800,7 @@ inventory. This phase neither confirms nor statistically rejects anagram
 compressibility. It does show why the contaminated lexicon cannot select a
 meaningful phrase. The prior anagram dead-end assessment remains unchanged.
 
-**Artifacts:** `doc/GSMG_PHASE474_SELECTED31_EXACT_COVER_ANAGRAM_AUDIT.md`,
+**Artifacts:** `docs/GSMG_PHASE474_SELECTED31_EXACT_COVER_ANAGRAM_AUDIT.md`,
 the frozen protocol, solver, manifest, three locks/abort records, four-test
 unittest module, and `phase474_target_inventory.json`.
 <!-- audit_doc_override: GSMG_PHASE475_DBBI_P91_DEPENDENCY_AWARE_AUDIT.md -->
@@ -28834,7 +28834,7 @@ for deliberate direct DBBI/P91 modular or same-square coordinate arithmetic.
 The audit is conditional on the selected Phase-386 decoder/boundary and does
 not correct the historical discovery search for `BTCSEED`.
 
-**Artifacts:** `doc/GSMG_PHASE475_DBBI_P91_DEPENDENCY_AWARE_AUDIT.md`, frozen
+**Artifacts:** `docs/GSMG_PHASE475_DBBI_P91_DEPENDENCY_AWARE_AUDIT.md`, frozen
 protocol, implementation, unittest module, and `phase475_result.json`.
 <!-- audit_doc_override: GSMG_PHASE476_P91_SECOND_BIFID_KEY_AUDIT.md -->
 ## Phase 476 -- P91-derived second Bifid square over Q472 closes negative (2026-09-03)
@@ -28867,7 +28867,7 @@ non-circular DBBI-then-P91 cascade. It does not execute item 84's undefined
 three-key DBBI/M91/P91 permutations, which lack operands, directions, periods,
 and an independent selector.
 
-**Artifacts:** `doc/GSMG_PHASE476_P91_SECOND_BIFID_KEY_AUDIT.md`, frozen
+**Artifacts:** `docs/GSMG_PHASE476_P91_SECOND_BIFID_KEY_AUDIT.md`, frozen
 protocol, implementation, unittest module, and `phase476_result.json`.
 <!-- audit_doc_override: GSMG_PHASE477A_TOKEN_COLUMNAR_TRANSPOSITION_AUDIT.md -->
 ## Phase 477 -- Model A token columnar transposition of FAED `{g,i}`, exhaustive to width 11, bounded negative (p = 15/201) (2026-09-04)
@@ -28941,7 +28941,7 @@ widths 12-40, double or disrupted transposition, non-columnar reorderings,
 non-English plaintext, and the raw-digit VIC order (Phase 477B) remain
 explicit limits.
 
-**Artifacts:** `doc/GSMG_PHASE477A_TOKEN_COLUMNAR_TRANSPOSITION_AUDIT.md`,
+**Artifacts:** `docs/GSMG_PHASE477A_TOKEN_COLUMNAR_TRANSPOSITION_AUDIT.md`,
 amended protocol, implementation, 18-test unittest module, post-run verifier, manifest,
 execution lock, power/real/null/verification JSON records for both pairs.
 <!-- audit_doc_override: GSMG_PHASE478_DBBI_SUBSTITUTED_DIGEST_MATRIXSUMLIST_MATCH_AUDIT.md -->
@@ -29008,7 +29008,7 @@ and a post-run verifier now checks every oracle-lock file hash before
 recomputing and requiring exact equality with the saved report. This is an
 enforcement omission, not a result change.
 
-**Artifacts:** `doc/GSMG_PHASE478_DBBI_SUBSTITUTED_DIGEST_MATRIXSUMLIST_MATCH_AUDIT.md`,
+**Artifacts:** `docs/GSMG_PHASE478_DBBI_SUBSTITUTED_DIGEST_MATRIXSUMLIST_MATCH_AUDIT.md`,
 frozen protocol, discovery lock, oracle lock, harvester + driver + two
 adapter mechanisms (one dedicated COSMIC adapter plus generic dependency
 remapping), raw capture (1,749,878 candidates), manifest annotations,
@@ -29049,7 +29049,7 @@ crypto profile, complete contiguous 64-in-80 geometry, frozen operations, and
 target registry. Does not close unknown passwords, alternate crypto profiles,
 non-contiguous keys, unknown addresses, non-key plaintext, or Phase 163's
 Tier-1 `--whitespace-variants` residual. Full report:
-[doc/GSMG_PHASE479_P32_64_IN_80_ALIGNMENT_AUDIT.md](../../doc/GSMG_PHASE479_P32_64_IN_80_ALIGNMENT_AUDIT.md).
+[docs/GSMG_PHASE479_P32_64_IN_80_ALIGNMENT_AUDIT.md](../../docs/GSMG_PHASE479_P32_64_IN_80_ALIGNMENT_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE480_CLOSED_SYSTEM_ADDRESS_PASSWORD_AUDIT.md -->
 ## Phase 480 -- closed-system two-address P32 password construction, bounded negative (2026-09-06)
 
@@ -29085,7 +29085,7 @@ SHA-256-hex representations, P32TRAILING and the creator-calibrated crypto
 profile. Does not close other closed-system constructions, address operations,
 transaction fields, transformations, crypto profiles or plaintext structures.
 Full report:
-[doc/GSMG_PHASE480_CLOSED_SYSTEM_ADDRESS_PASSWORD_AUDIT.md](../../doc/GSMG_PHASE480_CLOSED_SYSTEM_ADDRESS_PASSWORD_AUDIT.md).
+[docs/GSMG_PHASE480_CLOSED_SYSTEM_ADDRESS_PASSWORD_AUDIT.md](../../docs/GSMG_PHASE480_CLOSED_SYSTEM_ADDRESS_PASSWORD_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE481_P32_PWDB_WORDLIST_PASSWORD_AUDIT.md -->
 ## Phase 481 -- P32TRAILING Pwdb wordlist password audit, bounded negative over 10,000,000 candidates (2026-09-06)
 
@@ -29125,7 +29125,7 @@ cryptographic profile. Does not close other wordlists, other
 representations of these same strings (case, SHA-256-hex, newline-appended),
 other blobs, or other cipher/KDF profiles.
 Full report:
-[doc/GSMG_PHASE481_P32_PWDB_WORDLIST_PASSWORD_AUDIT.md](../../doc/GSMG_PHASE481_P32_PWDB_WORDLIST_PASSWORD_AUDIT.md).
+[docs/GSMG_PHASE481_P32_PWDB_WORDLIST_PASSWORD_AUDIT.md](../../docs/GSMG_PHASE481_P32_PWDB_WORDLIST_PASSWORD_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE482A_FAED_FREQUENCY_SIGNATURE_AUDIT.md -->
 ## Phase 482 -- FAED {g,i} closed-corpus plaintext frequency signature, bounded negative (2026-09-06)
 
@@ -29153,7 +29153,7 @@ Phase 482B was not triggered because there was no passage to reconstruct.
 frozen corpus under the two alphabet conventions. Newly composed text, other
 sources, encoded spaces/punctuation, other alphabet merges, spelling changes,
 non-English text and Model B remain open. Full report:
-[doc/GSMG_PHASE482A_FAED_FREQUENCY_SIGNATURE_AUDIT.md](../../doc/GSMG_PHASE482A_FAED_FREQUENCY_SIGNATURE_AUDIT.md).
+[docs/GSMG_PHASE482A_FAED_FREQUENCY_SIGNATURE_AUDIT.md](../../docs/GSMG_PHASE482A_FAED_FREQUENCY_SIGNATURE_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE483A_INVARIANT_ORDER_STATISTIC_AUDIT.md -->
 ## Phase 483 -- local equality patterns carry order signal in three untranspose cells (2026-09-06)
 
@@ -29175,7 +29175,7 @@ classification checks. Eight tests passed.
 separately locked population-search power test for only these three cells. It
 does not establish order/plaintext recovery and does not authorize a real FAED
 run. Exact-FAED-profile fixtures remain required. Full report:
-[doc/GSMG_PHASE483A_INVARIANT_ORDER_STATISTIC_AUDIT.md](../../doc/GSMG_PHASE483A_INVARIANT_ORDER_STATISTIC_AUDIT.md).
+[docs/GSMG_PHASE483A_INVARIANT_ORDER_STATISTIC_AUDIT.md](../../docs/GSMG_PHASE483A_INVARIANT_ORDER_STATISTIC_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE485_RING_ENDPOINT_747474_AUDIT.md -->
 ## Phase 485 -- six spiral-ring endings plus 747474 yield ASCII multiplication (2026-09-07)
 
@@ -29202,7 +29202,7 @@ open. Both the `archi`/arch-to-ring-endings interpretation and literal
 evidence; the operation selector is therefore not marked authenticated. Even
 if both are authenticated, no byte/password/salt/IV/key consumer is selected, so
 `G-MATPROD-001` remains open. No cryptographic oracle was run. Full report:
-[doc/GSMG_PHASE485_RING_ENDPOINT_747474_AUDIT.md](../../doc/GSMG_PHASE485_RING_ENDPOINT_747474_AUDIT.md).
+[docs/GSMG_PHASE485_RING_ENDPOINT_747474_AUDIT.md](../../docs/GSMG_PHASE485_RING_ENDPOINT_747474_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE484B_POWERED_SMALL_WIDTH_RAW_SYMBOL_VIC_AUDIT.md -->
 ## Phase 484 -- blind raw-symbol VIC solver powers perfectly at small widths, then finds no FAED solve (2026-09-07)
 
@@ -29227,7 +29227,7 @@ verifier passed.
 retires widths 2/3/5/6 as a practical solution path for this exact model, but
 no shuffle-null p-value was computed. Widths 7--40 and other transposition or
 checkerboard families remain open. Full report:
-[doc/GSMG_PHASE484B_POWERED_SMALL_WIDTH_RAW_SYMBOL_VIC_AUDIT.md](../../doc/GSMG_PHASE484B_POWERED_SMALL_WIDTH_RAW_SYMBOL_VIC_AUDIT.md).
+[docs/GSMG_PHASE484B_POWERED_SMALL_WIDTH_RAW_SYMBOL_VIC_AUDIT.md](../../docs/GSMG_PHASE484B_POWERED_SMALL_WIDTH_RAW_SYMBOL_VIC_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE486_WIDTH30_DEPTH6_BOARD_SWITCH_AUDIT.md -->
 ## Phase 486 -- width-30 depth-6 board-objective switch recovers 3 of 4 selected dev fixtures to exact order (2026-09-09)
 
@@ -29272,7 +29272,7 @@ all reproduced the original rank; this is an unresolved reconstruction
 mismatch, not evidence of GPU nondeterminism. The 484AI driver was subsequently
 made truth-blind in control flow and given a canonical schedule hash; this
 implementation correction did not rerun or strengthen the Phase 486 result. Full report:
-[doc/GSMG_PHASE486_WIDTH30_DEPTH6_BOARD_SWITCH_AUDIT.md](../../doc/GSMG_PHASE486_WIDTH30_DEPTH6_BOARD_SWITCH_AUDIT.md).
+[docs/GSMG_PHASE486_WIDTH30_DEPTH6_BOARD_SWITCH_AUDIT.md](../../docs/GSMG_PHASE486_WIDTH30_DEPTH6_BOARD_SWITCH_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE487_WIDTH30_DUAL_LANE_ROOT_LINEAGE_AUDIT.md -->
 ## Phase 487 -- root-lineage beam explains and fixes fixture 19; one truth-blind schedule now clears 4 of 4 tested dev fixtures (2026-09-10)
 
@@ -29337,7 +29337,7 @@ ten fixtures 13-22 have been run under this exact schedule so far (13, 14,
 reach the plan's 9/10 dev-fixture gate before any frozen holdout split or
 FAED attempt.
 Full report:
-[doc/GSMG_PHASE487_WIDTH30_DUAL_LANE_ROOT_LINEAGE_AUDIT.md](../../doc/GSMG_PHASE487_WIDTH30_DUAL_LANE_ROOT_LINEAGE_AUDIT.md).
+[docs/GSMG_PHASE487_WIDTH30_DUAL_LANE_ROOT_LINEAGE_AUDIT.md](../../docs/GSMG_PHASE487_WIDTH30_DUAL_LANE_ROOT_LINEAGE_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE488_WIDTH30_HOLDOUT_GATE_PASS.md -->
 ## Phase 488 -- dev sweep reaches 10/10, frozen schedule clears 11/12 on a genuine, untouched holdout split (2026-09-12)
 
@@ -29395,7 +29395,7 @@ The compact per-fixture terminal records are preserved under
 independently recomputes the 10/10 and 11/12 headline counts and checks every
 record's schedule and split provenance.
 Full report:
-[doc/GSMG_PHASE488_WIDTH30_HOLDOUT_GATE_PASS.md](../../doc/GSMG_PHASE488_WIDTH30_HOLDOUT_GATE_PASS.md).
+[docs/GSMG_PHASE488_WIDTH30_HOLDOUT_GATE_PASS.md](../../docs/GSMG_PHASE488_WIDTH30_HOLDOUT_GATE_PASS.md).
 ## Phase 489 -- locked FAED width-30 `{g,i}` closes as a single-run gibberish miss; multi-seed/control protocol reserved for a readable hit (2026-09-12)
 
 **Question:** Does the Phase 487/488 dual-lane schedule -- now cleared on a
@@ -29465,7 +29465,7 @@ Fixtures 1 and 2 were not spent.
 **Disposition:** locked calibration gate failed. This does not reject the
 unrestricted objective; it prohibits the planned FAED transfer until the
 failure is diagnosed and a repair generalizes on new fixtures. Full report:
-[doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
+[docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
 
 <!-- audit_doc_override: GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md -->
 ## Phase 500 -- post-hoc diagnostics identify under-annealing at depths 9 and 11 (2026-09-13)
@@ -29487,7 +29487,7 @@ budget; the planted board also ranked them 2nd/1st.
 **Disposition:** diagnostic positive for objective under-optimization, not a
 gate result. Phase 499 remains failed and no FAED run is authorized. Full
 report:
-[doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
+[docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
 
 <!-- audit_doc_override: GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md -->
 ## Phase 501 -- corrected-depth-9 gate fails; depth-11-only post-hoc repair succeeds (2026-09-13)
@@ -29509,7 +29509,7 @@ plaintext accuracy `1.0`.
 **Disposition:** the depth-9 schedule is a failed locked gate; the depth-11
 result is post-hoc engineering evidence only and does not repair either gate.
 It licenses testing that one-field repair on new fixtures. Full report:
-[doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
+[docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
 
 <!-- audit_doc_override: GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md -->
 ## Phase 502 -- repaired holdout fixture 3 passes, but the frozen two-cell gate is infeasible (2026-09-13)
@@ -29529,7 +29529,7 @@ scoring, or GPU work.
 fixture-3 pass remains locked evidence, but the protocol's pre-lock fixture
 validation was incomplete and the literal `2/2` gate cannot be claimed. Full
 report:
-[doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
+[docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
 
 <!-- audit_doc_override: GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md -->
 ## Phase 503 -- mechanically selected replacement completes a 2/2 repaired holdout gate (2026-09-13)
@@ -29548,7 +29548,7 @@ run the identical schedule. Require exact top-1 on both fixtures 3 and 5.
 separately locked real `{g,i}`, width-19 run. It is a two-fixture capability
 check, not a population recovery estimate or evidence that the real pair and
 width are correct. Full report:
-[doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
+[docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
 
 <!-- audit_doc_override: GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md -->
 ## Phase 504 -- locked FAED `{g,i}` width-19 unrestricted run is a bounded miss (2026-09-14)
@@ -29571,7 +29571,7 @@ schedule, and seed family. It does not reject Model B, other escape pairs or
 widths, non-English objectives, or other transposition constructions. The
 next bounded experiment is an all-pair synthetic identifiability gate before
 any real pair sweep. Full report:
-[doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../doc/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
+[docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md](../../docs/GSMG_PHASE499_504_WIDTH19_UNRESTRICTED_GATE_AND_REAL_AUDIT.md).
 ## Phase 513 -- giant-decimal digit-string trick under the open `a0i8` convention: new cell closes negative, `a1i9` cell reproduces Phase 273 exactly (2026-09-16)
 
 **Question:** does Phase 273's "whole stream -> giant decimal integer ->
@@ -29814,7 +29814,7 @@ observed null range, and its decode contains no recognizable English words.
 orders, all 36 pairs) and calibrated (3/3 nulls outscore the real winner).
 First application of the unrestricted-order transposition technique class
 to DBBI, closing the asymmetry
-[GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX](../../doc/GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX.md)
+[GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX](../../docs/GSMG_TECHNIQUE_TARGET_COVERAGE_MATRIX.md)
 flagged. Does not resolve `G-YIN-001` or `G-MSL-001`; removes one specific
 technique-class gap only. Width 13 (`13! ~= 6.2e9` orders; ~100 CPU-days
 for the cheap stage alone at this search's measured rate) remains open,
@@ -29841,7 +29841,7 @@ artifact independently selects a DBBI escape pair or column order.
 ## Phase 517 -- closed-system untried theory batch (Tier 1 + Tier 2), nine items all closed negative (2026-09-17)
 
 **Question:** execute the nine deterministic, closed-universe theories
-scoped in `doc/Brainstorms/2026-09-17 - Closed-System Untried Theory
+scoped in `docs/Brainstorms/2026-09-17 - Closed-System Untried Theory
 Classes.md` (items 1a, 1b, 1c, 6, 4-primary, 10b, 8, 9, 7), each with a
 pre-declared exact bar and stop rule, deferred from that ideation pass.
 
@@ -29961,7 +29961,7 @@ Phases 271-321/451), and does not repeat or supersede Phase 412.
 **Supersedes/corrects:** none against prior phases; corrects its own
 same-day protocol draft's promotion rule before any real score was computed.
 
-**Artifacts:** `doc/Brainstorms/2026-09-17 - Phase 518 Positional
+**Artifacts:** `docs/Brainstorms/2026-09-17 - Phase 518 Positional
 Cross-Stream Correspondence Gate Protocol.md`,
 `tools/gsmg/phase518_manifest.json`,
 `tools/gsmg/phase518_positional_cross_stream_correspondence_gate.py`,
@@ -30234,7 +30234,7 @@ conventions with no widening.
 
 **Artifacts:** `tools/gsmg/phase523_slot_grammar_overlap_audit.py`,
 `tools/gsmg/test_phase523_slot_grammar_overlap_audit.py`,
-[doc/GSMG_PHASE523_SLOT_GRAMMAR_OVERLAP_AUDIT.md](../../doc/GSMG_PHASE523_SLOT_GRAMMAR_OVERLAP_AUDIT.md).
+[docs/GSMG_PHASE523_SLOT_GRAMMAR_OVERLAP_AUDIT.md](../../docs/GSMG_PHASE523_SLOT_GRAMMAR_OVERLAP_AUDIT.md).
 
 **Reopen condition:** a prior SALPH-scoped passphrase sweep missing from
 `COVERAGE_SOURCES`; add it and rerun rather than editing the numbers.
@@ -30285,7 +30285,7 @@ JSON-lines.
 
 **Artifacts:** `tools/gsmg/phase524_slot_grammar_sweep_prep.py`,
 `tools/gsmg/test_phase524_slot_grammar_sweep_prep.py`,
-[doc/GSMG_PHASE524_SLOT_GRAMMAR_SWEEP.md](../../doc/GSMG_PHASE524_SLOT_GRAMMAR_SWEEP.md).
+[docs/GSMG_PHASE524_SLOT_GRAMMAR_SWEEP.md](../../docs/GSMG_PHASE524_SLOT_GRAMMAR_SWEEP.md).
 
 **Reopen condition:** a new authenticated checkpoint value or selector for
 one. No detector gap remains open for this universe.
@@ -30329,7 +30329,7 @@ as a reproducible conditional object; no solved-chain fact changes.
 `tools/gsmg/phase525_dbbi_selection_a_reconstruction.py`,
 `tools/gsmg/test_phase525_dbbi_selection_a_reconstruction.py`,
 `tools/gsmg/phase525_selection_a_result.json`,
-[audit](../../doc/GSMG_PHASE525A_DBBI_SELECTION_A_RECONSTRUCTION_AUDIT.md),
+[audit](../../docs/GSMG_PHASE525A_DBBI_SELECTION_A_RECONSTRUCTION_AUDIT.md),
 and the frozen Brainstorms protocol.
 
 **Reopen/next condition:** a separately frozen Phase 525B may select only the
@@ -30365,7 +30365,7 @@ expanded-material comparison; no solved-chain fact changes.
 
 **Artifacts:** `tools/gsmg/phase526_selection_a_slot_overlap.py`, its test,
 the frozen Phase-526A protocol, `_work/phase526/{bases.txt,report.json}`, and
-[audit](../../doc/GSMG_PHASE526A_SELECTION_A_SLOT_OVERLAP_AUDIT.md).
+[audit](../../docs/GSMG_PHASE526A_SELECTION_A_SLOT_OVERLAP_AUDIT.md).
 
 **Reopen/next condition:** Phase 527 may run only after a current-source CUDA
 self-test, GPU visibility, Bloom/known-target load confirmation, and an
@@ -30399,7 +30399,7 @@ object, but its direct house-style password use is rejected in this universe.
 
 **Artifacts:** execution lock, lock/verifier scripts and tests,
 `phase527_verification.json`, the frozen protocol, and
-[audit](../../doc/GSMG_PHASE527_SELECTION_A_COORDINATE_ORACLE_AUDIT.md).
+[audit](../../docs/GSMG_PHASE527_SELECTION_A_COORDINATE_ORACLE_AUDIT.md).
 
 **Reopen condition:** a new authenticated representation rule or consumer for
 Selection A; not another password formatting hedge.
@@ -30442,7 +30442,7 @@ separately diffed experiment; exact absence is not intendedness evidence.
 `tools/gsmg/phase528_dbbi_84_token_consequence_audit.py`,
 `tools/gsmg/test_phase528_dbbi_84_token_consequence_audit.py`,
 `tools/gsmg/phase528_dbbi_84_token_consequence_result.json`, the
-[audit](../../doc/GSMG_PHASE528_DBBI_84_TOKEN_CONSEQUENCE_AUDIT.md), and the
+[audit](../../docs/GSMG_PHASE528_DBBI_84_TOKEN_CONSEQUENCE_AUDIT.md), and the
 bounded Brainstorms protocol.
 
 **Next/reopen condition:** expand only the 61-symbol residue and 35/25 rails
@@ -30479,7 +30479,7 @@ not license any new transform axis.
 `tools/gsmg/phase529_dbbi_payload_material_overlap.py`,
 `tools/gsmg/test_phase529_dbbi_payload_material_overlap.py`,
 `tools/gsmg/phase529_dbbi_payload_material_overlap_result.json`,
-[audit](../../doc/GSMG_PHASE529_DBBI_PAYLOAD_MATERIAL_OVERLAP_AUDIT.md), and
+[audit](../../docs/GSMG_PHASE529_DBBI_PAYLOAD_MATERIAL_OVERLAP_AUDIT.md), and
 the frozen Brainstorms protocol.
 <!-- audit_doc_override: GSMG_PHASE530_DBBI_PAYLOAD_ORACLE_AUDIT.md -->
 ## Phase 530 -- DBBI 84-parse residue/rail password family: bounded negative (2026-09-20)
@@ -30509,7 +30509,7 @@ additional cipher families.
 `tools/gsmg/phase530_dbbi_payload_oracle_lock.py`,
 `tools/gsmg/phase530_verify_run.py`,
 `tools/gsmg/phase530_verification.json`,
-[audit](../../doc/GSMG_PHASE530_DBBI_PAYLOAD_ORACLE_AUDIT.md), and the
+[audit](../../docs/GSMG_PHASE530_DBBI_PAYLOAD_ORACLE_AUDIT.md), and the
 frozen protocol.
 <!-- audit_doc_override: GSMG_PHASE531_FAED_CLOSED_SYSTEM_OPERATOR_ELIGIBILITY_AUDIT.md -->
 ## Phase 531 -- FAED closed-system operator eligibility refresh: 0/10 executable rows (2026-09-20)
@@ -30545,7 +30545,7 @@ random or unsolvable.
 `tools/gsmg/phase531_faed_closed_system_operator_eligibility.py`,
 `tools/gsmg/test_phase531_faed_closed_system_operator_eligibility.py`,
 `tools/gsmg/phase531_faed_operator_eligibility_result.json`,
-[audit](../../doc/GSMG_PHASE531_FAED_CLOSED_SYSTEM_OPERATOR_ELIGIBILITY_AUDIT.md),
+[audit](../../docs/GSMG_PHASE531_FAED_CLOSED_SYSTEM_OPERATOR_ELIGIBILITY_AUDIT.md),
 and the frozen protocol.
 <!-- audit_doc_override: GSMG_PHASE532_CONSUMER_FIRST_FRONTIER_MATRIX_AUDIT.md -->
 ## Phase 532 -- consumer-first frontier matrix: zero evidence-complete runs, one coverage debt (2026-09-20)
@@ -30580,7 +30580,7 @@ decryptions, GPU, or network use.
 `tools/gsmg/phase532_consumer_first_frontier_matrix.py`,
 `tools/gsmg/test_phase532_consumer_first_frontier_matrix.py`,
 `tools/gsmg/phase532_consumer_first_frontier_result.json`, the frozen protocol,
-and [audit](../../doc/GSMG_PHASE532_CONSUMER_FIRST_FRONTIER_MATRIX_AUDIT.md).
+and [audit](../../docs/GSMG_PHASE532_CONSUMER_FIRST_FRONTIER_MATRIX_AUDIT.md).
 <!-- audit_doc_override: GSMG_PHASE533_P32_DUAL_SOURCE_PRIME_WEAVE_AUDIT.md -->
 ## Phase 533 -- P32 dual source-code prime weave: bounded negative (2026-09-20)
 
@@ -30609,7 +30609,7 @@ substitutions, or KDF widening.
 **Artifacts:** frozen protocol; `phase533_p32_dual_source_prime_weave.py`;
 `test_phase533_p32_dual_source_prime_weave.py`;
 `phase533_execution_lock.json`; `phase533_p32_dual_source_prime_weave_result.json`;
-and [audit](../../doc/GSMG_PHASE533_P32_DUAL_SOURCE_PRIME_WEAVE_AUDIT.md).
+and [audit](../../docs/GSMG_PHASE533_P32_DUAL_SOURCE_PRIME_WEAVE_AUDIT.md).
 ## Phase 534 — DBBI checkerboard preference conditioned on its prime scaffold (2026-09-20)
 
 **Question:** Does `{b,e}` supply independent checkerboard evidence beyond the
@@ -30636,7 +30636,7 @@ escape-pair evidence is qualified.
 **Supersedes/corrects:** Adds a missing conditional baseline to Phases 106/113
 and the DBBI object summary. No prior decoder result is overturned.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE534_DBBI_PRIME_SCAFFOLD_DIAGNOSTIC.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE534_DBBI_PRIME_SCAFFOLD_DIAGNOSTIC.md),
 `phase534_dbbi_prime_scaffold_diagnostic.py`, corresponding result JSON and
 dated protocol. Self-test cross-checks all pairs against the old implementation.
 
@@ -30681,7 +30681,7 @@ endpoint-to-matrix composition. Phase 53's collision objection is specific to
 its 25-event model and does not apply to Selection A. Old negatives keep their
 original exact scope.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE535_SELECTION_A_MATRIX_COMPOSITION.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE535_SELECTION_A_MATRIX_COMPOSITION.md),
 `phase535_selection_a_matrix_composition.py` and its full result JSON.
 
 **Reopen condition:** A complete tail/value/consumer rule making a testable
@@ -30712,7 +30712,7 @@ for Phases 534–536 pass.
 **Supersedes/corrects:** None. Different input/generator composition from
 Phase 318's whole-stream numbers and Phase 530's residue-as-password family.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE536_PRIME_SCAFFOLD_NUMERIC_TEXT.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE536_PRIME_SCAFFOLD_NUMERIC_TEXT.md),
 dated protocol, `phase536_prime_scaffold_numeric_text.py`, unittest module,
 execution lock and result JSON.
 
@@ -30747,7 +30747,7 @@ generator promoted; stop rule reached.
 **Supersedes/corrects:** None. Extends Phases 529-530 and 536 with a
 position-function family none of them tested.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE537_PAYLOAD_POSITION_FUNCTION.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE537_PAYLOAD_POSITION_FUNCTION.md),
 `phase537_payload_position_function.py`, `test_phase537_payload_position_function.py`,
 `phase537_payload_position_result.json`, dated protocol.
 
@@ -30785,7 +30785,7 @@ raised to 2,000 so the 0.0005 threshold is attainable) and a note that the
 Cosmic untaken-paths string `...irivasoalbefay...` is a misprint of the Phase 48
 selection `...iriasogaleafay...`.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE538_FAED_LANE_HOST_MASK_EXTRACTION.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE538_FAED_LANE_HOST_MASK_EXTRACTION.md),
 `phase538_faed_lane_extraction.py`, `test_phase538_faed_lane_extraction.py`,
 `phase538_faed_lane_lock.json`, `phase538_faed_lane_gate_result.json`, dated protocol.
 
@@ -30819,7 +30819,7 @@ before any real target was scanned.
 **Supersedes/corrects:** None. Extends Phase 318 (whole DBBI, two fixed maps) to all
 bijections and to the payload, which no scalar test had used.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE539_BASE9_SCALAR_ALL_BIJECTIONS.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE539_BASE9_SCALAR_ALL_BIJECTIONS.md),
 `phase539_base9_scalar_all_bijections.py`, `test_phase539_base9_scalar_all_bijections.py`,
 `phase539_base9_scalar_lock.json`, `phase539_base9_scalar_result.json`, dated protocol.
 
@@ -30861,7 +30861,7 @@ failed (spend limit) and was rerun once on Opus; one over-length candidate dropp
 **Supersedes/corrects:** None. Adds an interpretation-type candidate set the mechanical
 sweeps did not contain.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE540_FRESH_CONTEXT_AGENT_INSIGHT_PILOT.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE540_FRESH_CONTEXT_AGENT_INSIGHT_PILOT.md),
 `phase540_pilot_build.py`, `phase540_pilot_eval.py`, `phase540_pilot_prompts.json`,
 `phase540_pilot_lock.json`, `phase540_pilot_result.json`, `phase540_pilot_outputs/`,
 dated protocol.
@@ -30903,7 +30903,7 @@ generation, exact oracle and exact key-shape bar. Stop rule reached.
 **Supersedes/corrects:** None. Adds a set of operation outputs and candidates (97% new strings against earlier
 coverage); mechanism novelty was not audited.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE541_FRESH_CONTEXT_AGENT_ROUND2.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE541_FRESH_CONTEXT_AGENT_ROUND2.md),
 `phase541_round2_build.py`, `phase541_round2_exec.py`, `test_phase541_round2_exec.py`,
 `phase541_round2_prompts.json`, `phase541_round2_lock.json`, `phase541_round2_result.json`,
 `phase541_round2_outputs/`, dated protocol.
@@ -30936,7 +30936,7 @@ is fixed; this does not establish Selection A over the historical
 consumer.
 
 **Artifacts:**
-[audit](../../doc/GSMG_PHASE542_TERMINAL_E_COMPLETION_AUDIT.md),
+[audit](../../docs/GSMG_PHASE542_TERMINAL_E_COMPLETION_AUDIT.md),
 `phase542_terminal_e_completion_audit.py`,
 `phase542_terminal_e_completion_result.json`.
 
@@ -30967,7 +30967,7 @@ raw-stream Bloom/known-target detector.
 **Disposition:** rejected for these declared families. Neither Selection A
 output earns priority or supplies a consumer.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE543_SELECTION_A_PARITY_AUDIT.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE543_SELECTION_A_PARITY_AUDIT.md),
 `phase543_selection_a_parity_audit.py`, result JSON, test, and the CPU fallback
 in `tools/gpu_oracle`.
 
@@ -30999,10 +30999,10 @@ model, toy scan and cover, planted-word recovery (gate at length 8 in both align
 **Supersedes/corrects:** None. Sharpens the Phase 386 addendum's word scan with a rail-aware
 null; does not change Phases 425-428.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE544_RAIL_FEASIBLE_LEXICON_SCAN.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE544_RAIL_FEASIBLE_LEXICON_SCAN.md),
 `phase544_rail_feasible_lexicon_scan.py`, `test_phase544_rail_feasible_lexicon_scan.py`,
 `phase544_rail_lexicon_lock.json`, `phase544_rail_lexicon_result.json`, dated protocol and
-[options brainstorm](../../doc/Brainstorms/2026-09-21%20-%20BTCSEED%20Tail%20Decoding%20Options%20Brainstorm.md).
+[options brainstorm](../../docs/Brainstorms/2026-09-21%20-%20BTCSEED%20Tail%20Decoding%20Options%20Brainstorm.md).
 
 **Reopen condition:** a held-out design that selects a lexicon or a rail read independently of
 this result.
@@ -31031,7 +31031,7 @@ family-corrected p 0.025. Outcome `null_like`.
 **Supersedes/corrects:** None. Fills the output-derived-keyword gap noted in Phase 425 and complements Phases
 419 and 476.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE545_KEYWORD_CASCADE_TAIL_SQUARE.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE545_KEYWORD_CASCADE_TAIL_SQUARE.md),
 `phase545_keyword_cascade_tail_square.py`, `test_phase545_keyword_cascade_tail_square.py`,
 `phase545_cascade_lock.json`, `phase545_cascade_result.json`, dated protocol.
 
@@ -31061,7 +31061,7 @@ a two-word reading; it does not say `BTCSEED` is accidental and leaves Phase 425
 
 **Supersedes/corrects:** None. Complements Phase 425 (fixed target) with a selection-side calibration.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE546_PREFIX_SELECTIVITY_CURVE.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE546_PREFIX_SELECTIVITY_CURVE.md),
 `phase546_prefix_selectivity_curve.py`, `test_phase546_prefix_selectivity_curve.py`,
 `phase546_selectivity_lock.json`, `phase546_selectivity_result.json`, dated protocol.
 
@@ -31092,7 +31092,7 @@ nine-symbol alphabet.
 
 **Supersedes/corrects:** None. Extends Phase 277 (offset 0, fixed alphabets) to all maps, offsets and cubes.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE547_NINE_SYMBOL_ORIGIN_CENSUS.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE547_NINE_SYMBOL_ORIGIN_CENSUS.md),
 `phase547_nine_symbol_origin_census.py`, `test_phase547_nine_symbol_origin_census.py`,
 `phase547_census_lock.json`, `phase547_census_result.json`, dated protocol.
 
@@ -31124,7 +31124,7 @@ the proposed SELECT boundary; its continuation remains unspecified.
 Next direction: unconsumed native source ranges and their demonstrated
 consumers. Repeating solved AES fingerprints overlaps Phase 410.
 
-**Artifacts:** [audit](../../doc/GSMG_PHASE548_FAED_DISTRIBUTION_BOUNDARY.md),
+**Artifacts:** [audit](../../docs/GSMG_PHASE548_FAED_DISTRIBUTION_BOUNDARY.md),
 `phase548_faed_distribution_boundary.py`, `phase548_boundary_lock.json`,
 `phase548_boundary_result.json`, dated protocol.
 

@@ -1,74 +1,73 @@
-# A1 e A2: os dois últimos abertos baratos, fechados
+# A1 and A2: the last two cheap open items, closed
 
-**Estado: ambos negativos.** Nenhum candidato, nenhuma chave. Com isto, o único aberto declarado que
-sobra na §3.14 são os **modos de fluxo**.
+**State: both negative.** No candidate, no key. With this, the only declared open item remaining in
+§3.14 is the **stream modes**.
 
-## A1 — raw32 sem unpad do corpus de 1,27 M em SMALL/TAIL32
+## A1 — raw32 without unpad of the 1.27 M corpus on SMALL/TAIL32
 
-**A lacuna.** A frente `cbc_sem_padding` do enxame (18/09) fechou duas metades e deixou o cruzamento:
-a parte A testou os 7 operandos (10.080 senhas) contra SMALL/TAIL32 sem exigir PKCS7, e a parte B
-testou o corpus histórico de 1.272.149 formas contra o COSMIC por bloco. Faltava o corpus **inteiro**
-contra SMALL/TAIL32 sem unpad, varrendo os 80 B do plaintext como janelas de 32 B.
+**The gap.** The swarm's `cbc_sem_padding` front (18/09) closed two halves and left the crossing:
+part A tested the 7 operands (10,080 passwords) against SMALL/TAIL32 without requiring PKCS7, and part B
+tested the historical corpus of 1,272,149 forms against the COSMIC per block. What was missing was the **whole** corpus
+against SMALL/TAIL32 without unpad, sweeping the 80 B of plaintext as 32 B windows.
 
-**Como rodou.** [`raw32_corpus_nopad.py`](../../solver/lacunas_2026_09_18/raw32_corpus_nopad.py) reusa
-`_a_um` de `cbc_sem_padding/scan.py` **sem editá-lo** — a mesma função que rodou na parte A: decifra sem
-unpad, chama `scan_raw32` (janelas BE e LE, h160 comprimido e não comprimido, confirmação por
-`G.priv_hit` com `python-ecdsa`) e `semantic_extra`, e registra todo padding válido com o plaintext em
-hex (regra 5). Roda em 12 partes determinísticas (classes `k::12`) com checkpoint por parte.
-
-| | |
-|---|---|
-| Formas do corpus | 1.272.149 (de 466.310 bases) |
-| Decifrações (2 blobs × 2 KDF) | 5.088.596 |
-| Janelas raw32 (49 × BE/LE) | **498.682.408** |
-| **Candidatos** | **0** |
-| Paddings observados | 19.833 |
-| Paddings esperados (1/255) | 19.955,28 |
-| **z** | **−0,87** |
-| Tempo | 1.577 s, 10 processos |
-
-O z de −0,87 é ruído. O `corpus.pkl` confere com o sha256 que a parte B registrou
-(`a8dc8c5d…b350`), então é exatamente a mesma população de formas.
-
-**Controles.** Sem alvo plantado, `_a_um` não devolve candidato. Com a chave de uma janela real
-plantada no offset 17 de um plaintext **sem unpad**, ela é achada em BE — o caminho inteiro, incluindo
-a confirmação pelo oráculo duro. Os dois h160 são os dos endereços do prêmio.
-
-## A2 — codecs da família 4 sobre os conteúdos recuperados pelo `splitlines`
-
-**A lacuna.** O item 7 (PR #4) corrigiu `retro_dois_alvos.collect()`, que perdia linhas de `.jsonl` por
-`str.splitlines()`. Os 1.723 conteúdos recuperados passaram por raw32 BE/LE e pelas 7 visões, mas
-ficaram fora dos codecs da família 4 (§4-C, "twenty-three ciphers") — porque `familia4_codecs.py` e
-`critico_familia4_codecs.py` coletam com o mesmo padrão de `splitlines()` e suas campanhas estão
-fechadas.
-
-**Como rodou.** [`codecs_1723.py`](../../solver/lacunas_2026_09_18/codecs_1723.py) reusa a lógica exata
-da família 4 (`CODECS`, `scan_bytes`, `traduz`, `duro_traduzido`, `varre`) importando o módulo com
-`open` redirecionado durante a importação — ele abre o log em modo escrita no import, e sem isso o
-artefato de 17/09 seria sobrescrito.
+**How it ran.** [`raw32_corpus_nopad.py`](../../solver/lacunas_2026_09_18/raw32_corpus_nopad.py) reuses
+`_a_um` from `cbc_sem_padding/scan.py` **without editing it** — the same function that ran in part A: it decrypts without
+unpad, calls `scan_raw32` (BE and LE windows, compressed and uncompressed h160, confirmation by
+`G.priv_hit` with `python-ecdsa`) and `semantic_extra`, and records every valid padding with the plaintext in
+hex (rule 5). It runs in 12 deterministic parts (`k::12` classes) with per-part checkpoint.
 
 | | |
 |---|---|
-| Conteúdos | 1.723 (774.293 B) |
-| Com ≥ 8 bytes altos | 1.706 |
-| Codecs × direções | 65 × 2 |
-| Reinterpretações | 223.990 |
-| **Detector disparou** | **0** |
-| **Oráculo duro** | **0** |
-| Melhor `lower` de todo o conjunto | 0,457 (`cp037`/`dec`) — limiar é 0,75 |
+| Corpus forms | 1,272,149 (from 466,310 bases) |
+| Decryptions (2 blobs × 2 KDF) | 5,088,596 |
+| raw32 windows (49 × BE/LE) | **498,682,408** |
+| **Candidates** | **0** |
+| Observed paddings | 19,833 |
+| Expected paddings (1/255) | 19,955.28 |
+| **z** | **−0.87** |
+| Time | 1,577 s, 10 processes |
 
-O `sha256` do conjunto de conteúdos (`a50eef75…f4d`) é idêntico ao registrado no item 7, o que
-reconcilia as duas campanhas. Acrescentei o que a família 4 não fazia: todo hex64/WIF da saída
-traduzida vira privkey testada contra os **dois** alvos — nenhum apareceu.
+The z of −0.87 is noise. The `corpus.pkl` matches the sha256 part B recorded
+(`a8dc8c5d…b350`), so it is exactly the same population of forms.
 
-**Controle.** Um conteúdo construído para que a tradução por `cp273`/`dec` produza um cabeçalho
-`Salted__` é detectado como `nested_blob` pelo oráculo duro, e a tradução é reversível.
+**Controls.** With no target planted, `_a_um` returns no candidate. With the key of a real window
+planted at offset 17 of a plaintext **without unpad**, it is found in BE — the whole path, including
+the confirmation by the hard oracle. The two h160s are those of the prize addresses.
 
-## Efeito no mapa
+## A2 — family 4 codecs over the contents recovered by `splitlines`
 
-`ENDGAME.md` §3.14 listava dois abertos: modos de fluxo e o raw32 do corpus. **Sobra só o primeiro.**
-A linha de §4-D que marcava "raw32 do corpus em SMALL/TAIL32 aberto" passa a fechada.
+**The gap.** Item 7 (PR #4) fixed `retro_dois_alvos.collect()`, which lost `.jsonl` lines to
+`str.splitlines()`. The 1,723 recovered contents went through raw32 BE/LE and the 7 views, but
+stayed outside the family 4 codecs (§4-C, "twenty-three ciphers") — because `familia4_codecs.py` and
+`critico_familia4_codecs.py` collect with the same `splitlines()` pattern and their campaigns are
+closed.
 
-Nada aqui muda a conclusão de fundo: o que resta na §6 são as duas perguntas de interpretação (qual
-segmentação é a pretendida e como `matrixsumlist` consome o resíduo), e nenhuma delas é um espaço para
-varrer.
+**How it ran.** [`codecs_1723.py`](../../solver/lacunas_2026_09_18/codecs_1723.py) reuses the exact family 4
+logic (`CODECS`, `scan_bytes`, `traduz`, `duro_traduzido`, `varre`) by importing the module with
+`open` redirected during the import — it opens the log in write mode at import, and without that the
+17/09 artifact would be overwritten.
+
+| | |
+|---|---|
+| Contents | 1,723 (774,293 B) |
+| With ≥ 8 high bytes | 1,706 |
+| Codecs × directions | 65 × 2 |
+| Reinterpretations | 223,990 |
+| **Detector fired** | **0** |
+| **Hard oracle** | **0** |
+| Best `lower` of the whole set | 0.457 (`cp037`/`dec`) — threshold is 0.75 |
+
+The `sha256` of the contents set (`a50eef75…f4d`) is identical to the one recorded in item 7, which
+reconciles the two campaigns. I added what family 4 did not do: every hex64/WIF of the translated
+output becomes a privkey tested against **both** targets — none appeared.
+
+**Control.** A content built so that the translation by `cp273`/`dec` yields a `Salted__` header
+is detected as `nested_blob` by the hard oracle, and the translation is reversible.
+
+## Effect on the map
+
+`ENDGAME.md` §3.14 listed two open items: stream modes and the corpus raw32. **Only the first remains.**
+The §4-D line marking "corpus raw32 on SMALL/TAIL32 open" becomes closed.
+
+Nothing here changes the underlying conclusion: what remains in §6 are the two interpretation questions (which
+segmentation is intended and how `matrixsumlist` consumes the residue), and neither is a space to sweep.

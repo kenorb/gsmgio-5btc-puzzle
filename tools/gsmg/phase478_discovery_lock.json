@@ -1,7 +1,7 @@
 {
   "phase": 478,
   "cutoff_commit": "64f8063939d1d4d89402b87f88aa22b8fb956a7b",
-  "protocol_path": "doc/Brainstorms/2026-09-05 - Phase 478 DBBI Substituted-Digest Matrixsumlist Match Protocol.md",
+  "protocol_path": "docs/Brainstorms/2026-09-05 - Phase 478 DBBI Substituted-Digest Matrixsumlist Match Protocol.md",
   "protocol_sha256": "4721719c4e8e2a89ba92416090cfbe78abe47ed1079059ff26cfe0b6cbdba318",
   "phase478_common_sha256": "8795e7743c471c2be5af94959b224a86619df65c0a4b00fe1cadd56e5838a22d",
   "harvester_script": "tools/gsmg/phase478_matrixsumlist_candidate_harvester.py",
@@ -541,7 +541,7 @@
         "argv": [],
         "dependency_overrides": {
           "page_structure_audit": {
-            "DEFAULT_HTML": "doc/html/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32.html"
+            "DEFAULT_HTML": "docs/html/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32.html"
           }
         },
         "timeout_s": 90
@@ -568,7 +568,7 @@
         ],
         "dependency_overrides": {
           "page_structure_audit": {
-            "DEFAULT_HTML": "doc/html/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32.html"
+            "DEFAULT_HTML": "docs/html/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32.html"
           }
         },
         "timeout_s": 90
@@ -670,307 +670,307 @@
   ],
   "reference_doc_files": [
     {
-      "path": "doc/Brainstorms/2026-08-12 - Cosmic Duality Gatefold Observation Worksheet.md",
+      "path": "docs/Brainstorms/2026-08-12 - Cosmic Duality Gatefold Observation Worksheet.md",
       "blob_sha": "cf0c9a436055e5abaa994822a7271354e14ee3a8"
     },
     {
-      "path": "doc/Brainstorms/2026-08-12 - Non-Wayback Archive Surface Search Pre-Registration.md",
+      "path": "docs/Brainstorms/2026-08-12 - Non-Wayback Archive Surface Search Pre-Registration.md",
       "blob_sha": "54e9868b500bace696b3be54a9470ef3ae52533b"
     },
     {
-      "path": "doc/Brainstorms/2026-08-12 - Primary Evidence Acquisition.md",
+      "path": "docs/Brainstorms/2026-08-12 - Primary Evidence Acquisition.md",
       "blob_sha": "abd3d4ede676d6cbbe301bc8c277fc5899ddfa4d"
     },
     {
-      "path": "doc/Brainstorms/2026-08-12 - What Evidence Could Define Matrixsumlist.md",
+      "path": "docs/Brainstorms/2026-08-12 - What Evidence Could Define Matrixsumlist.md",
       "blob_sha": "3372082defb264d0146775fc116d1d2d14e32287"
     },
     {
-      "path": "doc/Brainstorms/2026-08-12 - What Would Select the Architect Beginnings-Endings or B-H Mirror Operation.md",
+      "path": "docs/Brainstorms/2026-08-12 - What Would Select the Architect Beginnings-Endings or B-H Mirror Operation.md",
       "blob_sha": "19519c1a517536a5162a481100cfc14244c2cd6b"
     },
     {
-      "path": "doc/Brainstorms/2026-08-14 - DBBI FAED Post-Model Synthesis and Reopening Conditions.md",
+      "path": "docs/Brainstorms/2026-08-14 - DBBI FAED Post-Model Synthesis and Reopening Conditions.md",
       "blob_sha": "42c916c2ec99a9ed9a6fa6fdf1d08f435c08d009"
     },
     {
-      "path": "doc/Brainstorms/2026-08-14 - Fresh DBBI FAED Decryption Models.md",
+      "path": "docs/Brainstorms/2026-08-14 - Fresh DBBI FAED Decryption Models.md",
       "blob_sha": "23835c50c36bc02c95c5c8ed25d3d036de6e7455"
     },
     {
-      "path": "doc/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md",
+      "path": "docs/Brainstorms/2026-08-15 - DBBI FAED FEFE Fresh Divergence.md",
       "blob_sha": "9d98483305477e05b4f8ce1b211aa506a04396b3"
     },
     {
-      "path": "doc/Brainstorms/2026-08-15 - Phase 3 Part 5-6 Riddle Close Read.md",
+      "path": "docs/Brainstorms/2026-08-15 - Phase 3 Part 5-6 Riddle Close Read.md",
       "blob_sha": "3131bc5218a5911e824823719c9c3f4c646f8f25"
     },
     {
-      "path": "doc/Brainstorms/2026-08-20 - Creative Brute-Force Coverage Expansion.md",
+      "path": "docs/Brainstorms/2026-08-20 - Creative Brute-Force Coverage Expansion.md",
       "blob_sha": "d81780bf9c29e512030f157c5408bee55e5ec5d0"
     },
     {
-      "path": "doc/Brainstorms/2026-08-26 - Phase 422 P32TRAILING Macro-Clue Augmentation Panel Pre-Registration.md",
+      "path": "docs/Brainstorms/2026-08-26 - Phase 422 P32TRAILING Macro-Clue Augmentation Panel Pre-Registration.md",
       "blob_sha": "e2a3ca4594c0c0314bea61a44542609c3c96222a"
     },
     {
-      "path": "doc/Brainstorms/2026-08-27 - Phase 423 P32TRAILING Macro-Clue Eligibility Correction Panel Pre-Registration.md",
+      "path": "docs/Brainstorms/2026-08-27 - Phase 423 P32TRAILING Macro-Clue Eligibility Correction Panel Pre-Registration.md",
       "blob_sha": "d6328ee7eafab9302633b2d48da3727ea641c51b"
     },
     {
-      "path": "doc/Brainstorms/2026-08-27 - Phase 425 BTCSEED Family-Wide Significance Audit Pre-Registration.md",
+      "path": "docs/Brainstorms/2026-08-27 - Phase 425 BTCSEED Family-Wide Significance Audit Pre-Registration.md",
       "blob_sha": "1a70b4e58eb16bb2c09c8277000ade211eb719f7"
     },
     {
-      "path": "doc/Brainstorms/2026-08-29 - Phase 452 G-ARCH-001 Cross-Gap Dependency Synthesis Protocol.md",
+      "path": "docs/Brainstorms/2026-08-29 - Phase 452 G-ARCH-001 Cross-Gap Dependency Synthesis Protocol.md",
       "blob_sha": "4023df94d84a5af207fcbe0469cdafef89d97b2a"
     },
     {
-      "path": "doc/Brainstorms/2026-09-02 - Phase 469 DBBI 7x13 Mask-Weighted Sum Protocol.md",
+      "path": "docs/Brainstorms/2026-09-02 - Phase 469 DBBI 7x13 Mask-Weighted Sum Protocol.md",
       "blob_sha": "a374b5e4c8603f07d3b3090a76550df0ef46d3bd"
     },
     {
-      "path": "doc/Brainstorms/2026-09-02 - Phase 472 DBBI Route-Aware Plaintext Alignment Protocol.md",
+      "path": "docs/Brainstorms/2026-09-02 - Phase 472 DBBI Route-Aware Plaintext Alignment Protocol.md",
       "blob_sha": "4de42f8c120ab47af851e6c0be615108a5dbb2a3"
     },
     {
-      "path": "doc/Brainstorms/README.md",
+      "path": "docs/Brainstorms/README.md",
       "blob_sha": "cb74f22073e10c52369e9565e8cf86686b38817f"
     },
     {
-      "path": "doc/GSMG_648_WORDLIST_PROVENANCE_REVIEW.md",
+      "path": "docs/GSMG_648_WORDLIST_PROVENANCE_REVIEW.md",
       "blob_sha": "a9fa5687593dd6fd003c69cd45a8b202701d547d"
     },
     {
-      "path": "doc/GSMG_ARCHITECT_CHOICE_BOUNDARY_AUDIT.md",
+      "path": "docs/GSMG_ARCHITECT_CHOICE_BOUNDARY_AUDIT.md",
       "blob_sha": "390c408f1fb0ee45a5161706cdf8fb2dbd5d44f4"
     },
     {
-      "path": "doc/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md",
+      "path": "docs/GSMG_ARCHITECT_MIRROR_SELECTOR_AUDIT.md",
       "blob_sha": "f4d5214afadce1ad76d508606104f1c850dc92b3"
     },
     {
-      "path": "doc/GSMG_BIRD_VIEW_REASSESSMENT.md",
+      "path": "docs/GSMG_BIRD_VIEW_REASSESSMENT.md",
       "blob_sha": "689e03447e1d5e7f2f4fb8c21dc5ef775630d7fb"
     },
     {
-      "path": "doc/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md",
+      "path": "docs/GSMG_COSMIC_DUALITY_UNTAKEN_PATHS.md",
       "blob_sha": "381ca06d8035d7398636d57d809fdb3bac9b4290"
     },
     {
-      "path": "doc/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md",
+      "path": "docs/GSMG_COSMIC_RAW_DIGEST_CHECKPOINT_AUDIT.md",
       "blob_sha": "3514fb1f83ea3a369010d330098e9e3e09bcdd76"
     },
     {
-      "path": "doc/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md",
+      "path": "docs/GSMG_CREATOR_AUTHORED_CLUE_LEDGER.md",
       "blob_sha": "b353366155b07e13a63e3e5248c35366b3a87b67"
     },
     {
-      "path": "doc/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md",
+      "path": "docs/GSMG_CREATOR_CLUE_AND_CONFIRMATION_INDEX.md",
       "blob_sha": "7a6e5b29c08da9fe12b6bf8a02ba98d5d1842170"
     },
     {
-      "path": "doc/GSMG_CREATOR_OPERATOR_VOCABULARY_AUDIT.md",
+      "path": "docs/GSMG_CREATOR_OPERATOR_VOCABULARY_AUDIT.md",
       "blob_sha": "91a8243e8509f6fc2907faaff647c148975c9bfc"
     },
     {
-      "path": "doc/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md",
+      "path": "docs/GSMG_DBBI_FAED_BOUNDARY_SELECTOR_AUDIT.md",
       "blob_sha": "bcca6e2c363a756454f7daab3a6bc168c70d400b"
     },
     {
-      "path": "doc/GSMG_DENIS_FULL_CORPUS_AUDIT.md",
+      "path": "docs/GSMG_DENIS_FULL_CORPUS_AUDIT.md",
       "blob_sha": "1c0d44bcc0a66f752eafb9be7b597a74e0712f1c"
     },
     {
-      "path": "doc/GSMG_DESIGNING_THE_FUTURE_SOURCE_AUDIT.md",
+      "path": "docs/GSMG_DESIGNING_THE_FUTURE_SOURCE_AUDIT.md",
       "blob_sha": "7e499012d34c9686f1a944b4d39d4d2a6a7a414b"
     },
     {
-      "path": "doc/GSMG_EXTERNAL_ARCHIVE_AUDIT.md",
+      "path": "docs/GSMG_EXTERNAL_ARCHIVE_AUDIT.md",
       "blob_sha": "21123a1f6b441b6c2bd0d7b023f5c979c0437314"
     },
     {
-      "path": "doc/GSMG_EYES_TRANSITION_CHRONOLOGY_AUDIT.md",
+      "path": "docs/GSMG_EYES_TRANSITION_CHRONOLOGY_AUDIT.md",
       "blob_sha": "3ddb58980aa43a2292a5a017bdafa2d86746a738"
     },
     {
-      "path": "doc/GSMG_FACT_LEDGER.md",
+      "path": "docs/GSMG_FACT_LEDGER.md",
       "blob_sha": "64d8927faf1ad5227f1040c4945c8883bf297b79"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_BATCH_REBUS_GATE_AUDIT.md",
+      "path": "docs/GSMG_FIRST_PIECE_BATCH_REBUS_GATE_AUDIT.md",
       "blob_sha": "414a8b5f5a0f9396dc2d09acef72814bf0111a94"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_CEFE_CHECKERBOARD_GATE_AUDIT.md",
+      "path": "docs/GSMG_FIRST_PIECE_CEFE_CHECKERBOARD_GATE_AUDIT.md",
       "blob_sha": "d91923862e0fe4c659734a63b2c50d89143e575f"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md",
+      "path": "docs/GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md",
       "blob_sha": "75482a98ade18e3d43cb10caf146b8227c84f41d"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_MATRIX_PRODUCT_AUDIT.md",
+      "path": "docs/GSMG_FIRST_PIECE_MATRIX_PRODUCT_AUDIT.md",
       "blob_sha": "6bcd570906bdb094f9eb41cdd3399a285d1d1346"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_MISSED_POINTS_AUDIT.md",
+      "path": "docs/GSMG_FIRST_PIECE_MISSED_POINTS_AUDIT.md",
       "blob_sha": "045303f03aafa4906ba1b598f4a4bba7fe59310c"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md",
+      "path": "docs/GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md",
       "blob_sha": "5a793fb3f4544ff109a945dd3449ef24322efb39"
     },
     {
-      "path": "doc/GSMG_FIRST_PIECE_SECOND_MATRIXSUMLIST_AUDIT.md",
+      "path": "docs/GSMG_FIRST_PIECE_SECOND_MATRIXSUMLIST_AUDIT.md",
       "blob_sha": "bc4b7b5baf4c14dd002d0caa21926cdf307aafd8"
     },
     {
-      "path": "doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md",
+      "path": "docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md",
       "blob_sha": "ec6f74bd859f6666237cff805be0381760249383"
     },
     {
-      "path": "doc/GSMG_FRESH_BRAINSTORM_RESIDUAL_AUDIT.md",
+      "path": "docs/GSMG_FRESH_BRAINSTORM_RESIDUAL_AUDIT.md",
       "blob_sha": "df5621d7c03c9943f252c44e9e838ed41f699652"
     },
     {
-      "path": "doc/GSMG_FRONTIER_ASSUMPTION_LEDGER.md",
+      "path": "docs/GSMG_FRONTIER_ASSUMPTION_LEDGER.md",
       "blob_sha": "b8dbdc62c20af943744f97819864cf704f0a8baa"
     },
     {
-      "path": "doc/GSMG_HOME.md",
+      "path": "docs/GSMG_HOME.md",
       "blob_sha": "c987f9d3df1527d8df450fdb25f582fee4c2e759"
     },
     {
-      "path": "doc/GSMG_MACRO_MODEL_DISPOSITION_AUDIT.md",
+      "path": "docs/GSMG_MACRO_MODEL_DISPOSITION_AUDIT.md",
       "blob_sha": "94f45fd66c228908120747d1f8e4c19a163f1ca4"
     },
     {
-      "path": "doc/GSMG_MATRIXSUMLIST_CHECKPOINT.md",
+      "path": "docs/GSMG_MATRIXSUMLIST_CHECKPOINT.md",
       "blob_sha": "0db59f3a017f2cdc3b7d56c6db8eedbcad3a0820"
     },
     {
-      "path": "doc/GSMG_MATRIXSUMLIST_HISTORICAL_CODE_AUDIT.md",
+      "path": "docs/GSMG_MATRIXSUMLIST_HISTORICAL_CODE_AUDIT.md",
       "blob_sha": "15fdceb883b85a087c6903d0efc5402de4e02ec9"
     },
     {
-      "path": "doc/GSMG_MATRIXSUMLIST_PROVENANCE_REFRESH.md",
+      "path": "docs/GSMG_MATRIXSUMLIST_PROVENANCE_REFRESH.md",
       "blob_sha": "0a822f4f0078818cef6344a9142ae6a5a331ab77"
     },
     {
-      "path": "doc/GSMG_MINIMAL_MACRO_CHAIN_AUDIT.md",
+      "path": "docs/GSMG_MINIMAL_MACRO_CHAIN_AUDIT.md",
       "blob_sha": "3e934f4cb0cdccf76a6556afb295c2befefbe3cf"
     },
     {
-      "path": "doc/GSMG_NADDISEO_REPOSITORY_FULL_AUDIT.md",
+      "path": "docs/GSMG_NADDISEO_REPOSITORY_FULL_AUDIT.md",
       "blob_sha": "0a32d58a9f37b43dbaaa43c8ee624f90b9efcac8"
     },
     {
-      "path": "doc/GSMG_NADDISEO_SEMANTIC_CONCORDANCE.md",
+      "path": "docs/GSMG_NADDISEO_SEMANTIC_CONCORDANCE.md",
       "blob_sha": "6401bcbfaa30c1a74e0c0be32847b0e131725ac5"
     },
     {
-      "path": "doc/GSMG_OBJECT_DBBI.md",
+      "path": "docs/GSMG_OBJECT_DBBI.md",
       "blob_sha": "120b6bfd09995b8bddaf1ea4919135c408c6afe9"
     },
     {
-      "path": "doc/GSMG_OBJECT_FAED.md",
+      "path": "docs/GSMG_OBJECT_FAED.md",
       "blob_sha": "53b622e821400f51dd603f1e26e8ad5ab844b9f2"
     },
     {
-      "path": "doc/GSMG_OPEN_GAP_REGISTRY.md",
+      "path": "docs/GSMG_OPEN_GAP_REGISTRY.md",
       "blob_sha": "4c0a6537cb1ffb02b0d6e430fb3ad498d6ff2a13"
     },
     {
-      "path": "doc/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md",
+      "path": "docs/GSMG_P458_NEW_WINDOW_CREATOR_SWEEP.md",
       "blob_sha": "9f696d26ab4b633a13898642d064c9ba36224c0a"
     },
     {
-      "path": "doc/GSMG_PAGE_SYNTAX_HOUSE_STYLE_AUDIT.md",
+      "path": "docs/GSMG_PAGE_SYNTAX_HOUSE_STYLE_AUDIT.md",
       "blob_sha": "07195d74356fdec367dab5c0a6466d24de16163d"
     },
     {
-      "path": "doc/GSMG_PHASE425_BTCSEED_FAMILYWIDE_SIGNIFICANCE_AUDIT.md",
+      "path": "docs/GSMG_PHASE425_BTCSEED_FAMILYWIDE_SIGNIFICANCE_AUDIT.md",
       "blob_sha": "c66cf2ecb5bc91eb9d8463363d99a5d681cb8487"
     },
     {
-      "path": "doc/GSMG_PHASE_BOUNDARY_REAUDIT.md",
+      "path": "docs/GSMG_PHASE_BOUNDARY_REAUDIT.md",
       "blob_sha": "ae329b8c5fa09c2c6ec9f7369c384dfd99fa7582"
     },
     {
-      "path": "doc/GSMG_PHASE_CITATION_GRAPH.md",
+      "path": "docs/GSMG_PHASE_CITATION_GRAPH.md",
       "blob_sha": "852815671f20cb59d3f75372950a56fb86e86c25"
     },
     {
-      "path": "doc/GSMG_PHASE_INDEX.md",
+      "path": "docs/GSMG_PHASE_INDEX.md",
       "blob_sha": "f0f65f805233d72204fd923a84c8a5d2138af478"
     },
     {
-      "path": "doc/GSMG_POST_YINYANG_DATAFLOW_AUDIT.md",
+      "path": "docs/GSMG_POST_YINYANG_DATAFLOW_AUDIT.md",
       "blob_sha": "5fee89fe685cde7608ce68f18fbff794091a3dfa"
     },
     {
-      "path": "doc/GSMG_PRAISED_SNAPSHOT_DEPENDENCY_CLOSURE_AUDIT.md",
+      "path": "docs/GSMG_PRAISED_SNAPSHOT_DEPENDENCY_CLOSURE_AUDIT.md",
       "blob_sha": "10061b6bed47930819ef162c5e28a34ea431b49c"
     },
     {
-      "path": "doc/GSMG_PUZZLE.md",
+      "path": "docs/GSMG_PUZZLE.md",
       "blob_sha": "839a0ebf58eaceb879c064d29391a1d149d30aef"
     },
     {
-      "path": "doc/GSMG_SALPHASEION_PRESENTATION_BINDING_AUDIT.md",
+      "path": "docs/GSMG_SALPHASEION_PRESENTATION_BINDING_AUDIT.md",
       "blob_sha": "b09d7978e7d9f8d4e8b73aba36fd36f19e0010e6"
     },
     {
-      "path": "doc/GSMG_SCIENTIFIC_THEORY_REGISTRY.md",
+      "path": "docs/GSMG_SCIENTIFIC_THEORY_REGISTRY.md",
       "blob_sha": "37b0a846753e1fe6542881d6828edfc7b2f94279"
     },
     {
-      "path": "doc/GSMG_SECOND_PRIME_MATRIXSUMLIST_AUDIT.md",
+      "path": "docs/GSMG_SECOND_PRIME_MATRIXSUMLIST_AUDIT.md",
       "blob_sha": "e72b912979af19e30791f1d2028885a001a8d301"
     },
     {
-      "path": "doc/GSMG_SHADOW_MACRO_FAED_GEOMETRY_AUDIT.md",
+      "path": "docs/GSMG_SHADOW_MACRO_FAED_GEOMETRY_AUDIT.md",
       "blob_sha": "6d79607733957369d28e98518ffb8d51d0058fca"
     },
     {
-      "path": "doc/GSMG_STAGE_INPUT_OUTPUT_SUMMARY.md",
+      "path": "docs/GSMG_STAGE_INPUT_OUTPUT_SUMMARY.md",
       "blob_sha": "fb802d25352a2c3fc04721e9eacad4390c2a3f3f"
     },
     {
-      "path": "doc/GSMG_STRICT_TRANSITION_WORKSHEET.md",
+      "path": "docs/GSMG_STRICT_TRANSITION_WORKSHEET.md",
       "blob_sha": "7249fed968ec27656c91e53efc186a764f7902f7"
     },
     {
-      "path": "doc/GSMG_TELEGRAM_CREATOR_MEDIA_COMPLETENESS_AUDIT.md",
+      "path": "docs/GSMG_TELEGRAM_CREATOR_MEDIA_COMPLETENESS_AUDIT.md",
       "blob_sha": "b9666a92ecc352444056c7872b5b28513c4bfe97"
     },
     {
-      "path": "doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md",
+      "path": "docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md",
       "blob_sha": "85f51f3ccb4d1f9da30a5a24648cf515009a7c55"
     },
     {
-      "path": "doc/GSMG_TOPOLOGY_AUDIT.md",
+      "path": "docs/GSMG_TOPOLOGY_AUDIT.md",
       "blob_sha": "b2165fe8c962193fcea5b5b729cd8c677e451f2b"
     },
     {
-      "path": "doc/GSMG_V2_CANDIDATE_REGISTRY.md",
+      "path": "docs/GSMG_V2_CANDIDATE_REGISTRY.md",
       "blob_sha": "a2bb02bc023d5ee252a8a4f229469f1b5dafc886"
     },
     {
-      "path": "doc/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md",
+      "path": "docs/GSMG_YINYANG_ARTIFACT_IDENTIFICATION_PLAN.md",
       "blob_sha": "d3ede3da48e859a985ea1b51fc913caae3f09c62"
     },
     {
-      "path": "doc/GSMG_YOUWON_SALPH_103_ALIGNMENT_AUDIT.md",
+      "path": "docs/GSMG_YOUWON_SALPH_103_ALIGNMENT_AUDIT.md",
       "blob_sha": "ee7448350e653ed2586e3de7326e396aeb10b142"
     },
     {
-      "path": "doc/MOC - Architect and Macro.md",
+      "path": "docs/MOC - Architect and Macro.md",
       "blob_sha": "b123f0438e639fc5b1bb1166de2049be51a9190d"
     },
     {
-      "path": "doc/MOC - Image and Raster Forensics.md",
+      "path": "docs/MOC - Image and Raster Forensics.md",
       "blob_sha": "5c788df4e3d7d889deadaaa2b22be79a89334858"
     }
   ],

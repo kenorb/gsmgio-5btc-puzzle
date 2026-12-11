@@ -7,7 +7,7 @@ Covers: every keyword already tried by the community fork
 (halbgott29a/gsmgio-5btc-puzzle: cb2.py, joint_attack.py) and by this project's own
 prior session (my_sweep.py), plus new candidates pulled from the puzzle's own lore —
 prior-stage answers/URLs, and direct quotes from the creator's Telegram export
-("Jrk Bgrt", 2019-2026, ~1283 messages). See doc/GSMG_PUZZLE.md for the full writeup.
+("Jrk Bgrt", 2019-2026, ~1283 messages). See docs/GSMG_PUZZLE.md for the full writeup.
 
 No downloads required — all content is hardcoded.
 

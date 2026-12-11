@@ -4,7 +4,7 @@ slots (List 2), plus the finalized Lane-B candidate byte records.
 
 Pure data only -- no logic. Evidence-class and slot-kind tags follow the
 taxonomy frozen in the Phase 468 preregistration protocol
-(doc/Brainstorms/2026-09-01 - Phase 468 Known-Parts Cross-Reference
+(docs/Brainstorms/2026-09-01 - Phase 468 Known-Parts Cross-Reference
 Protocol.md). Only `authenticated_output` and `authenticated_derived` and
 `reproduced_conditional` entries are eligible for Output 3 value matching;
 `recognition_only`, `candidate_parameter`, `analyst_generated_metadata`,

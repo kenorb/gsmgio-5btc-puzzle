@@ -27,7 +27,7 @@ EVIDENCE_CHECKS = {
     "tools/gsmg/findings/P00446.md": "sole already-runnable finite residual",
     "tools/gsmg/findings/P00448.md": "curated coverage debt rather than a clue-selected construction",
     "tools/gsmg/findings/P00479.md": "Tier-1 `--whitespace-variants` residual",
-    "doc/GSMG_PHASE509A_CONSUMER_VALIDATOR_FEASIBILITY_AUDIT.md": "zero matches against the two frozen targets",
+    "docs/GSMG_PHASE509A_CONSUMER_VALIDATOR_FEASIBILITY_AUDIT.md": "zero matches against the two frozen targets",
     "tools/gsmg/findings/P00517.md": "0 address hits on the other 3 readings",
     "tools/gsmg/findings/P00522.md": "34,074 total across all 4 tracked blobs",
     "tools/gsmg/findings/P00524.md": "closed negative",

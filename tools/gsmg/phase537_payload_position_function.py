@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 537 -- is DBBI's non-host payload an arithmetic function of its position?
 
-Protocol: doc/Brainstorms/2026-09-20 - Phase 537 Prime Scaffold Payload
+Protocol: docs/Brainstorms/2026-09-20 - Phase 537 Prime Scaffold Payload
 Position Function Protocol.md (written before any real-payload result).
 Zero oracle calls: no decrypt function, password, or blob is imported.
 
@@ -33,7 +33,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from data import DBBI  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-20 - Phase 537 Prime Scaffold Payload Position Function Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-20 - Phase 537 Prime Scaffold Payload Position Function Protocol.md"
 RESULT = SCRIPT_DIR / "phase537_payload_position_result.json"
 SYMS = "abcdefghi"
 NULL_SHUFFLES = 5000

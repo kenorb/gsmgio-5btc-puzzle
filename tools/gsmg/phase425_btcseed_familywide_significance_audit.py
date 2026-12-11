@@ -3,7 +3,7 @@
 
 The frozen protocol is documented in:
 
-``doc/Brainstorms/2026-08-27 - Phase 425 BTCSEED Family-Wide Significance Audit Pre-Registration.md``
+``docs/Brainstorms/2026-08-27 - Phase 425 BTCSEED Family-Wide Significance Audit Pre-Registration.md``
 
 This script evaluates a bounded page-local family of Bifid keyword squares and
 common conventions, then compares the observed family-maximum prefix match to

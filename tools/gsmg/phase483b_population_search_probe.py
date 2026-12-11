@@ -23,7 +23,7 @@ import phase483a_invariant_order_statistic_probe as base483a
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-07 - Phase 483B Population Search Recovery Probe Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-07 - Phase 483B Population Search Recovery Probe Protocol.md"
 DEFAULT_LOCK = SCRIPT_DIR / "phase483b_execution_lock.json"
 
 DIRECTION = "untranspose"

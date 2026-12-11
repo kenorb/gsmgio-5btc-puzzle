@@ -1,26 +1,26 @@
-# Somas dos sete anéis da matriz — 2026-09-16
+# Sums of the matrix's seven rings — 2026-09-16
 
-**Nenhuma senha final.** Foi excluída uma interpretação específica de
-`matrixsumlist`: DBBI ou FAED como concatenação decimal das somas dos sete
-anéis concêntricos da matriz inicial. Todos os pesos inteiros de cores
-`p,q ≥ 2` estão cobertos, portanto também todos os pares de primos.
+**No final password.** A specific interpretation of
+`matrixsumlist` was excluded: DBBI or FAED as the decimal concatenation of the sums of the seven
+concentric rings of the initial matrix. All integer color
+weights `p,q ≥ 2` are covered, therefore also all prime pairs.
 
-## Hipótese e fonte
+## Hypothesis and source
 
-A primeira fase usa uma espiral na matriz 14×14. Somar seus sete anéis é
-uma alternativa geométrica às somas de linhas/colunas já examinadas. A
-motivação combina essa espiral, `matrixsumlist`, as cores com números e a
-indicação de que alguns caracteres devem ser zerados. O criador não
-confirmou que esses elementos se combinam por este algoritmo.
+The first phase uses a spiral on the 14×14 matrix. Summing its seven rings is
+a geometric alternative to the row/column sums already examined. The
+motivation combines that spiral, `matrixsumlist`, the colors with numbers and the
+indication that some characters must be zeroed. The creator did not
+confirm that these elements combine through this algorithm.
 
-Insumo: `../prime_geometry_2026-09-11/inputs.json`, SHA256
+Input: `../prime_geometry_2026-09-11/inputs.json`, SHA256
 `2e58c16a953bc22c2361adb5124f43d8fe624d15e3c90858349dcb25ecefedc6`.
-Foi usada a matriz corrigida de 101 uns. Os anéis têm índice
-`min(r,c,13-r,13-c)`, de 0 a 6, e particionam as 196 células.
+The corrected matrix of 101 ones was used. The rings have index
+`min(r,c,13-r,13-c)`, from 0 to 6, and partition the 196 cells.
 
-Com os bits não coloridos preservados, azul=`p` e amarelo=`q`:
+With the uncolored bits preserved, blue=`p` and yellow=`q`:
 
-| Anel, de fora para dentro | Soma |
+| Ring, from outside in | Sum |
 | --- | --- |
 | 0 | `5p + q + 25` |
 | 1 | `4p + 2q + 21` |
@@ -30,71 +30,71 @@ Com os bits não coloridos preservados, azul=`p` e amarelo=`q`:
 | 5 | `p + q + 4` |
 | 6 | `0` |
 
-O teste também permite atribuir independentemente 0 ou 1 às células não
-coloridas originalmente 0 e 1. São quatro perfis; os coeficientes de `p,q`
-ficam iguais e as constantes mudam. O centro vale 0 ou 4. O quase branco
-recebe o mesmo tratamento dos outros zeros não coloridos.
+The test also allows assigning independently 0 or 1 to the uncolored cells
+originally 0 and 1. There are four profiles; the coefficients of `p,q`
+stay the same and the constants change. The center is worth 0 or 4. The near-white
+receives the same treatment as the other uncolored zeros.
 
-Cada soma é escrita em decimal sem zeros iniciais e sem separadores.
-O mapa é `a=1,…,i=9`; até duas letras escolhidas dentre as nove podem
-também representar zero, independentemente em cada ocorrência. Foram
-incluídas as duas direções da lista e as duas direções do campo completo.
+Each sum is written in decimal without leading zeros and without separators.
+The map is `a=1,…,i=9`; up to two letters chosen among the nine may
+also represent zero, independently at each occurrence. Both
+directions of the list and both directions of the full field were included.
 
-## Cobertura sem limite arbitrário para os primos
+## Coverage without an arbitrary bound on the primes
 
-Os cinco anéis com ambas as cores são 0, 1, 2, 3 e 5. Escrevendo
-`p=p'+2`, `q=q'+2`, seus coeficientes e constantes demonstram, para todos
-`p',q' ≥ 0`, que cada soma é menor que dez vezes qualquer outra dessas
-cinco. Portanto seus comprimentos são `L` ou `L+1`, com ao menos um `L`.
+The five rings with both colors are 0, 1, 2, 3 and 5. Writing
+`p=p'+2`, `q=q'+2`, their coefficients and constants demonstrate, for all
+`p',q' ≥ 0`, that each sum is less than ten times any other of these
+five. Therefore their lengths are `L` or `L+1`, with at least one `L`.
 
-A soma do anel 4 também é menor que dez vezes cada soma mista; seu
-comprimento não excede `L+1`. O centro ocupa um dígito. O comprimento total
-fixa o comprimento do anel 4 depois que os outros cinco foram escolhidos.
-Assim, todas as separações admissíveis formam uma lista finita, mesmo sem
-escolher um maior primo ou tamanho arbitrário de operando.
+The sum of ring 4 is also less than ten times each mixed sum; its
+length does not exceed `L+1`. The center occupies one digit. The total length
+fixes the length of ring 4 once the other five are chosen.
+Thus, all admissible separations form a finite list, even without
+choosing a largest prime or an arbitrary operand size.
 
-Para cada separação, o produtor resolve os seis números por colunas
-decimais. Os estados são os transportes das seis expressões. A cada coluna
-considera todos os dígitos possíveis de `p,q`, respeitando os domínios dos
-caracteres e a proibição de zero inicial. Um resultado precisaria reproduzir
-integralmente as seis somas e o centro, com `p,q ≥ 2`.
+For each separation, the producer solves the six numbers by decimal
+columns. The states are the carries of the six expressions. At each column it
+considers all possible digits of `p,q`, respecting the domains of the
+characters and the prohibition of a leading zero. A result would have to reproduce
+entirely the six sums and the center, with `p,q ≥ 2`.
 
-## Resultado e conferência independente
+## Result and independent verification
 
-- **1.472 modelos:** dois campos × quatro perfis × duas direções de campo
-  × duas direções de lista × 46 conjuntos de letras zeráveis.
-- **1.144** contradizem imediatamente o dígito do centro.
-- Os demais geram **64.756 separações de comprimentos**, considerando
-  suas ocorrências nos diferentes modelos.
-- **64.770 nós**, 14 transições, nenhuma solução inteira.
-- **20 controles plantados**, incluindo operandos com 96 dígitos e cores
-  de tamanhos muito diferentes, mais **12 comparações exaustivas pequenas**.
+- **1.472 models:** two fields × four profiles × two field directions
+  × two list directions × 46 zeroable letter sets.
+- **1.144** immediately contradict the center's digit.
+- The others generate **64.756 length separations**, counting
+  their occurrences across the different models.
+- **64.770 nodes**, 14 transitions, no integer solution.
+- **20 planted controls**, including operands with 96 digits and colors
+  of very different sizes, plus **12 small exhaustive comparisons**.
 
-O verificador reconstrói os anéis usando distância de Chebyshev ao centro
-e enumera os comprimentos fixando o primeiro, em vez do menor. Não importa
-o código do produtor e não usa seu algoritmo de transportes.
+The verifier rebuilds the rings using Chebyshev distance to the center
+and enumerates the lengths by fixing the first, instead of the smallest. It does not import
+the producer's code and does not use its carry algorithm.
 
-Para cada separação, testa os 100 pares de restos `p,q mod 10`.
-**64.749 separações são impossíveis já no último dígito.** Para as sete
-restantes, testa os 10.000 pares módulo 100: nenhuma funciona. Isso prova
-o negativo sem depender da busca pelos demais dígitos. Vinte controles
-preservam os restos corretos de pesos conhecidos. As sete exceções da
-primeira coluna estão em `independent_verification.json`.
+For each separation, it tests the 100 pairs of remainders `p,q mod 10`.
+**64.749 separations are impossible already at the last digit.** For the seven
+remaining, it tests the 10.000 pairs modulo 100: none works. This proves
+the negative without depending on the search over the remaining digits. Twenty controls
+preserve the correct remainders of known weights. The seven exceptions of the
+first column are in `independent_verification.json`.
 
-## Reprodução e limites
+## Reproduction and limits
 
-Na raiz do repositório, escolhendo um diretório ainda inexistente:
+At the repository root, choosing a still nonexistent directory:
 
 ```powershell
 node solver/ring_sum_decimal.cjs _work/ring_sum_reproduction
 node solver/verify_ring_sum_decimal.cjs _work/ring_sum_reproduction
 ```
 
-O resultado exclui somente as somas e a codificação declaradas. Não cobre
-outro mapa de dígitos, três ou mais letras zeráveis, sinais negativos,
-permutação arbitrária dos anéis, separadores, preenchimento com zeros ou
-uso das somas como chave de outra transformação. Nenhum candidato para
-AES foi produzido; SMALL, COSMIC e TAIL32 permanecem sem abertura validada.
+The result excludes only the declared sums and encoding. It does not cover
+another digit map, three or more zeroable letters, negative signs,
+arbitrary permutation of the rings, separators, zero padding or
+use of the sums as the key of another transformation. No AES candidate was
+produced; SMALL, COSMIC and TAIL32 remain without a validated opening.
 
-Artefatos: `spec.json`, `cases.jsonl`, `summary.json`, `hits.json` e
-`independent_verification.json`. Não há processo desta rodada em execução.
+Artifacts: `spec.json`, `cases.jsonl`, `summary.json`, `hits.json` and
+`independent_verification.json`. No process of this round is running.

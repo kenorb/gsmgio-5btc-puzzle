@@ -1,38 +1,38 @@
-# FAED/base 127: busca concluída
+# FAED/base 127: search completed
 
-**Nenhuma senha final encontrada.** A busca que estava parcial foi
-concluída: há **exatamente 188 saídas** no repertório declarado, incluindo
-os 177 candidatos anteriores. Os onze candidatos novos também foram
-testados, sem resultado autenticado. Todos os processos terminaram com
-saída 0; não há máscaras pendentes nesta hipótese.
+**No final password found.** The search that was partial has been
+completed: there are **exactly 188 outputs** in the declared repertoire, including
+the 177 previous candidates. The eleven new candidates were also
+tested, with no authenticated result. All processes exited with
+code 0; there are no pending masks under this hypothesis.
 
-## Escopo preservado
+## Preserved scope
 
-O campo FAED original completo é convertido com `a=1,…,i=9`, mas cada
-um de seus 107 `g` pode valer 0 ou 7 independentemente. O número decimal
-resultante é escrito em base 127, sem zeros iniciais; cada dígito dessa
-base deve ser TAB, LF, CR ou ASCII 32–126. Isso é uma hipótese de conversão,
-não uma interpretação comprovada da fala do criador sobre ASCII 127.
+The complete original FAED field is converted with `a=1,…,i=9`, but each
+of its 107 `g` may be worth 0 or 7 independently. The decimal number
+resulting is written in base 127, without leading zeros; each digit of that
+base must be TAB, LF, CR or ASCII 32–126. This is a conversion hypothesis,
+not a proven interpretation of the creator's statement about ASCII 127.
 
-Não há cortes de cabeçalho, troca de alfabeto, seleção de palavras ou
-deslocamentos de códigos. As 188 saídas têm 271 caracteres e começam por
-`9i` ou `9j`, como previsto pela análise anterior de prefixos. Ser ASCII
-é a condição imposta pela busca e não demonstra uma mensagem intencional.
+There are no header cuts, alphabet swaps, word selections or
+code shifts. The 188 outputs have 271 characters and begin with
+`9i` or `9j`, as predicted by the previous prefix analysis. Being ASCII
+is the condition imposed by the search and does not demonstrate an intentional message.
 
-## Como a lacuna foi fechada
+## How the gap was closed
 
-O ponto de retomada antigo correspondia a aproximadamente 92,2853% da
-ordem binária das máscaras. A implementação anterior recalculava os
-caracteres iniciais já fixados a cada nó.
+The old resume point corresponded to approximately 92,2853% of the
+binary order of the masks. The previous implementation recomputed the
+initial characters already fixed at every node.
 
-A nova implementação conserva o prefixo base 127 que já foi verificado
-e o remove dos intervalos descendentes. No primeiro dígito que varia,
-decide se existe uma cadeia permitida no intervalo usando os menores e
-maiores sufixos legais. Isso preserva a exatidão e reduz o trabalho por nó.
+The new implementation keeps the base-127 prefix that has already been verified
+and removes it from the descending intervals. At the first digit that varies,
+it decides whether an allowed chain exists in the interval using the smallest and
+largest legal suffixes. This preserves exactness and reduces the work per node.
 
-Foi gerada uma prova de **todo o domínio**, em arquivo separado, sem
-sobrescrever o registro parcial antigo. A prova tem 4.176.355 nós e
-2.087.990 intervalos rejeitados. Ela cobre as `2^107` máscaras:
+A proof of **the whole domain** was generated, in a separate file, without
+overwriting the old partial record. The proof has 4.176.355 nodes and
+2.087.990 rejected intervals. It covers the `2^107` masks:
 
 ```text
 Total:     162259276829213363391578010288128
@@ -41,76 +41,76 @@ Candidatas:188
 Pendentes: 0
 ```
 
-Esses totais representam a cobertura por intervalos, não a enumeração
-individual de todas as máscaras. O produtor levou cerca de 8,7 segundos.
+These totals represent coverage by intervals, not the individual
+enumeration of all masks. The producer took about 8,7 seconds.
 
-## Conferência independente
+## Independent verification
 
-Outro programa conta exatamente quantas cadeias legais de base 127
-existem em cada intervalo, pela diferença de duas funções de contagem
-por dígitos. Ele não importa o produtor. Conferiu todos os nós da árvore,
-todos os intervalos rejeitados, a cobertura integral e cada candidato.
+Another program counts exactly how many legal base-127
+chains exist in each interval, by the difference of two per-digit counting
+functions. It does not import the producer. It checked every node of the
+tree, every rejected interval, the full coverage and each candidate.
 
-Cada candidato foi reconstruído de ASCII para inteiro e comparado ao
-padrão decimal de FAED. Os 177 candidatos antigos reaparecem com os mesmos
-bytes. Os onze novos ficam depois do checkpoint antigo. Os hashes
-confirmam que o diário anterior não foi alterado.
+Each candidate was reconstructed from ASCII to integer and compared against
+FAED's decimal pattern. The 177 old candidates reappear with the same
+bytes. The eleven new ones come after the old checkpoint. The hashes
+confirm that the previous journal was not altered.
 
-O produtor passou por 1.600 intervalos pequenos enumerados, dezoito
-comparações de todas as máscaras e três textos plantados. O verificador
-tem mil intervalos de controle adicionais. Sua conferência integral levou
-cerca de treze segundos.
+The producer passed 1.600 enumerated small intervals, eighteen
+all-mask comparisons and three planted texts. The verifier has a thousand
+additional control intervals. Its full verification took
+about thirteen seconds.
 
-- [Especificação e controles](spec.json), [resumo](summary.json).
-- [Árvore de certificados](tree.bin), [todas as 188 saídas](hits.json).
-- [Verificação integral](verification.json).
-- [Buscador](../../solver/radix127_completion.cjs),
-  [verificador](../../solver/verify_radix127_completion.cjs).
+- [Specification and controls](spec.json), [summary](summary.json).
+- [Certificate tree](tree.bin), [all 188 outputs](hits.json).
+- [Full verification](verification.json).
+- [Searcher](../../solver/radix127_completion.cjs),
+  [verifier](../../solver/verify_radix127_completion.cjs).
 
-Hash da árvore:
+Hash of the tree:
 `a9945db649ba377d822eace4466f041907915475728f19d7dd479ece810a0db5`.
 
-## Testes dos onze textos novos
+## Testing the eleven new texts
 
-Mantiveram-se as quatro formas declaradas na rodada anterior: texto
-original, sem whitespace, minúsculo e maiúsculo. Cada uma foi testada
-diretamente e como SHA256 hexadecimal minúsculo.
+The four forms declared in the previous round were kept: original
+text, without whitespace, lowercase and uppercase. Each was tested
+directly and as lowercase SHA256 hexadecimal.
 
-- 44 materiais e 88 senhas novas, sem duplicação com as senhas antigas;
-- **528 decisões AES**, três blobs e EVP_BytesToKey SHA256/MD5;
-- cinco paddings aceitos, nenhum resultado validado; o maior percentual
-  no repertório imprimível ampliado foi 40,51%;
-- **16.276 escalares distintos nesta rodada**, incluindo hashes das
-  senhas e janelas dos materiais/corpos, nas duas ordens de bytes;
-  nenhum corresponde à chave pública do prêmio ou ao seu negativo.
+- 44 materials and 88 new passwords, with no duplication against the old passwords;
+- **528 AES decisions**, three blobs and EVP_BytesToKey SHA256/MD5;
+- five paddings accepted, no validated result; the largest percentage
+  in the extended printable repertoire was 40,51%;
+- **16.276 distinct scalars in this round**, including hashes of the
+  passwords and windows of the materials/bodies, in both byte orders;
+  none matches the prize public key or its negation.
 
-Python/PyCryptodome refez todas as transformações, senhas, decisões AES e
-corpos; coincurve/libsecp256k1 refez o conjunto de escalares e comparações.
-A fase 3.2 conhecida e o HASH160 da chave pública foram os controles.
-[Resultados](new_candidate_auth.json),
-[conferência independente](new_candidate_auth_verification.json).
+Python/PyCryptodome redid all the transformations, passwords, AES decisions and
+bodies; coincurve/libsecp256k1 redid the scalar set and comparisons.
+The known phase 3.2 and the HASH160 of the public key were the controls.
+[Results](new_candidate_auth.json),
+[independent verification](new_candidate_auth_verification.json).
 
-Somadas à rodada anterior, as 188 saídas forneceram **1.504 senhas
-distintas e 9.024 decisões AES**, sem abertura autenticada. As contagens
-de escalares das duas rodadas não são somadas como se fossem globalmente
-distintas. Padding isolado continua sem provar uma senha.
+Added to the previous round, the 188 outputs provided **1.504 distinct passwords
+and 9.024 AES decisions**, with no authenticated opening. The scalar counts
+of the two rounds are not summed as if they were globally
+distinct. Padding alone still does not prove a password.
 
-## Leitura em sete bits / base 128
+## Seven-bit reading / base 128
 
-Para a conversão decimal direta em base 128, os intervalos completos
-fixam o primeiro código em 1 para DBBI nos dois sentidos, 6 para FAED
-original e 4 para FAED inverso. Esses controles não pertencem ao
-repertório textual declarado. A exclusão vale para todas as máscaras
-`g=0/7` desses quatro casos, sem cortar bits ou caracteres iniciais.
-[Limites exatos e prefixos](base128_prefixes.json).
+For the direct decimal conversion in base 128, the complete
+intervals fix the first code at 1 for DBBI in both directions, 6 for FAED
+original and 4 for inverse FAED. These controls do not belong to the
+declared textual repertoire. The exclusion holds for all `g=0/7` masks
+of those four cases, without cutting bits or initial characters.
+[Exact bounds and prefixes](base128_prefixes.json).
 
-Esta rodada fecha a única busca antes pendente entre os dois campos
-originais e as 55 bases primas até 257. As outras 109 exclusões permanecem
-documentadas na [análise anterior](../shared_numeric_2026-09-11/REPORT.md).
-Não exclui outras codificações, usos de primos, mapas de símbolos ou
-operações que combinem campos antes da conversão.
+This round closes the only previously pending search between the two original
+fields and the 55 prime bases up to 257. The other 109 exclusions remain
+documented in the [previous analysis](../shared_numeric_2026-09-11/REPORT.md).
+It does not exclude other encodings, uses of primes, symbol maps or
+operations that combine fields before the conversion.
 
-Para conferir a árvore já salva:
+To check the already saved tree:
 `node solver/verify_radix127_completion.cjs`.
-Os produtores recusam sobrescrever suas saídas. Não é necessário retomar
-o antigo processo parcial para esta mesma hipótese.
+The producers refuse to overwrite their outputs. It is not necessary to resume
+the old partial process for this same hypothesis.

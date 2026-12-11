@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 468 known-parts structural cross-reference.
 
-Three outputs, per the frozen protocol (doc/Brainstorms/2026-09-01 -
+Three outputs, per the frozen protocol (docs/Brainstorms/2026-09-01 -
 Phase 468 Known-Parts Cross-Reference Protocol.md):
 
 1. A typed inventory matrix (descriptive only) crossing established

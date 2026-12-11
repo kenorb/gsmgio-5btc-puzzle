@@ -1,124 +1,124 @@
-# Consulta de saldos de chaves encontradas
+# Balance query of found keys
 
-`balances.py` deriva endereços Bitcoin mainnet de qualquer chave hex64
-ou WIF válida, sem exigir coincidência com os endereços do puzzle.
-Consulta saldos atuais reportados pela API em BTC e satoshis; não converte
-para reais (BRL). Somente os endereços públicos saem do computador.
+`balances.py` derives Bitcoin mainnet addresses from any valid hex64
+key or WIF, without requiring a match with the puzzle's addresses.
+It queries the current balances reported by the API in BTC and satoshis; it does not convert
+to BRL. Only the public addresses leave the computer.
 
-## Entrada e execução
+## Input and execution
 
-Use um arquivo UTF-8 local com uma chave por linha (hex64, opcionalmente
-com `0x`, ou WIF mainnet). Também aceita JSONL com exatamente um dos
-campos `private_key`, `privkey` ou `wif`; os outros campos são ignorados.
-Linhas vazias e comentários iniciados por `#` são ignorados.
-O JSONL do oráculo é compatível, mas seu arquivo de entrada pode conter
-chaves de qualquer outro endereço. As chaves devem ficar em arquivo local
-ignorado pelo Git, como `_work/chaves_descobertas/chaves.txt`.
+Use a local UTF-8 file with one key per line (hex64, optionally
+with `0x`, or mainnet WIF). It also accepts JSONL with exactly one of the
+fields `private_key`, `privkey` or `wif`; the other fields are ignored.
+Empty lines and comments starting with `#` are ignored.
+The oracle's JSONL is compatible, but your input file may contain
+keys of any other address. The keys must stay in a local Git-ignored
+file, such as `_work/chaves_descobertas/chaves.txt`.
 
-Na raiz da worktree `gsmgio-5btc-puzzle-oraculo-duplo`:
+At the root of the `gsmgio-5btc-puzzle-oraculo-duplo` worktree:
 
 ```powershell
 $python = 'python'
 & $python solver/oraculo_duplo_2026_09_17/balances.py --keys-file _work/chaves_descobertas/chaves.txt --out _work/chaves_descobertas/saldos.jsonl
 ```
 
-O arquivo de saída precisa ser **novo**. Para uma consulta posterior,
-escolha outro nome: cada execução busca valores atuais, sem reutilizar
-saldos em cache. Pode repetir `--keys-file` para juntar arquivos; os
-endereços derivados são deduplicados antes dos pedidos.
+The output file must be **new**. For a later query,
+choose another name: each run fetches current values, without reusing
+cached balances. You may repeat `--keys-file` to join files; the
+derived addresses are deduplicated before the requests.
 
-Para derivar e inspecionar os endereços sem rede:
+To derive and inspect the addresses without the network:
 
 ```powershell
 & $python solver/oraculo_duplo_2026_09_17/balances.py --keys-file _work/chaves_descobertas/chaves.txt --dry-run --out _work/chaves_descobertas/enderecos.jsonl
 ```
 
-Também aceita endereços públicos diretamente:
+It also accepts public addresses directly:
 
 ```powershell
 & $python solver/oraculo_duplo_2026_09_17/balances.py --address 1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe --provider blockstream --out _work/chaves_descobertas/controle_publico.jsonl
 ```
 
-## Cobertura e opções
+## Coverage and options
 
-Por padrão deriva cinco endereços por escalar:
+By default it derives five addresses per scalar:
 
-- P2PKH com pubkey comprimida e não comprimida;
-- P2SH-P2WPKH (SegWit encapsulado);
-- P2WPKH (SegWit nativo);
-- P2TR usando a chave como chave interna BIP86, sem árvore de scripts.
+- P2PKH with compressed and uncompressed pubkey;
+- P2SH-P2WPKH (wrapped SegWit);
+- P2WPKH (native SegWit);
+- P2TR using the key as the BIP86 internal key, without a script tree.
 
-WIF com ou sem marca de compressão é aceito. Os cinco tipos são testados
-independentemente dessa marca. Restrinja, se necessário, com
-`--types p2pkh-compressed p2pkh-uncompressed` ou outros tipos de `--help`.
-Não enumera derivações HD, mnemonics, multisig, scripts arbitrários nem
-árvores Taproot; não existe um saldo universal associado a um escalar.
+WIF with or without the compression mark is accepted. The five types are tested
+independently of that mark. Restrict, if needed, with
+`--types p2pkh-compressed p2pkh-uncompressed` or the other types of `--help`.
+It does not enumerate HD derivations, mnemonics, multisig, arbitrary scripts nor
+Taproot trees; there is no universal balance associated with a scalar.
 
-O provedor padrão é `mempool`; `--provider blockstream` usa a outra API.
-Os pedidos são GET para hosts HTTPS fixos, com intervalo padrão de um
-segundo, timeout de 15 segundos e até duas novas tentativas para falhas
-de rede, HTTP 429 e HTTP 5xx. Há limites padrão de 1.000 endereços únicos
-e 10.000 registros de entrada. Ajuste explicitamente com `--max-addresses`,
-`--max-records`, `--interval`, `--timeout` e `--retries`.
+The default provider is `mempool`; `--provider blockstream` uses the other API.
+The requests are GETs to fixed HTTPS hosts, with a default interval of one
+second, a 15-second timeout and up to two retries for network
+failures, HTTP 429 and HTTP 5xx. There are default limits of 1,000 unique addresses
+and 10,000 input records. Adjust them explicitly with `--max-addresses`,
+`--max-records`, `--interval`, `--timeout` and `--retries`.
 
-O script valida toda a entrada e os limites antes de consultar a rede.
-Não varre janelas de plaintext nem gera candidatos: consulta somente
-as chaves fornecidas e os endereços públicos explícitos.
+The script validates all the input and the limits before querying the network.
+It does not sweep plaintext windows nor generate candidates: it queries only
+the provided keys and the explicit public addresses.
 
-## Como ler o resultado
+## How to read the result
 
-Cada linha de saída corresponde a um endereço público, com suas origens
-identificadas apenas pelo índice do arquivo, linha e tipo. Não inclui
-chaves, WIFs, labels ou outros campos livres da entrada.
+Each output line corresponds to a public address, with its origins
+identified only by the file index, line and type. It does not include
+keys, WIFs, labels or other free-form fields of the input.
 
-| Campo | Significado |
+| Field | Meaning |
 |---|---|
-| `confirmed_sat` / `confirmed_btc` | Recebido confirmado menos gasto confirmado |
-| `mempool_delta_sat` / `mempool_delta_btc` | Entradas pendentes menos saídas pendentes; pode ser negativo |
-| `with_mempool_sat` / `with_mempool_btc` | Saldo confirmado mais variação pendente |
-| `received_confirmed_sat` | Total recebido historicamente, não o saldo |
-| `has_history` | Há transações confirmadas ou pendentes |
-| `checked_at_utc`, `provider` | Momento e fonte da consulta |
-| `status: error` | Consulta falhou; os campos de saldo ficam ausentes |
+| `confirmed_sat` / `confirmed_btc` | Confirmed received minus confirmed spent |
+| `mempool_delta_sat` / `mempool_delta_btc` | Pending inputs minus pending outputs; may be negative |
+| `with_mempool_sat` / `with_mempool_btc` | Confirmed balance plus pending variation |
+| `received_confirmed_sat` | Total received historically, not the balance |
+| `has_history` | There are confirmed or pending transactions |
+| `checked_at_utc`, `provider` | Moment and source of the query |
+| `status: error` | The query failed; the balance fields are absent |
 
-O código de saída é 0 quando todas as consultas terminaram, 2 quando
-alguma falhou e 1 para erro de entrada/arquivo. Os resultados concluídos
-são gravados imediatamente no JSONL. `--dry-run` usa `derived_only`,
-sem campos de saldo. Pendências podem mudar e as consultas não formam
-um snapshot atômico da rede; saldo reportado não garante disponibilidade
-imediata para gasto.
+The exit code is 0 when all the queries finished, 2 when
+some failed and 1 for input/file errors. Completed results
+are written immediately to the JSONL. `--dry-run` uses `derived_only`,
+without balance fields. Pending amounts may change and the queries do not form
+an atomic snapshot of the network; a reported balance does not guarantee immediate
+spendability.
 
-O cálculo segue os campos `chain_stats` e `mempool_stats` da
-[API Esplora](https://github.com/Blockstream/esplora/blob/master/API.md#addresses).
-O tipo P2TR segue o [BIP86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki).
+The calculation follows the `chain_stats` and `mempool_stats` fields of the
+[Esplora API](https://github.com/Blockstream/esplora/blob/master/API.md#addresses).
+The P2TR type follows [BIP86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki).
 
-## Controles
+## Controls
 
 ```powershell
 & $python solver/oraculo_duplo_2026_09_17/balance_controls.py
 ```
 
-Controles offline cobrem vetores públicos de endereços, BIP86 oficial,
-conferência ECC independente, hex/WIF inválidos, valores pendentes
-negativos, falhas HTTP/rede, limite de entrada, ausência de segredos
-no GET/saída, deduplicação e derivação sem acesso à rede.
+Offline controls cover public address vectors, the official BIP86,
+independent ECC check, invalid hex/WIF, negative pending
+values, HTTP/network failures, input limit, absence of secrets
+in the GET/output, deduplication and derivation without network access.
 
-## Candidatos textuais do corpus e consulta em lotes
+## Textual candidates of the corpus and batched query
 
 `extract_balance_candidates.py --corpus caminho/corpus.sqlite --out _work/nova_extração`
-captura hex64/WIF nas mesmas visões textuais do oráculo, com proveniência,
-sem exigir um dos endereços do puzzle. Pode repetir `--corpus`. A pasta
-de saída deve ser nova e ficar sob `_work/` desta worktree.
-`keys.jsonl` contém as chaves e fica ignorado pelo Git; `extraction.jsonl`
-contém somente os endereços derivados e as referências às ocorrências.
-Os candidatos incluem hashes, controles e exemplos; não são evidência
-de resolução do puzzle. Janelas raw32 arbitrárias não são extraídas.
+captures hex64/WIF in the same textual views as the oracle, with provenance,
+without requiring one of the puzzle's addresses. You may repeat `--corpus`. The output
+folder must be new and stay under `_work/` of this worktree.
+`keys.jsonl` holds the keys and stays Git-ignored; `extraction.jsonl`
+holds only the derived addresses and the references to the occurrences.
+The candidates include hashes, controls and examples; they are not evidence
+of solving the puzzle. Arbitrary raw32 windows are not extracted.
 
 `balances_batch.py --extraction _work/nova_extração/extraction.jsonl --out _work/nova_consulta`
-consulta os endereços públicos em lotes de até 50 pelo endpoint
-[`balance` da Blockchain.com](https://www.blockchain.com/explorer/api/blockchain_api).
-Exige uma resposta para cada endereço, sem transformar omissões em zeros.
-Grava `balances.jsonl` e um resumo com endereços que têm saldo ou histórico.
-Este endpoint informa `final_balance`; a saída usa `balance_reported_sat`
-e não presume uma divisão entre confirmado e mempool. Use `balances.py`
-para essa divisão ou para conferir o resultado em outro provedor.
+queries the public addresses in batches of up to 50 through the
+[`balance` endpoint of Blockchain.com](https://www.blockchain.com/explorer/api/blockchain_api).
+It requires an answer for each address, without turning omissions into zeros.
+It writes `balances.jsonl` and a summary with the addresses that have balance or history.
+This endpoint reports `final_balance`; the output uses `balance_reported_sat`
+and does not assume a split between confirmed and mempool. Use `balances.py`
+for that split or to check the result on another provider.

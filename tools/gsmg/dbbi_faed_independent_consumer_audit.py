@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DBBI/FAED independent-consumer audit -- tests the null/T6 topology from
-`doc/GSMG_TOPOLOGY_AUDIT.md` directly, per the user's exact 2026-08-22
+`docs/GSMG_TOPOLOGY_AUDIT.md` directly, per the user's exact 2026-08-22
 framing: for each raw stream separately, not by passing them jointly
 through Phase 341's solved-boundary assembly grammar (that grammar builds
 passwords from already-DECODED clue answers with their own page
@@ -78,7 +78,7 @@ def analyze_dbbi(segments):
         "own_candidate_decode": own_candidate_decode("dbbi"),
         # matrixsumlist is a real, page-encoded instruction token
         # immediately adjacent to DBBI -- but per this project's own
-        # G-MSL-001 (doc/GSMG_OPEN_GAP_REGISTRY.md), no source binds it to
+        # G-MSL-001 (docs/GSMG_OPEN_GAP_REGISTRY.md), no source binds it to
         # matrix dimensions, traversal, value mapping, aggregation, or
         # serialization (7/7 fields unbound after Phase 259 exhausted the
         # last known uninspected primary source). An instruction word being

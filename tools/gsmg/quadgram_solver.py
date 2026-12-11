@@ -1,7 +1,7 @@
 """Quadgram-fitness hill-climbing / simulated-annealing attack on dbbi's straddling
 checkerboard, independent of guessing the actual riddle sentence.
 
-Rationale (see doc/GSMG_PUZZLE.md + memory): every attempt so far has been top-down
+Rationale (see docs/GSMG_PUZZLE.md + memory): every attempt so far has been top-down
 (guess a riddle sentence -> derive an alphabet -> decode -> test). This attacks the
 *key* directly: search the space of 25-symbol-to-letter assignments using standard
 English quadgram statistics as a fitness function (the classic technique for solving

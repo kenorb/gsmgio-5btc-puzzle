@@ -1,122 +1,122 @@
-# DBBI nas células zero, primos das cores e listas de somas
+# DBBI in the zero cells, primes of the colors and lists of sums
 
-**16/09/2026 — nenhuma senha final encontrada.** A auditoria corrigiu uma
-contagem rejeitada por engano no histórico. A combinação de pistas testada
-abaixo não abriu SMALL, TAIL32 ou COSMIC nem forneceu a chave do prêmio.
+**16/09/2026 — no final password found.** The audit corrected a
+count wrongly rejected in the history. The combination of clues tested
+below did not open SMALL, TAIL32 or COSMIC nor provide the prize key.
 
-## Correção da geometria e alcance do teste antigo
+## Correction of the geometry and reach of the old test
 
-A matriz atual tem 196 células: **101 uns e 95 zeros**. Seu trecho espiral
-`0..191` decodifica exatamente os 24 bytes de `gsmg.io/theseedisplanted`:
-**101 uns e 91 zeros**. Os quatro bits restantes são `0000`.
+The current matrix has 196 cells: **101 ones and 95 zeros**. Its spiral segment
+`0..191` decodes exactly the 24 bytes of `gsmg.io/theseedisplanted`:
+**101 ones and 91 zeros**. The four remaining bits are `0000`.
 
-A única diferença entre `MATRIX_IMG` do auxiliar histórico
-`gsmg_common.py` e a matriz atual é a célula `[7,6]`, índice espiral 193.
-Ela fica fora dos 192 bits da URL. Portanto, a declaração antiga de
-“102 uns” é incorreta, mas **não invalida a distribuição de DBBI nas
-91 células zero dessa região**. As coordenadas usadas nessa distribuição
-são idênticas. Não foi necessário repetir a busca antiga por esse motivo.
+The only difference between `MATRIX_IMG` of the historical helper
+`gsmg_common.py` and the current matrix is the cell `[7,6]`, spiral index 193.
+It lies outside the 192 bits of the URL. Therefore, the old statement of
+"102 ones" is incorrect, but **it does not invalidate the distribution of DBBI over the
+91 zero cells of that region**. The coordinates used in that distribution
+are identical. It was not necessary to repeat the old search for that reason.
 
-A nota histórica que mandava descartar “91 zeros nos índices 0..191”
-também estava errada e foi corrigida em ENDGAME. Isso corrige a documentação;
-não é descoberta de uma nova mensagem oculta.
+The historical note that ordered discarding "91 zeros in the indices 0..191"
+was also wrong and was corrected in ENDGAME. This corrects the documentation;
+it is not the discovery of a new hidden message.
 
-## Hipótese nova e delimitada
+## New and bounded hypothesis
 
-O script antigo `dbbi_in_zeros.py` testava as somas da matriz preenchida
-com valores uniformes 0, 1 ou 9 nos uns restantes. Nesta rodada, as duas
-cores recebem valores primos derivados dos respectivos RGB:
+The old script `dbbi_in_zeros.py` tested the sums of the matrix filled
+with uniform values 0, 1 or 9 in the remaining ones. In this round, the two
+colors receive prime values derived from their respective RGBs:
 
-1. Preencher os 91 zeros do trecho da URL, em ordem espiral, com DBBI
-   completo sob `a=1,...,i=9`; considerar DBBI direto ou invertido.
-2. Substituir as células azuis e amarelas pelos fatores primos de suas
-   somas de dígitos hexadecimais, somas de canais ou inteiros RGB completos.
-   São os mesmos **14 pares** declarados na
-   [rodada dos fatores das cores](../color_factor_sums_2026-09-16/REPORT.md).
-3. Preservar os bits pretos e os quatro zeros centrais. Os nove dígitos de
-   DBBI colocados em células amarelas são sobrescritos nessa hipótese.
-4. Preservar o dígito colocado no quase branco `[7,4]`, índice espiral 163,
-   ou zerá-lo. Essa célula corresponde à posição 76 de DBBI, em base zero
-   e antes da eventual inversão do campo.
-5. Somar as linhas e colunas.
+1. Fill the 91 zeros of the URL segment, in spiral order, with the complete DBBI
+   under `a=1,...,i=9`; consider DBBI direct or reversed.
+2. Replace the blue and yellow cells with the prime factors of their
+   hexadecimal digit sums, channel sums or full RGB integers.
+   These are the same **14 pairs** declared in the
+   [round of the color factors](../color_factor_sums_2026-09-16/REPORT.md).
+3. Preserve the black bits and the four central zeros. The nine digits of
+   DBBI placed in yellow cells are overwritten in this hypothesis.
+4. Preserve the digit placed in the near-white `[7,4]`, spiral index 163,
+   or zero it. That cell corresponds to position 76 of DBBI, zero-based
+   and before the eventual reversal of the field.
+5. Sum the rows and columns.
 
-São **56 matrizes**, combinando dois sentidos, 14 pares e duas escolhas
-para o quase branco. Essa fórmula não é uma instrução confirmada do criador.
-A igualdade de comprimentos permite a distribuição, mas não prova sua intenção.
+There are **56 matrices**, combining two directions, 14 pairs and two choices
+for the near-white cell. This formula is not a confirmed instruction of the creator.
+The equality of lengths allows the distribution, but does not prove its intent.
 
-## Listas como ingredientes diretos de senha
+## Lists as direct password ingredients
 
-Linhas, colunas, suas duas concatenações e intercalação, cada uma em ambos
-os sentidos, produziram **560 listas**. Foram usadas seis representações
-exatas: dígitos concatenados, vírgula, espaço, LF, JSON compacto e colchetes
-com espaço após vírgula.
+Rows, columns, their two concatenations and interleaving, each in both
+directions, produced **560 lists**. Six exact representations were used:
+concatenated digits, comma, space, LF, compact JSON and brackets
+with a space after the comma.
 
-Para cada representação, usaram-se a lista isolada, lista seguida de uma
-das duas cláusulas abaixo e amarelo + azul + lista + cláusula:
+For each representation, the list alone, the list followed by one
+of the two clauses below and yellow + blue + list + clause were used:
 
 ```text
 reinsertingtheprimebasicsafterwhichyouwillberequiredto
 sheisgoingtodieandthereisnothingyoucandotostopit
 ```
 
-As **16.800 pré-imagens distintas** produziram **33.600 senhas**, diretamente
-e como SHA256 hexadecimal. Nos três blobs, com EVP-SHA256 e EVP-MD5, foram
-**201.600 decisões AES**. Houve 751 paddings válidos; a maior proporção de
-ASCII imprimível/TAB/LF/CR foi 53,16%, sem conteúdo autenticado.
+The **16,800 distinct pre-images** produced **33,600 passwords**, directly
+and as hexadecimal SHA256. Against the three blobs, with EVP-SHA256 and EVP-MD5, there were
+**201,600 AES decisions**. There were 751 valid paddings; the largest proportion of
+printable ASCII/TAB/LF/CR was 53.16%, with no authenticated content.
 
-SHA256 das senhas e dos corpos com padding, além dos corpos completos
-que tivessem formato de escalar de 32 bytes ou 64 caracteres hexadecimais,
-produziram **34.351 escalares distintos válidos**. Nenhum correspondeu à
-chave pública do prêmio ou à sua negação.
+SHA256 of the passwords and of the bodies with padding, plus the complete bodies
+that had the format of a 32-byte scalar or 64 hexadecimal characters,
+produced **34,351 distinct valid scalars**. None matched the
+prize's public key or its negation.
 
-Uma implementação Python separada reconstruiu a espiral por anéis e os bits
-a partir da URL, comparou as matrizes antiga/atual, refez os fatores, matrizes,
-listas, pré-imagens e senhas. PyCryptodome reproduziu todas as decisões AES,
-inclusive rejeições; coincurve conferiu todos os escalares. A fase 3.2
-conhecida e o gerador secp256k1 passaram como controles.
+A separate Python implementation rebuilt the spiral by rings and the bits
+from the URL, compared the old/current matrices, redid the factors, matrices,
+lists, pre-images and passwords. PyCryptodome reproduced all the AES decisions,
+including rejections; coincurve checked all the scalars. The known phase 3.2
+and the secp256k1 generator passed as controls.
 
-## Listas como chaves numéricas para FAED
+## Lists as numeric keys for FAED
 
-As 112 listas básicas de 14 somas, de linhas ou colunas das 56 matrizes,
-geraram **10.392 chaves decimais distintas**: valores módulo 10 ou seus
-dígitos concatenados, ambos os sentidos e todas as rotações cíclicas.
+The 112 basic lists of 14 sums, of rows or columns of the 56 matrices,
+generated **10,392 distinct decimal keys**: values modulo 10 or their
+concatenated digits, both directions and all cyclic rotations.
 
-Foram testados dois modos de operação: adição/subtração/Beaufort dígito a
-dígito módulo 10, ou as mesmas operações sobre o inteiro módulo `10^L`.
-Cada ocorrência de `g` em FAED pode valer zero ou sete; as outras letras
-mantêm seu valor. Usam-se o campo completo nos dois sentidos e os bytes
-mínimos em big-endian ou little-endian, exigindo UTF-8 estrito. Caracteres
-de controle são permitidos e não se usa um classificador de idioma.
+Two modes of operation were tested: addition/subtraction/Beaufort digit by
+digit modulo 10, or the same operations over the integer modulo `10^L`.
+Each occurrence of `g` in FAED may be worth zero or seven; the other letters
+keep their value. The complete field in both directions and the minimal bytes
+in big-endian or little-endian are used, requiring strict UTF-8. Control
+characters are allowed and no language classifier is used.
 
-**249.408 casos completos, 855.896 nós, 552.652 certificados de exclusão,
-zero candidatos e nenhum estado pendente.** Cada prefixo de escolhas
-define um intervalo inteiro; a ausência de qualquer UTF-8 nesse intervalo
-elimina todas as continuações. Isso cobre todas as `2^107` máscaras por
-modelo, sem enumerar fisicamente cada uma.
+**249,408 complete cases, 855,896 nodes, 552,652 exclusion certificates,
+zero candidates and no pending state.** Each prefix of choices
+defines an integer interval; the absence of any UTF-8 in that interval
+eliminates all continuations. This covers all the `2^107` masks per
+model, without physically enumerating each one.
 
-O verificador reconstruiu as chaves e os extremos dos intervalos. Em vez
-do algoritmo de sucessor do produtor, contou os inteiros UTF-8 por padrões
-de bytes dos escalares Unicode. Conferiu todos os certificados e a
-cobertura sem sobreposição. Passaram 36 controles por enumeração, 12
-mensagens plantadas e 16 intervalos pequenos do contador independente.
+The verifier rebuilt the keys and the interval bounds. Instead
+of the producer's successor algorithm, it counted the UTF-8 integers by byte patterns
+of the Unicode scalars. It checked all the certificates and the
+coverage without overlap. 36 controls by enumeration passed, 12
+planted messages and 16 small intervals of the independent counter.
 
-## Artefatos e limites
+## Artifacts and limits
 
-- [Especificação e auditoria histórica](./spec.json),
-  [matrizes](./matrices.json), [listas](./lists.json),
-  [pré-imagens](./materials.json), [oráculos](./oracles.json),
-  [conferência criptográfica](./verification.json).
-- [Modelo das chaves numéricas](./stream_spec.json),
-  [resultados](./stream_summary.json),
-  [conferência integral](./stream_verification.json);
-  certificados em `stream_cases.jsonl`.
-- [Gerador e testes de senha](../../solver/zero_cells_prime_sums.cjs),
-  [busca de chaves numéricas](../../solver/zero_cells_prime_stream.cjs),
-  [verificador dos intervalos](../../solver/verify_zero_cells_prime_stream.cjs).
-- [Manifesto final](./final_qa.json).
+- [Specification and historical audit](./spec.json),
+  [matrices](./matrices.json), [lists](./lists.json),
+  [pre-images](./materials.json), [oracles](./oracles.json),
+  [cryptographic check](./verification.json).
+- [Model of the numeric keys](./stream_spec.json),
+  [results](./stream_summary.json),
+  [full check](./stream_verification.json);
+  certificates in `stream_cases.jsonl`.
+- [Generator and password tests](../../solver/zero_cells_prime_sums.cjs),
+  [numeric-key search](../../solver/zero_cells_prime_stream.cjs),
+  [interval verifier](../../solver/verify_zero_cells_prime_stream.cjs).
+- [Final manifest](./final_qa.json).
 
-O negativo vale para as regras e formatos declarados. Não elimina outras
-operações com as listas, mapas diferentes de dígitos, mais letras zeráveis,
-outros valores das cores ou outros modos de relacionar DBBI e FAED.
-A autenticação direta não examinou toda composição possível de senha.
-Não há processo desta rodada em execução.
+The negative holds for the declared rules and formats. It does not eliminate other
+operations with the lists, maps other than digits, more zeroable letters,
+other values of the colors or other ways of relating DBBI and FAED.
+The direct authentication did not examine every possible password composition.
+There is no process of this round running.

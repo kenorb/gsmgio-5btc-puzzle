@@ -1,64 +1,63 @@
-# Matriz como expoentes de um produto de primos
+# Matrix as exponents of a product of primes
 
-**Nenhuma senha encontrada.** Esta interpretação delimitada foi excluída
-com limites exatos, e a conferência independente terminou com sucesso.
+**No password found.** This bounded interpretation was excluded with exact
+bounds, and the independent verification completed successfully.
 
-## Hipótese
+## Hypothesis
 
-Atribuir o primeiro primo à primeira célula de uma rota, o segundo à
-segunda, até os primeiros 196 primos. Cada célula fornece um expoente:
-preto/branco valem 0 ou 1, enquanto azul/amarelo valem dois primos uniformes
-desconhecidos, cada um pelo menos 2. Multiplicar todas as potências fornece
-um único inteiro, cuja representação decimal seria DBBI ou FAED.
+Assign the first prime to the first cell of a route, the second to the
+second, up to the first 196 primes. Each cell provides an exponent:
+black/white are worth 0 or 1, while blue/yellow are worth two unknown uniform
+primes, each at least 2. Multiplying all the powers yields a single integer,
+whose decimal representation would be DBBI or FAED.
 
-Isso permite expoentes zero, ao contrário da variante de listas
-estritamente positivas rejeitada anteriormente por paridade. É uma
-hipótese motivada pela matriz e pelos primos, não uma instrução comprovada
-do criador.
+This allows zero exponents, unlike the strictly-positive-lists variant
+rejected previously by parity. It is a hypothesis motivated by the matrix and
+by the primes, not a proven instruction of the creator.
 
-O inteiro tem a forma `N = A·B^p·Y^q`: A é o produto das posições de
-fundo com expoente 1; B e Y são os produtos das posições azuis e amarelas;
-p e q são os primos desconhecidos das cores.
+The integer has the form `N = A·B^p·Y^q`: A is the product of the background
+positions with exponent 1; B and Y are the products of the blue and yellow
+positions; p and q are the unknown primes of the colors.
 
-## Cobertura e limites
+## Coverage and bounds
 
-Foram consideradas todas as rotas distintas obtidas por reflexões,
-rotações e reversões de leitura por linhas, linhas alternadas e espiral
-horária para dentro. São **32 rotas**, incluindo as espirais inversas.
-As quatro atribuições 0/1 ao fundo e os dois campos formam **256 casos**.
+All distinct routes obtained by reflections, rotations and reversals of
+reading by rows, alternating rows and clockwise inward spiral were considered.
+There are **32 routes**, including the inverse spirals.
+The four 0/1 assignments to the background and the two fields form **256 cases**.
 
-O limite dos expoentes não é arbitrário. Para um campo de L dígitos,
-`A·B^p·Y² < 10^L` limita p; para cada p, `A·B^p·Y^q < 10^L` limita q.
-As desigualdades são avaliadas por inteiros exatos. Todos os primos dentro
-dos limites são examinados, incluindo a possibilidade de p=q.
+The bound on the exponents is not arbitrary. For a field of L digits,
+`A·B^p·Y² < 10^L` bounds p; for each p, `A·B^p·Y^q < 10^L` bounds q.
+The inequalities are evaluated with exact integers. All primes within
+the bounds are examined, including the possibility of p=q.
 
-Para cada inteiro de comprimento correto, foram permitidas qualquer
-bijeção de `a,…,i` para `1,…,9`, até duas letras também podendo valer
-zero por ocorrência, e os dois sentidos completos do campo. A consistência
-dessas relações pode ser decidida diretamente, sem enumerar as 9! bijeções.
+For each integer of the correct length, any bijection from `a,…,i` to `1,…,9`
+was allowed, up to two letters also being worth zero per occurrence, and both
+full directions of the field. The consistency of these relations can be
+decided directly, without enumerating the 9! bijections.
 
-## Resultado
+## Result
 
-DBBI não tem sequer um par de expoentes primos com o comprimento necessário.
-FAED tem **11 combinações de rota, fundo e par de primos com comprimento compatível**. Suas
-**22 comparações de padrão**, contando ambos os sentidos, falharam.
-O arquivo de verificação aponta a posição e a contradição de cada uma.
-Não há candidato para AES nem estado pendente.
+DBBI does not have even one pair of prime exponents with the required length.
+FAED has **11 combinations of route, background and prime pair with compatible length**. Their
+**22 pattern comparisons**, counting both directions, failed.
+The verification file points to the position and the contradiction of each one.
+There is no AES candidate and no pending state.
 
-O produtor passou por 36 modelos numéricos pequenos, conferidos por
-enumeração, e quatro controles de substituição. Outra implementação,
-em Python, gerou os primos por divisão, a espiral por movimento célula a
-célula e as simetrias por transposição/reflexão. Recalculou a cobertura,
-os produtos, todos os limites e as contradições de dígitos.
+The producer passed 36 small numerical models, checked by
+enumeration, and four substitution controls. Another implementation,
+in Python, generated the primes by division, the spiral by cell-by-cell
+movement and the symmetries by transposition/reflection. It recomputed the coverage,
+the products, all the bounds and the digit contradictions.
 
-- [Especificação](spec.json), [casos e limites](cases.jsonl), [resumo](summary.json).
-- [Conferência independente e certificados](verification.json).
-- [Buscador](../../solver/prime_product_matrix.cjs).
+- [Specification](spec.json), [cases and bounds](cases.jsonl), [summary](summary.json).
+- [Independent verification and certificates](verification.json).
+- [Searcher](../../solver/prime_product_matrix.cjs).
 
-Hash dos casos:
+Hash of the cases:
 `9de2c1340e0d95ea4306e776c90858918660ed77e35f0d351410b07e3340d854`.
 
-O negativo não cobre outros expoentes de fundo, primos iniciais deslocados,
-ordenações arbitrárias de células, listas de somas usadas como expoentes
-ou transformações do inteiro antes de escrevê-lo. A senha final permanece
-sem confirmação.
+The negative does not cover other background exponents, shifted initial
+primes, arbitrary orderings of cells, sum lists used as exponents
+or transformations of the integer before writing it. The final password remains
+unconfirmed.

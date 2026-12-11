@@ -3,7 +3,7 @@
 the prefix/header-boundary hypothesis. `dbbi` and `faed` are literally the
 first 4 symbols of their own ciphertext streams (confirmed: `DBBI ==
 "dbbi" + DBBI[4:]`, likewise `FAED`) -- this project's naming convention for
-the streams, per doc/GSMG_PUZZLE.md, but that naming choice neither confirms
+the streams, per docs/GSMG_PUZZLE.md, but that naming choice neither confirms
 nor rules out the same 4 symbols ALSO being functionally special within the
 cipher (a header/selector), a question no prior sweep has tested.
 

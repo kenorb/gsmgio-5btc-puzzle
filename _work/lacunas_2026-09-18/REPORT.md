@@ -1,172 +1,169 @@
-# Lacunas de 18/09: EBCDIC por códigos, recoleta partida, negação N−k e camadas órfãs C/D
+# Gaps of 18/09: EBCDIC by codepoints, split re-collection, N−k negation and orphan layers C/D
 
-**Estado: concluída; puzzle não resolvido.** Nenhuma chave dos dois alvos, nenhum texto legível e
-nenhuma abertura. Coordenador: Claude Code, branch `claude/lacunas-2026-09-18`. Contrato em
+**State: completed; puzzle unsolved.** No key of either target, no readable text and
+no opening. Coordinator: Claude Code, branch `claude/lacunas-2026-09-18`. Contract in
 [`spec.json`](spec.json).
 
-## Por que houve campanha
+## Why there was a campaign
 
-O enxame de 18/09 (`ENDGAME.md` §3.14) fechou as lacunas reproduzidas e deixou declaradas quatro
-lacunas baratas de cobertura. A regra 3 admite "lacuna de cobertura reproduzida", e cada item abaixo
-fecha uma delas. Nenhum partiu de insumo novo do criador, e o prior de todos é baixo: o objetivo é
-tirar essas linhas da lista de abertos, não perseguir uma pista.
+The swarm of 18/09 (`ENDGAME.md` §3.14) closed the reproduced gaps and left four
+cheap coverage gaps declared. Rule 3 admits a "reproduced coverage gap", and each item below
+closes one of them. None started from new creator input, and the prior of all is low: the goal is
+to take those lines off the open list, not to chase a clue.
 
-## Resultados
+## Results
 
-| Item | Lacuna | Conjunto coberto | Resultado |
+| Item | Gap | Covered set | Result |
 |---|---|---|---|
-| 6 | `ebcdic_codepoints.cjs` usava o repertório da direção EBCDIC errada | 26.127.728 casos (os de 16/09) no repertório autêntico da 3.2 | 45 casos segmentáveis, 58.232.392 caminhos; nenhum caminho passa de 52 % de letras e espaço |
-| 7 | a recoleta da §3.11 perdia linhas por `str.splitlines()` | 1.723 conteúdos recuperados, 1.441.760 janelas raw32 BE+LE e as 7 visões | 0 hits; 11 sinais, todos materiais de 32 B sem texto |
-| 8 | negação N−k contra `17ucy` nas famílias `.cjs` e `prime_host` | 11.188.119 escalares das 17 fontes do `retro_17ucy`, como k e N−k | 0 hits em 44.752.476 h160 |
-| 9C | camada C do corpus órfão (outras 15 cifras) sem `17ucy` e sem LE | 330.037 conteúdos, 305.725.358 janelas raw32 BE+LE e as 7 visões | 0 hits, 0 sinais |
-| 9D | camada D (montagens de blocos) sem `17ucy` e sem LE | 797.172 sobreviventes, 12.754.752 montagens, 339.511.437 janelas únicas em BE e LE | 0 hits; contagens iguais às de 17/09 |
+| 6 | `ebcdic_codepoints.cjs` used the wrong EBCDIC-direction repertoire | 26,127,728 cases (those of 16/09) in the authentic 3.2 repertoire | 45 segmentable cases, 58,232,392 paths; no path exceeds 52 % of letters and space |
+| 7 | the §3.11 re-collection lost lines to `str.splitlines()` | 1,723 recovered contents, 1,441,760 raw32 windows BE+LE and the 7 views | 0 hits; 11 signals, all 32 B materials without text |
+| 8 | N−k negation against `17ucy` on the `.cjs` and `prime_host` families | 11,188,119 scalars of the 17 `retro_17ucy` sources, as k and N−k | 0 hits in 44,752,476 h160s |
+| 9C | layer C of the orphan corpus (15 other ciphers) without `17ucy` and without LE | 330,037 contents, 305,725,358 raw32 windows BE+LE and the 7 views | 0 hits, 0 signals |
+| 9D | layer D (block montages) without `17ucy` and without LE | 797,172 survivors, 12,754,752 montages, 339,511,437 unique windows in BE and LE | 0 hits; counts equal to 17/09's |
 
-Ao todo, 997.378.111 multiplicações na curva contra os dois alvos (as de N−k saem da mesma
-multiplicação de k), sem nenhuma chave, e nenhum texto legível na leitura EBCDIC.
+In total, 997,378,111 curve multiplications against both targets (the N−k ones come from the same
+multiplication of k), with no key, and no readable text in the EBCDIC reading.
 
-## Item 6: EBCDIC por códigos decimais, direção autêntica
+## Item 6: EBCDIC by decimal codepoints, authentic direction
 
-**Hipótese.** `dbbi` ou `faed`, originais ou invertidos, são a concatenação dos códigos decimais
-(mínimos ou com 3 dígitos) dos bytes de um texto guardado como na fase 3.2: o byte `b` entra se
-`latin1(b).encode('cp273')` é ASCII 32–126, TAB, LF ou CR. O alfabeto e as letras zeráveis são os
-da busca de 16/09 (9! bijeções com uma letra zerável; alfabeto literal com até duas).
+**Hypothesis.** `dbbi` or `faed`, original or inverted, are the concatenation of the decimal codepoints
+(minimal or with 3 digits) of the bytes of a text stored as in phase 3.2: byte `b` enters if
+`latin1(b).encode('cp273')` is ASCII 32–126, TAB, LF or CR. The alphabet and the zeroable letters are those
+of the 16/09 search (9! bijections with one zeroable letter; literal alphabet with up to two).
 
-**Como rodou.** Os scripts históricos `solver/ebcdic_codepoints.cjs` e
-`solver/verify_ebcdic_codepoints.cjs` rodaram sem edição, byte a byte iguais aos hashes do report
-de 16/09. Um módulo pré-carregado ([`ebcdic_inverso_patch.cjs`](../../solver/lacunas_2026_09_18/ebcdic_inverso_patch.cjs))
-entrega a eles a tabela inversa e redireciona as saídas. O repertório resultante tem 98 bytes, é
-idêntico ao derivado pelo codec `cp273` do Python e contém os 1.539 bytes do segmento Beaufort da
-3.2; só 43 bytes são comuns com o repertório antigo.
+**How it ran.** The historical scripts `solver/ebcdic_codepoints.cjs` and
+`solver/verify_ebcdic_codepoints.cjs` ran unedited, byte for byte equal to the hashes of the 16/09 report. A preloaded module ([`ebcdic_inverso_patch.cjs`](../../solver/lacunas_2026_09_18/ebcdic_inverso_patch.cjs))
+hands them the inverse table and redirects the outputs. The resulting repertoire has 98 bytes, is
+identical to the one derived by Python's `cp273` codec and contains the 1,539 bytes of the Beaufort segment of
+3.2; only 43 bytes are common with the old repertoire.
 
-**Resultado.** Ao contrário da direção antiga, a inversa aceita segmentações completas: 45 casos,
-todos em `dbbi` com códigos mínimos (18 na ordem publicada, 27 invertida), somando 58.232.392
-caminhos. Aceitar só quer dizer que os dígitos se partem em códigos do repertório; o repertório
-inverso inclui muitos bytes pequenos (4, 5, 6, 7…) cuja imagem ASCII é pontuação, e os textos saem
-com 60 % de pontuação. Seis casos passam do limite de 100 mil textos enumerados do buscador, então
-a conclusão não vem de amostra:
+**Result.** Unlike the old direction, the inverse accepts complete segmentations: 45 cases,
+all in `dbbi` with minimal codepoints (18 in the published order, 27 inverted), totaling 58,232,392
+paths. Accepting only means the digits split into repertoire codepoints; the inverse
+repertoire includes many small bytes (4, 5, 6, 7…) whose ASCII image is punctuation, and the texts come out
+with 60 % punctuation. Six cases exceed the searcher's limit of 100 thousand enumerated texts, so
+the conclusion does not come from a sample:
 
 - [`ebcdic_inverso_verifica.cjs`](../../solver/lacunas_2026_09_18/ebcdic_inverso_verifica.cjs)
-  reconta os aceitos com o `accepts()` do verificador histórico (DP por fronteiras de palavra,
-  independente do autômato do buscador): os mesmos 45 mapeamentos, grupo a grupo, nos 26.127.728
-  casos.
+  recounts the accepted ones with the historical verifier's `accepts()` (DP over word boundaries,
+  independent of the searcher's automaton): the same 45 mappings, group by group, over the 26,127,728
+  cases.
 - [`ebcdic_inverso_legivel.py`](../../solver/lacunas_2026_09_18/ebcdic_inverso_legivel.py)
-  reconstrói o grafo de cada caso em Python, confere a contagem de caminhos com a do buscador (45/45
-  iguais) e calcula, por Dinkelbach sobre o DAG, a fração **máxima exata** de caracteres bons entre
-  **todos** os caminhos:
+  rebuilds each case's graph in Python, checks the path count against the searcher's (45/45 equal) and computes, by Dinkelbach over the DAG, the **exact maximum** fraction of good characters among
+  **all** paths:
 
-| Classe | Caracteres | Fração máxima entre os 58,2 M caminhos |
+| Class | Characters | Maximum fraction over the 58.2 M paths |
 |---|---|---|
-| palavras | letras e espaço | 0,522 |
-| senha | letras e dígitos (hex64, WIF, base58, base64 sem sinais) | 0,576 |
-| prosa | letras, espaço, quebras e `.,;:'"!?-()` | 0,839 (o melhor caminho é pontuação solta: `/.~onk.-y .-.-Y^mm…`) |
+| words | letters and space | 0.522 |
+| password | letters and digits (hex64, WIF, base58, base64 without signs) | 0.576 |
+| prose | letters, space, line breaks and `.,;:'"!?-()` | 0.839 (the best path is loose punctuation: `/.~onk.-y .-.-Y^mm…`) |
 
-Prosa em inglês passa de 0,95 em letras e espaço, e uma senha hex ou WIF tem fração 1. Os controles
-plantados (texto em prosa, frase só de palavras e hex, codificados na mesma direção e mapeados por
-bijeção com alias) saem com fração 1 nas respectivas classes.
+English prose exceeds 0.95 in letters and space, and a hex or WIF password has fraction 1. The planted
+controls (prose text, words-only phrase and hex, encoded in the same direction and mapped by
+bijection with alias) come out with fraction 1 in their respective classes.
 
-**Inferência.** A leitura "dbbi/faed = códigos decimais concatenados de um texto EBCDIC" está
-excluída também na direção autêntica, para o conjunto de 16/09. Com isso as três leituras decimais
-de 16/09 ficam cobertas nas duas direções (a de inteiro completo foi refeita na §3.14).
+**Inference.** The reading "dbbi/faed = concatenated decimal codepoints of an EBCDIC text" is
+excluded in the authentic direction too, for the 16/09 set. With that, the three decimal readings
+of 16/09 are covered in both directions (the full-integer one was redone in §3.14).
 
-**Limites.** Os mesmos de 16/09: outras larguras de código, separadores, símbolos pulados,
-transposições, caracteres fora do ASCII, três ou mais letras zeráveis no alfabeto literal e duas
-com bijeção. Nenhuma senha foi testada em AES: sem texto legível, não há candidato a senha.
+**Limits.** The same as 16/09: other code widths, separators, skipped symbols,
+transpositions, characters outside ASCII, three or more zeroable letters in the literal alphabet and two
+with bijection. No password was tested in AES: with no readable text, there is no password candidate.
 
-## Item 7: conteúdos perdidos por `splitlines()`
+## Item 7: contents lost to `splitlines()`
 
-**Bug.** `retro_dois_alvos.collect()` partia cada `.jsonl` com `str.splitlines()`, que também quebra
-em `\x85`, U+2028 e U+2029. Os logs gravam com `ensure_ascii=False`, então esses caracteres aparecem
-crus dentro das strings, e o pedaço caía no `except` silencioso. São 7.279 linhas em 32 arquivos do
-checkout principal, quase todos logs de 02/09 (`b3x3_run_screen_only`, `symbol_map_variants`,
-`zeroed_primes`) e das rodadas de 17/09. **Correção:** o `collect()` agora usa `split("\n")`
+**Bug.** `retro_dois_alvos.collect()` split each `.jsonl` with `str.splitlines()`, which also breaks
+at `\x85`, U+2028 and U+2029. The logs are written with `ensure_ascii=False`, so those characters appear
+raw inside the strings, and the fragment fell into the silent `except`. There are 7,279 lines in 32 files of the
+main checkout, almost all logs of 02/09 (`b3x3_run_screen_only`, `symbol_map_variants`,
+`zeroed_primes`) and of the 17/09 rounds. **Fix:** `collect()` now uses `split("\n")`
 ([retro_dois_alvos.py](../../solver/operador_ensinado_2026_09_17/retro_dois_alvos.py)).
 
-**Varredura.** [`splitlines.py`](../../solver/lacunas_2026_09_18/splitlines.py) roda a coleta antiga
-(o código do commit `2a535c6`, via `git show`) e a corrigida sobre o checkout principal: 837.728
-contra 839.451 conteúdos, 1.723 só na corrigida e nenhum só na antiga. O revisor do enxame contou
-772 com o estado do checkout na época da §3.11; hoje há mais arquivos. Dos 1.723, 814 estavam nos
-corpora da §3.12/§3.13 e **909 nunca tinham sido varridos**. Os 1.723 passaram pela varredura da
-frente `orfaos_temp`: raw32 BE e LE em todo offset contra os dois alvos (1.441.760 janelas) e as 7
-visões (original, cp273 inversa e direta, UTF-16 LE/BE @0/@1), com hex64 em todo nibble, WIF com
-checksum, semântica, blob aninhado e ASCII ≥ 48 B. **0 hits** e nenhum hex64 ou WIF. Os 11 sinais
-são materiais de 32 B com bytes entre 0x0d e 0x63, que passam no limiar de 85 % de imprimíveis sem
-formar texto; como têm 32 B, também foram testados como chave, sem hit.
+**Sweep.** [`splitlines.py`](../../solver/lacunas_2026_09_18/splitlines.py) runs the old collection
+(the code of commit `2a535c6`, via `git show`) and the fixed one over the main checkout: 837,728
+against 839,451 contents, 1,723 only in the fixed one and none only in the old one. The swarm's reviewer counted
+772 with the checkout state at the time of §3.11; today there are more files. Of the 1,723, 814 were in the
+§3.12/§3.13 corpora and **909 had never been swept**. The 1,723 went through the `orfaos_temp`
+front's sweep: raw32 BE and LE at every offset against both targets (1,441,760 windows) and the 7
+views (original, reverse and direct cp273, UTF-16 LE/BE @0/@1), with hex64 at every nibble, WIF with
+checksum, semantics, nested blob and ASCII ≥ 48 B. **0 hits** and no hex64 or WIF. The 11 signals
+are 32 B materials with bytes between 0x0d and 0x63, which pass the 85 % printable threshold without
+forming text; since they are 32 B, they were also tested as keys, with no hit.
 
-**Controles.** Uma linha sintética com `\x85` e U+2028 some na coleta antiga e aparece na corrigida;
-o raw32 plantado (24 casos) passa pelo mesmo `trabalhar()`; os dois h160 são os dos endereços.
+**Controls.** A synthetic line with `\x85` and U+2028 vanishes in the old collection and appears in the fixed one;
+the planted raw32 (24 cases) goes through the same `trabalhar()`; the two h160s are those of the addresses.
 
-**Fica de fora.** `familia4_codecs.py` e `critico_familia4_codecs.py` coletam com o mesmo padrão; as
-campanhas deles estão fechadas e não foram refeitas, então esses 1.723 conteúdos também ficaram fora
-dos codecs da família 4. `scan.ler_retro` da frente `lacuna_cp273_utf16` mantém o bug de propósito,
-porque é a cópia fiel que reconcilia os números históricos.
+**Left out.** `familia4_codecs.py` and `critico_familia4_codecs.py` collect with the same pattern; their
+campaigns are closed and were not redone, so those 1,723 contents also stayed outside the family 4
+codecs. `scan.ler_retro` of the `lacuna_cp273_utf16` front keeps the bug on purpose,
+because it is the faithful copy that reconciles the historical numbers.
 
-## Item 8: negação N−k
+## Item 8: N−k negation
 
-**Hipótese.** N−k de algum escalar já gerado pelas 17 fontes do `retro_17ucy` é a chave de um dos
-alvos. As famílias `.cjs` e o `prime_host` comparavam só a coordenada x com `1GSMG`, o que cobria k e
-N−k; o `retro_17ucy` testou só k contra `17ucy`.
+**Hypothesis.** N−k of some scalar already generated by the 17 `retro_17ucy` sources is the key of one of the
+targets. The `.cjs` families and `prime_host` compared only the x coordinate with `1GSMG`, which covered k and
+N−k; `retro_17ucy` tested only k against `17ucy`.
 
-**Como rodou.** [`negacao.py`](../../solver/lacunas_2026_09_18/negacao.py) importa o `retro.py` sem
-editá-lo e troca só o `varrer`. A pubkey de N−k é o ponto negado (x, p−y): prefixo comprimido trocado
-e y → p−y, sem segunda multiplicação na curva. As 17 fontes regeneraram exatamente os mesmos fluxos
-do `retro_17ucy` (os 17 `sha256_fluxo_ordenado` iguais), e cada um dos 11.188.119 escalares válidos
-foi testado como k e como N−k, nas duas formas de pubkey, contra os dois alvos: 44.752.476 h160,
-**0 hits**, em 192 s com 4 processos.
+**How it ran.** [`negacao.py`](../../solver/lacunas_2026_09_18/negacao.py) imports `retro.py` without
+editing it and swaps only `varrer`. The pubkey of N−k is the negated point (x, p−y): swapped compressed prefix
+and y → p−y, with no second curve multiplication. The 17 sources regenerated exactly the same streams
+as `retro_17ucy` (the 17 `sha256_fluxo_ordenado` equal), and each of the 11,188,119 valid scalars
+was tested as k and as N−k, in both pubkey forms, against both targets: 44,752,476 h160s,
+**0 hits**, in 192 s with 4 processes.
 
-**Controles.** A fórmula da negação bate com `coincurve(N−k)` em 2.000 escalares aleatórios. Em cada
-fonte, dentro do processo filho, o h160 de N−k de um escalar do próprio fluxo é plantado e tem de ser
-achado pelo lado N−k nas duas formas; cada filho devolve a prova de que o patch estava ativo. Os dois
-plantados de k e a amostra `python-ecdsa` do `retro.py` passaram. A fonte `brainwallet_inline` já
-guarda k e N−k; para ela os plantados de k só contam pelo lado k.
+**Controls.** The negation formula matches `coincurve(N−k)` on 2,000 random scalars. In each
+source, inside the child process, the h160 of N−k of a scalar of the stream itself is planted and must be
+found by the N−k side in both forms; each child returns the proof that the patch was active. The two
+k plantings and the `python-ecdsa` sample of `retro.py` passed. The `brainwallet_inline` source already
+stores k and N−k; for it the k plantings only count on the k side.
 
-## Item 9: camadas C e D do corpus órfão
+## Item 9: layers C and D of the orphan corpus
 
-As fontes estão no scratchpad da sessão `bd1a3ae7`, em `%TEMP%`. A frente `orfaos_temp` do enxame
-varreu as camadas A e B e deixou C e D de fora, porque as premissas delas (outras cifras, blocos
-fora de ordem) estão refutadas em §4-D. Na época, C e D só tinham sido vistas contra `1GSMG`, em BE
-e na pubkey não comprimida. [`orfaos_cd.py`](../../solver/lacunas_2026_09_18/orfaos_cd.py) fecha as
-duas contra os dois alvos, em BE e LE, nas duas formas de pubkey.
+The sources are in the scratchpad of session `bd1a3ae7`, in `%TEMP%`. The `orfaos_temp` front of the swarm
+swept layers A and B and left C and D out, because their premises (other ciphers, blocks
+out of order) are refuted in §4-D. At the time, C and D had only been seen against `1GSMG`, in BE
+and the uncompressed pubkey. [`orfaos_cd.py`](../../solver/lacunas_2026_09_18/orfaos_cd.py) closes both against both targets, in BE and LE, in both pubkey forms.
 
-**Camada D: montagens de blocos.** O ataque `montagem_ct` de 17/09 testou o corpus de 1.272.149
-formas contra todas as ordens dos 5 blocos de SMALL e TAIL32. Cada um dos 797.172 sobreviventes de
-padding guarda `D_hex` (os 5 blocos decifrados em ECB) e `iv_hex`, e as 16 montagens compatíveis se
-reconstroem só com XOR, com as funções copiadas de `montage_attack.py`. Toda janela única de 32 B de
-cada sobrevivente foi conferida como chave em BE e LE: 339.511.437 janelas, 679.022.874
-multiplicações na curva, **0 hits**, em 74 min com 10 processos.
+**Layer D: block montages.** The 17/09 `montagem_ct` attack tested the corpus of 1,272,149
+forms against all orders of the 5 blocks of SMALL and TAIL32. Each of the 797,172 padding survivors stores
+`D_hex` (the 5 blocks decrypted in ECB) and `iv_hex`, and the 16 compatible montages are
+rebuilt with XOR alone, with the functions copied from `montage_attack.py`. Every unique 32 B window of
+each survivor was checked as key in BE and LE: 339,511,437 windows, 679,022,874
+curve multiplications, **0 hits**, in 74 min with 10 processes.
 
-Reconciliação com o `montage_summary.json` histórico: 797.172 sobreviventes, 12.754.752 montagens e
-339.511.437 janelas únicas, os três iguais; e a montagem `best` de cada um dos 797.172 sobreviventes
-foi refeita idêntica, byte a byte, ao `plain_hex` gravado na época. Controles pelas mesmas funções da
-varredura: sem hit antes do plantio; com o h160 de uma janela real plantado em BE (pubkey comprimida)
-e o de outra em LE (não comprimida), só essas duas voltam; 200 janelas conferidas com `python-ecdsa`
-sem divergência; os 10 filhos veem exatamente os dois alvos reais. Os sinais semânticos das
-montagens (texto, blob aninhado, hex64 e WIF) não dependem do alvo e já tinham sido medidos em 17/09;
-as visões cp273 e UTF-16 não foram aplicadas às montagens.
+Reconciliation with the historical `montage_summary.json`: 797,172 survivors, 12,754,752 montages and
+339,511,437 unique windows, all three equal; and the `best` montage of each of the 797,172 survivors
+was redone identical, byte for byte, to the `plain_hex` recorded at the time. Controls through the same functions as
+the sweep: no hit before planting; with the h160 of one real window planted in BE (compressed pubkey)
+and that of another in LE (uncompressed), only those two come back; 200 windows checked with `python-ecdsa`
+with no divergence; the 10 children see exactly the two real targets. The semantic signals of the
+montages (text, nested blob, hex64 and WIF) do not depend on the target and had already been measured on 17/09;
+the cp273 and UTF-16 views were not applied to the montages.
 
-**Camada C: outras cifras.** Nos 20 arquivos de `premissa_cifra`, a extração da frente `orfaos_temp`
-(mesmos campos `*hex*`, mesmas exclusões) acha 330.613 campos fora de `aes-256-cbc`: 329.495 de 11
-cifras com padding (aes-128/192-cbc, aes-256-ecb, camellia-256-cbc, sm4, idea, seed, des-ede3, bf,
-cast5, rc2) e 1.118 de 4 modos de fluxo (aes-256-cfb/ctr/ofb, chacha20). São 330.037 conteúdos únicos
-(163.093.826 B; 79 B de SMALL e 1.327 B de COSMIC). Todos passaram pelo mesmo `orfaos.trabalhar()`
-das camadas A+B: 305.725.358 janelas raw32 BE+LE contra os dois alvos, **0 hits**; nas 7 visões,
-nenhum hex64, nenhum WIF e nenhum sinal (texto, blob aninhado, assinatura EBCDIC ou ASCII ≥ 48 B).
-Levou 22 min com 10 processos. Controles: raw32 plantado em 24 casos pelo próprio `trabalhar()`, os
-dois h160 conferidos por base58check e os 10 filhos com exatamente os dois alvos reais.
+**Layer C: other ciphers.** In the 20 files of `premissa_cifra`, the `orfaos_temp` front's extraction
+(same `*hex*` fields, same exclusions) finds 330,613 fields outside `aes-256-cbc`: 329,495 from 11
+ciphers with padding (aes-128/192-cbc, aes-256-ecb, camellia-256-cbc, sm4, idea, seed, des-ede3, bf,
+cast5, rc2) and 1,118 from 4 stream modes (aes-256-cfb/ctr/ofb, chacha20). There are 330,037 unique contents
+(163,093,826 B; 79 B of SMALL and 1,327 B of COSMIC). All went through the same `orfaos.trabalhar()`
+of layers A+B: 305,725,358 raw32 windows BE+LE against both targets, **0 hits**; in the 7 views,
+no hex64, no WIF and no signal (text, nested blob, EBCDIC signature or ASCII ≥ 48 B).
+It took 22 min with 10 processes. Controls: raw32 planted in 24 cases through `trabalhar()` itself, the
+two h160s checked by base58check and the 10 children with exactly the two real targets.
 
-**Inferência.** Com C e D, todo o corpus órfão de 17/09 (camadas A a D) está coberto contra os dois
-alvos, nas duas ordens de byte; A, B e C também nas visões cp273 e UTF-16.
+**Inference.** With C and D, the whole orphan corpus of 17/09 (layers A through D) is covered against both
+targets, in both byte orders; A, B and C also in the cp273 and UTF-16 views.
 
-## O que continua aberto
+## What remains open
 
-- modos de fluxo, com cerca de 14,2 bilhões de janelas (§3.13);
-- raw32 sem unpad do corpus de 1,27 M formas em SMALL/TAIL32 (~499 M checagens);
-- os codecs da família 4 sobre os 1.723 conteúdos do item 7;
-- as visões cp273 e UTF-16 sobre as 12,75 M montagens da camada D;
-- o que já estava fora do escopo de 16/09 no item 6.
+- stream modes, with about 14.2 billion windows (§3.13);
+- raw32 without unpad of the 1.27 M-form corpus on SMALL/TAIL32 (~499 M checks);
+- the family 4 codecs over the 1,723 contents of item 7;
+- the cp273 and UTF-16 views over the 12.75 M montages of layer D;
+- what was already outside the 16/09 scope in item 6.
 
-As fontes do corpus órfão continuam só em `%TEMP%` (scratchpad da sessão `bd1a3ae7`, 1,2 GB).
+The orphan corpus sources remain only in `%TEMP%` (scratchpad of session `bd1a3ae7`, 1.2 GB).
 
-## Reprodução
+## Reproduction
 
 ```text
 node -r ./solver/lacunas_2026_09_18/ebcdic_inverso_patch.cjs solver/ebcdic_codepoints.cjs
@@ -178,6 +175,6 @@ python solver/lacunas_2026_09_18/orfaos_cd.py --camada D --workers 10
 python solver/lacunas_2026_09_18/orfaos_cd.py --camada C --workers 10
 ```
 
-O `summary_completo.json` do item 6 (122,6 MB, com os 985.288 textos enumerados) fica local; o
-`summary.json` versionado traz o sha256 dele. Kit `gsmg_common.py` com sha256 `3810cbaf…1e67`, HEAD
-`2a535c6`. Os hashes dos scripts estão em cada `summary`.
+The `summary_completo.json` of item 6 (122.6 MB, with the 985,288 enumerated texts) stays local; the
+versioned `summary.json` carries its sha256. Kit `gsmg_common.py` with sha256 `3810cbaf…1e67`, HEAD
+`2a535c6`. The script hashes are in each `summary`.

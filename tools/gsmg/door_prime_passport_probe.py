@@ -12,7 +12,7 @@ Two things ARE already covered by the fork's own tools and are deliberately NOT
 repeated here:
   - The "matrixsumlist triangle" framework with prime/blue/yellow zeroing predicates
     (`triangle_zero.py`, `matrixtri.py`) — falsified as apophenia via a 38k-random-
-    string null-model test (see doc/GSMG_PUZZLE.md).
+    string null-model test (see docs/GSMG_PUZZLE.md).
   - Whether dbbi's letter 'b' sits at prime string-positions (`prime_theory.py`,
     `prime2.py`) — inconclusive, not re-litigated here.
 

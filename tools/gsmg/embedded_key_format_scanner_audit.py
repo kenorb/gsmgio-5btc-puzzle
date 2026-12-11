@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A3 from doc/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
+"""A3 from docs/Brainstorms/2026-08-20 - Creative Brute-Force Coverage
 Expansion.md: "unconditional embedded key-format scanner."
 
 Ranked #3 by expected impact ("completes Phase 327's open CUDA/full-corpus

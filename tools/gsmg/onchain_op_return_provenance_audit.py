@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Item 4 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md`), bullet 1: check the two
+"""Item 4 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md`), bullet 1: check the two
 known creator-controlled Bitcoin addresses (`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`,
 the prize/funding address, and `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa`, the cold-
-storage recipient of both halving self-spends -- see `doc/GSMG_PUZZLE.md`
+storage recipient of both halving self-spends -- see `docs/GSMG_PUZZLE.md`
 "Prize address mechanics") for OP_RETURN / dust messages.
 
 Finding (2026-08-06): both addresses' full transaction histories (125 + 44
@@ -25,7 +25,7 @@ creator-controlled addresses -- every single one was paid TO the GSMG address
 by a third party (a tiny "dust" payment) with the OP_RETURN attached by that
 third party's own signature. The two dominant input addresses,
 `1JG648yaB7Wp2dpUfcZoRSD4q35oq47vCu` and `145ZQ9siLrsXBKf465wjdyQYAP5dRwhRhQ`,
-are the *exact* two addresses `doc/GSMG_PUZZLE.md` (2026-07-12 update)
+are the *exact* two addresses `docs/GSMG_PUZZLE.md` (2026-07-12 update)
 already documented as the source of a single fabricated "solution" hash
 recycled across 10+ GitHub issues over many months. This is on-chain graffiti
 from that same already-debunked campaign (or an actor reusing its
@@ -48,7 +48,7 @@ GENUINE_ADDRESSES = (
     "17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa",
 )
 
-# Quoted verbatim from doc/GSMG_PUZZLE.md's "full issue-tracker sweep" update
+# Quoted verbatim from docs/GSMG_PUZZLE.md's "full issue-tracker sweep" update
 # (2026-07-12): the two addresses recycled across a single fabricated
 # "solution" hash propagated over 10+ GitHub issues.
 KNOWN_SCAM_ADDRESSES = (

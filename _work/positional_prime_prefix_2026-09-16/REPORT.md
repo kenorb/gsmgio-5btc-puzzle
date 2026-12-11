@@ -1,93 +1,100 @@
-# FAED como lista de números em bases primas: prefixos
+# FAED as a list of numbers in prime bases: prefixes
 
-**Nenhuma senha final.** Foi concluída e conferida uma hipótese que antes
-tinha apenas limites necessários: FAED como concatenação decimal dos 14
-números obtidos ao ler linhas ou colunas da matriz numa base prima.
+**No final password.** A hypothesis that previously had only necessary
+bounds was completed and checked: FAED as the decimal concatenation of the
+14 numbers obtained by reading rows or columns of the matrix in a prime
+base.
 
-Este report cobre a ordem original ou inversa das linhas/colunas. A
-[ampliação para qualquer permutação](../positional_prime_order_2026-09-16/REPORT.md)
-está documentada separadamente.
+This report covers the original or inverted order of the rows/columns. The
+[extension to any permutation](../positional_prime_order_2026-09-16/REPORT.md)
+is documented separately.
 
-## Modelo
+## Model
 
-- Uma única base prima `r` para toda a matriz.
-- Dígitos primos uniformes `B` e `Y` para azul e amarelo, `2 ≤ B,Y < r`.
-  Os dois podem ser iguais.
-- Valores fixos 0 ou 1 para preto e branco, escolhidos independentemente.
-- Leitura por linhas ou colunas, com a mesma orientação interna direta ou
-  inversa em todas elas; concatenação das 14 representações decimais mínimas.
-- FAED no sentido original ou inverso; qualquer bijeção `a..i → 1..9`.
-  Ocorrências de até duas letras selecionadas podem representar zero em vez
-  de seu dígito positivo. Não há separadores nem dígitos removidos.
+- A single prime base `r` for the whole matrix.
+- Uniform prime digits `B` and `Y` for blue and yellow, `2 ≤ B,Y < r`.
+  The two may be equal.
+- Fixed values 0 or 1 for black and white, chosen independently.
+- Reading by rows or columns, with the same internal direct or inverted
+  orientation in all of them; concatenation of the 14 minimal decimal
+  representations.
+- FAED in the original or inverted direction; any bijection `a..i → 1..9`.
+  Occurrences of up to two selected letters may represent zero instead of
+  their positive digit. There are no separators and no removed digits.
 
-A pista de primos e o nome `matrixsumlist` motivam a investigação. A leitura
-posicional e a condição de cores menores que a base continuam sendo hipóteses,
-não instruções atribuídas ao criador.
+The primes clue and the name `matrixsumlist` motivate the investigation.
+The positional reading and the condition of colors below the base remain
+hypotheses, not instructions attributed to the creator.
 
-O [estudo dos comprimentos](../positional_prime_bases_2026-09-16/REPORT.md)
-delimitou todos os primos possíveis, sem escolher um teto arbitrário. Dois
-dos 16 perfis não admitem base. Nos demais, há 6.975 pares perfil/base, com
-bases entre 1.181 e 29.501. Esses intervalos também foram reconferidos aqui.
+The [length study](../positional_prime_bases_2026-09-16/REPORT.md)
+bounded all possible primes, without choosing an arbitrary ceiling. Two of
+the 16 profiles admit no base. In the others, there are 6,975
+profile/base pairs, with bases between 1,181 and 29,501. Those intervals
+were also rechecked here.
 
-## Restrição que evita enumerar todos os pares
+## Constraint that avoids enumerating all pairs
 
-Para uma linha fixa, o valor é `A(r)·B + C(r)·Y + D(r)`, com coeficientes
-inteiros não negativos. Fixar o primo da cor com coeficiente maior e deixar
-a outra cor variar por todos os seus primos produz um intervalo numérico.
-Se os extremos têm o mesmo comprimento, seus dígitos decimais iniciais
-comuns aparecem em **todos** os valores dentro do intervalo.
+For a fixed row, the value is `A(r)·B + C(r)·Y + D(r)`, with non-negative
+integer coefficients. Fixing the prime of the color with the larger
+coefficient and letting the other color vary over all its primes produces
+a numeric interval. If the extremes have the same length, their common
+initial decimal digits appear in **all** the values inside the interval.
 
-Esse começo precisa ser compatível com o começo de FAED. Uma letra não pode
-receber dois dígitos positivos diferentes, dois símbolos não podem receber
-o mesmo dígito positivo, e zeros não podem exigir mais de duas letras zeráveis.
-Qualquer contradição rejeita simultaneamente todos os primos da outra cor.
+That beginning must be compatible with the beginning of FAED. One letter
+cannot receive two different positive digits, two symbols cannot receive
+the same positive digit, and zeros cannot require more than two zeroable
+letters. Any contradiction rejects all the primes of the other color
+simultaneously.
 
-Exemplo reproduzível: primeira linha, base 8.377, azul 2 e preto/branco 0.
-Para todo primo amarelo de 2 a 8.369, o número começa por `484`. FAED começa
-por `fae`. Isso exigiria `f=4` e `e=4`, contrariando a bijeção. A possibilidade
-de zeros não altera esses três dígitos positivos. [Valores exatos](example.json).
+Reproducible example: first row, base 8,377, blue 2 and black/white 0.
+For every yellow prime from 2 to 8,369, the number begins with `484`. FAED
+begins with `fae`. That would require `f=4` and `e=4`, contradicting the
+bijection. The possibility of zeros does not change those three positive
+digits. [Exact values](example.json).
 
-## Resultado concluído
+## Completed result
 
-Os primeiros números das listas na ordem original e inversa correspondem
-às linhas/colunas 0 e 13. Foram examinados todos os 13.950 casos de
-perfil/base/primeira linha, com 27.310.080 valores de primo dominante.
-Os dois sentidos do campo geraram **54.620.160 certificados de intervalo**.
-Nenhum intervalo permaneceu compatível.
+The first numbers of the lists in the original and inverted order
+correspond to rows/columns 0 and 13. All 13,950 cases of
+profile/base/first row were examined, with 27,310,080 dominant prime
+values. The two directions of the field generated **54,620,160 interval
+certificates**. No interval remained compatible.
 
-Eles abrangem 118.276.063.712 cenários de parâmetros de base, cores, perfil,
-ordem original/inversa e sentido do campo. **Esse número conta a cobertura
-dos intervalos, não tentativas individuais executadas**, nem textos distintos.
-Todos os mapas de dígitos e escolhas de até duas letras zeráveis estão
-implicitamente cobertos pelas contradições, sem enumeração de alfabetos.
+They cover 118,276,063,712 scenarios of base, colors, profile,
+original/inverted order and field direction parameters. **That number
+counts the coverage of the intervals, not individual attempts executed**,
+nor distinct texts. All digit maps and choices of up to two zeroable
+letters are implicitly covered by the contradictions, without enumeration
+of alphabets.
 
-O verificador independente não importa o buscador. Recalcula os coeficientes
-com potências explícitas, os primos por divisão, os extremos necessários da
-base e cada prefixo numérico por divisão inteira. Confere a contradição como
-uma relação entre posições do texto, em vez de repetir o atribuidor de mapas
-do buscador. Todos os certificados e a cobertura passaram.
+The independent verifier does not import the searcher. It recomputes the
+coefficients with explicit powers, the primes by division, the necessary
+extremes of the base and each numeric prefix by integer division. It
+checks the contradiction as a relation between positions of the text,
+instead of repeating the searcher's map assigner. All certificates and the
+coverage passed.
 
-A implementação também passou por 3.072 modelos pequenos de substituição
-enumerados diretamente e 96 controles com números plantados da matriz.
+The implementation also passed 3,072 small substitution models enumerated
+directly and 96 controls with planted numbers from the matrix.
 
-## Reprodução e limites
+## Reproduction and limits
 
 ```powershell
 node solver/positional_prime_prefix.cjs
 node solver/verify_positional_prime_prefix.cjs
 ```
 
-O produtor recusa sobrescrever resultados existentes. O verificador pode
-ser repetido sobre os arquivos preservados.
+The producer refuses to overwrite existing results. The verifier can be
+repeated over the preserved files.
 
-- [Especificação e controles](spec.json).
-- [Resumo](summary.json).
-- [Verificação independente](verification.json).
-- [Buscador](../../solver/positional_prime_prefix.cjs).
-- [Verificador](../../solver/verify_positional_prime_prefix.cjs).
+- [Specification and controls](spec.json).
+- [Summary](summary.json).
+- [Independent verification](verification.json).
+- [Searcher](../../solver/positional_prime_prefix.cjs).
+- [Verifier](../../solver/verify_positional_prime_prefix.cjs).
 
-O resultado não cobre cores maiores ou iguais à base, bases não primas,
-pesos variados por célula, orientações diferentes por linha, separadores,
-transformações anteriores ou outro uso da lista. Não houve material para
-testar como senha AES. O método pretendido para `matrixsumlist` permanece
-desconhecido.
+The result does not cover colors greater than or equal to the base,
+non-prime bases, weights varying per cell, different orientations per row,
+separators, prior transformations or another use of the list. There was no
+material to test as an AES password. The intended method for
+`matrixsumlist` remains unknown.

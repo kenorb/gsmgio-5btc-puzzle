@@ -1,151 +1,150 @@
-# Inteiro decimal com qualquer ocorrência zerável
+# Decimal integer with any zeroable occurrence
 
-**Nenhuma senha final recuperada.** Vinte modelos completos deixam somente
-42 saídas distintas, de até 15 bytes. Todas exigem zerar ocorrências das nove
-letras, inclusive longos prefixos. Suas composições declaradas foram testadas
-nos três blobs, sem resultado validado. Dois alfabetos mais amplos receberam
-sondagens parciais; todos os candidatos encontrados nessas sondagens também
-foram testados, mas os domínios restantes continuam abertos.
+**No final password recovered.** Twenty complete models leave only
+42 distinct outputs, of up to 15 bytes. All require zeroing occurrences of the nine
+letters, including long prefixes. Their declared compositions were tested
+against the three blobs, with no validated result. Two wider alphabets received
+partial probes; all candidates found in those probes were also
+tested, but the remaining domains stay open.
 
-## Lacuna examinada
+## Gap examined
 
-A pista do criador fala em caracteres que precisam ser zerados, sem nomear
-uma única letra. As rodadas anteriores distinguiram duas operações:
+The creator's clue speaks of characters that need to be zeroed, without naming
+a single letter. The previous rounds distinguished two operations:
 
-- converter o campo inteiro de decimal para bytes, com poucas letras zeráveis;
-- concatenar códigos individuais de caracteres, permitindo depois todas as
-  letras como zero.
+- converting the whole field from decimal to bytes, with few zeroable letters;
+- concatenating individual character codes, later allowing all the
+  letters as zero.
 
-Esta rodada amplia **a primeira operação**. Para cada posição de DBBI ou
-FAED, o dígito é independentemente zero ou o valor conhecido `a=1,...,i=9`.
-Não se limita a quantidade de letras ou ocorrências zeradas. O campo completo
-vira um inteiro decimal, e todos os seus bytes mínimos big-endian precisam
-pertencer ao repertório declarado.
+This round widens **the first operation**. For each position of DBBI or
+FAED, the digit is independently zero or the known value `a=1,...,i=9`.
+The number of letters or zeroed occurrences is not limited. The whole field
+becomes a decimal integer, and all of its minimal big-endian bytes must
+belong to the declared repertoire.
 
-Zeros iniciais são permitidos e desaparecem na conversão do inteiro. Isso
-torna o modelo mais permissivo; não transforma letras em caracteres apagados
-no meio do número. Não há mapa desconhecido, transposição, cifra adicional
-ou escolha de offset.
+Leading zeros are allowed and disappear in the integer conversion. This
+makes the model more permissive; it does not turn letters into erased characters
+in the middle of the number. There is no unknown map, transposition, additional cipher
+or offset choice.
 
-## Modelos completos
+## Complete models
 
-Foram usados cinco repertórios, em ambos os campos e sentidos dos símbolos:
+Five repertoires were used, in both fields and both symbol directions:
 
-1. `a..z` com TAB/LF/CR, espaço e `! " ' ( ) , - . / : ; ?`.
-2. `A..Z` com a mesma pontuação e os mesmos espaços.
-3. Dígitos com TAB/LF/CR, espaço e `( ) , - . : ; [ ]`, como filtro permissivo
-   para uma lista numérica textual.
+1. `a..z` with TAB/LF/CR, space and `! " ' ( ) , - . / : ; ?`.
+2. `A..Z` with the same punctuation and the same spaces.
+3. Digits with TAB/LF/CR, space and `( ) , - . : ; [ ]`, as a permissive filter
+   for a textual numeric list.
 4. Hexadecimal `0..9,a..f`.
 5. Hexadecimal `0..9,A..F`.
 
-Os dois repertórios de prosa **não contêm dígitos** nem permitem misturar
-maiúsculas e minúsculas. Os filtros não exigem palavras de dicionário.
+The two prose repertoires **contain no digits** and do not allow mixing
+upper and lower case. The filters do not require dictionary words.
 
-| Campo e sentido | Minúsculas/pontuação | Maiúsculas/pontuação | Lista numérica | Hex minúsculo | Hex maiúsculo | Maior saída |
+| Field and direction | Lowercase/punctuation | Uppercase/punctuation | Numeric list | Lowercase hex | Uppercase hex | Largest output |
 |---|---:|---:|---:|---:|---:|---:|
 | DBBI original | 3 | 6 | 0 | 1 | 0 | 12 B |
-| DBBI invertido | 3 | 2 | 0 | 0 | 0 | 7 B |
+| DBBI reversed | 3 | 2 | 0 | 0 | 0 | 7 B |
 | FAED original | 3 | 11 | 1 | 0 | 0 | 12 B |
-| FAED invertido | 4 | 10 | 1 | 0 | 0 | 15 B |
+| FAED reversed | 4 | 10 | 1 | 0 | 0 | 15 B |
 
-As colunas podem conter a mesma saída. A união tem **42 textos distintos**.
-As únicas saídas no filtro numérico de FAED são `]` e LF; não formam uma
-lista de somas. A única saída hexadecimal de DBBI é `d`, não um hash.
+Columns may contain the same output. The union has **42 distinct texts**.
+The only outputs in FAED's numeric filter are `]` and LF; they do not form a
+list of sums. DBBI's only hexadecimal output is `d`, not a hash.
 
-Todos os candidatos usam as nove letras como zero em alguma posição. Assim,
-**qualquer restrição a oito ou menos letras zeráveis elimina todas as saídas
-desses vinte modelos**, sem precisar repetir cada subconjunto de letras.
-Os candidatos de DBBI têm pelo menos 62 zeros decimais iniciais; os de FAED,
-pelo menos 534. Sua compatibilidade resulta de preservar apenas uma pequena
-parte final do número, não de recuperar uma instrução longa.
+All candidates use the nine letters as zero in some position. Thus,
+**any restriction to eight or fewer zeroable letters eliminates all outputs
+of these twenty models**, without needing to repeat each letter subset.
+DBBI's candidates have at least 62 leading decimal zeros; FAED's,
+at least 534. Their compatibility results from preserving only a small
+final part of the number, not from recovering a long instruction.
 
-## Cobertura e conferência
+## Coverage and checking
 
-Cada modelo de DBBI cobre exatamente `2^91` escolhas; cada modelo de FAED,
-`2^570`. Esses são tamanhos lógicos dos domínios, não quantidades de senhas
-AES testadas fisicamente.
+Each DBBI model covers exactly `2^91` choices; each FAED model,
+`2^570`. These are the logical sizes of the domains, not quantities of
+AES passwords physically tested.
 
-O buscador limita cada ramo por dois inteiros e calcula o menor inteiro
-permitido maior ou igual ao limite inferior. Se ele excede o limite superior,
-o ramo inteiro é excluído. Foram preservados **18.215 certificados terminais**.
+The searcher bounds each branch by two integers and computes the smallest allowed integer greater than or equal to the lower bound. If it exceeds the upper bound,
+the whole branch is excluded. **18,215 terminal certificates** were preserved.
 
-Uma implementação Python independente contou quantos inteiros permitidos
-existem em cada intervalo, sem reutilizar o algoritmo de sucessor. Conferiu
-as exclusões, a cobertura disjunta de todos os padrões de máscaras, cada
-candidato e a união final. Também confirmou os limites de comprimento e a
-necessidade de todas as nove letras zeráveis.
+An independent Python implementation counted how many allowed integers
+exist in each interval, without reusing the successor algorithm. It checked
+the exclusions, the disjoint coverage of all mask patterns, each
+candidate and the final union. It also confirmed the length bounds and the
+necessity of all nine zeroable letters.
 
-Os controles do produtor incluem 20 comparações com enumeração de 3.200
-atribuições, 884 comparações do sucessor com um conjunto explícito e cinco
-mensagens plantadas recuperadas, incluindo `matrixsumlist` e `[2,3,5,7]`.
+The producer's controls include 20 comparisons with enumeration of 3,200
+assignments, 884 successor comparisons against an explicit set and five
+planted messages recovered, including `matrixsumlist` and `[2,3,5,7]`.
 
-## Autenticação dos 42 candidatos
+## Authentication of the 42 candidates
 
-Cada saída foi usada em ordem normal ou inversa dos bytes, sozinha ou seguida
-por uma das duas cláusulas já fixadas na investigação:
+Each output was used in normal or reversed byte order, alone or followed
+by one of the two clauses already fixed in the investigation:
 
 - `reinsertingtheprimebasicsafterwhichyouwillberequiredto`
 - `sheisgoingtodieandthereisnothingyoucandotostopit`
 
-Os 234 materiais distintos geraram 468 senhas diretas/SHA256 hexadecimal.
-SMALL, TAIL32 e COSMIC, com EVP-SHA256/MD5, deram **2.808 decisões AES**,
-sete paddings e nenhuma abertura validada. A maior proporção de ASCII
-imprimível/TAB/LF/CR foi 43,04%. Os 468 escalares declarados não atingiram
-a chave pública do prêmio nem sua negação. PyCryptodome e coincurve
-reproduziram os resultados e os controles conhecidos.
+The 234 distinct materials generated 468 direct/hexadecimal SHA256 passwords.
+SMALL, TAIL32 and COSMIC, with EVP-SHA256/MD5, gave **2,808 AES decisions**,
+seven paddings and no validated opening. The largest proportion of printable
+ASCII/TAB/LF/CR was 43.04%. The 468 declared scalars did not reach
+the prize's public key nor its negation. PyCryptodome and coincurve
+reproduced the results and the known controls.
 
-## Alfabetos amplos: sondagens parciais
+## Wide alphabets: partial probes
 
-Para FAED original, duas ampliações também foram sondadas:
+For FAED original, two widenings were also probed:
 
-| Repertório | Limite atingido | Candidatos encontrados | Maior saída | Busca completa? |
+| Repertoire | Bound reached | Candidates found | Largest output | Full search? |
 |---|---:|---:|---:|---|
-| ASCII 32–126 e TAB/LF/CR | 100.000 nós | 22.858 | 15 B | Não |
-| Minúsculas/pontuação acrescidas de `0..9` | 200.000 nós | 3.713 | 80 B | Não |
+| ASCII 32–126 and TAB/LF/CR | 100,000 nodes | 22,858 | 15 B | No |
+| Lowercase/punctuation plus `0..9` | 200,000 nodes | 3,713 | 80 B | No |
 
-Uma verificação independente conferiu os limites, máscaras pendentes e
-candidatos dessas duas sondagens. Elas não permitem excluir seus domínios
-completos. Os candidatos não foram selecionados por qualidade linguística;
-são os primeiros encontrados na ordem declarada de busca.
+An independent check verified the bounds, pending masks and
+candidates of these two probes. They do not allow excluding their complete
+domains. The candidates were not selected by linguistic quality;
+they are the first found in the declared search order.
 
-A união encontrada contém **26.562 saídas distintas**. Suas formas direta e
-SHA256 hexadecimal geraram **53.124 senhas**, sem inversão de bytes ou
-cláusulas adicionais nesta autenticação. Foram **318.744 decisões AES**,
-1.236 paddings sem resultado validado e **53.124 escalares** sem acerto.
-PyCryptodome e coincurve reproduziram todas as decisões. A maior proporção
-de ASCII dos corpos com padding foi 53,16%.
+The union found contains **26,562 distinct outputs**. Their direct and
+hexadecimal SHA256 forms generated **53,124 passwords**, without byte reversal or
+additional clauses in this authentication. There were **318,744 AES decisions**,
+1,236 paddings with no validated result and **53,124 scalars** with no hit.
+PyCryptodome and coincurve reproduced all decisions. The largest proportion
+of ASCII of the bodies with padding was 53.16%.
 
-Esses testes esgotam os candidatos **encontrados**, não as máscaras ainda
-pendentes nem outras formas de senha. As contagens desta seção não devem
-ser somadas às da anterior como se fossem conjuntos globalmente distintos.
+These tests exhaust the candidates **found**, not the masks still
+pending nor other password forms. The counts of this section must not
+be added to those of the previous one as if they were globally distinct sets.
 
-## Artefatos e limites
+## Artifacts and limits
 
-- [Especificação e controles](spec.json)
-- [Resumo dos vinte modelos completos](summary.json)
-- [42 candidatos, máscaras e procedência](candidates.json)
-- [Conferência por contagem de inteiros](verification.json)
-- [Testes AES/secp256k1](oracles.json) e [conferência](oracle_verification.json)
-- [Conferência dos pilotos parciais](pilot_verification.json)
-- [Autenticação dos candidatos dos pilotos](pilot_oracles.json) e [conferência](pilot_oracle_verification.json)
+- [Specification and controls](spec.json)
+- [Summary of the twenty complete models](summary.json)
+- [42 candidates, masks and provenance](candidates.json)
+- [Check by integer counting](verification.json)
+- [AES/secp256k1 tests](oracles.json) and [check](oracle_verification.json)
+- [Check of the partial pilots](pilot_verification.json)
+- [Authentication of the pilots' candidates](pilot_oracles.json) and [check](pilot_oracle_verification.json)
 
-Programas:
+Programs:
 [unbounded_zero_integer.cjs](../../solver/unbounded_zero_integer.cjs),
-[autenticação principal](../../solver/unbounded_zero_integer_oracles.cjs) e
-[autenticação dos pilotos](../../solver/unbounded_zero_integer_pilot_oracles.cjs).
-As árvores principais são arquivos JSON gzip referenciados no resumo. As
-sondagens e as verificações Python foram executadas inline; as máscaras e
-os parâmetros de cada sondagem foram preservados nos respectivos artefatos.
-Os programas recusam sobrescrever seus resultados existentes.
+[main authentication](../../solver/unbounded_zero_integer_oracles.cjs) and
+[the pilots' authentication](../../solver/unbounded_zero_integer_pilot_oracles.cjs).
+The main trees are gzip JSON files referenced in the summary. The
+probes and the Python checks were run inline; the masks and
+the parameters of each probe were preserved in their respective artifacts.
+The programs refuse to overwrite their existing results.
 
-SHA256 de `summary.json`:
+SHA256 of `summary.json`:
 `e4dcc27f5575ea61fb0d5c06cc9118bb1ef6057e406c836ee19ae37a8a138f8c`.
 
-SHA256 da autenticação dos pilotos:
+SHA256 of the pilots' authentication:
 `0fcc2b5a0c60a494d91cfea85c7dad7f0885c47c4f9a7308c73866232c1d8100`.
 
-A conclusão completa vale apenas para os cinco repertórios listados, o mapa
-`a..i=1..9` e a conversão do inteiro. Não exclui mistura de caixa, prosa com
-dígitos, hexadecimal de caixa misturada, Unicode, dados binários, outras
-cifras ou outras funções de DBBI/FAED. O mecanismo de `matrixsumlist` e a
-senha final continuam desconhecidos. Não há processo desta rodada em execução.
+The complete conclusion holds only for the five listed repertoires, the map
+`a..i=1..9` and the integer conversion. It does not exclude case mixing, prose with
+digits, mixed-case hexadecimal, Unicode, binary data, other
+ciphers or other functions of DBBI/FAED. The mechanism of `matrixsumlist` and the
+final password remain unknown. There is no process of this round running.

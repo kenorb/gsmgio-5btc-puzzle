@@ -31,7 +31,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 ROOT = SCRIPT_DIR.parents[1]
 WORK = ROOT / "_work" / "phase541_round2"
 LOCK = SCRIPT_DIR / "phase541_round2_lock.json"
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-20 - Phase 541 Fresh-Context Agent Round 2 Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-20 - Phase 541 Fresh-Context Agent Round 2 Protocol.md"
 AGENTS = ("B1", "B2", "B3", "B4", "B5", "B6")
 ALLOWED_IMPORTS = {"math", "itertools", "string", "re", "collections", "hashlib", "base64",
                    "binascii", "functools", "struct", "operator", "textwrap"}

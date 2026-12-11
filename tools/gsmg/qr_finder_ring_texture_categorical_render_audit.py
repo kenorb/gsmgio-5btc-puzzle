@@ -2,7 +2,7 @@
 """Candidate family -- QR finder-ring texture: one-shot categorical-palette render (2026-08-16).
 
 Executes idea 4 from the "Divergence pass 2" section of
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md:
 render each finder square's exact pixel data as a high-contrast image and
 look once for a recognizable glyph, on the same "hidden picture inside a
 QR-adjacent graphic" theory the puzzle's own genesis image already used

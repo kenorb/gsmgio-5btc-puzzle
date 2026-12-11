@@ -34,7 +34,7 @@ scripts in `solver/`, each with its own controls.
 | `ENDGAME.md` | the single endgame report (the state's source of truth) |
 | `AGENTS.md`, `CLAUDE.md` | this guide; the second only imports the first |
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
-| `doc/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `doc/GSMG_PHASE_INDEX.md` |
+| `docs/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `docs/GSMG_PHASE_INDEX.md` |
 | `unverified/` | unverified solutions (the upstream convention for solution PRs) |
 | `results/`, `research/`, `raw/` | hossein2002426's Salphaseion probes (TSV, reading chain, raw source) |
 | `bruteforce/`, `wordlists/` | password-testing kit and wordlists |

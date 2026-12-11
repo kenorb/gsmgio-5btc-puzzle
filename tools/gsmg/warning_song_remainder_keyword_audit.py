@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Lexical half of the "both" follow-up to `doc/Brainstorms/2026-08-17 - The
+"""Lexical half of the "both" follow-up to `docs/Brainstorms/2026-08-17 - The
 Warning (Logic) Phase 2-3 Meaning Close Read.md`.
 
 That close read established: Logic's "The Warning" is a *confirmed* creator
 source (not a guess) -- its opening lines are already the verified Stage 0/1
-URL, icon-rebus answer, and Phase 1 form password (`doc/GSMG_PUZZLE.md` lines
+URL, icon-rebus answer, and Phase 1 form password (`docs/GSMG_PUZZLE.md` lines
 78/91). Everything in the song from that point on (the rest of the "mold the
 flower" list, the rose/no-in-between line, and the entire final section) has
 never been tried as password/key material anywhere in this project. This
@@ -12,7 +12,7 @@ tests exactly that closed, bounded gap -- not a dictionary sweep.
 
 Candidates (closed set, all derived directly from the song's own remaining
 lines, normalized the identical way the *already-verified* Phase 1 password
-was: lowercase, strip everything but letters -- see `doc/GSMG_PUZZLE.md:91`):
+was: lowercase, strip everything but letters -- see `docs/GSMG_PUZZLE.md:91`):
   - each remaining full line, normalized whole
   - the handful of short multi-word phrases within those lines, in the same
     short/compound style as this project's own existing `CORE_ALPHABET_SEEDS`

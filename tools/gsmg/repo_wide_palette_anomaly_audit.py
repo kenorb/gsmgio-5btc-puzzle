@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item 8 (`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md`): the FEFEFE "zeroing"
+"""Item 8 (`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md`): the FEFEFE "zeroing"
 marker (Phases 37-48) was found by manually noticing one anomalous
-near-white pixel in `doc/img/gsmg_rabbit_hint.png`'s otherwise 4-color
+near-white pixel in `docs/img/gsmg_rabbit_hint.png`'s otherwise 4-color
 palette. The creator's phrasing ("some characters need to be zeroed out")
 may be genuinely plural. This script generalizes that discovery method --
 extract every distinct color per image and flag minority/out-of-palette
@@ -22,7 +22,7 @@ Two passes:
    original marker was (a repeated-byte near-white value sitting inside a
    pure-black/pure-white/saturated-color palette).
 
-Excludes `doc/telegram_shortlist_*` (community-shared chat screenshots, a
+Excludes `docs/telegram_shortlist_*` (community-shared chat screenshots, a
 different corpus, not the creator-authored puzzle images item 8 is about).
 """
 

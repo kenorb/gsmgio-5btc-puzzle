@@ -2,8 +2,8 @@
 """Candidate family -- QR finder-ring texture: reindex/dither/JPEG-origin checks (2026-08-16).
 
 Executes ideas 3, 6, and 7 from
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md
-against the real pixel data in doc/img/gsmg_puzzle_stage1.png. This is image
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md
+against the real pixel data in docs/img/gsmg_puzzle_stage1.png. This is image
 forensics, not a passphrase-oracle test -- there is no AES blob attempt here,
 only pixel-exact structural comparison, matching this project's usual
 exact-match bar applied to a non-cryptographic artifact.

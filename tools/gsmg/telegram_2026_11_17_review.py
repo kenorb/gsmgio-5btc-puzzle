@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPORTS = Path('/home/loginwashere/Downloads/Telegram Desktop')
 NEW = EXPORTS / 'ChatExport_2026-11-17'
 OLD = EXPORTS / 'ChatExport_2026-11-04'
-OUTPUT = ROOT / 'doc/evidence/TELEGRAM_REVIEW_2026_11_17.json'
+OUTPUT = ROOT / 'docs/evidence/TELEGRAM_REVIEW_2026_11_17.json'
 
 
 def sha(b):

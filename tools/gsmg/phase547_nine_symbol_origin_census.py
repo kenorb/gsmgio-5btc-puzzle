@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 547 -- nine-symbol origin census.
 
-Protocol: doc/Brainstorms/2026-09-24 - Phase 547 Nine-Symbol Origin Census Protocol.md
+Protocol: docs/Brainstorms/2026-09-24 - Phase 547 Nine-Symbol Origin Census Protocol.md
 (written before the M1/M2 real statistics were computed).
 
 Members (all over DBBI and FAED, symbols a..i):
@@ -36,7 +36,7 @@ from data import DBBI, FAED  # noqa: E402
 from phase3_chain_full_text_p32_sweep_audit import PHASE32_ARCHITECT_SPEECH_LINES  # noqa: E402
 
 ROOT = SCRIPT_DIR.parents[1]
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-24 - Phase 547 Nine-Symbol Origin Census Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-24 - Phase 547 Nine-Symbol Origin Census Protocol.md"
 LOCK_PATH = SCRIPT_DIR / "phase547_census_lock.json"
 RESULT_PATH = SCRIPT_DIR / "phase547_census_result.json"
 QUAD_PATH = SCRIPT_DIR / "data_files" / "english_quadgrams.txt"

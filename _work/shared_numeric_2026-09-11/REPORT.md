@@ -1,120 +1,121 @@
-# DBBI/FAED: mapa comum, bases primas e origem de ASCII 127
+# DBBI/FAED: common map, prime bases and the origin of ASCII 127
 
-Data: 11/09/2026. Continuação da [receita original de X](../blue_hex_2026-09-11/REPORT.md), depois da [leitura integral do ENDGAME](../endgame_review_2026-09-11/LEITURA_ENDGAME.md).
+Date: 11/09/2026. Continuation of [X's original recipe](../blue_hex_2026-09-11/REPORT.md), after the [full reading of the ENDGAME](../endgame_review_2026-09-11/LEITURA_ENDGAME.md).
 
-**Atualização de 16/09/2026:** a busca FAED/base127 foi
-[concluída e conferida integralmente](../radix127_completion_2026-09-16/REPORT.md),
-com exatamente 188 saídas e nenhum caso pendente. Os onze textos adicionais
-também foram testados, sem senha autenticada. Os registros abaixo preservam
-o estado histórico de 177 candidatos; não é necessário retomar aquela busca.
+**Update of 16/09/2026:** the FAED/base127 search was
+[fully concluded and checked](../radix127_completion_2026-09-16/REPORT.md),
+with exactly 188 outputs and no pending case. The eleven additional texts
+were also tested, with no authenticated password. The records below
+preserve the historical state of 177 candidates; there is no need to
+resume that search.
 
-**Nenhuma abertura validada de SMALL, TAIL32 ou COSMIC.** A pesquisa recuperou a fala original sobre ASCII 127 e delimitou modelos numéricos específicos. A busca de FAED na base 127 permanece parcial; os 177 candidatos encontrados foram conferidos e testados como senhas, sem resultado validado. SalPhaseIon → SMALL permanece a prioridade de pesquisa, sem atribuir uma probabilidade numérica não sustentada.
+**No validated opening of SMALL, TAIL32 or COSMIC.** The research recovered the original remark about ASCII 127 and narrowed down specific numeric models. The FAED search in base 127 remains partial; the 177 candidates found were checked and tested as passwords, with no validated result. SalPhaseIon → SMALL remains the research priority, without assigning an unsupported numerical probability.
 
-## 1. Fonte primária de “ASCII 127”
+## 1. Primary source of "ASCII 127"
 
-No `result.json`, a mensagem **#32613**, de **Jrk Bgrt**, datada de **2024-11-29T07:47:19** no export, diz:
+In `result.json`, message **#32613**, from **Jrk Bgrt**, dated **2024-11-29T07:47:19** in the export, says:
 
 > I think I'll be going for ASCII 127 myself. But not overly dramatic.
 
-Ela responde diretamente à **#32600**, de ArchOptic: “What character do I have to imagine myself as?”. A conversa próxima menciona temas e personagens do puzzle. A atribuição da frase ao criador está documentada; sua aplicação criptográfica não é explicitada nessa resposta.
+It directly replies to **#32600**, from ArchOptic: "What character do I have to imagine myself as?". The nearby conversation mentions puzzle themes and characters. The attribution of the remark to the creator is documented; its cryptographic application is not made explicit in that reply.
 
-X respondeu na **#32615**, em 29/11/2024, associando `ourfirsthintisyourlastcommand` ao último código ASCII, DEL, e ao primo 127. **A mesma interpretação já aparece na #25419, de X, em 06/05/2024**, antes da fala de Jrk. Não foi encontrada uma resposta posterior do criador endossando diretamente #32615 no trecho #32620–#32700 examinado.
+X replied in **#32615**, on 29/11/2024, associating `ourfirsthintisyourlastcommand` with the last ASCII code, DEL, and with the prime 127. **The same interpretation already appears in #25419, from X, on 06/05/2024**, before Jrk's remark. No later reply from the creator directly endorsing #32615 was found in the examined stretch #32620–#32700.
 
-A tabela técnica confirma **127 = DEL**, mas não transforma essa fala numa instrução de apagar posições específicas, substituir `g` por zero ou usar uma base numérica. [RFC 20](https://www.rfc-editor.org/rfc/rfc20.html).
+The technical table confirms **127 = DEL**, but it does not turn that remark into an instruction to delete specific positions, replace `g` with zero or use a numeric base. [RFC 20](https://www.rfc-editor.org/rfc/rfc20.html).
 
-Fontes locais: [ocorrências e autoria](ascii127_provenance.json), [contexto e respostas diretas](ascii127_context.json), [seguimento examinado](ascii127_followups.json). Os horários acima são os do export, sem inferir fuso. A dúvida pública sobre a origem da frase também aparece na [issue #104](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/104); a recuperação local não foi publicada externamente.
+Local sources: [occurrences and authorship](ascii127_provenance.json), [context and direct replies](ascii127_context.json), [examined follow-up](ascii127_followups.json). The times above are those of the export, without inferring a time zone. The public question about the origin of the remark also appears in [issue #104](https://github.com/puzzlehunt/gsmgio-5btc-puzzle/issues/104); the local recovery was not published externally.
 
-## 2. Um único alfabeto hexadecimal bijetivo não serve aos dois campos
+## 2. A single bijective hexadecimal alphabet cannot serve both fields
 
-Foram examinados os 36 pares de símbolos de `a..i` como prefixos de tokens de dois caracteres. A leitura é gulosa, da esquerda para a direita, na ordem original: um símbolo prefixo consome também o seguinte; os demais formam tokens simples.
+The 36 pairs of symbols from `a..i` were examined as prefixes of two-character tokens. The reading is greedy, left to right, in the original order: a prefix symbol also consumes the following one; the others form single tokens.
 
-Só o par **`b/g`** produz **64 tokens de 16 tipos** para DBBI. O par `b/c` também produz 64 tokens, mas de 18 tipos; FAED termina com um prefixo incompleto nessa leitura.
+Only the pair **`b/g`** produces **64 tokens of 16 types** for DBBI. The pair `b/c` also produces 64 tokens, but of 18 types; FAED ends with an incomplete prefix in that reading.
 
-Com os mesmos prefixos `b/g`, FAED produz **451 tokens de 25 tipos**. Os nove tipos adicionais são:
+With the same `b/g` prefixes, FAED produces **451 tokens of 25 types**. The nine additional types are:
 
 ```text
 bc bd bg bi ga gc gd gf gh
 ```
 
-Portanto, os dois campos não podem ser simultaneamente texto hexadecimal sob **a mesma substituição bijetiva token → dígito hexadecimal**. Isso não exclui mapas diferentes, substituição homofônica, um alfabeto de 25 letras, funções distintas para os campos ou outras tokenizações. Também não autentica DBBI como hash apenas por ter 64 tokens/16 tipos. [Resultados dos 36 pares](shared_prefix_constraints.json).
+Therefore, the two fields cannot simultaneously be hexadecimal text under **the same bijective token → hexadecimal digit substitution**. This does not rule out different maps, homophonic substitution, a 25-letter alphabet, distinct functions for the fields or other tokenizations. It also does not authenticate DBBI as a hash merely for having 64 tokens/16 types. [Results of the 36 pairs](shared_prefix_constraints.json).
 
-## 3. Triagem aritmética limitada
+## 3. Limited arithmetic triage
 
-Interpretando cada campo inteiro como decimal com `a=1..i=9`, foram avaliados dois mapas globais: todos os `g` como 7 ou todos como 0. DBBI tem 302 bits e FAED, 1.893 bits nos dois mapas.
+Interpreting each whole field as decimal with `a=1..i=9`, two global maps were evaluated: all `g` as 7 or all as 0. DBBI has 302 bits and FAED 1,893 bits in both maps.
 
-| Campo / mapa | Fatores primos encontrados até 100.000 | Cofator restante |
+| Field / map | Prime factors found up to 100,000 | Remaining cofactor |
 |---|---|---|
-| DBBI, `g=7` | `5^3 × 109` | Composto, 288 bits |
-| DBBI, `g=0` | `5^3 × 17 × 18043 × 75797` | Composto, 260 bits |
-| FAED, `g=7` | Nenhum | Composto, 1.893 bits |
-| FAED, `g=0` | Nenhum | Composto, 1.893 bits |
+| DBBI, `g=7` | `5^3 × 109` | Composite, 288 bits |
+| DBBI, `g=0` | `5^3 × 17 × 18043 × 75797` | Composite, 260 bits |
+| FAED, `g=7` | None | Composite, 1,893 bits |
+| FAED, `g=0` | None | Composite, 1,893 bits |
 
-Nenhum dos quatro inteiros é uma potência perfeita. Isso é somente divisão experimental por primos até o limite indicado e teste de potência; **não houve fatoração completa**, nem exclusão de modelos gerais de fatoração/RSA. [Valores e cofatores](trial_division.json).
+None of the four integers is a perfect power. This is only trial division by primes up to the indicated limit and a power test; **there was no complete factorization**, nor exclusion of general factorization/RSA models. [Values and cofactors](trial_division.json).
 
-## 4. Bases primas: hipótese e cobertura exatas
+## 4. Prime bases: hypothesis and exact coverage
 
-Hipótese testada:
+Hypothesis tested:
 
-1. Manter a ordem original e converter `a..i` em dígitos `1..9`.
-2. Permitir que **cada ocorrência de `g` seja independentemente 0 ou 7**.
-3. Interpretar o campo inteiro como um único número decimal.
-4. Representá-lo numa base prima, com o dígito mais significativo primeiro e sem zeros iniciais.
-5. Interpretar cada dígito dessa representação diretamente como código ASCII; aceitar somente **32–126, TAB 9, LF 10 e CR 13**.
+1. Keep the original order and convert `a..i` into digits `1..9`.
+2. Allow **each occurrence of `g` to independently be 0 or 7**.
+3. Interpret the whole field as a single decimal number.
+4. Represent it in a prime base, with the most significant digit first and without leading zeros.
+5. Interpret each digit of that representation directly as an ASCII code; accept only **32–126, TAB 9, LF 10 and CR 13**.
 
-Foram testados **todos os 55 primos até 257**. A motivação é combinar a conversão numérica já presente na página com a referência a primos. A escolha desse mecanismo é uma hipótese nossa, não uma instrução comprovada do criador.
+**All 55 primes up to 257** were tested. The motivation is to combine the numeric conversion already present on the page with the reference to primes. The choice of this mechanism is our hypothesis, not a proven instruction from the creator.
 
-| Campo | Espaço de máscaras | Cobertura | Resultado |
+| Field | Mask space | Coverage | Result |
 |---|---:|---|---|
-| DBBI | `2^10 = 1.024` | Todas as 55 bases, completa | Nenhuma saída inteiramente no conjunto ASCII aceito |
-| FAED | `2^107` | 54 das 55 bases, completa por restrições | Nenhuma saída inteiramente no conjunto ASCII aceito |
-| FAED / base 127 | `2^107` | **Parcial, limite de tempo** | 177 saídas de 271 caracteres; nenhuma abertura validada |
+| DBBI | `2^10 = 1,024` | All 55 bases, complete | No output entirely within the accepted ASCII set |
+| FAED | `2^107` | 54 of the 55 bases, complete by constraints | No output entirely within the accepted ASCII set |
+| FAED / base 127 | `2^107` | **Partial, time limit** | 177 outputs of 271 characters; no validated opening |
 
-As exclusões não exigem enumerar `2^107` máscaras. Cada prefixo de escolhas define um intervalo inteiro contendo todas as continuações possíveis. O algoritmo calcula o menor inteiro nesse intervalo que poderia ter apenas dígitos permitidos na base testada. Se ele excede o máximo do intervalo, elimina o ramo inteiro. A poda é exata; o limite de tempo é declarado separadamente.
+The exclusions do not require enumerating `2^107` masks. Each prefix of choices defines an integer interval containing all possible continuations. The algorithm computes the smallest integer in that interval that could have only digits allowed in the tested base. If it exceeds the interval's maximum, it eliminates the whole branch. The pruning is exact; the time limit is declared separately.
 
-Por exemplo, em FAED o primeiro dígito é obrigatoriamente 3 na base 101, 18 na base 163, 4 na base 193 e 11 na base 257. Esses códigos já violam o conjunto aceito. Isso **não exclui dados binários**, outros controles ASCII, cabeçalhos descartáveis, outras ordens, agrupamentos ou deslocamentos de códigos.
+For example, in FAED the first digit is necessarily 3 in base 101, 18 in base 163, 4 in base 193 and 11 in base 257. Those codes already violate the accepted set. This **does not rule out binary data**, other ASCII controls, disposable headers, other orders, groupings or code shifts.
 
-Foram concluídas **109 de 110 buscas campo/base**. Uma implementação independente em Python reproduziu todas as 109 exclusões, usando 189 nós de restrição no total. Para DBBI, uma enumeração independente das 56.320 combinações máscara/base também concordou.
+**109 of the 110 field/base searches** were concluded. An independent Python implementation reproduced all 109 exclusions, using 189 constraint nodes in total. For DBBI, an independent enumeration of the 56,320 mask/base combinations also agreed.
 
-A busca parcial FAED/127 acumulou **3.932.596 nós e 360.002 ms** em duas execuções limitadas. O ponto de retomada está salvo em `resumeMinDecimal`. Os 177 resultados são ASCII **por construção** e não constituem, por isso, evidência de texto intencional. Não se assume que sejam todos os resultados possíveis. Nenhuma execução ficou em segundo plano.
+The partial FAED/127 search accumulated **3,932,596 nodes and 360,002 ms** in two limited runs. The resume point is saved in `resumeMinDecimal`. The 177 results are ASCII **by construction** and are therefore not evidence of intentional text. It is not assumed that they are all possible results. No run was left in the background.
 
-Artefatos: [especificação](prime_radix_spec.json), [resultados por campo/base e ponto de retomada](prime_radix_results.json), [resumo e candidatos](prime_radix_summary.json), [enumeração independente de DBBI](dbbi_prime_radices.json), [conferência independente das exclusões](independent_constraints.json).
+Artifacts: [specification](prime_radix_spec.json), [results per field/base and resume point](prime_radix_results.json), [summary and candidates](prime_radix_summary.json), [independent enumeration of DBBI](dbbi_prime_radices.json), [independent check of the exclusions](independent_constraints.json).
 
-## 5. DEL como remoção e máscaras derivadas das pistas
+## 5. DEL as removal and masks derived from the clues
 
-Também foi examinada a remoção literal de cada `g` de DBBI, independentemente, ou sua manutenção como 7. As 1.024 máscaras geram **576 inteiros distintos**, pois apagar símbolos adjacentes iguais pode dar o mesmo número. Nas 55 bases primas e na base 256, foram 57.344 tentativas máscara/base, correspondentes a 32.256 casos inteiro/base distintos: **nenhuma saída inteiramente no conjunto ASCII aceito**. A remoção arbitrária em FAED não foi enumerada. [Resultado](dbbi_g_deletion.json).
+The literal removal of each `g` from DBBI, independently, or its retention as 7 was also examined. The 1,024 masks generate **576 distinct integers**, because deleting equal adjacent symbols can give the same number. In the 55 prime bases and in base 256, there were 57,344 mask/base attempts, corresponding to 32,256 distinct integer/base cases: **no output entirely within the accepted ASCII set**. Arbitrary removal in FAED was not enumerated. [Result](dbbi_g_deletion.json).
 
-Para FAED/base127, foram verificadas 12 regras determinísticas de escolha dos `g` zerados: posições primas ou não primas, contadas de 0 ou de 1; ordinais primos ou não primos entre os próprios `g`, também de 0 ou de 1; e bits da matriz original por linhas ou na espiral da URL, repetidos a cada 196 posições, com cada polaridade. Todas falharam em produzir ASCII completo; a melhor ainda tem 45 dígitos fora do conjunto permitido. [Doze regras e contagens](canonical_mask_checks.json).
+For FAED/base127, 12 deterministic rules for choosing the zeroed `g` were checked: prime or non-prime positions, counted from 0 or from 1; prime or non-prime ordinals among the `g` themselves, also from 0 or 1; and bits of the original matrix by rows or in the URL spiral, repeated every 196 positions, with each polarity. All failed to produce complete ASCII; the best still has 45 digits outside the allowed set. [Twelve rules and counts](canonical_mask_checks.json).
 
-## 6. Validação dos 177 candidatos disponíveis
+## 6. Validation of the 177 available candidates
 
-Para cada candidato foram usados o ASCII original, a remoção de todo whitespace, o original em minúsculas e o original em maiúsculas. Cada material foi testado diretamente como senha e como SHA256 em hexadecimal minúsculo.
+For each candidate, the original ASCII, the removal of all whitespace, the original in lowercase and the original in uppercase were used. Each material was tested directly as a password and as a lowercase hexadecimal SHA256.
 
-- **708 materiais e 1.416 senhas distintos** dentro desta família.
-- **8.496 tentativas AES**: os três blobs originais × EVP-SHA256 e EVP-MD5.
-- **28 paddings PKCS#7 válidos**, com plaintext completo preservado; nenhum texto validado. A maior proporção de ASCII foi 48,10%.
-- **206.556 escalares distintos** conferidos contra a chave pública alvo ou sua negação, sem correspondência. Incluem SHA256 das senhas, janelas contíguas de 32 bytes em ambas as ordens, e candidatos hex/WIF.
-- Nenhum formato comum examinado validou os 28 plaintexts: marcadores `Salted__`, ZIP, PNG, PDF, gzip e streams completos zlib/gzip no início. Isso não cobre todos os formatos binários possíveis.
+- **708 distinct materials and 1,416 passwords** within this family.
+- **8,496 AES attempts**: the three original blobs × EVP-SHA256 and EVP-MD5.
+- **28 valid PKCS#7 paddings**, with the full plaintext preserved; no text validated. The largest ASCII proportion was 48.10%.
+- **206,556 distinct scalars** checked against the target public key or its negation, with no match. They include SHA256 of the passwords, contiguous 32-byte windows in both orders, and hex/WIF candidates.
+- No common format examined validated the 28 plaintexts: `Salted__` markers, ZIP, PNG, PDF, gzip and full zlib/gzip streams at the start. This does not cover all possible binary formats.
 
-Um verificador Node independente reconstruiu os 177 inteiros, regenerou as 1.416 senhas e reproduziu **todas as 8.496 decisões AES, inclusive as falhas**, comparando os 28 plaintexts completos com a execução PyCryptodome. A fase 3.2 conhecida foi o controle positivo. Padding sozinho não autentica uma solução.
+An independent Node verifier reconstructed the 177 integers, regenerated the 1,416 passwords and reproduced **all 8,496 AES decisions, including the failures**, comparing the 28 full plaintexts with the PyCryptodome run. The known phase 3.2 was the positive control. Padding alone does not authenticate a solution.
 
-Artefatos: [especificação de candidatos](candidate_checks/spec.json), [senhas em hex](candidate_checks/passwords.jsonl), [plaintexts completos com padding](candidate_checks/padding_results.jsonl), [contagens](candidate_checks/summary.json), [conferência cruzada](candidate_checks/verification.json), [formatos examinados](candidate_checks/format_checks.json).
+Artifacts: [candidate specification](candidate_checks/spec.json), [passwords in hex](candidate_checks/passwords.jsonl), [full plaintexts with padding](candidate_checks/padding_results.jsonl), [counts](candidate_checks/summary.json), [cross-check](candidate_checks/verification.json), [examined formats](candidate_checks/format_checks.json).
 
-## 7. Reprodução e ponto em aberto
+## 7. Reproduction and open point
 
-Código: [busca por restrições](../../solver/prime_radix_constraints.cjs), [verificador AES e reconstrução](../../solver/verify_prime_radix.cjs). O primeiro inclui 53 controles de sucessor, 25 comparações de máscaras com força bruta, recuperação de texto plantado nas bases 101/163/257 e comparação entre execução contínua e interrompida/retomada.
+Code: [constraint search](../../solver/prime_radix_constraints.cjs), [AES verifier and reconstruction](../../solver/verify_prime_radix.cjs). The former includes 53 successor controls, 25 mask comparisons with brute force, planted-text recovery in bases 101/163/257 and a comparison between a continuous run and an interrupted/resumed one.
 
-Para conferir os candidatos já salvos, na raiz do repositório:
+To check the already saved candidates, at the repository root:
 
 ```powershell
 node solver/verify_prime_radix.cjs
 ```
 
-Para continuar a única busca incompleta, usando o ponto salvo:
+To continue the only incomplete search, using the saved point:
 
 ```powershell
 node solver/prime_radix_constraints.cjs --resume
 ```
 
-Cada retomada limita FAED/127 a 180 segundos ou 20 milhões de nós. Executar **sem `--resume` reinicia os resultados**. Se surgirem candidatos novos, é necessário regenerar os materiais/senhas e seus testes AES conforme a seção 6; o verificador rejeita cobertura salva que não corresponda à lista atual. As contagens deste report descrevem o estado de 177 candidatos, antes de qualquer retomada futura.
+Each resume limits FAED/127 to 180 seconds or 20 million nodes. Running **without `--resume` restarts the results**. If new candidates appear, the materials/passwords and their AES tests must be regenerated according to section 6; the verifier rejects saved coverage that does not match the current list. The counts of this report describe the state of 177 candidates, before any future resume.
 
-O avanço mais sólido foi recuperar a fonte de ASCII 127 e excluir interpretações explicitamente delimitadas. A base 127 continua aberta neste modelo, mas seus candidatos atuais não fornecem uma regra de seleção derivada das pistas. O elo prioritário continua sendo **deduzir uma transformação comum ou funções distintas para DBBI/FAED que usem integralmente as entradas e produzam uma senha verificável de SMALL**. Não há fundamento para declarar o puzzle resolvido, impossível ou dependente de informação privada.
+The most solid advance was recovering the source of ASCII 127 and ruling out explicitly delimited interpretations. Base 127 remains open in this model, but its current candidates do not provide a selection rule derived from the clues. The priority link remains **deducing a common transformation or distinct functions for DBBI/FAED that fully use the inputs and produce a verifiable password for SMALL**. There is no basis for declaring the puzzle solved, impossible or dependent on private information.

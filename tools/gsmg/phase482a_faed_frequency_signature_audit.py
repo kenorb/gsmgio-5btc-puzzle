@@ -23,7 +23,7 @@ from checkerboard_code_ic_oracle import segment_codes  # noqa: E402
 from data import FAED  # noqa: E402
 
 PHASE = 482
-PROTOCOL = REPO_ROOT / "doc/Brainstorms/2026-09-06 - Phase 482A FAED Plaintext Frequency Signature Protocol.md"
+PROTOCOL = REPO_ROOT / "docs/Brainstorms/2026-09-06 - Phase 482A FAED Plaintext Frequency Signature Protocol.md"
 DEFAULT_LOCK = SCRIPT_DIR / "phase482a_execution_lock.json"
 DEFAULT_RESULT = SCRIPT_DIR / "phase482a_result.json"
 WINDOW = 436

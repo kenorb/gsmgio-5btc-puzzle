@@ -2,7 +2,7 @@
   "phase": 454,
   "date": "2026-08-29",
   "protocol": {
-    "path": "doc/Brainstorms/2026-08-29 - Phase 454 Recipient-Side Artifact Acquisition Protocol.md",
+    "path": "docs/Brainstorms/2026-08-29 - Phase 454 Recipient-Side Artifact Acquisition Protocol.md",
     "sha256": "e2f3627b9733dc221617e70201d4424beb1fae943f8e0a253fe1e46a204a71d0"
   },
   "provenance_guard": {
@@ -44,7 +44,7 @@
         "git_oid": "968bf89351284262be1f72adca7bceee46f2bf15",
         "sha256": "0294b56a1691e2b62e41e7ac796cfad878388baf36f3db28d2d270919ab34703",
         "paths": [
-          "doc/img/gsmg_puzzle_stage1_383838_highlighted_red.png",
+          "docs/img/gsmg_puzzle_stage1_383838_highlighted_red.png",
           "img/gsmg_puzzle_stage1_383838_highlighted_red.png",
           "gsmg_puzzle_stage1_383838_highlighted_red.png"
         ],

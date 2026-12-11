@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validate YAML frontmatter across Markdown notes under doc/ against the
-controlled vocabulary in doc/GSMG_FACT_LEDGER.md.
+"""Validate YAML frontmatter across Markdown notes under docs/ against the
+controlled vocabulary in docs/GSMG_FACT_LEDGER.md.
 
 This is deliberately partial: only files that already carry frontmatter are
 checked. The ~48 not-yet-migrated documents are silently skipped rather than
-forced onto the schema early -- see doc/GSMG_FACT_LEDGER.md's migration note.
+forced onto the schema early -- see docs/GSMG_FACT_LEDGER.md's migration note.
 Re-run after editing any file's frontmatter, or after migrating a new batch.
 """
 

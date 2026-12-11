@@ -2,7 +2,7 @@
   "phase": 485,
   "status": "retrospective_structural_audit",
   "source": {
-    "image": "/home/loginwashere/projects/gsmgio-5btc-puzzle/doc/img/gsmg_rabbit_hint.png",
+    "image": "/home/loginwashere/projects/gsmgio-5btc-puzzle/docs/img/gsmg_rabbit_hint.png",
     "image_sha256": "5e8d84b88f8f829428df5d2a8bf36c7268346f169b799ac7570b6223990d204f",
     "spiral": "top_left_counterclockwise_inward",
     "ascii_bit_order": "MSB_first",

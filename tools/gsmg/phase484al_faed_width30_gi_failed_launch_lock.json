@@ -34,7 +34,7 @@
   "schedule_sha256": "ed1d840f6e3203e11c35f56383e2310dcffa1b4bc265d2cfb431343e36147e2d",
   "sources_sha256": {
     "tools/gsmg/phase484al_exploratory_faed_width30_gi.py": "b08dd628e0ba99ba0903a31ecc3bb2e6c7f96eba75ffd2db7b0c976c06bcadd9",
-    "doc/Brainstorms/2026-09-10 - Phase 484AL Exploratory FAED Width30 GI Protocol.md": "c31e97601e7210f1dcdb278316006c0a6905bd819f98304be42b1f9be26dd958",
+    "docs/Brainstorms/2026-09-10 - Phase 484AL Exploratory FAED Width30 GI Protocol.md": "c31e97601e7210f1dcdb278316006c0a6905bd819f98304be42b1f9be26dd958",
     "tools/gsmg/phase484a_raw_symbol_vic_solver.py": "f42cc5a5b3126ba59706d6bbcf51297f63143ec674a2910774e36c6f9f29fc27",
     "tools/gsmg/phase484ai_width30_early_switch_full_solve.py": "71a6b299d9e119f5b086e3b277f75d02e08d9db872b7807f72b6deba198c48c7",
     "tools/gsmg/phase484ad_width30_parent_reserved_bridge.py": "00d353ab84e834220b2f4ed0d6947e0df678bb2a195b443d2e0b548cbd30403b",

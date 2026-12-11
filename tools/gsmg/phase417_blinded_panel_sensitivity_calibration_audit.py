@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 417: blinded-panel sensitivity calibration on solved Phase 3.2.
 
-Implements the protocol frozen in ``doc/Brainstorms/2026-08-26 - Phase 417
+Implements the protocol frozen in ``docs/Brainstorms/2026-08-26 - Phase 417
 Blinded Panel Sensitivity Calibration Pre-Registration.md``.  This module
 builds a solution-complete but target-sealed evidence packet from the
 authenticated Phase 3 plaintext, reuses Phase 416's strict submission and

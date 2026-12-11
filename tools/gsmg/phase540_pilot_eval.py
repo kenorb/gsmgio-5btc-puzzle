@@ -27,7 +27,7 @@ WORK = ROOT / "_work" / "phase540_pilot"
 OUT = WORK / "out"
 LOCK = SCRIPT_DIR / "phase540_pilot_lock.json"
 REPORT = SCRIPT_DIR / "phase540_pilot_result.json"
-PROTOCOL = ROOT / "doc/Brainstorms/2026-09-20 - Phase 540 Fresh-Context Agent Insight Pilot Protocol.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-09-20 - Phase 540 Fresh-Context Agent Insight Pilot Protocol.md"
 MAIN_AGENTS = ("A1", "A2", "A3", "A4", "A5", "A6")
 RETRO_ANSWERS = {
     "R1": "causality",

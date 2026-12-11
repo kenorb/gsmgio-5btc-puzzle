@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Candidate family -- Cosmic Duality colophon/copyright-page paratext (2026-08-15).
 
-Executes item 1 of doc/Brainstorms/2026-08-15 - New Book Approaches
+Executes item 1 of docs/Brainstorms/2026-08-15 - New Book Approaches
 brainstorm: the 2026-08-12 acquisition worksheet pre-registered a paratext
 pass (ISBN/LCCN/Dewey/edition/printing codes) that was never actually run --
 its "Result" section is still blank. The user pointed directly at one of the

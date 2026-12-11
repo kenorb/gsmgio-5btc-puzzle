@@ -4,7 +4,7 @@
 > `tools/gsmg/findings/P*.md`, ordered by `manifest.json`. Rebuild this file
 > with `python3 tools/gsmg/findings_store.py build`; do not edit it directly.
 
-Run date: 2026-07-03. Companion to [doc/GSMG_PUZZLE.md](../../../doc/GSMG_PUZZLE.md).
+Run date: 2026-07-03. Companion to [docs/GSMG_PUZZLE.md](../../../docs/GSMG_PUZZLE.md).
 
 ## TL;DR
 

@@ -2,7 +2,7 @@
 """Visualization -- continue the ring texture's known Y-periodic tile through the
 inner black center square (2026-08-16), on user request during the
 "Divergence pass 2" follow-up conversation in
-doc/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md.
+docs/Brainstorms/2026-08-16 - QR Finder-Pattern Ring Texture Investigation.md.
 
 This is explicitly a HYPOTHETICAL EXTRAPOLATION, not a claim about the real
 image: the real `gsmg_puzzle_stage1.png` has a solid pure-black `(0,0,0)`

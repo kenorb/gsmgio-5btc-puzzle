@@ -1,366 +1,367 @@
-# O resíduo *como* a lista das 28 somas, e os intermediários da PR #6
+# The residue *as* the list of the 28 sums, and the intermediates of PR #6
 
-**Estado: ambos negativos.** Nenhuma senha final, abertura reconhecida ou chave de um dos dois alvos.
+**Status: both negative.** No final password, recognized opening or key of either target.
 
-O pacote completo da continuação (código, dados brutos, manifesto e controles) foi entregue e
-**verificado pelo coordenador com código próprio**. Quase tudo que antes era "aceito do relato" está
-agora reproduzido; o que não está vai listado no fim. Números em
+The continuation's complete package (code, raw data, manifest and controls) was delivered and
+**verified by the coordinator with their own code**. Almost everything that was previously "accepted
+from the report" is now reproduced; what is not is listed at the end. Numbers in
 [`verificacao_coordenador.json`](verificacao_coordenador.json).
 
-| Verificação do coordenador | Relato | Reproduzido |
+| Coordinator verification | Report | Reproduced |
 |---|---|---|
-| `MANIFEST.sha256` | — | **91/91**, 0 divergem |
-| `dbbi`, `faed`, os 3 blobs, a grade de cores | — | **idênticos ao kit**, 0 divergências |
-| Decifrações AES (amostra de 500, com o kit do repo) | — | **0 divergências** no raw e no despadded |
-| Alvos numéricos distintos do `sum28` | 2.046 | **2.046** |
-| Combinações peso/perfil | 1.564.864 | **1.564.864** |
-| Construções com comprimento compatível | 240.928 | **240.928** |
-| Reconstruções exatas do resíduo | 0 | **0** |
-| Janelas raw32 válidas BE/LE | 8.347.680 | **8.347.680** |
-| Acertos na varredura raw32 | 0 | **0** |
+| `MANIFEST.sha256` | — | **91/91**, 0 diverge |
+| `dbbi`, `faed`, the 3 blobs, the color grid | — | **identical to the kit**, 0 divergences |
+| AES decryptions (sample of 500, with the repo kit) | — | **0 divergences** in raw and despadded |
+| Distinct numeric targets of `sum28` | 2.046 | **2.046** |
+| Weight/profile combinations | 1.564.864 | **1.564.864** |
+| Constructions with compatible length | 240.928 | **240.928** |
+| Exact reconstructions of the residue | 0 | **0** |
+| Valid raw32 windows BE/LE | 8.347.680 | **8.347.680** |
+| Hits in the raw32 sweep | 0 | **0** |
 
-Não houve escrita remota, consulta de saldo, assinatura nem transmissão de transação.
+There was no remote write, balance query, signing or transaction transmission.
 
-## Procedência (commit conferido aqui)
+## Provenance (commit checked here)
 
-O código da PR #6 foi lido pelo conector GitHub no commit `1dba50a1` — conferi que é exatamente o
-commit do `pipeline_roadmap.py`, **anterior** à correção `ef55ccf`. Ou seja, a reimplementação partiu da
-versão **com** o defeito do critério do par e chegou à mesma conclusão por caminho independente.
+PR #6's code was read through the GitHub connector at commit `1dba50a1` — I checked that it is exactly the
+commit of `pipeline_roadmap.py`, **before** the fix `ef55ccf`. That is, the reimplementation started from the
+version **with** the pair-criterion defect and reached the same conclusion by an independent route.
 
-Duas ressalvas de método, declaradas pela própria continuação:
+Two method caveats, declared by the continuation itself:
 
-- **o arquivo original não foi executado**: as operações foram reimplementadas a partir da leitura. Uma
-  segunda formulação, sem chamar as funções da primeira, deu os mesmos 144 pares caminho/valor. Isso
-  confere as duas reimplementações entre si — **não** é reexecução do histórico do repositório;
-- **não é pré-registro**: a especificação principal foi consolidada depois da primeira execução AES e
-  antes da varredura binária integral.
+- **the original file was not executed**: the operations were reimplemented from the reading. A
+  second formulation, without calling the first one's functions, gave the same 144 path/value pairs. This
+  checks the two reimplementations against each other — it is **not** a re-execution of the repository's
+  history;
+- **it is not a pre-registration**: the main specification was consolidated after the first AES run and
+  before the full binary sweep.
 
-## 1. Inverter o papel do rótulo `matrixsumlist`
+## 1. Inverting the role of the `matrixsumlist` label
 
-A hipótese muda a *função* do rótulo em vez de variar a operação:
+The hypothesis changes the *function* of the label instead of varying the operation:
 
-> em vez de `matrixsumlist` ser a operação que decifra o resíduo, **o resíduo seria o objeto que o
-> rótulo nomeia** — a lista das 14 somas de linha e 14 de coluna, concatenadas em decimal mínimo.
+> instead of `matrixsumlist` being the operation that deciphers the residue, **the residue would be the
+> object the label names** — the list of the 14 row sums and 14 column sums, concatenated in minimal
+> decimal.
 
-Não se presume que as somas sejam fluxo de deslocamento. Isso a separa de `color_residue_2026-09-16`,
-que tratou as somas como chave aditiva módulo 10.
+It is not assumed that the sums are a shift stream. This separates it from `color_residue_2026-09-16`,
+which treated the sums as an additive key modulo 10.
 
-**A abertura estava declarada.** `symbolic_color_sums_2026-09-16` fechou o modelo de 14 valores e
-registrou nos limites, textualmente: *"Continuam fora do modelo: … combinar linhas e colunas em uma
-lista de 28 valores, outras bases…"*.
+**The opening was declared.** `symbolic_color_sums_2026-09-16` closed the 14-value model and
+recorded in its bounds, verbatim: *"Still outside the model: … combining rows and columns into a
+list of 28 values, other bases…"*.
 
-### O modelo
+### The model
 
-Para cada linha ou coluna, `S_i = B_i·p + Y_i·q + K_i·k + W_i·w + F_i·f`, com `p` (azul) e `q` (amarelo)
-inteiros uniformes `≥ 2` — o que inclui todos os pares de primos **e também os compostos**; preto e
-branco recebendo 0 ou 1 independentemente; e a célula `#FEFEFE` separada de branco, com quatro
-interpretações declaradas: 0, 1, `p` ou `q`.
+For each row or column, `S_i = B_i·p + Y_i·q + K_i·k + W_i·w + F_i·f`, with `p` (blue) and `q` (yellow)
+uniform integers `≥ 2` — which includes all prime pairs **and also the composites**; black and
+white receiving 0 or 1 independently; and the `#FEFEFE` cell separated from white, with four
+declared interpretations: 0, 1, `p` or `q`.
 
-Cobertura: L83 e L84, sentido publicado e invertido, os 512 subconjuntos globais de letras que poderiam
-significar zero (o modelo de 16/09 cobria até duas), e 16 ordens naturais das 28 somas — linhas/colunas
-antes ou depois, cada eixo nos dois sentidos, concatenação ou intercalação. Fora do subconjunto zerado,
-vale `a=1…i=9`.
+Coverage: L83 and L84, published and reversed direction, the 512 global subsets of letters that could
+mean zero (the 16/09 model covered up to two), and 16 natural orders of the 28 sums — rows/columns
+before or after, each axis in both directions, concatenation or interleaving. Outside the zeroed
+subset, `a=1…i=9` holds.
 
-### Por que não há teto arbitrário de peso (reproduzido pelo coordenador)
+### Why there is no arbitrary weight cap (reproduced by the coordinator)
 
-Cada uma das 28 somas contém ao menos uma célula colorida, logo ocupa ao menos um dígito. Se um peso tem
-`d` dígitos e sua cor aparece em `k` somas, então `L ≥ k·d + (28−k)`. Conferi a contagem em `G.COLORED`
-(15 azuis, 9 amarelas, 1 `#FEFEFE`):
+Each of the 28 sums contains at least one colored cell, so it occupies at least one digit. If a weight has
+`d` digits and its color appears in `k` sums, then `L ≥ k·d + (28−k)`. I checked the count in `G.COLORED`
+(15 blue, 9 yellow, 1 `#FEFEFE`):
 
-| | somas de 28 que contêm a cor | linhas | colunas |
+| | sums of the 28 that contain the color | rows | columns |
 |---|---|---|---|
-| azul | **22** | 12 | 10 |
-| amarelo | **15** | 8 | 7 |
+| blue | **22** | 12 | 10 |
+| yellow | **15** | 8 | 7 |
 
-Daí: azul com 3 dígitos exigiria `22×3 + 6 = 72`; amarelo com 4 exigiria `15×4 + 13 = 73`. O resíduo tem
-60 (L83) ou 61 (L84). Logo azul tem no máximo 2 dígitos e amarelo no máximo 3 — **`p ≤ 99` e `q ≤ 999`
-são limites derivados da hipótese e dos dados**, não escolhas de orçamento. A célula especial, nas quatro
-interpretações, não reduz esses mínimos.
+Hence: blue with 3 digits would require `22×3 + 6 = 72`; yellow with 4 would require `15×4 + 13 = 73`. The residue has
+60 (L83) or 61 (L84). Therefore blue has at most 2 digits and yellow at most 3 — **`p ≤ 99` and `q ≤ 999`
+are bounds derived from the hypothesis and the data**, not budget choices. The special cell, under the four
+interpretations, does not reduce these minima.
 
-### Resultado (reproduzido pelo coordenador)
+### Result (reproduced by the coordinator)
 
-| Medida | Valor |
+| Measure | Value |
 |---|---|
-| Combinações de interpretação (método inverso, por sistemas lineares) | 524.288 |
-| Strings numéricas distintas que essas interpretações fornecem | 2.046 |
-| Combinações peso/perfil (verificador direto, soma as células) | 1.564.864 |
-| Construções ordenadas com comprimento compatível | 240.928 |
-| **Reconstruções exatas do resíduo** | **0** |
-| Controles positivos | 64 (inverso) + 32 (direto) |
+| Interpretation combinations (inverse method, by linear systems) | 524.288 |
+| Distinct numeric strings these interpretations provide | 2.046 |
+| Weight/profile combinations (direct verifier, sums the cells) | 1.564.864 |
+| Ordered constructions with compatible length | 240.928 |
+| **Exact reconstructions of the residue** | **0** |
+| Positive controls | 64 (inverse) + 32 (direct) |
 
-Reimplementei o **método direto** do zero — varrendo `p ∈ [2,99]`, `q ∈ [2,999]`, `k,w ∈ {0,1}` e as
-quatro escolhas da célula especial, montando as 28 somas a partir da grade validada contra o kit e
-filtrando por comprimento antes de gerar as 16 ordens. Os quatro números saíram idênticos em 8,6 s.
-Isso cobre o mesmo espaço do método inverso por outro caminho. O segundo método da entrega também não
-usa o solucionador de prefixos do primeiro. **As contagens medem conjuntos
-diferentes e não devem ser somadas como se fossem tentativas AES**; as 240.928 construções ordenadas não
-foram declaradas distintas.
+I reimplemented the **direct method** from scratch — sweeping `p ∈ [2,99]`, `q ∈ [2,999]`, `k,w ∈ {0,1}` and the
+four choices of the special cell, building the 28 sums from the grid validated against the kit and
+filtering by length before generating the 16 orders. The four numbers came out identical in 8,6 s.
+This covers the same space as the inverse method by another route. The deliverable's second method also does not
+use the first one's prefix solver. **The counts measure different
+sets and must not be summed as if they were AES attempts**; the 240.928 ordered constructions were not
+declared distinct.
 
-**Alcance:** o resíduo não é a concatenação decimal direta das 28 somas neste modelo, nem escolhendo
-outros primos para azul/amarelo. Não elimina listas em outras bases, bijeção arbitrária dos dígitos,
-alias de zero variável por ocorrência, ordem arbitrária entre as 28 somas, uma quinta cor com peso
-independente, nem as somas como operandos de outra transformação.
+**Scope:** the residue is not the direct decimal concatenation of the 28 sums in this model, nor with other
+primes chosen for blue/yellow. It does not eliminate lists in other bases, arbitrary bijection of the digits,
+a zero alias varying per occurrence, arbitrary order among the 28 sums, a fifth color with weight
+independence, nor the sums as operands of another transformation.
 
-## 2. Acertos isolados e intermediários da PR #6
+## 2. Isolated hits and intermediates of PR #6
 
-### O núcleo, reproduzido pelo coordenador
+### The core, reproduced by the coordinator
 
 ```
 caminhos = 144   escalares distintos = 136
 escalares que batem isoladamente com algum alvo: []
 ```
 
-Confere com o relato e confirma, por caminho independente, a reexecução de `ef55ccf`.
+It matches the report and confirms, by an independent route, the re-execution of `ef55ccf`.
 
-### O que a continuação acrescenta (verificado pelo coordenador)
+### What the continuation adds (verified by the coordinator)
 
-Fecha o limite que eu havia **declarado e não coberto** — "não testa abertura AES das saídas". Antes da
-redução, cada lista virou dígitos ASCII, bytes dos dígitos, inteiro decimal em bytes e símbolos `a..i`
-com `o=0`; mais as duas reduções de 32 B e suas formas hexadecimais. Cada material entrou como senha
-literal, SHA256 hex e SHA256 em bytes, com deduplicação por bytes.
+It closes the limit I had **declared and not covered** — "does not test AES opening of the outputs". Before the
+reduction, each list became ASCII digits, the digits' bytes, the decimal integer as bytes and symbols `a..i`
+with `o=0`; plus the two 32 B reductions and their hexadecimal forms. Each material entered as password
+literal, SHA256 hex and SHA256 as bytes, with deduplication by bytes.
 
-| Medida | Valor |
+| Measure | Value |
 |---|---|
-| Materiais intermediários distintos | 544 |
-| Senhas distintas | 1.496 |
-| Decifrações AES reais (SMALL, TAIL32, COSMIC) | 8.976 |
-| Padding PKCS7 válido | 35 (esperado 35,2) |
-| **Sinalizados pela triagem** | **0** |
+| Distinct intermediate materials | 544 |
+| Distinct passwords | 1.496 |
+| Real AES decryptions (SMALL, TAIL32, COSMIC) | 8.976 |
+| Valid PKCS7 padding | 35 (expected 35,2) |
+| **Flagged by the triage** | **0** |
 
-| Varredura binária, sem filtro de padding ou de texto | Verificações BE/LE | Acertos |
+| Binary sweep, without padding or text filter | BE/LE checks | Hits |
 |---|---|---|
-| Todas as saídas AES, inclusive com padding inválido (4.452.096 B preservados) | 8.347.680 | **0** |
-| Intermediários e senhas em representações diretas | 61.086 | **0** |
+| All AES outputs, including invalid padding (4.452.096 B preserved) | 8.347.680 | **0** |
+| Intermediates and passwords in direct representations | 61.086 | **0** |
 
-Refiz **a varredura inteira** com parser e scanner próprios (formato `[uint32 length][bytes]`, 8.976
-registros, 4.452.096 B, comprimentos conferidos contra o índice): **8.347.680 janelas válidas BE/LE, 0
-acertos**, em 32 s. Meu controle plantou duas chaves reais em offsets não nulos e recuperou ambas — BE
-no offset 17 e LE no offset 9, os mesmos do controle da entrega — sem hit antes do plantio.
+I redid **the whole sweep** with my own parser and scanner (format `[uint32 length][bytes]`, 8.976
+records, 4.452.096 B, lengths checked against the index): **8.347.680 valid BE/LE windows, 0
+hits**, in 32 s. My control planted two real keys at non-zero offsets and recovered both — BE
+at offset 17 and LE at offset 9, the same as the deliverable's control — with no hit before the planting.
 
-São contagens de **verificações**, não de chaves únicas; os dois endereços e as duas serializações
-públicas não foram usados para inflar os totais. Execução em 18 lotes síncronos, todos concluídos e
-reconciliados (hashes, nº de registros, nº de janelas e concatenação conferem com o bruto). Uma tentativa
-agrupada atingiu o limite de execução: o lote incompleto foi refeito integralmente e a tentativa
-interrompida não foi somada.
+These are counts of **checks**, not of unique keys; the two addresses and the two public serializations
+were not used to inflate the totals. Execution in 18 synchronous batches, all completed and
+reconciled (hashes, record counts, window counts and concatenation match the raw data). One batched attempt
+hit the execution limit: the incomplete batch was redone entirely and the interrupted attempt was not counted.
 
-**Ressalva importante sobre senhas binárias:** foram passadas com comprimento explícito e **não**
-truncadas no primeiro NUL. Esses casos representam a **API de derivação de chave**, não necessariamente
-uma senha escrevível como argumento literal de shell.
+**Important caveat about binary passwords:** they were passed with explicit length and **not**
+truncated at the first NUL. These cases represent the **key derivation API**, not necessarily
+a password writable as a literal shell argument.
 
-O modelo criptográfico foi AES-256-CBC com EVP_BytesToKey, uma iteração, digest SHA256 ou MD5 — isso
-especifica os testes, **não** demonstra qual é o modo ou KDF dos envelopes ainda fechados. A triagem
-textual (bytes diretos, cp273 nos dois sentidos, UTF-16 em duas ordens e alinhamentos, marca de blob
-aninhado, formatos textuais de chave) serve só para identificar candidatos; a ausência de marca não prova
-ausência de outra codificação — por isso a varredura raw32 não dependeu dela.
+The cryptographic model was AES-256-CBC with EVP_BytesToKey, one iteration, digest SHA256 or MD5 — this
+specifies the tests, it does **not** demonstrate which mode or KDF the still sealed envelopes use. The textual
+triage (direct bytes, cp273 in both directions, UTF-16 in two orders and alignments, nested blob
+marker, textual key formats) serves only to identify candidates; the absence of a marker does not prove
+the absence of another encoding — that is why the raw32 sweep did not depend on it.
 
-## 3. Controles da entrega (não reproduzidos aqui)
+## 3. The deliverable's controls (not reproduced here)
 
-- Fase 2 abre com `sha256hex("causality")`: 648 bytes iguais aos do OpenSSL.
-- **Todas** as 8.976 decifrações reconferidas pelo `EVP_BytesToKey` e pelo decifrador EVP nativos de
-  libcrypto — chaves, IVs e todos os bytes coincidentes, inclusive com senha binária contendo NUL ou
-  bytes acima de 127.
-- Scanner com tabela de multiplicação de base fixa: 128 escalares de controle por execução comparados
-  com `EC_POINT_mul`, 5 pontos contra implementação Python independente, e duas chaves plantadas em
-  offsets não nulos (uma BE, outra LE; comprimida e não comprimida) localizadas corretamente.
-- **Bug corrigido no próprio controle, declarado:** a primeira expectativa de offset usava um número
-  fixo incorreto, substituído pelo comprimento real do prefixo (17 bytes) antes de aceitar o controle.
-- Calibração de padding: 100 réplicas de permutações que preservam frequência de bytes, 32 materiais por
-  réplica, 57.600 decifrações de controle → 227 paddings contra 225,88 esperados. Não é teste de solução
-  nem prova de aleatoriedade dos dados.
+- Phase 2 opens with `sha256hex("causality")`: 648 bytes equal to OpenSSL's.
+- **All** 8.976 decryptions rechecked with libcrypto's native `EVP_BytesToKey` and EVP decryptor —
+  keys, IVs and all bytes coinciding, including with binary password containing NUL or
+  bytes above 127.
+- Scanner with a fixed-base multiplication table: 128 control scalars per run compared
+  with `EC_POINT_mul`, 5 points against an independent Python implementation, and two keys planted at
+  non-zero offsets (one BE, one LE; compressed and uncompressed) located correctly.
+- **Bug fixed in the control itself, declared:** the first offset expectation used an incorrect
+  fixed number, replaced by the real prefix length (17 bytes) before accepting the control.
+- Padding calibration: 100 replicas of byte-frequency-preserving permutations, 32 materials per
+  replica, 57.600 control decryptions → 227 paddings against 225,88 expected. It is not a solution
+  test nor proof of the data's randomness.
 
-## 4. O que fica e o que não fica
+## 4. What stands and what does not
 
-**Fica:** a leitura literal das 28 somas está fechada no modelo detalhado, com limites algébricos vindos
-dos dados. E a suspeita de acerto isolado não registrado na PR #6 foi testada para os valores
-reproduzidos — não havia acerto; os intermediários também foram examinados como senha e como material
-binário.
+**Stands:** the literal reading of the 28 sums is closed in the detailed model, with algebraic bounds coming from
+the data. And the suspicion of an unrecorded isolated hit in PR #6 was tested for the values
+reproduced — there was no hit; the intermediates were also examined as password and as binary material.
 
-**Não fica:** nada decide entre L83 e L84; não prova que `matrixsumlist` seja irrelevante, que não exista
-mensagem nos campos, nem que seja necessária informação pessoal externa.
+**Does not stand:** nothing decides between L83 and L84; it does not prove that `matrixsumlist` is irrelevant, that there is no
+message in the fields, nor that external personal information is necessary.
 
-**Limitação de escopo declarada:** a sobreposição com todas as campanhas históricas **não foi medida** —
-os corpora completos não estavam disponíveis nessa entrega. Não se reivindica que cada senha testada
-seja inédita no histórico.
+**Declared scope limitation:** the overlap with all historical campaigns **was not measured** —
+the complete corpora were not available in that deliverable. No claim is made that each tested password
+is unprecedented in the history.
 
-**O que o coordenador não reproduziu:** a reconferência por EVP nativo de libcrypto (usei pycryptodome,
-que também é implementação distinta da deles); a calibração de 100 réplicas (227 paddings contra 225,88);
-os controles internos do scanner da entrega (128 escalares contra `EC_POINT_mul`, 5 pontos contra Python);
-e o método inverso do `sum28` por sistemas lineares — cobri o mesmo espaço pelo método direto.
+**What the coordinator did not reproduce:** the recheck with libcrypto's native EVP (I used pycryptodome,
+which is also an implementation distinct from theirs); the 100-replica calibration (227 paddings against 225,88);
+the deliverable scanner's internal controls (128 scalars against `EC_POINT_mul`, 5 points against Python);
+and the `sum28` inverse method by linear systems — I covered the same space with the direct method.
 
-O pacote (9,9 MB, 92 arquivos) fica local, fora do git; aqui ficam o report, a especificação, os
-sumários e a verificação.
+The package (9,9 MB, 92 files) stays local, outside git; what remains here are the report, the specification, the
+summaries and the verification.
 
-## 3. O princípio aplicado aos demais rótulos (negativo, com teto algébrico mais forte)
+## 3. The principle applied to the other labels (negative, with a stronger algebraic cap)
 
-A hipótese das 28 somas vale como *método*, não só como teste: inverter a função do rótulo. Aplicado
-aos outros rótulos da página, o teto algébrico fica ainda mais afiado — e vem de uma propriedade do
-próprio resíduo, não de uma escolha de orçamento:
+The 28-sums hypothesis works as a *method*, not only as a test: invert the function of the label. Applied
+to the page's other labels, the algebraic cap gets even sharper — and it comes from a property of the
+residue itself, not from a budget choice:
 
-> O resíduo usa só `a..i` e **nunca `o`**. Na convenção da página (`a=1…i=9`, `o=0`), a string de
-> dígitos do resíduo **não contém nenhum zero**.
+> The residue uses only `a..i` and **never `o`**. Under the page's convention (`a=1…i=9`, `o=0`), the digit string of
+> the residue **contains no zero**.
 
-Em a1z26 concatenado, as únicas letras que produzem dígito 0 são **`j` (10)** e **`t` (20)**. Logo, se o
-resíduo é a codificação a1z26 de um texto, esse texto **não pode conter `j` nem `t`** — e `t` é a
-segunda letra mais frequente do inglês. O filtro decide antes de rodar qualquer coisa.
+In concatenated a1z26, the only letters that produce digit 0 are **`j` (10)** and **`t` (20)**. Therefore, if the
+residue is the a1z26 encoding of a text, that text **cannot contain `j` or `t`** — and `t` is the
+second most frequent letter of English. The filter decides before running anything.
 
-**Os rótulos literais morrem de imediato** ([`rotulo_nomeia_objeto.json`](rotulo_nomeia_objeto.json)):
+**The literal labels die immediately** ([`rotulo_nomeia_objeto.json`](rotulo_nomeia_objeto.json)):
 
-| rótulo | dígitos a1z26 | gera zero? | proibidas |
+| label | a1z26 digits | generates zero? | forbidden |
 |---|---|---|---|
-| `lastwordsbeforearchichoice` | 37 | **sim** | `t` |
-| `thispassword` | 20 | **sim** | `t` |
-| `matrixsumlist` | 23 | **sim** | `t` |
-| `causality` | 14 | **sim** | `t` |
-| `thematrixhasyou` | 24 | **sim** | `t` |
-| `enter` | 8 | **sim** | `t` |
-| `yellowblueprimes` | 27 | não | — |
-| `yinyang` | 11 | não | — |
+| `lastwordsbeforearchichoice` | 37 | **yes** | `t` |
+| `thispassword` | 20 | **yes** | `t` |
+| `matrixsumlist` | 23 | **yes** | `t` |
+| `causality` | 14 | **yes** | `t` |
+| `thematrixhasyou` | 24 | **yes** | `t` |
+| `enter` | 8 | **yes** | `t` |
+| `yellowblueprimes` | 27 | no | — |
+| `yinyang` | 11 | no | — |
 
-Os dois que sobrevivem ao filtro morrem pelo comprimento (27 e 11 dígitos, contra 60/61).
+The two that survive the filter die by length (27 and 11 digits, against 60/61).
 
-**E o objeto que o rótulo nomeia?** `lastwordsbeforearchichoice` aponta para as últimas palavras antes
-de "choice". Tomei todas as janelas de 1 a 40 palavras terminando imediatamente antes de cada uma das 5
-ocorrências de "choice" no `MISC.txt` (sha256 `223d7f76…`, a mesma fonte da frente `lista_mais_fala`):
+**And the object the label names?** `lastwordsbeforearchichoice` points to the last words before
+"choice". I took all windows of 1 to 40 words ending immediately before each of the 5
+occurrences of "choice" in `MISC.txt` (sha256 `223d7f76…`, the same source as the front list `lista_mais_fala`):
 
 | | |
 |---|---|
-| Janelas | 200 |
-| Sobrevivem ao filtro `j`/`t` | **13** (6,5 %) |
-| Dessas, com comprimento 60 ou 61 | **0** |
-| Reconstruções do resíduo | **0** |
+| Windows | 200 |
+| Survive the `j`/`t` filter | **13** (6,5 %) |
+| Of those, with length 60 or 61 | **0** |
+| Residue reconstructions | **0** |
 
-As 13 sobreviventes são fragmentos curtos e sem `t` como `neo`, `youneo`, `killyouneo` — nenhuma chega
-perto do comprimento necessário. **93,5 % do espaço morre por uma propriedade estrutural do resíduo**,
-e o restante morre por contagem de dígitos.
+The 13 survivors are short fragments without `t` such as `neo`, `youneo`, `killyouneo` — none comes
+close to the required length. **93,5 % of the space dies from a structural property of the residue**,
+and the rest dies by digit count.
 
-**Controle:** um texto sem `j`/`t` codifica sem zero (`acegik` → `1357911`); um com `t` gera zero
-(`cat`); e o resíduo de fato não tem `o` nem zero em nenhum dos quatro alvos.
+**Control:** a text without `j`/`t` encodes without zero (`acegik` → `1357911`); one with `t` generates zero
+(`cat`); and the residue indeed has no `o` and no zero in any of the four targets.
 
-**Alcance:** fecha "o resíduo é a codificação **a1z26** de um texto em inglês" — praticamente toda a
-família, porque quase todo texto em inglês contém `t`. Não fecha outras codificações (ASCII decimal,
-o método `To_Base(16)` da página, bases não decimais), nem textos em outras línguas, nem objetos que
-não sejam texto.
+**Scope:** it closes "the residue is the **a1z26** encoding of an English text" — practically the whole
+family, because almost every English text contains `t`. It does not close other encodings (decimal ASCII,
+the page's `To_Base(16)` method, non-decimal bases), nor texts in other languages, nor objects that
+are not text.
 
-## 4. ASCII decimal: fechada por impossibilidade estrutural
+## 4. Decimal ASCII: closed by structural impossibility
 
-Na seção 3 declarei a codificação **ASCII decimal** (cada caractere vira seu código de 2 ou 3 dígitos)
-como não fechada. Fechei ([`residuo_ascii_decimal.json`](residuo_ascii_decimal.json)), e o resultado é
-mais forte que o esperado: **não existe nenhuma segmentação válida**.
+In section 3 I declared the **decimal ASCII** encoding (each character becomes its code of 2 or 3 digits)
+as not closed. I closed it ([`residuo_ascii_decimal.json`](residuo_ascii_decimal.json)), and the result is
+stronger than expected: **no valid segmentation exists**.
 
-**Primeiro, o argumento do zero refeito para esta codificação.** O resíduo não tem `o`, logo nenhum
-código pode conter o dígito 0. Nas minúsculas isso proíbe `defghijklmnx` — 12 letras, entre elas **`e`**,
-a mais frequente do inglês. Restam 77 dos 95 códigos imprimíveis.
+**First, the zero argument redone for this encoding.** The residue has no `o`, so no
+code can contain the digit 0. In lowercase this forbids `defghijklmnx` — 12 letters, among them **`e`**,
+the most frequent of English. 77 of the 95 printable codes remain.
 
-**Depois, a impossibilidade estrutural**, que dispensa qualquer varredura:
+**Then, the structural impossibility**, which makes any sweep unnecessary:
 
-| dígito inicial | códigos de 2 dígitos | de 3 dígitos | pode iniciar? |
+| initial digit | 2-digit codes | 3-digit codes | can start? |
 |---|---|---|---|
-| `1` | 0 | 15 (111–119, 121–126) | sim |
-| **`2`** | **0** (21–29 < 32; 20 tem zero) | **0** (2xx > 126) | **nunca** |
-| `3`–`9` | 8 ou 9 | 0 | sim |
+| `1` | 0 | 15 (111–119, 121–126) | yes |
+| **`2`** | **0** (21–29 < 32; 20 has a zero) | **0** (2xx > 126) | **never** |
+| `3`–`9` | 8 or 9 | 0 | yes |
 
-O dígito **`2`** não pode iniciar código algum. E o resíduo **contém `2`** — a letra `b` — nas posições
-19 e 36. Todo `2` teria de ser consumido como dígito não-inicial, e a aritmética dos comprimentos (só
-blocos de 2 ou 3) não permite acomodá-los.
+The digit **`2`** cannot start any code. And the residue **contains `2`** — the letter `b` — at positions
+19 and 36. Every `2` would have to be consumed as a non-initial digit, and the arithmetic of the lengths (only
+blocks of 2 or 3) does not allow accommodating them.
 
-Enumeração exaustiva do DAG de segmentação nos quatro alvos:
+Exhaustive enumeration of the segmentation DAG on the four targets:
 
-| alvo | dígitos | caminhos |
+| target | digits | paths |
 |---|---|---|
 | L84 | 61 | **0** |
-| L84 invertido | 61 | **0** |
+| L84 reversed | 61 | **0** |
 | L83 | 60 | **0** |
-| L83 invertido | 60 | **0** |
+| L83 reversed | 60 | **0** |
 
-Não é "nenhum caminho é legível" — é **não existe caminho**. **Controle:** um texto cujos códigos não
-contêm zero (`rasp copa`) é recuperado pelo mesmo grafo, com fração 1.
+It is not "no path is readable" — it is **no path exists**. **Control:** a text whose codes do not
+contain zero (`rasp copa`) is recovered by the same graph, with fraction 1.
 
-**Alcance.** Fecha por completo a leitura ASCII-decimal do resíduo, nos dois campos e nos dois sentidos.
-Junto com a seção 3 (a1z26) e com o método `To_Base(16)` da página — já fechado no PR #7, e exaustivo
-porque é bijetivo e há só quatro alvos —, as três codificações decimais naturais do resíduo estão
-encerradas. Continuam fora: bases não decimais, bijeção arbitrária dígito↔símbolo e objetos que não
-sejam texto.
+**Scope.** It closes the decimal-ASCII reading of the residue completely, in both fields and both directions.
+Together with section 3 (a1z26) and the page's `To_Base(16)` method — already closed in PR #7, and exhaustive
+because it is bijective and there are only four targets —, the three natural decimal encodings of the residue are
+finished. Still outside: non-decimal bases, arbitrary digit↔symbol bijection and objects that are not
+text.
 
-## 5. Bijeção arbitrária símbolo→dígito — e uma correção de método
+## 5. Arbitrary symbol→digit bijection — and a method correction
 
-Os fechamentos das seções 3 e 4 usaram o teto "o resíduo não tem `o`, logo não tem zero". Esse teto
-depende da convenção `a=1…i=9` da **página** — se o autor tivesse usado outra atribuição, os zeros
-voltariam e as duas famílias reabririam. Faltava varrer as bijeções.
+The closures of sections 3 and 4 used the cap "the residue has no `o`, so it has no zero". That cap
+depends on the **page's** convention `a=1…i=9` — if the author had used another assignment, the zeros
+would come back and both families would reopen. The bijections still needed to be swept.
 
-Espaço: os 9 símbolos recebem 9 dígitos distintos dos 10, ou seja `C(10,9) × 9! = 3.628.800`
-atribuições, aplicadas aos quatro alvos.
+Space: the 9 symbols receive 9 distinct digits out of the 10, i.e. `C(10,9) × 9! = 3.628.800`
+assignments, applied to the four targets.
 
-### ASCII decimal: fechado em definitivo
+### Decimal ASCII: closed for good
 
-**0 leituras viáveis** nas 3.628.800 bijeções × 4 alvos = 14.515.200 pares. Não é questão de convenção:
-não existe atribuição de dígitos que torne o resíduo segmentável em códigos ASCII imprimíveis. A seção
-4 valia para `a=1…i=9`; isto vale para **qualquer** atribuição.
+**0 viable readings** across the 3.628.800 bijections × 4 targets = 14.515.200 pairs. It is not a matter of convention:
+there is no digit assignment that makes the residue segmentable into printable ASCII codes. The section
+4 held for `a=1…i=9`; this holds for **any** assignment.
 
-### a1z26: correção de um filtro tautológico
+### a1z26: correction of a tautological filter
 
-A primeira versão do teste ([`residuo_bijecao.json`](residuo_bijecao.json)) mediu "fração de
-letras+espaço" e devolveu 1.501.920 leituras com fração ≥ 0,95 — número sem sentido, porque **a1z26 só
-produz letras por construção**. É o mesmo erro que `familia4_codecs.duro_traduzido` documenta evitar
-("o detector só dispara quando a saída já é ASCII por construção"). A medida correta é linguística.
+The first version of the test ([`residuo_bijecao.json`](residuo_bijecao.json)) measured "fraction of
+letters+space" and returned 1.501.920 readings with fraction ≥ 0,95 — a meaningless number, because **a1z26 only
+produces letters by construction**. It is the same mistake `familia4_codecs.duro_traduzido` documents
+avoiding ("the detector only fires when the output is already ASCII by construction"). The correct
+measure is linguistic.
 
-Refeito com o `clean_scorer` ([`residuo_bijecao_escore.json`](residuo_bijecao_escore.json)):
+Redone with the `clean_scorer` ([`residuo_bijecao_escore.json`](residuo_bijecao_escore.json)):
 
-| | escore |
+| | score |
 |---|---|
-| **Inglês real** (referência) | **−3,766** |
-| Melhor de **1.451.520** substituições monoalfabéticas (exaustivo) | **−5,739** |
-| Melhor de 2.924.546 caminhos com pares (amostrado) | −5,981 |
-| Leitura identidade do resíduo | −6,904 |
+| **Real English** (reference) | **−3,766** |
+| Best of **1.451.520** monoalphabetic substitutions (exhaustive) | **−5,739** |
+| Best of 2.924.546 paths with pairs (sampled) | −5,981 |
+| Identity reading of the residue | −6,904 |
 
-Quando nenhum símbolo vira 0, cada símbolo é um dígito e o texto é o resíduo sob **substituição
-monoalfabética** — o caminho canônico, coberto exaustivamente (as 362.880 bijeções sem o zero × 4
-alvos). O melhor de 1,45 milhão fica em −5,739, a mais de dois pontos do inglês; o ganho sobre a
-identidade (−6,904) é o esperado de maximizar sobre 1,45 milhão de candidatos, não sinal.
+When no symbol becomes 0, each symbol is a digit and the text is the residue under **monoalphabetic
+substitution** — the canonical path, covered exhaustively (the 362.880 bijections without the zero × 4
+targets). The best of 1,45 million lands at −5,739, more than two points away from English; the gain over the
+identity (−6,904) is what is expected from maximizing over 1,45 million candidates, not a signal.
 
-**Alcance honesto:** o caminho canônico está fechado por exaustão. Os caminhos que usam pares (10–26),
-que só existem quando algum símbolo vira 1 ou 2, foram **amostrados**, não exauridos — o espaço deles é
-grande porque cada símbolo mapeado a 1 ou 2 multiplica as escolhas. O melhor da amostra é pior que o
-melhor canônico, o que não sugere nada escondido ali, mas não é prova.
+**Honest scope:** the canonical path is closed by exhaustion. The paths that use pairs (10–26),
+which only exist when some symbol becomes 1 or 2, were **sampled**, not exhausted — their space is
+large because each symbol mapped to 1 or 2 multiplies the choices. The sample's best is worse than the
+canonical best, which suggests nothing hidden there, but it is not proof.
 
-## 6. A dívida da seção 5, fechada por exaustão
+## 6. Section 5's debt, closed by exhaustion
 
-A seção 5 deixou explícito que os caminhos `a1z26` **com pares** (10–26) tinham sido amostrados, não
-exauridos. Fechados ([`residuo_bijecao_exato.json`](residuo_bijecao_exato.json)).
+Section 5 made explicit that the `a1z26` paths **with pairs** (10–26) had been sampled, not
+exhausted. Now closed ([`residuo_bijecao_exato.json`](residuo_bijecao_exato.json)).
 
-**O que tornou barato.** Maximizar a *média* de quadgramas exigiria Dinkelbach por bijeção, porque o
-comprimento do texto varia com o número de pares. Mas não é preciso maximizar: basta um **teste de
-limiar exato**. Como o `clean_scorer` devolve `soma / (len − 3)`,
+**What made it cheap.** Maximizing the quadgram *mean* would require Dinkelbach per bijection, because the
+length of the text varies with the number of pairs. But maximizing is unnecessary: an **exact threshold
+test** suffices. Since the `clean_scorer` returns `soma / (len − 3)`,
 
-> existe caminho com média ≥ L  ⇔  `max( soma − L · n_quadgramas ) ≥ 0`
+> a path with mean ≥ L exists  ⇔  `max( soma − L · n_quadgramas ) ≥ 0`
 
-e isso é **uma única passada** de programação dinâmica com estado `(posição, últimos 3 caracteres)` —
-0,14 ms por par bijeção-alvo.
+and this is **a single pass** of dynamic programming with state `(posição, últimos 3 caracteres)` —
+0,14 ms per bijection-target pair.
 
-Limiar escolhido com folga: **L = −4,5**, abaixo do inglês real (−3,906 no controle) e bem acima do
-melhor caminho canônico (−5,739).
+Threshold chosen with margin: **L = −4,5**, below real English (−3,906 in the control) and well above the
+best canonical path (−5,739).
 
 | | |
 |---|---|
-| Bijeções | 3.628.800 |
-| Pares bijeção-alvo com a1z26 viável | 1.501.920 |
-| **Caminhos que atingem o limiar** | **0** |
-| Melhor margem sobre o limiar | **−59,21** |
+| Bijections | 3.628.800 |
+| Bijection-target pairs with viable a1z26 | 1.501.920 |
+| **Paths reaching the threshold** | **0** |
+| Best margin over the threshold | **−59,21** |
 
-A margem negativa de 59 unidades de soma diz que o melhor caminho existente não chega nem perto: não é
-"ficou pouco abaixo", é outra ordem de grandeza. **Controle:** um texto em inglês real atinge o limiar
-(−3,906) e a leitura identidade não (−6,904).
+The negative margin of 59 sum units says the best existing path does not come close: it is not
+"fell slightly below", it is another order of magnitude. **Control:** a real English text reaches the threshold
+(−3,906) and the identity reading does not (−6,904).
 
-### Onde a linha do resíduo está agora
+### Where the residue line stands now
 
-| família | estado |
+| family | status |
 |---|---|
-| `a1z26`, todas as bijeções, **todos** os caminhos | **fechada por exaustão** |
-| ASCII decimal, todas as bijeções | **fechada** (0 leituras viáveis) |
-| método `To_Base(16)` da página | fechada (PR #7, bijetivo) |
-| resíduo = lista das 28 somas | fechada (seção 1) |
-| "zeroed out": 512 subconjuntos | fechada (PR #8) |
-| bases não decimais | **aberta** |
-| objetos que não sejam texto | **aberta** |
+| `a1z26`, all bijections, **all** paths | **closed by exhaustion** |
+| decimal ASCII, all bijections | **closed** (0 viable readings) |
+| the page's `To_Base(16)` method | closed (PR #7, bijective) |
+| residue = list of the 28 sums | closed (section 1) |
+| "zeroed out": 512 subsets | closed (PR #8) |
+| non-decimal bases | **open** |
+| objects that are not text | **open** |
 
-As leituras textuais do resíduo estão essencialmente esgotadas. A hipótese que resta viva é a que nunca
-foi atacada porque não tem gramática: **o resíduo pode não codificar linguagem**.
+The residue's textual readings are essentially exhausted. The hypothesis that remains alive is the one never
+attacked because it has no grammar: **the residue may not encode language**.

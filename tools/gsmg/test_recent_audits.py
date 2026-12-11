@@ -2998,7 +2998,7 @@ class CorrectedClaimTests(unittest.TestCase):
     # routine `python3 test_recent_audits.py` runs. Three of them
     # (flo_prime_walk_provenance_audit, transition_evidence_recovery_audit,
     # telegram_backend_comparison_audit) also require the raw, never-committed
-    # `_work/chat_transcript.txt` export (see doc/GSMG_PUZZLE.md), which is
+    # `_work/chat_transcript.txt` export (see docs/GSMG_PUZZLE.md), which is
     # not present in every checkout -- skipped, not silently absent, when
     # it's missing, matching this file's existing external-fixture pattern.
 
@@ -3301,7 +3301,7 @@ class CorrectedClaimTests(unittest.TestCase):
     # highest in-degree phase in the whole citation graph) has a real
     # self-test pinning the finder-square relocation, the 5/7 exact-row
     # match count, the multi-valued-row falsification, and JPEG-origin
-    # invariance -- all against the committed doc/img/gsmg_puzzle_stage1.png
+    # invariance -- all against the committed docs/img/gsmg_puzzle_stage1.png
     # asset (no external dependency) -- but it was never wired into the suite.
     def test_qr_finder_ring_texture_reindex_dither_audit(self):
         qr_finder_ring_texture_reindex_dither_audit.self_test()

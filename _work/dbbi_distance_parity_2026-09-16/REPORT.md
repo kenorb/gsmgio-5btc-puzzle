@@ -1,137 +1,137 @@
-# DBBI como tabela de distâncias: contradição de paridade
+# DBBI as a distance table: parity contradiction
 
-16/09/2026. **Nenhuma senha final foi encontrada.** Esta rodada usa o fato
-de DBBI ter 91 símbolos, exatamente o número de pares entre 14 elementos.
-A hipótese é que esses símbolos codifiquem distâncias entre linhas,
-colunas ou outros vetores associados à matriz inicial. A igualdade de
-comprimentos motiva o teste; não autentica essa interpretação.
+16/09/2026. **No final password was found.** This round uses the fact
+that DBBI has 91 symbols, exactly the number of pairs among 14 elements.
+The hypothesis is that these symbols encode distances between rows,
+columns, or other vectors associated with the initial matrix. The equality of
+lengths motivates the test; it does not authenticate that interpretation.
 
-O resultado novo se aplica a vetores, ampliando a restrição anterior sobre
-distâncias entre valores escalares. Não depende de escolher números primos
-específicos para as cores nem de impor um limite a esses números.
+The new result applies to vectors, extending the previous restriction on
+distances between scalar values. It does not depend on choosing specific
+prime numbers for the colors nor on imposing a bound on those numbers.
 
-## Resultado
+## Result
 
-Nas oito leituras triangulares especificadas abaixo:
+In the eight triangular readings specified below:
 
-- Se `a..i` representa qualquer permutação dos dígitos `1..9`, DBBI não pode
-  ser uma tabela completa das distâncias de Hamming, Manhattan ou
-  euclidianas ao quadrado entre 14 vetores inteiros.
-- A impossibilidade continua mesmo permitindo que **todas as ocorrências
-  de uma letra escolhida tenham valores arbitrários e independentes**.
-  Isso inclui, como caso particular, zerar qualquer subconjunto das
-  ocorrências dessa letra.
-- Sem essa letra indeterminada, se os nove símbolos tiverem **quaisquer
-  nove valores inteiros distintos**, uma interpretação como Hamming
-  binário exigiria pelo menos 18 dimensões. Logo, também não descreve as
-  distâncias de Hamming entre 14 linhas ou colunas de uma matriz binária
-  14×14 por uma substituição fixa e injetiva.
+- If `a..i` represents any permutation of the digits `1..9`, DBBI cannot
+  be a complete table of the Hamming, Manhattan, or squared Euclidean
+  distances among 14 integer vectors.
+- The impossibility persists even allowing **all occurrences
+  of one chosen letter to have arbitrary and independent values**.
+  This includes, as a particular case, zeroing any subset of the
+  occurrences of that letter.
+- Without such an indeterminate letter, if the nine symbols have **any
+  nine distinct integer values**, an interpretation as binary Hamming
+  would require at least 18 dimensions. Therefore it also does not describe the
+  Hamming distances among the 14 rows or columns of a 14×14 binary matrix
+  through a fixed injective substitution.
 
-O último item é um limite necessário, não uma construção em 18 dimensões.
-Os dois primeiros não exigem limite de dimensão. Valem também com pesos
-inteiros por coordenada, pois a identidade de paridade é preservada.
+The last item is a necessary bound, not a construction in 18 dimensions.
+The first two do not require a dimension bound. They also hold with integer
+weights per coordinate, since the parity identity is preserved.
 
-## Identidade que torna o teste possível
+## The identity that makes the test possible
 
-Para coordenadas inteiras:
+For integer coordinates:
 
 ```text
 |x-y| ≡ x+y (mod 2)
 (x-y)² ≡ x+y (mod 2)
 ```
 
-Somando coordenadas, a paridade de uma distância depende somente de uma
-paridade atribuída a cada vértice:
+Summing coordinates, the parity of a distance depends only on a
+parity assigned to each vertex:
 
 ```text
 paridade(distância(i,j)) = paridade(vetor_i) XOR paridade(vetor_j)
 ```
 
-Assim, em qualquer ciclo a soma das distâncias precisa ser par. DBBI
-impõe tantas igualdades entre as arestas que **todos os símbolos de valor
-fixo são forçados a representar números pares**.
+Thus, in any cycle the sum of the distances must be even. DBBI
+imposes so many equalities between edges that **all fixed-value symbols are
+forced to represent even numbers**.
 
-Isso exige nove valores pares distintos na leitura sem exceções ou oito
-na leitura que libera uma letra. Só existem quatro dígitos pares em
-`1..9`: `2,4,6,8`. Nenhuma bijeção satisfaz essa exigência.
+This requires nine distinct even values in the reading without exceptions, or eight
+in the reading that frees one letter. There are only four even digits in
+`1..9`: `2,4,6,8`. No bijection satisfies this requirement.
 
-Um exemplo pequeno, na leitura por linhas e ignorando todas as arestas
-`g`, é o triângulo de vértices 1, 3 e 6. Suas arestas ocupam as posições
-2, 5 e 28 de DBBI e têm rótulos `b,b,e`. Como duas ocorrências de `b`
-se cancelam módulo 2, `e` tem de ser par. O mapa literal `e=5` já viola
-essa condição. Os certificados completos forçam da mesma maneira a
-paridade de todas as oito letras restantes, sem assumir o mapa literal.
+A small example, in the row-wise reading and ignoring all the edges
+`g`, is the triangle of vertices 1, 3, and 6. Its edges occupy the positions
+2, 5, and 28 of DBBI and have labels `b,b,e`. Since two occurrences of `b`
+cancel modulo 2, `e` must be even. The literal map `e=5` already violates
+that condition. The full certificates force, in the same way, the
+parity of all eight remaining letters, without assuming the literal map.
 
-## Leituras e cobertura
+## Readings and coverage
 
-Os pares são `(i,j)`, com `0 <= i < j < 14`, percorridos:
+The pairs are `(i,j)`, with `0 <= i < j < 14`, traversed:
 
-1. Por linhas: `i` primeiro, depois `j`.
-2. Por colunas: `j` primeiro, depois `i`.
-3. Por diferença crescente `j-i`, depois `i`.
-4. Por diferença decrescente `j-i`, depois `i`.
-5. Nas inversões completas desses quatro percursos.
+1. By rows: `i` first, then `j`.
+2. By columns: `j` first, then `i`.
+3. By increasing difference `j-i`, then `i`.
+4. By decreasing difference `j-i`, then `i`.
+5. In the complete reversals of those four traversals.
 
-Em cada leitura, o teste inclui o caso sem exceções e nove casos que
-ignoram integralmente uma das letras. São **80 modelos e 648 certificados**.
-Qualquer renomeação ou permutação dos 14 vértices está coberta, pois não
-altera a existência de uma atribuição de paridades. Uma permutação
-arbitrária das 91 arestas não está coberta.
+In each reading, the test includes the case without exceptions and nine cases that
+entirely ignore one of the letters. There are **80 models and 648 certificates**.
+Any renaming or permutation of the 14 vertices is covered, since it does
+not alter the existence of a parity assignment. An arbitrary permutation
+of the 91 edges is not covered.
 
-O buscador resolve as equações módulo 2 e guarda, para cada letra forçada
-a ser par, um conjunto de arestas que comprova isso. Cada vértice desse
-conjunto aparece um número par de vezes; todas as letras aparecem um
-número par de vezes, exceto a letra alvo. Nenhuma aresta da letra
-indeterminada é usada em seu certificado.
+The searcher solves the equations modulo 2 and stores, for each letter forced
+to be even, a set of edges that proves it. Each vertex of that
+set appears an even number of times; all letters appear an
+even number of times, except the target letter. No edge of the
+indeterminate letter is used in its certificate.
 
-O verificador não importa o buscador nem usa eliminação linear. Ele
-enumera todas as `2^13` atribuições de paridade dos vértices por modelo,
-fixando o primeiro em zero; inverter todos os vértices não altera nenhuma
-aresta. Conferiu **655.360 atribuições** e os 648 certificados diretamente.
-Só a atribuição constante sobrevive em cada modelo, com todas as letras
-restantes pares.
+The verifier does not import the searcher nor use linear elimination. It
+enumerates all `2^13` parity assignments of the vertices per model,
+fixing the first at zero; inverting all vertices does not alter any
+edge. It checked **655,360 assignments** and the 648 certificates directly.
+Only the constant assignment survives in each model, with all remaining letters
+even.
 
-Passaram também três controles de triângulos e 120 controles com vetores
-inteiros conhecidos. Os certificados encontrados nesses controles nunca
-forçaram uma distância ímpar a ser par.
+Three triangle controls and 120 controls with known integer
+vectors also passed. The certificates found in those controls never
+forced an odd distance to be even.
 
-## Limite para Hamming com rótulos arbitrários
+## Bound for Hamming with arbitrary labels
 
-Sem uma letra indeterminada, os nove valores precisam ser pares. Além
-disso, em nenhuma das oito leituras existem dois vértices com os mesmos
-rótulos de distância a todos os demais. Portanto, sob uma codificação
-injetiva, nenhum par pode ser formado por vetores binários idênticos:
-todos os nove valores de distância são positivos.
+Without an indeterminate letter, the nine values must be even. Moreover,
+in none of the eight readings are there two vertices with the same
+distance labels to all the others. Therefore, under an injective
+encoding, no pair can be formed by identical binary vectors:
+all nine distance values are positive.
 
-Até a dimensão 17 há somente oito distâncias positivas pares possíveis:
-`2,4,6,8,10,12,14,16`. Nove valores distintos exigem dimensão de pelo
-menos 18. Em particular, a matriz binária 14×14 original não atende ao
-modelo, mesmo que se desconheça a ordem de suas linhas ou colunas.
+Up to dimension 17 there are only eight possible positive even distances:
+`2,4,6,8,10,12,14,16`. Nine distinct values require a dimension of at
+least 18. In particular, the original 14×14 binary matrix does not fit the
+model, even if the order of its rows or columns is unknown.
 
-## O que permanece aberto
+## What remains open
 
-Essa prova não elimina DBBI como pesos de uma matriz cujo resultado será
-somado — esse é o sentido inverso usado na receita comunitária de X.
-Também não elimina produtos internos, coordenadas reais, reduções por
-módulo ímpar, rótulos arbitrários de grandes distâncias, homofonia,
-alteração de várias letras, remoção de posições ou outras ordens de pares.
+This proof does not eliminate DBBI as weights of a matrix whose result will be
+summed — that is the reverse sense used in the community X recipe.
+It also does not eliminate inner products, real coordinates, reductions by
+odd modulus, arbitrary labels of large distances, homophony,
+alteration of several letters, removal of positions, or other orders of pairs.
 
-Não houve candidatos de senha nem testes AES nesta rodada. A consequência
-é retirar a interpretação direta de DBBI como essas distâncias das
-próximas buscas, mantendo a necessidade de explicar sua função e a de
-FAED antes de abrir SMALL.
+There were no password candidates nor AES tests in this round. The consequence
+is to remove the direct interpretation of DBBI as these distances from the
+next searches, keeping the need to explain its function and that of
+FAED before opening SMALL.
 
-## Reprodução
+## Reproduction
 
 ```powershell
 node solver/dbbi_distance_parity.cjs
 node solver/verify_dbbi_distance_parity.cjs
 ```
 
-Arquivos: [especificação](spec.json), [certificados](cases.json),
-[resumo](summary.json), [verificação independente](verification.json),
-[buscador](../../solver/dbbi_distance_parity.cjs) e
-[verificador](../../solver/verify_dbbi_distance_parity.cjs).
+Files: [specification](spec.json), [certificates](cases.json),
+[summary](summary.json), [independent verification](verification.json),
+[searcher](../../solver/dbbi_distance_parity.cjs) and
+[verifier](../../solver/verify_dbbi_distance_parity.cjs).
 
-SHA256 dos casos:
+SHA256 of the cases:
 `6e35501594042203f22c576153c90ce1241dd29f47ab278c889ccbb069876966`.

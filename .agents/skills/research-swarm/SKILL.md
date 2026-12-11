@@ -1,53 +1,53 @@
 ---
 name: research-swarm
-description: "Organiza uma investigação aberta em frentes independentes e finitas, com tese, antítese, troca de evidências reproduzíveis e síntese auditável. Use quando uma questão exige mais de uma hipótese falsificável; não use para uma edição ou teste isolado."
+description: "Organizes an open investigation into independent, finite fronts, with thesis, antithesis, exchange of reproducible evidence and auditable synthesis. Use when a question requires more than one falsifiable hypothesis; do not use for a single edit or test."
 ---
 
-# Pesquisa em enxame
+# Swarm research
 
-Aplica o "Modo de investigação em enxame" de `AGENTS.md`: leia antes a tabela de famílias refutadas
-do `ENDGAME.md` e a cobertura já registrada. O objetivo é aumentar cobertura sem transformar
-paralelismo em volume de tentativas sem critério; não paralelize antes de definir pergunta, oráculo
-e cobertura.
+Applies the "Swarm investigation mode" of `AGENTS.md`: read first the table of refuted families
+of `ENDGAME.md` and the coverage already recorded. The goal is to increase coverage without turning
+parallelism into volume of attempts without criteria; do not parallelize before defining question, oracle
+and coverage.
 
-## Contrato da campanha
+## Campaign contract
 
-Registre em `_work/<campanha>_<data>/spec.json`, antes de abrir frentes (sem esse contrato, uma saída
-é pista, não conclusão):
+Record in `_work/<campanha>_<data>/spec.json`, before opening fronts (without this contract, an output
+is a clue, not a conclusion):
 
-1. pergunta exata e oráculo que decide um acerto;
-2. hipótese central, o que a refutaria e a construção contrária a produzir ou refutar;
-3. domínio, partição e limite de cada frente; sobreposição só quando deliberada (verificação
-   independente) e declarada;
-4. fontes, corpus, dados, ferramentas, parâmetros e limitações;
-5. controle positivo, nulo casado (ou N/A justificado, em prova determinística) e condição de parada;
-6. dono de cada arquivo e a evidência mínima que justifica passar à síntese.
+1. exact question and the oracle that decides a hit;
+2. central hypothesis, what would refute it and the contrary construction to produce or refute;
+3. domain, partition and limit of each front; overlap only when deliberate (independent
+   verification) and declared;
+4. sources, corpus, data, tools, parameters and limitations;
+5. positive control, matched null (or justified N/A, in a deterministic proof) and stop condition;
+6. owner of each file and the minimum evidence that justifies moving to synthesis.
 
-## Frentes
+## Fronts
 
-Uma frente pode ser analítica, experimental, de recuperação de cobertura ou de auditoria.
-Distribua papéis complementares: sustentar a regularidade/invariante, procurar a falha/construção
-que a viole, verificar controles e reproduções, e resolver um problema relacionado que preserve o
-mecanismo. Não force simetria artificial: a frente oposta deve atacar a mesma afirmação por um
-mecanismo realmente diferente. Cada frente escreve só nos próprios arquivos
-(`solver/<campanha>/<frente>/`, `_work/<campanha>_<data>/<frente>/`). Pare uma frente quando ela
-atingir a cobertura declarada, reproduzir um negativo ou perder a premissa; não abra variantes
-ilimitadas sem novo sinal.
+A front can be analytical, experimental, coverage-recovery or audit.
+Distribute complementary roles: sustain the regularity/invariant, look for the failure/construction
+that violates it, verify controls and reproductions, and solve a related problem that preserves the
+mechanism. Do not force artificial symmetry: the opposing front must attack the same claim through a
+genuinely different mechanism. Each front writes only in its own files
+(`solver/<campanha>/<frente>/`, `_work/<campanha>_<data>/<frente>/`). Stop a front when it
+reaches the declared coverage, reproduces a negative or loses its premise; do not open unlimited
+variants without a new signal.
 
-## Troca de achados
+## Exchange of findings
 
-Cada frente publica em `_work/<campanha>_<data>/<frente>/FINDINGS.md` só achados reproduzíveis:
-hipótese, conjunto coberto, fontes/hashes, comando, artefatos, controles, resultado, limitação e
-próximo teste. Separe fato observado, inferência e próxima pergunta. Compartilhe evidência
-verificável, nunca só interpretação; material sensível ou volumoso fica fora do Git.
+Each front publishes in `_work/<campanha>_<data>/<frente>/FINDINGS.md` only reproducible findings:
+hypothesis, covered set, sources/hashes, command, artifacts, controls, result, limitation and
+next test. Separate observed fact, inference and next question. Share verifiable
+evidence, never interpretation alone; sensitive or bulky material stays out of Git.
 
-## Síntese e entrega
+## Synthesis and deliverable
 
-Quem coordena (dono do `spec.json` e do `REPORT.md`) compara conjuntos, parâmetros e oráculos
-antes de combinar: declara concordâncias independentes, contradições e sua reprodução decisiva,
-cobertura conjunta, a lacuna precisa que permanece e as inferências que não passam pelo oráculo
-duro. Não some tentativas sobrepostas nem converta triagem em prova. Feche com report
-reproduzível: hipótese, comandos, versões de dados, controles, nulo, cobertura, resultados,
-limitações e decisão. Encaminhe uma possível solução ou alegação forte para proof-certificate;
-encaminhe um mecanismo promissor porém ainda amplo para related-problem-ladder antes de ampliar a
-busca principal.
+Whoever coordinates (owner of the `spec.json` and of the `REPORT.md`) compares sets, parameters and oracles
+before combining: it declares independent agreements, contradictions and their decisive reproduction,
+joint coverage, the precise gap that remains and the inferences that do not pass the hard
+oracle. Do not add up overlapping attempts nor turn triage into proof. Close with a reproducible
+report: hypothesis, commands, data versions, controls, null, coverage, results,
+limitations and decision. Refer a possible solution or strong claim to proof-certificate;
+refer a promising but still broad mechanism to related-problem-ladder before enlarging the
+main search.

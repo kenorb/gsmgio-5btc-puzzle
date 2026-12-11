@@ -1,103 +1,103 @@
-# Fatores primos das cores como pesos da matriz — 16/09/2026
+# Prime factors of the colors as weights of the matrix — 16/09/2026
 
-**Nenhuma senha ou chave final encontrada.** Foi testada uma fórmula
-explícita para relacionar cores, primos, `matrixsumlist` e últimas palavras.
-As pistas citam esses elementos; não determinam a fórmula abaixo.
+**No password or final key found.** An explicit formula was
+tested to relate colors, primes, `matrixsumlist` and the last words.
+The clues mention those elements; they do not determine the formula below.
 
-## Números derivados da imagem
+## Numbers derived from the image
 
-O PNG preservado em `_work/gsmg_live_2026-09/body_puzzle`, 1048×1556,
-contém exatamente as cores azul `#3F48CC` e amarelo `#FFF200`. A conferência
-usou esse PNG válido; `_work/archive/puzzle.png` não foi reconhecido como
-PNG e não entrou no cálculo. A geometria e os 101 bits ativos vêm do
-arquivo de entradas previamente conferido.
+The PNG preserved at `_work/gsmg_live_2026-09/body_puzzle`, 1048×1556,
+contains exactly the colors blue `#3F48CC` and yellow `#FFF200`. The check
+used that valid PNG; `_work/archive/puzzle.png` was not recognized as a
+PNG and did not enter the computation. The geometry and the 101 active bits come from the
+previously checked inputs file.
 
-| Projeção da cor | Azul | Fatores primos | Amarelo | Fatores primos |
+| Color projection | Blue | Prime factors | Yellow | Prime factors |
 |---|---:|---|---:|---|
-| Soma dos dígitos hexadecimais | 54 | 2, 3 | 47 | 47 |
-| Soma dos canais R+G+B | 339 | 3, 113 | 497 | 7, 71 |
-| Inteiro RGB de 24 bits | 4.147.404 | 2, 3, 37, 9.341 | 16.773.632 | 2, 181 |
+| Sum of the hexadecimal digits | 54 | 2, 3 | 47 | 47 |
+| Sum of the R+G+B channels | 339 | 3, 113 | 497 | 7, 71 |
+| 24-bit RGB integer | 4,147,404 | 2, 3, 37, 9,341 | 16,773,632 | 2, 181 |
 
-A tabela mostra fatores distintos; as multiplicidades e a reconstrução
-dos números completos constam da especificação. Foi escolhido cada fator
-possível para sua própria cor, produzindo **14 pares**. Não houve troca
-arbitrária das cores nem busca de primos fora dessas fatorações.
+The table shows distinct factors; the multiplicities and the reconstruction
+of the full numbers are in the specification. Each possible factor was
+chosen for its own color, producing **14 pairs**. There was no arbitrary
+swapping of the colors nor search for primes outside those factorizations.
 
-## Composição das senhas
+## Composition of the passwords
 
-Cada célula colorida recebe o fator escolhido. As demais mantêm o bit
-original ou passam a zero. Somam-se linhas e colunas, com cinco ordens:
-linhas, colunas, linhas seguidas de colunas, colunas seguidas de linhas e
-intercalação. Cada lista também é testada na ordem inversa: **280 listas**.
+Each colored cell receives the chosen factor. The others keep the original
+bit or become zero. Rows and columns are summed, with five orders:
+rows, columns, rows followed by columns, columns followed by rows and
+interleaving. Each list is also tested in reverse order: **280 lists**.
 
-As seis serializações exatas são decimal concatenado, vírgulas, espaços,
-quebras de linha, array JSON compacto e array com espaços após vírgulas.
-Não há redução módulo 10/26, truncamento de bytes ou corte de lista.
+The six exact serializations are concatenated decimal, commas, spaces,
+line breaks, compact JSON array and array with spaces after commas.
+There is no mod 10/26 reduction, byte truncation or list cutting.
 
-Para cada texto, testam-se:
+For each text, the following are tested:
 
-- lista sozinha;
-- lista seguida por uma das duas cláusulas abaixo;
-- primo amarelo, primo azul, lista e cláusula, concatenados nessa ordem.
+- the list alone;
+- the list followed by one of the two clauses below;
+- yellow prime, blue prime, list and clause, concatenated in that order.
 
-As cláusulas já haviam sido delimitadas na [análise textual](../recipe_audit_2026-09-11/FRONTEIRA_TEXTUAL.md):
+The clauses had already been delimited in the [textual analysis](../recipe_audit_2026-09-11/FRONTEIRA_TEXTUAL.md):
 
 ```text
 reinsertingtheprimebasicsafterwhichyouwillberequiredto
 sheisgoingtodieandthereisnothingyoucandotostopit
 ```
 
-A primeira vem do texto autenticado da fase 3.2, sem usar as quebras
-editoriais do README. A segunda vem da cena do Arquiteto no roteiro
-consultado anteriormente. Sua escolha continua uma hipótese sobre
-`lastwordsbeforearchichoice`; outras fronteiras não foram testadas aqui.
+The first comes from the authenticated text of phase 3.2, without using the
+editorial line breaks of the README. The second comes from the Architect scene in the
+script consulted previously. Its choice remains a hypothesis about
+`lastwordsbeforearchichoice`; other boundaries were not tested here.
 
-## Resultado e conferências
+## Result and checks
 
-Os **8.370 materiais distintos** geraram 16.740 senhas diretas/SHA256-hex.
-Nos três blobs, com EVP-SHA256 e EVP-MD5: **100.440 decisões AES**, 411
-aceitações de padding e nenhum resultado autenticado. A maior proporção
-de bytes textuais foi 54,43%. Padding isolado não valida uma senha.
+The **8,370 distinct materials** generated 16,740 direct/hex-SHA256 passwords.
+On the three blobs, with EVP-SHA256 and EVP-MD5: **100,440 AES decisions**, 411
+padding acceptances and no authenticated result. The highest proportion
+of textual bytes was 54.43%. Isolated padding does not validate a password.
 
-Foram comparados **455.646 escalares distintos** com a chave pública do
-prêmio e seu negativo, sem correspondência. Incluem SHA256 das senhas e
-SHA256/todas as janelas de 32 bytes dos corpos com padding, nas duas
-ordens de bytes. A contagem vale para esta rodada, sem afirmar unicidade
-global em relação aos testes anteriores.
+**455,646 distinct scalars** were compared against the prize's public
+key and its negative, with no match. They include the SHA256 of the passwords and
+the SHA256/all the 32-byte windows of the bodies with padding, in both
+byte orders. The count holds for this round, without claiming global
+uniqueness relative to the previous tests.
 
-Uma implementação Python refez as três projeções, fatorações, cada célula
-das somas, as 280 listas e todos os materiais. PyCryptodome refez todas
-as decisões AES, inclusive as negativas, e comparou os corpos completos;
-coincurve refez todos os escalares. Passaram os controles da fase 3.2,
-do gerador secp256k1 e do HASH160 da chave pública de referência.
+A Python implementation redid the three projections, factorizations, each cell
+of the sums, the 280 lists and all the materials. PyCryptodome redid all
+the AES decisions, including the negative ones, and compared the full bodies;
+coincurve redid all the scalars. The controls of phase 3.2,
+of the secp256k1 generator and of the HASH160 of the reference public key passed.
 
-O resultado exclui somente as combinações declaradas. Não prova que os
-primos das cores sejam fatores, nem esgota usos de `matrixsumlist`.
+The result rules out only the declared combinations. It does not prove that the
+primes of the colors are factors, nor exhaust uses of `matrixsumlist`.
 
-## Ajuste da documentação histórica
+## Adjustment of the historical documentation
 
-O README ainda apresentava `54+47=101` como o significado de
-`matrixsumlist` e como explicação de marcadores de uma cadeia binária
-sem autenticação. O texto foi corrigido: a igualdade é verificável;
-essa interpretação não está confirmada. As associações BIP39
-`blood`/`blind`/`movie` e os fragmentos `HASH`/`YIN` continuam preservados
-como hipóteses. O teste de embaralhamento condicionado a uma receita
-escolhida não cobre a seleção anterior de hipóteses e palavras.
+The README still presented `54+47=101` as the meaning of
+`matrixsumlist` and as the explanation of markers of a binary
+chain without authentication. The text was corrected: the equality is verifiable;
+that interpretation is not confirmed. The BIP39
+associations `blood`/`blind`/`movie` and the fragments `HASH`/`YIN` remain preserved
+as hypotheses. The shuffling test conditioned on a chosen
+recipe does not cover the previous selection of hypotheses and words.
 
-## Evidências e reprodução
+## Evidence and reproduction
 
-- [Especificação](spec.json), [cores no PNG](image_verification.json).
-- [Listas](lists.json), [materiais](materials.json),
-  [reconstrução independente](material_verification.json).
-- [Decisões criptográficas](oracles.json),
-  [conferência PyCryptodome/coincurve](oracle_verification.json).
-- [Programa](../../solver/color_factor_sum_passwords.cjs).
+- [Specification](spec.json), [colors in the PNG](image_verification.json).
+- [Lists](lists.json), [materials](materials.json),
+  [independent reconstruction](material_verification.json).
+- [Cryptographic decisions](oracles.json),
+  [PyCryptodome/coincurve check](oracle_verification.json).
+- [Program](../../solver/color_factor_sum_passwords.cjs).
 
 ```powershell
 node solver/color_factor_sum_passwords.cjs
 ```
 
-O produtor recusa sobrescrever resultados completos. SHA256 dos materiais:
+The producer refuses to overwrite complete results. SHA256 of the materials:
 `af0faecaff7621936905c77d8c54a807563384b550e777a569e478e49d14b04b`.
-SHA256 das decisões criptográficas:
+SHA256 of the cryptographic decisions:
 `b55d59ec6d4aa7a6823a6de5d98c46139126ff83ca3b0480fbdede53fad87baf`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bounded, disclosed passphrase-oracle sweep of the Phase 3.2 Architect
-monologue's four "no film equivalent" rows (`doc/Brainstorms/2026-08-17 -
+monologue's four "no film equivalent" rows (`docs/Brainstorms/2026-08-17 -
 Architect Monologue vs Film Substitution Table.md` rows 6, 7, 14, 15 --
 the only rows with zero counterpart anywhere in the Matrix Reloaded source),
 plus their natural sub-groupings, as password candidates.

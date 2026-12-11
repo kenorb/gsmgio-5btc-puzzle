@@ -15,7 +15,7 @@ but that sweep returns 1,828 hits and was explicitly scoped (per its own
 docstring) to a different question, the 31-character prime-walk consumption
 question. The only trace of this thread that reached this project's more
 closely-reviewed material is one tangential image caption in
-`doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md` (message `61439`, "dbbi has the same
+`docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md` (message `61439`, "dbbi has the same
 length as the first string in btcseed") -- never followed up. `bifid` and
 `btcseed` were never in the pre-registered keyword list at all.
 
@@ -30,7 +30,7 @@ tool) and confirms the output is exactly reproducible: 570 characters,
 starting with `BTCSEED`.
 
 **What does NOT hold up, checked directly against the real output:**
-- A separately-circulated claim (`doc/GSMG_TELEGRAM_MEDIA_SHORTLIST.md`
+- A separately-circulated claim (`docs/GSMG_TELEGRAM_MEDIA_SHORTLIST.md`
   message `61439`) that the segment before the decode's one `Z` character
   is the same length as `DBBI` (91 chars) is false: it is **97** characters.
 - The "1 in 8 billion" improbability figure repeated in the chat (messages

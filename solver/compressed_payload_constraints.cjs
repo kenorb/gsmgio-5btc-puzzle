@@ -230,7 +230,7 @@ function main() {
     proof: 'Each decimal branch encloses all remaining masks in an integer interval. Equal prefix bytes of the interval endpoints are fixed for all integers inside. A malformed DEFLATE prefix excludes every completion of that branch.',
     references: [
       'https://www.rfc-editor.org/rfc/rfc1951.html', 'https://www.rfc-editor.org/rfc/rfc1950.html',
-      'https://www.rfc-editor.org/rfc/rfc1952.html', 'https://raw.githubusercontent.com/nodejs/node/v24.13.0/doc/api/zlib.md',
+      'https://www.rfc-editor.org/rfc/rfc1952.html', 'https://raw.githubusercontent.com/nodejs/node/v24.13.0/docs/api/zlib.md',
       'https://tukaani.org/xz/xz-file-format.txt', 'https://sourceware.org/bzip2/manual/manual.html',
       'https://www.7-zip.org/recover.html', 'https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT',
     ],

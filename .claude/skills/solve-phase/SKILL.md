@@ -1,44 +1,44 @@
 ---
 name: solve-phase
-description: Padrão recorrente do puzzle GSMG — concatena as palavras-chave de uma fase, aplica SHA256 e usa o hash como senha para decifrar um blob AES-256-CBC base64 (os que começam com U2FsdGVk...). Use ao resolver/reproduzir qualquer fase que termine num blob openssl.
+description: Recurring pattern of the GSMG puzzle — concatenates the keywords of a phase, applies SHA256 and uses the hash as the password to decrypt an AES-256-CBC base64 blob (the ones starting with U2FsdGVk...). Use when solving/reproducing any phase that ends in an openssl blob.
 disable-model-invocation: true
 ---
 
 # solve-phase
 
-Automatiza o fio condutor de quase toda fase do puzzle (ver [AGENTS.md](../../../AGENTS.md),
+Automates the thread running through almost every phase of the puzzle (see [AGENTS.md](../../../AGENTS.md),
 "Como o puzzle se resolve"):
 
-1. Palavras-chave dos hints → concatenadas **na ordem certa**, respeitando
-   caixa e espaços (o README anota isso como `/(aBa, connected enf)`).
-2. `SHA256(concatenação)` → é a **senha**.
-3. O blob da próxima etapa é **AES-256-CBC base64** → decifra com essa senha.
+1. Keywords of the hints → concatenated **in the right order**, respecting
+   case and spaces (the README notes this as `/(aBa, connected enf)`).
+2. `SHA256(concatenation)` → that is the **password**.
+3. The blob of the next step is **AES-256-CBC base64** → decrypt it with that password.
 
-## Uso
+## Usage
 
-Salve o blob num arquivo (pode copiar direto do README, mesmo com espaços entre
-os caracteres — o script os remove) e rode:
+Save the blob to a file (you can copy it straight from the README, even with spaces between
+the characters — the script removes them) and run:
 
 ```bash
-bash .claude/skills/solve-phase/solve.sh "<partes concatenadas>" blob.txt
+bash .claude/skills/solve-phase/solve.sh "<concatenated parts>" blob.txt
 ```
 
-Exemplo (fase 3):
+Example (phase 3):
 
 ```bash
 bash .claude/skills/solve-phase/solve.sh \
   "causalitySafenetLunaHSM111100x736B...B5KR/1r5B/2R5/... b - - 0 1" phase3.txt
 ```
 
-O script imprime o SHA256 usado (em stderr) e o texto decifrado (em stdout).
+The script prints the SHA256 it used (to stderr) and the decrypted text (to stdout).
 
-## Calibragem
+## Calibration
 
-- **KDF**: os blobs autenticados abrem só com EVP-**SHA256** (o default do OpenSSL ≥ 1.1),
-  e o script passa `-md sha256` explícito. Verificado end-to-end na fase 3.2.
-  `KDF=md5` existe só como controle declarado (AGENTS.md, regra 2).
-- **Saída pouco legível não é KDF errado**: o plaintext autêntico da 3.2 tem só 58,9 % de
-  ASCII (segmento EBCDIC cp273). Julgue com `G.semantic`/`G.try_password_all` do kit.
-- Senha direta, sem SHA256: `RAW=1 bash .claude/skills/solve-phase/solve.sh "<senha>" blob.txt`.
-- O Codex não carrega esta skill (fica só em `.claude/skills/`), mas pode rodar o `solve.sh`
-  diretamente com os mesmos argumentos.
+- **KDF**: the authenticated blobs open only with EVP-**SHA256** (the OpenSSL ≥ 1.1 default),
+  and the script passes `-md sha256` explicitly. Verified end-to-end on phase 3.2.
+  `KDF=md5` exists only as a declared control (AGENTS.md, rule 2).
+- **Low-readability output is not a wrong KDF**: the authentic plaintext of 3.2 has only 58.9% of
+  ASCII (EBCDIC cp273 segment). Judge with the kit's `G.semantic`/`G.try_password_all`.
+- Direct password, without SHA256: `RAW=1 bash .claude/skills/solve-phase/solve.sh "<password>" blob.txt`.
+- Codex does not load this skill (it lives only in `.claude/skills/`), but it can run `solve.sh`
+  directly with the same arguments.

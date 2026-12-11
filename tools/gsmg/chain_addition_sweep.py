@@ -11,13 +11,13 @@ Two modes, both tried for every (alphabet_candidate, keystream_candidate) pair:
   - "pre":  dechain the raw 9-symbol ciphertext (mod 9) BEFORE checkerboard decode
   - "post": checkerboard-decode as usual, THEN dechain the resulting letters (mod 26)
 
-Motivated by doc/GSMG_PUZZLE.md's Kasiski/Friedman finding (2026-07-14): dbbi's IC
+Motivated by docs/GSMG_PUZZLE.md's Kasiski/Friedman finding (2026-07-14): dbbi's IC
 sits squarely inside the native single-layer-checkerboard range (no smoothing
 evidence), while faed's IC is significantly below it (z=-3.1) -- consistent with
 either raw ciphertext payload (leading theory) or a checkerboard+keystream mix.
 This sweep is the concrete, cheap test of the latter for both targets.
 
-Hardened 2026-07-28 (doc/GSMG_PHASE_REOPENING_REASSESSMENT.md) before the FAED
+Hardened 2026-07-28 (docs/GSMG_PHASE_REOPENING_REASSESSMENT.md) before the FAED
 {g,i} reopening run, then further hardened after that run completed per an
 external code review (both rounds independently verified against this file,
 not taken on faith):
@@ -111,7 +111,7 @@ TARGETS = {"dbbi": DBBI, "faed": FAED}
 # Per-target escape-pair defaults. dbbi's own decisive pair is {b,e} (frequency
 # analysis). faed had never been tested under its OWN established hypotheses in
 # this script -- every historical run here only ever exercised faed under dbbi's
-# {b,e} pair (see doc/GSMG_SCRIPT_CODE_REVIEW.md and FINDINGS.md Phase 16).
+# {b,e} pair (see docs/GSMG_SCRIPT_CODE_REVIEW.md and FINDINGS.md Phase 16).
 # {g,i} is faed's own best-fit frequency pair; {h,e} is the mirror of dbbi's
 # pair under the mirror9 symbol complement. Both now covered by default, both
 # orders each. Pass --faed-escapes b,e to reproduce the exact historical scope.

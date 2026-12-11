@@ -2,7 +2,7 @@
 """Phase 2 — dictionary-scale sweep of the checkerboard-keyword parameter for the
 GSMG.io "Cosmic Duality" endgame (dbbi/faed), verified against the real AES-decrypt
 oracle rather than an English-word heuristic (which is known-unreliable — see
-doc/GSMG_PUZZLE.md's "verification problem" section).
+docs/GSMG_PUZZLE.md's "verification problem" section).
 
 For every candidate line in the given wordlist(s):
     pad28(candidate) -> alphabet
@@ -50,7 +50,7 @@ from data import DBBI, FAED  # noqa: E402
 TARGETS = {"dbbi": DBBI, "faed": FAED}
 
 # Default wordlist order for the "curated + mid-size" pass (no rockyou/Pwdb here —
-# those are opt-in via extra --wordlist flags, per doc/GSMG_PUZZLE.md's plan).
+# those are opt-in via extra --wordlist flags, per docs/GSMG_PUZZLE.md's plan).
 DEFAULT_WORDLISTS = [
     "wordlists/gsmg/phrases.txt",
     "wordlists/gsmg/phrases-joined.txt",

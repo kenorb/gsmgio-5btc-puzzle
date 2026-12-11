@@ -1,178 +1,178 @@
-# FINDINGS: frente ebcdic_decimal_inverso (enxame_2026-09-18, hipótese I1 do Codex Astra)
+# FINDINGS: front ebcdic_decimal_inverso (enxame_2026-09-18, Codex Astra hypothesis I1)
 
-**Resultado: negativo completo, com a lacuna reproduzida.** Nenhum inteiro da I1 nem das extensões passou pelo repertório da direção autêntica da fase 3.2. Por isso não houve texto, senha, decisão AES, padding, privkey ou candidato.
+**Result: fully negative, with the gap reproduced.** No integer from I1 or from the extensions passed the repertoire of the authentic direction of phase 3.2. Therefore there was no text, password, AES decision, padding, privkey, or candidate.
 
-## Fato observado
+## Observed fact
 
-### A lacuna existe e foi reproduzida
+### The gap exists and was reproduced
 
-- `solver/ebcdic_decimal.cjs:11` (checkout principal, sha256 `b1a14c3c…0f0d`, o hash do REPORT de 16/09) monta `allowed` pela leitura EBCDIC 1141 convencional. Esse conjunto é, byte a byte, a imagem cp273 **direta** do ASCII imprimível.
-- A fase 3.2 real usa a direção inversa: bytes = `ASCII.decode('cp273').encode('latin-1')`. Conferido no `_work/phase32_plaintext.bin`: o segmento de 1.539 B no offset 447, passado por `b.decode('latin-1').encode('cp273')`, reproduz exatamente a linha Beaufort do README.
-  - Os 1.539 bytes estão no repertório inverso.
-  - Só 864 estão no repertório antigo.
-- Os dois repertórios têm 98 bytes, mas só 43 são comuns; cada lado tem 55 exclusivos. O alfabeto a–z na direção autêntica perde 12 de 26 bytes no repertório antigo.
-- Falso negativo concreto no código antigo, rodado sem modificação por `node` + `require`:
-  - O texto "I've been waiting for you.\nThe matrix has you!" na direção autêntica dá 46 B, 26 deles fora do repertório antigo, e vira 111 dígitos com os zeros trocados pela letra ℓ.
-  - Para as 9 letras, a `search()` antiga termina completa com 0 hits. O mesmo arnês acha o mesmo texto codificado na direção antiga.
-  - O código novo recupera o texto nas 9 letras.
-- **Lacuna irmã, não coberta aqui:** `solver/ebcdic_codepoints.cjs:7` usa o mesmo repertório direto na leitura por concatenação de códigos decimais (26.127.728 casos em 16/09).
+- `solver/ebcdic_decimal.cjs:11` (main checkout, sha256 `b1a14c3c…0f0d`, the hash of the 16/09 REPORT) builds `allowed` by the conventional EBCDIC 1141 reading. That set is, byte by byte, the **direct** cp273 image of printable ASCII.
+- The real phase 3.2 uses the inverse direction: bytes = `ASCII.decode('cp273').encode('latin-1')`. Checked on `_work/phase32_plaintext.bin`: the 1,539 B segment at offset 447, passed through `b.decode('latin-1').encode('cp273')`, reproduces the Beaufort line of the README exactly.
+  - The 1,539 bytes are in the inverse repertoire.
+  - Only 864 are in the old repertoire.
+- The two repertoires have 98 bytes each, but only 43 are common; each side has 55 exclusive ones. The a–z alphabet in the authentic direction loses 12 of 26 bytes in the old repertoire.
+- Concrete false negative in the old code, run unmodified by `node` + `require`:
+  - The text "I've been waiting for you.\nThe matrix has you!" in the authentic direction gives 46 B, 26 of them outside the old repertoire, and becomes 111 digits with the zeros replaced by the letter ℓ.
+  - For the 9 letters, the old `search()` finishes complete with 0 hits. The same harness finds the same text encoded in the old direction.
+  - The new code recovers the text in the 9 letters.
+- **Sister gap, not covered here:** `solver/ebcdic_codepoints.cjs:7` uses the same direct repertoire in the reading by concatenated decimal codes (26,127,728 cases on 16/09).
 
-### Busca
+### Search
 
-| Conjunto | Tamanho | Método | Aceitos |
+| Set | Size | Method | Accepted |
 |---|---:|---|---:|
-| I1: dbbi na ordem publicada, a=1..i=9, 1 letra zerável | 33.819.184 inteiros distintos | enumeração direta (Gray, sem poda) + DFS (17 nós) | 0 |
-| Literal: dbbi/faed × orig/rev × {∅, 9 letras, 36 pares} | 184 configurações | DFS completo, 764 nós | 0 |
-| Bijeções: 9! × 9 letras zeráveis × dbbi/faed × orig/rev | 13.063.680 casos | DFS completo, 29.225.802 nós | 0 |
+| I1: dbbi in the published order, a=1..i=9, 1 zeroable letter | 33,819,184 distinct integers | direct enumeration (Gray, no pruning) + DFS (17 nodes) | 0 |
+| Literal: dbbi/faed × orig/rev × {∅, 9 letters, 36 pairs} | 184 configurations | complete DFS, 764 nodes | 0 |
+| Bijections: 9! × 9 zeroable letters × dbbi/faed × orig/rev | 13,063,680 cases | complete DFS, 29,225,802 nodes | 0 |
 
-- A I1 soma 1 + Σ(2^c − 1). As máscaras não vazias por letra são: a 7, b 33.554.431, c 255, d 15, e 262.143, f 1.023, g 1.023, h 255, i 31.
-- Literal + bijeções = 13.063.864 configurações, exatamente a cobertura de inteiros de 16/09, agora no repertório correto.
-- A execução levou ~134 s de relógio (3 processos só na fase das bijeções).
+- I1 sums 1 + Σ(2^c − 1). The non-empty masks per letter are: a 7, b 33,554,431, c 255, d 15, e 262,143, f 1,023, g 1,023, h 255, i 31.
+- Literal + bijections = 13,063,864 configurations, exactly the integer coverage of 16/09, now in the correct repertoire.
+- The run took ~134 s wall clock (3 processes only in the bijections phase).
 
-## Inferência
+## Inference
 
-A leitura "inteiro decimal com zeros substituídos → bytes → texto EBCDIC" fica excluída também na direção autêntica da fase 3.2, com a mesma cobertura do negativo de 16/09. Isso vale para texto ASCII e para os modelos de alfabeto e zeros declarados.
+The reading "decimal integer with zeros replaced → bytes → EBCDIC text" is ruled out also in the authentic direction of phase 3.2, with the same coverage as the negative of 16/09. This holds for ASCII text and for the declared alphabet and zero models.
 
-O negativo quase não carrega informação estatística. Com bytes uniformes, um inteiro de 38 B passa com p = (98/256)^38 ≈ 1,4e-16, e o esperado na I1 é 4,8e-9. O teste só teria sucesso se o autor tivesse de fato construído o dbbi assim; o resultado diz que não construiu, dentro desta cobertura.
+The negative carries almost no statistical information. With uniform bytes, a 38 B integer passes with p = (98/256)^38 ≈ 1.4e-16, and the expectation under I1 is 4.8e-9. The test could only succeed if the author had actually built the dbbi that way; the result says he did not, within this coverage.
 
-A I1 fica refutada no seu domínio: nenhuma decodificação admissível existe, logo nenhuma senha abre SMALL.
+I1 is refuted in its domain: no admissible decoding exists, so no password opens SMALL.
 
-## Fontes e hashes
+## Sources and hashes
 
 - Script: `solver/enxame_2026_09_18/ebcdic_decimal_inverso/busca.py`, sha256 `9606291b814bd0959056b66548dc2f40fa83e6c1f885e8d7a8b5f431583e50f2`.
-  - Reprodução: `python solver/enxame_2026_09_18/ebcdic_decimal_inverso/busca.py --workers 3`
+  - Reproduction: `python solver/enxame_2026_09_18/ebcdic_decimal_inverso/busca.py --workers 3`
 - `comum.py`: `0bea9880…c7a6`.
-- Kit `gsmg_common.py`: `3810cbaf…1e67`, no commit `5f12b716a67763d7cd72aec3447a15c3015bf2d4`. O `busca.py` e o `comum.py` ainda não estão commitados.
-- Entradas:
-  - `inputs.json` `2e58c16a…edc6` (`G.DBBI` e `G.FAED` idênticos a ele).
+- Kit `gsmg_common.py`: `3810cbaf…1e67`, at commit `5f12b716a67763d7cd72aec3447a15c3015bf2d4`. The `busca.py` and `comum.py` are not yet committed.
+- Inputs:
+  - `inputs.json` `2e58c16a…edc6` (`G.DBBI` and `G.FAED` identical to it).
   - sha256(dbbi) `71fe4625…c5ca`; sha256(faed) `066191b4…f3c2`.
   - `encoding.json` 1141 `91dbd5a1…2179`.
   - `phase32_plaintext.bin` `b82afeb8…8a34`.
-- Saídas em `_work/enxame_2026-09-18/ebcdic_decimal_inverso/`:
-  - `controls.json` `5436bc0c…aa00`, idêntico em duas execuções.
+- Outputs in `_work/enxame_2026-09-18/ebcdic_decimal_inverso/`:
+  - `controls.json` `5436bc0c…aa00`, identical across two runs.
   - `summary.json` `2ce64320…00b1`.
-  - `aceitos.jsonl`, vazio.
+  - `aceitos.jsonl`, empty.
 
-## Cobertura
+## Coverage
 
-- **Reconciliação da I1:**
-  - 1 inteiro sem zeros + Σ das máscaras não vazias = 33.819.184 (conferido por assert).
-  - Cada letra passa por dois checkpoints do código de Gray: a posição final e a soma Σn em forma fechada, 2^c·n0 − 2^(c−1)·Σw.
-  - A enumeração direta e o DFS dão o mesmo conjunto de aceitos (vazio).
-  - Os hits da família literal para dbbi/orig com 0 ou 1 letra foram conferidos iguais aos da I1.
-- **Sobreposições:** I1 ⊂ literal; as letras isoladas da literal ⊂ bijeções (pela bijeção identidade). As contagens de casos acima não somam inteiros únicos.
-- **Ordem dos bytes:** a pertença ao repertório é invariante à reversão, então a leitura little-endian está coberta.
-- **Oráculos:** 0 textos aceitos, portanto 0 senhas (raw e sha256hex), 0 decisões AES (SMALL/COSMIC/TAIL32 × SHA256/MD5) e 0 privkeys sha256(t) testadas contra os dois alvos. A regra 5 não tem padding a registrar.
+- **Reconciliation of I1:**
+  - 1 integer without zeros + Σ of the non-empty masks = 33,819,184 (checked by assert).
+  - Each letter goes through two Gray-code checkpoints: the final position and the closed-form sum Σn, 2^c·n0 − 2^(c−1)·Σw.
+  - The direct enumeration and the DFS give the same set of accepted (empty).
+  - The hits of the literal family for dbbi/orig with 0 or 1 letter were checked to be equal to those of I1.
+- **Overlaps:** I1 ⊂ literal; the isolated letters of the literal ⊂ bijections (by the identity bijection). The case counts above do not sum unique integers.
+- **Byte order:** belonging to the repertoire is invariant under reversal, so the little-endian reading is covered.
+- **Oracles:** 0 accepted texts, therefore 0 passwords (raw and sha256hex), 0 AES decisions (SMALL/COSMIC/TAIL32 × SHA256/MD5) and 0 privkeys sha256(t) tested against the two targets. Rule 5 has no padding to record.
 
-## Controles (todos passaram)
+## Controls (all passed)
 
-1. A fase 2 abre com sha256hex('causality') pelo `C.testar`.
-2. O repertório antigo é igual à tabela 1141 da cjs e à cp273 direta (98/98 bytes, 43 comuns).
-3. A direção da 3.2 reproduz o Beaufort (1.539 B, offset 447).
-4. `sucessor()` e `aceito()`:
-   - `sucessor()` contra força bruta em todo n < 2^16, nos dois repertórios.
-   - `aceito()` contra a definição literal (decode latin-1 → encode cp273) em 85.536 inteiros.
-   - Em 6.000 inteiros de 1–240 B, `sucessor(n)` conferido por uma contagem posicional independente: [n, s) não tem aceitos e s é aceito.
-5. DFS contra enumeração de máscaras: 2.000 casos (1.000 plantados), 1.090 com aceitos, 1.791 inteiros conferidos.
-6. Ponte: recuperação pelo DFS (9/9 letras) e pela enumeração direta (7/7 com ≤ 22 ocorrências). O repertório antigo rejeita a ponte; a cjs original não a acha, mas acha a direção antiga.
-7. 400 textos aleatórios de 8–60 B, com bijeção e letra aleatórias, recuperados pelo mesmo `modelo_bijecao()` + `dfs()` da campanha.
-8. Privkey plantada, sha256 do texto da ponte:
-   - com o alvo plantado, `G.fast_priv_scan` dispara;
-   - desplantada, não dispara;
-   - `TARGET_H160S` volta aos 2 alvos.
-9. Blob sintético do openssl CLI 3.5.7 (`-md sha256`), cifrado com sha256hex da ponte, abre por `G.try_password_all` com KDF SHA256.
+1. Phase 2 opens with sha256hex('causality') through `C.testar`.
+2. The old repertoire equals the 1141 table of the cjs and the direct cp273 (98/98 bytes, 43 common).
+3. The direction of 3.2 reproduces the Beaufort (1,539 B, offset 447).
+4. `sucessor()` and `aceito()`:
+   - `sucessor()` against brute force over all n < 2^16, in both repertoires.
+   - `aceito()` against the literal definition (decode latin-1 → encode cp273) on 85,536 integers.
+   - On 6,000 integers of 1–240 B, `sucessor(n)` checked by an independent positional count: [n, s) has no accepted and s is accepted.
+5. DFS against mask enumeration: 2,000 cases (1,000 planted), 1,090 with accepted, 1,791 integers checked.
+6. Bridge: recovery by the DFS (9/9 letters) and by the direct enumeration (7/7 with ≤ 22 occurrences). The old repertoire rejects the bridge; the original cjs does not find it, but finds the old direction.
+7. 400 random texts of 8–60 B, with random bijection and letter, recovered by the same `modelo_bijecao()` + `dfs()` of the campaign.
+8. Planted privkey, sha256 of the bridge text:
+   - with the target planted, `G.fast_priv_scan` fires;
+   - unplanted, it does not fire;
+   - `TARGET_H160S` returns to the 2 targets.
+9. Synthetic blob from the openssl CLI 3.5.7 (`-md sha256`), encrypted with the sha256hex of the bridge, opens through `G.try_password_all` with KDF SHA256.
 
-**Nulo:** N/A. A enumeração é determinística e deu 0 aceitos, então a condição (aceitos > 0) para os 100 embaralhamentos não se cumpriu. A calibração analítica está na seção "Inferência".
+**Null:** N/A. The enumeration is deterministic and gave 0 accepted, so the condition (accepted > 0) for the 100 shufflings was not met. The analytic calibration is in the "Inference" section.
 
-## Limites
+## Limits
 
-- Só cobre texto inteiramente ASCII 32–126/TAB/LF/CR. Fica fora texto com caracteres não ASCII do cp273 (ä, ö, ü, ß, ç…).
-- Não refaz a leitura por códigos decimais concatenados (`ebcdic_codepoints.cjs:7`, lacuna irmã com o mesmo repertório errado).
-- Não cobre três ou mais letras zeráveis no alfabeto literal, nem duas letras zeráveis com bijeção.
-- Não cobre remoção de símbolos, outras transposições, compressão nem cifra adicional.
-- O caminho AES/privkey só rodou nos controles, porque não houve texto aceito.
+- Covers only text entirely ASCII 32–126/TAB/LF/CR. Text with non-ASCII cp273 characters (ä, ö, ü, ß, ç…) is out of scope.
+- Does not redo the reading by concatenated decimal codes (`ebcdic_codepoints.cjs:7`, sister gap with the same wrong repertoire).
+- Does not cover three or more zeroable letters in the literal alphabet, nor two zeroable letters with bijection.
+- Does not cover symbol removal, other transpositions, compression, or an additional cipher.
+- The AES/privkey path only ran in the controls, because there was no accepted text.
 
-## Próxima pergunta
+## Next question
 
-A lacuna irmã: a leitura por concatenação de códigos decimais de byte, mínimos ou com 3 dígitos, refeita no repertório inverso, com a mesma cobertura de 16/09 (26.127.728 casos). Ela usa o mesmo repertório errado e ainda não foi refeita. É preciso um autômato de viabilidade em Python ou portar a `ebcdic_codepoints.cjs` trocando só o repertório.
+The sister gap: the reading by concatenation of byte decimal codes, minimal or with 3 digits, redone in the inverse repertoire, with the same coverage as 16/09 (26,127,728 cases). It uses the same wrong repertoire and has not yet been redone. It needs a feasibility automaton in Python or a port of `ebcdic_codepoints.cjs` swapping only the repertoire.
 
-**Delta proposto** (para quem integra): na §4-B do ENDGAME, linha "Decimal → hex → ASCII/EBCDIC 1141", acrescentar: "repertório corrigido para a direção autêntica (cp273 inversa) em 2026-09-18: mesmas 13.063.864 configurações de inteiros, 0 aceitos; a leitura por códigos concatenados segue coberta só no repertório direto".
+**Proposed delta** (for whoever integrates): in §4-B of the ENDGAME, line "Decimal → hex → ASCII/EBCDIC 1141", add: "repertoire corrected to the authentic direction (inverse cp273) on 2026-09-18: the same 13,063,864 integer configurations, 0 accepted; the reading by concatenated codes remains covered only in the direct repertoire".
 
-## Revisão adversarial independente
+## Independent adversarial review
 
-**Veredito do revisor: negativo confirmado.** Onde as correções abaixo divergem do texto acima, valem as correções.
+**Reviewer verdict: negative confirmed.** Where the corrections below diverge from the text above, the corrections prevail.
 
-### Problemas apontados
+### Problems pointed out
 
-- Violação de procedimento: a frente rodou com --workers 3 (3 processos de trabalho mais o principal), acima do limite de 2 processos da regra 3. O argparse de busca.py tem default=3, e o comando de reprodução do findings_md usa --workers 3. O resultado não muda: com 2 processos a reprodução independente deu os mesmos números.
-- O controle positivo da enumeração direta (código de Gray) só foi exercido em até 22 ocorrências. A letra b do dbbi tem 25, então esse tamanho nunca rodou com alvo plantado. O código é o mesmo para qualquer c, e minha enumeração independente cobre a lacuna, mas o controle da frente não cobre.
-- O repertório inverso foi derivado só do cp273 do Python e não foi conferido contra a tabela 1141 de 16/09. Conferi: os dois dão os mesmos 98 bytes. Outra observação: a visão cp273_inverse_view do oráculo duplo (solver/oraculo_duplo_2026_09_17/oracle.py:36) troca o 0xAF não codificável por '?' e aceita 99 bytes. A I1 pede codificação estrita, e no 1141 real o 0xAF vira 0xBC, que não é imprimível, então a frente está certa. Testei a I1 e a família literal com o repertório de 99 bytes: 0 aceitos. As bijeções não foram refeitas com ele.
-- A especificação pedia conferir a direção contra solver/multiagente_2026_09_18/audit_codecs.py. O findings não cita esse arquivo; a frente conferiu só contra o plaintext autêntico, que é a prova mais forte. Conferi: a visão do audit/oráculo duplo transforma o segmento em 447 no Beaufort, na mesma direção.
-- O caminho de ponta a ponta nunca rodou com um inteiro aceito plantado, só componente a componente: main → registros → texto(n) → testar_textos (C.testar mais privkey) → summary. Com 0 aceitos, esse trecho de main não foi executado sobre dado nenhum. Pela leitura, as chaves do summary existem no retorno de C.testar.
-- Afirmação vazia: 'os hits da família literal para dbbi/orig com 0 ou 1 letra foram conferidos iguais aos da I1'. Os dois conjuntos são vazios, então a conferência é trivial.
-- Contexto da execução: durante esta revisão o disco C: chegou a 0 bytes livres por alguns instantes, e até o stdout falhou. Não foi esta frente, cujas saídas somam 44 KB. O coordenador deve conferir se outras frentes perderam gravações nesse intervalo.
+- Procedure violation: the front ran with --workers 3 (3 worker processes plus the main one), above the limit of 2 processes of rule 3. The argparse of busca.py has default=3, and the reproduction command of the findings_md uses --workers 3. The result does not change: with 2 processes the independent reproduction gave the same numbers.
+- The positive control of the direct enumeration (Gray code) was only exercised up to 22 occurrences. The letter b of the dbbi has 25, so that size never ran with a planted target. The code is the same for any c, and my independent enumeration covers the gap, but the front control does not.
+- The inverse repertoire was derived only from Python's cp273 and was not checked against the 1141 table of 16/09. I checked: the two give the same 98 bytes. Another observation: the cp273_inverse_view of the double oracle (solver/oraculo_duplo_2026_09_17/oracle.py:36) swaps the non-encodable 0xAF for '?' and accepts 99 bytes. I1 requires strict encoding, and in the real 1141 the 0xAF becomes 0xBC, which is not printable, so the front is right. I tested I1 and the literal family with the 99-byte repertoire: 0 accepted. The bijections were not redone with it.
+- The specification asked to check the direction against solver/multiagente_2026_09_18/audit_codecs.py. The findings does not cite that file; the front checked only against the authentic plaintext, which is the strongest proof. I checked: the audit/double-oracle view transforms the segment at 447 into the Beaufort, in the same direction.
+- The end-to-end path never ran with a planted accepted integer, only component by component: main → records → texto(n) → testar_textos (C.testar plus privkey) → summary. With 0 accepted, that stretch of main was never executed on any data. By reading, the keys of the summary exist in the return of C.testar.
+- Empty claim: 'the hits of the literal family for dbbi/orig with 0 or 1 letter were checked to be equal to those of I1'. Both sets are empty, so the check is trivial.
+- Execution context: during this review the C: disk hit 0 free bytes for a few instants, and even stdout failed. It was not this front, whose outputs sum 44 KB. The coordinator should check whether other fronts lost recordings in that interval.
 
-### Reprodução independente
+### Independent reproduction
 
-Scripts em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_ebcdic_decimal_inverso\: base.py, enum_i1.py, bij.py, old.cjs, casos.json, ctl_hash.py, ctl_diff.py. Nenhum importa busca.py, exceto os dois de hash dos controles. Rodei tudo em primeiro plano com Pool(2).
+Scripts in C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577a684-4fe9-4572-b8ca-d4298a0fcc6f\scratchpad\revisao_ebcdic_decimal_inverso\: base.py, enum_i1.py, bij.py, old.cjs, casos.json, ctl_hash.py, ctl_diff.py. None imports busca.py, except the two hash-control ones. I ran everything in the foreground with Pool(2).
 
-(1) Manifesto. Recalculei os sha256 e todos batem com o relato: busca.py 9606291b…; comum.py 0bea9880…; kit 3810cbaf… com HEAD 5f12b716…; ebcdic_decimal.cjs b1a14c3c…; encoding.json 91dbd5a1…; inputs.json 2e58c16a…; phase32_plaintext.bin b82afeb8…; sha256(dbbi) 71fe4625… e sha256(faed) 066191b4…; controls.json 5436bc0c…; summary.json 2ce64320…; aceitos.jsonl vazio (e3b0c442…). G.DBBI e G.FAED são iguais ao inputs.json. O dbbi tem 91 letras (a3 b25 c8 d4 e18 f10 g10 h8 i5), o que dá 33.819.184 inteiros, e n0 tem 38 B.
+(1) Manifest. I recomputed the sha256s and all match the report: busca.py 9606291b…; comum.py 0bea9880…; kit 3810cbaf… with HEAD 5f12b716…; ebcdic_decimal.cjs b1a14c3c…; encoding.json 91dbd5a1…; inputs.json 2e58c16a…; phase32_plaintext.bin b82afeb8…; sha256(dbbi) 71fe4625… and sha256(faed) 066191b4…; controls.json 5436bc0c…; summary.json 2ce64320…; aceitos.jsonl empty (e3b0c442…). G.DBBI and G.FAED equal the inputs.json. The dbbi has 91 letters (a3 b25 c8 d4 e18 f10 g10 h8 i5), which gives 33,819,184 integers, and n0 has 38 B.
 
-(2) Direção e lacuna.
-- Aplicada ao plaintext real da 3.2, a transformação b.decode('latin-1').encode('cp273') põe o Beaufort do README (1.539 B) exatamente no offset 447. A direção contrária não o encontra (find = -1).
-- Os bytes 0–446 e o trecho depois do segmento são ASCII puro: só o segmento foi transformado.
-- Repertórios: o antigo, pela tabela 1141, tem 98 bytes. O inverso tem 98 tanto pela tabela 1141 quanto pelo cp273 do Python, com conjuntos iguais. Há 43 bytes comuns e 55 exclusivos de cada lado.
-- Do segmento, 1.539 de 1.539 bytes estão no inverso e 864 no antigo. O alfabeto a–z perde 12 bytes no antigo. A ponte tem 46 B, 26 deles fora do antigo, e vira 111 dígitos.
-- Falso negativo refeito com arnês meu (old.cjs): chamei a search() original por require, sem modificação e com maxNodes de 10 milhões. Usei dois textos (a ponte e 'Close friends have the best chance') com as letras a, e, i. Na direção autêntica a busca termina completa com 0 hits (1 a 7 nós); na direção antiga acha o texto nos 6 casos. A lacuna é a própria I1, não uma variante mais fácil.
+(2) Direction and gap.
+- Applied to the real 3.2 plaintext, the transformation b.decode('latin-1').encode('cp273') puts the README Beaufort (1,539 B) exactly at offset 447. The opposite direction does not find it (find = -1).
+- Bytes 0–446 and the stretch after the segment are pure ASCII: only the segment was transformed.
+- Repertoires: the old one, by the 1141 table, has 98 bytes. The inverse one has 98 by both the 1141 table and Python's cp273, with equal sets. There are 43 common bytes and 55 exclusive on each side.
+- Of the segment, 1,539 of 1,539 bytes are in the inverse and 864 in the old one. The a–z alphabet loses 12 bytes in the old one. The bridge has 46 B, 26 of them outside the old one, and becomes 111 digits.
+- False negative redone with my own harness (old.cjs): I called the original search() by require, unmodified and with maxNodes of 10 million. I used two texts (the bridge and 'Close friends have the best chance') with the letters a, e, i. In the authentic direction the search finishes complete with 0 hits (1 to 7 nodes); in the old direction it finds the text in all 6 cases. The gap is I1 itself, not an easier variant.
 
-(3) I1 por enumeração completa independente (enum_i1.py, 191 s).
-- Método: máscaras em ordem binária, com divisão das subsomas em parte alta e baixa, sem código de Gray. O teste é a definição literal: decode latin-1, encode cp273 (caractere não codificável conta como byte ruim) e verificação contra ASCII 32–126/TAB/LF/CR, sem usar a tabela da frente. A mesma passada testa a direção antiga.
-- Contagem: 33.819.184 inteiros, com contagem por letra e soma em forma fechada conferidas por assert.
-- Resultado: 0 aceitos no inverso e 0 no direto, o que também reconfirma 16/09 neste subconjunto.
-- Nenhum inteiro chega perto de passar: o mínimo é 9 de 38 bytes não imprimíveis no inverso e 8 no direto; n0 tem 23 ruins.
-- Controle plantado pelo mesmo código: 'Close friends!' com zeros trocados por g é achado no ramo inverso e não no direto; o mesmo texto na direção antiga é achado no ramo direto.
+(3) I1 by independent complete enumeration (enum_i1.py, 191 s).
+- Method: masks in binary order, with the partial sums split into high and low parts, without Gray code. The test is the literal definition: decode latin-1, encode cp273 (a non-encodable character counts as a bad byte) and checking against ASCII 32–126/TAB/LF/CR, without using the front's table. The same pass tests the old direction.
+- Count: 33,819,184 integers, with per-letter count and closed-form sum checked by assert.
+- Result: 0 accepted in the inverse and 0 in the direct, which also re-confirms 16/09 in this subset.
+- No integer comes close to passing: the minimum is 9 of 38 bytes non-printable in the inverse and 8 in the direct; n0 has 23 bad.
+- Planted control by the same code: 'Close friends!' with zeros replaced by g is found in the inverse branch and not in the direct; the same text in the old direction is found in the direct branch.
 
-(4) Família literal e bijeções com outra poda (bij.py, 468 s).
-- Método: poda por PREDECESSOR (o maior aceito ≤ n+cauda, comparado com n), em vez de sucessor, com coeficientes recalculados. O controle confere pred() contra força bruta em todo n < 2^17 e recupera 200 textos plantados com bijeção e letra aleatórias.
-- Literal: 184 configurações, 764 nós, 0 aceitos, iguais à frente grupo a grupo em nós e aceitos.
-- Bijeções: 36 grupos × 362.880 = 13.063.680 casos, 29.225.802 nós, 0 aceitos, iguais à frente nos 36 grupos (casos, nós e aceitos).
-- Como a poda por predecessor é equivalente à por sucessor, a igualdade exata de nós confirma que a árvore percorrida é a mesma.
-- Não há limite de nós, top-N nem exceção engolida em busca.py. O único try/except (aceito_por_definicao) rejeita o 0xAF não codificável, o que está correto.
+(4) Literal family and bijections with different pruning (bij.py, 468 s).
+- Method: pruning by PREDECESSOR (the largest accepted ≤ n+tail, compared with n), instead of successor, with recomputed coefficients. The control checks pred() against brute force over all n < 2^17 and recovers 200 planted texts with random bijection and letter.
+- Literal: 184 configurations, 764 nodes, 0 accepted, equal to the front's group by group in nodes and accepted.
+- Bijections: 36 groups × 362,880 = 13,063,680 cases, 29,225,802 nodes, 0 accepted, equal to the front's in all 36 groups (cases, nodes, and accepted).
+- Since predecessor pruning is equivalent to successor pruning, the exact equality of nodes confirms that the traversed tree is the same.
+- There is no node limit, top-N, or swallowed exception in busca.py. The only try/except (aceito_por_definicao) rejects the non-encodable 0xAF, which is correct.
 
-(5) Controles: rodei as funções de controle da frente em memória, sem gravar no diretório dela. O JSON é idêntico ao controls.json gravado; o sha256 fica 5436bc0c… com CRLF, porque o write_text do Windows grava CRLF. Depois dos controles, TARGET_H160S volta aos 2 alvos e o blob PONTE sai de G.BLOBS.
+(5) Controls: I ran the front's control functions in memory, without writing to its directory. The JSON is identical to the recorded controls.json; the sha256 is 5436bc0c… with CRLF, because Windows write_text writes CRLF. After the controls, TARGET_H160S returns to the 2 targets and the PONTE blob leaves G.BLOBS.
 
-(6) Oráculos: o conjunto de textos aceitos é vazio, e confirmei isso de forma independente. Não há senhas, paddings nem h160 registrados para comparar, então a amostra de 2.000 senhas pela cryptography/openssl é N/A. Em vez dela, conferi o oráculo de privkey com outra biblioteca: 200 escalares (sha256 da ponte mais 199 aleatórios), com h160 comprimido e não comprimido calculados pelo python-ecdsa e plantados um a um. O kit detectou 400 de 400 e não disparou nenhum depois de desplantado. A abertura AES só foi conferida pelo controle da própria frente (openssl CLI 3.5.7 contra o kit).
+(6) Oracles: the set of accepted texts is empty, and I confirmed that independently. There are no passwords, paddings, or h160 recorded to compare, so the sample of 2,000 passwords through cryptography/openssl is N/A. Instead, I checked the privkey oracle with another library: 200 scalars (sha256 of the bridge plus 199 random ones), with compressed and uncompressed h160 computed by python-ecdsa and planted one by one. The kit detected 400 of 400 and fired none after unplanted. The AES opening was only checked by the front's own control (openssl CLI 3.5.7 against the kit).
 
-Candidatos ou hits: nenhum.
+Candidates or hits: none.
 
-### Correções ao report
+### Corrections to the report
 
-1. "A execução levou ~134 s de relógio (3 processos só na fase das bijeções)." → "~134 s de relógio, com 3 processos de trabalho na fase das bijeções, acima do limite de 2 da frente. A reprodução independente com 2 processos confirmou os números."
+1. "The run took ~134 s wall clock (3 processes only in the bijections phase)." → "~134 s wall clock, with 3 worker processes in the bijections phase, above the front's limit of 2. The independent reproduction with 2 processes confirmed the numbers."
 
-2. "Reprodução: `python solver/enxame_2026_09_18/ebcdic_decimal_inverso/busca.py --workers 3`" → usar `--workers 2`. Trocar também o default do argparse, se o script for reutilizado.
+2. "Reproduction: `python solver/enxame_2026_09_18/ebcdic_decimal_inverso/busca.py --workers 3`" → use `--workers 2`. Also change the argparse default, if the script is reused.
 
-3. Controle 4: "Em 6.000 inteiros de 1–240 B, `sucessor(n)` conferido por uma contagem posicional independente" → "Em 3.000 inteiros de 1–240 B, cada um nos dois repertórios (6.000 conferências), ...". O mesmo vale para a frase equivalente no campo controles.
+3. Control 4: "On 6,000 integers of 1–240 B, `sucessor(n)` checked by an independent positional count" → "On 3,000 integers of 1–240 B, each in both repertoires (6,000 checks), ...". The same applies to the equivalent sentence in the controls field.
 
-4. "Os hits da família literal para dbbi/orig com 0 ou 1 letra foram conferidos iguais aos da I1." → acrescentar "(os dois são vazios, então a conferência é trivial)".
+4. "The hits of the literal family for dbbi/orig with 0 or 1 letter were checked to be equal to those of I1." → add "(both are empty, so the check is trivial)".
 
-5. Inferência: "A leitura 'inteiro decimal com zeros substituídos → bytes → texto EBCDIC' fica excluída também na direção autêntica da fase 3.2, com a mesma cobertura do negativo de 16/09." → "... com a mesma cobertura da leitura por inteiro completo do negativo de 16/09 (13.063.864 configurações). As duas leituras por códigos concatenados de 16/09 (mínimos e 3 dígitos, 26.127.728 casos) seguem cobertas só no repertório direto."
+5. Inference: "The reading 'decimal integer with zeros replaced → bytes → EBCDIC text' is ruled out also in the authentic direction of phase 3.2, with the same coverage as the negative of 16/09." → "... with the same coverage as the full-integer reading of the 16/09 negative (13,063,864 configurations). The two readings by concatenated codes of 16/09 (minimal and 3 digits, 26,127,728 cases) remain covered only in the direct repertoire."
 
-6. "Controle 2: O repertório antigo é igual à tabela 1141 da cjs e à cp273 direta (98/98 bytes, 43 comuns)." → acrescentar: "O repertório inverso derivado da tabela 1141 é idêntico ao derivado do cp273 do Python (conferido na revisão). A visão cp273_inverse_view do oráculo duplo aceita também o 0xAF, porque troca o não codificável por '?'. Com esses 99 bytes, a I1 e a família literal também dão 0 aceitos (conferido na revisão; bijeções não refeitas)."
+6. "Control 2: The old repertoire equals the 1141 table of the cjs and the direct cp273 (98/98 bytes, 43 common)." → add: "The inverse repertoire derived from the 1141 table is identical to the one derived from Python's cp273 (checked in the review). The cp273_inverse_view of the double oracle also accepts 0xAF, because it swaps the non-encodable for '?'. With those 99 bytes, I1 and the literal family also give 0 accepted (checked in the review; bijections not redone)."
 
-7. Controle 3: "A direção da 3.2 reproduz o Beaufort (1.539 B, offset 447)." → acrescentar: "Só esse segmento foi transformado; os bytes 0–446 e o trecho depois do segmento do plaintext de 2.422 B são ASCII puro."
+7. Control 3: "The direction of 3.2 reproduces the Beaufort (1,539 B, offset 447)." → add: "Only that segment was transformed; bytes 0–446 and the stretch after the segment of the 2,422 B plaintext are pure ASCII."
 
-8. Controle 6 (ponte), sobre "recuperação ... pela enumeração direta (7/7 com ≤ 22 ocorrências)": acrescentar que a letra b do dbbi tem 25 ocorrências, fora do alcance desse controle. A cobertura dela vem da soma de controle e da reprodução independente, não do plantado.
+8. Control 6 (bridge), on "recovery ... by the direct enumeration (7/7 with ≤ 22 occurrences)": add that the letter b of the dbbi has 25 occurrences, beyond the reach of that control. Its coverage comes from the sum control and the independent reproduction, not from the planted one.
 
-9. Nulo/Inferência: pode entrar o dado empírico da revisão: "nos 33.819.184 inteiros, o mínimo é de 9 bytes não imprimíveis em 38 no repertório inverso (8 no direto). Nenhum inteiro chega perto de passar."
+9. Null/Inference: the review's empirical data may be added: "among the 33,819,184 integers, the minimum is 9 non-printable bytes out of 38 in the inverse repertoire (8 in the direct). No integer comes close to passing."
 
-10. Seção Cobertura, 'Oráculos': acrescentar "o trecho de main que leva um aceito ao C.testar e à privkey nunca rodou com dado; os controles só exercitaram os componentes (C.testar pela fase 2, fast_priv_scan plantado, try_password_all com blob do openssl)".
+10. Coverage section, 'Oracles': add "the stretch of main that takes an accepted to C.testar and to the privkey never ran on data; the controls only exercised the components (C.testar via phase 2, fast_priv_scan planted, try_password_all with the openssl blob)".
 
-Os demais números do findings_md foram reproduzidos exatamente e não precisam mudar: 33.819.184; as máscaras por letra; 17 nós; 184/764; 13.063.680/29.225.802; 98/43/55; 1.539/864; 12/26; 46 B, 26 fora, 111 dígitos; hashes.
+The remaining numbers of the findings_md were reproduced exactly and need not change: 33,819,184; the masks per letter; 17 nodes; 184/764; 13,063,680/29,225,802; 98/43/55; 1,539/864; 12/26; 46 B, 26 outside, 111 digits; hashes.
 
-## Nota do coordenador
+## Coordinator's note
 
-O revisor cita um limite de 2 processos, mas esse número veio de um erro no prompt de revisão,
-que trocava `WORKERS` por 2 no texto comum. O limite desta frente era **3 processos**, e ela o
-respeitou. A pressão de memória e de disco durante a campanha foi causada pela alocação do
-coordenador (20 workers ao todo numa máquina de 20 núcleos), não por esta frente. Ver
-[REPORT.md](../REPORT.md), seção "Processo".
+The reviewer cites a limit of 2 processes, but that number came from an error in the review prompt,
+which swapped `WORKERS` for 2 in the common text. This front's limit was **3 processes**, and it
+respected it. The memory and disk pressure during the campaign was caused by the coordinator's
+allocation (20 workers in total on a 20-core machine), not by this front. See
+[REPORT.md](../REPORT.md), section "Process".

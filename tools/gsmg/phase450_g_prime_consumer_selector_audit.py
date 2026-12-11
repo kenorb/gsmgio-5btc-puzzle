@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 450 -- oracle-free G-PRIME-001 consumer/selector sweep.
 
-`G-PRIME-001` (`doc/GSMG_OPEN_GAP_REGISTRY.md`) is the exact but unconsumed
+`G-PRIME-001` (`docs/GSMG_OPEN_GAP_REGISTRY.md`) is the exact but unconsumed
 Roman-rail correspondence: DBBI/FAED's Roman-letter projections, prefixed
 with the *Cosmic Duality* title's `C`, reproduce the fitted color-prime sums
 `CDI=401` (blue) and `CD=400` (yellow) (`roman_rail_prime_sum_audit.py`).
@@ -11,7 +11,7 @@ disclosed bounded family, and FEFE's fitted sum `73` is unexplained.
 
 This script does not re-derive 401/400/73 and does not invent a new decoder.
 It runs two bounded checks pre-registered in
-`doc/Brainstorms/2026-08-29 - Phase 450 G-PRIME-001 Consumer-Selector Sweep
+`docs/Brainstorms/2026-08-29 - Phase 450 G-PRIME-001 Consumer-Selector Sweep
 Protocol.md`:
 
 1. apply the exact winning rule (title `C` prefix, Roman-letter projection,

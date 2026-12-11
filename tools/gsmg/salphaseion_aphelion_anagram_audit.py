@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Test the `SalPhaseIon -> APHELION` sub-anagram reading (brainstorm item 1,
-`doc/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 1).
+`docs/GSMG_FRESH_BRAINSTORM_2026-08-06.md` section 1).
 
 Prior heading work (Phases 96-99, `salphaseion_title_rebus_audit.py`) tested an
 exact case-sensitive *replacement*: `SalPhaseIon` differs from `SALVATION` by

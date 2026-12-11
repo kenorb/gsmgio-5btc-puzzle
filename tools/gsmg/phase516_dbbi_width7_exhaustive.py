@@ -2,7 +2,7 @@
 """Phase 516 -- exhaustive-order transposition search applied to DBBI's own
 raw stream at width 7 (91 = 7 x 13, DBBI's only nontrivial rectangular
 factorization). Development pass for
-`doc/Brainstorms/2026-09-16 - Phase 516 DBBI Unrestricted-Order Transposition
+`docs/Brainstorms/2026-09-16 - Phase 516 DBBI Unrestricted-Order Transposition
 Scoping.md`.
 
 Two-stage architecture, chosen after a real self-test failure exposed the

@@ -58,7 +58,7 @@ def test_relative_markdown_links_resolve_from_both_locations():
 
 
 def test_link_depth_transform_round_trips():
-    sample = "[report](../../doc/example.md) and https://example.com"
+    sample = "[report](../../docs/example.md) and https://example.com"
     assert findings_store.shallow_relative_links(
         findings_store.deepen_relative_links(sample)
     ) == sample

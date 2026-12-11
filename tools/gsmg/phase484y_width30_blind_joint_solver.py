@@ -5,7 +5,7 @@ Development only: this module never imports FAED and never uses holdout data.
 
 Ported from phase484q_blind_joint_width19_solver.py for the complementary
 30-column orientation whose planted-board ceiling was validated in Phase
-484Y (doc/Brainstorms/2026-09-07 - Phase 484O Joint Board-Order Ceiling.md).
+484Y (docs/Brainstorms/2026-09-07 - Phase 484O Joint Board-Order Ceiling.md).
 Unlike the width-19 solver, the escape pair is not blindly searched: it is
 fixed to the frequency-established real pair `exact.PAIR` ({g,i}), matching
 phase484y_width30_feasibility_probe.py's convention, since the pair is a

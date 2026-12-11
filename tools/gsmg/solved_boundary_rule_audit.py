@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed 1 from doc/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
+"""Seed 1 from docs/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
 Portfolio.md: "Solved-boundary rule audit with leave-one-out stress tests."
 
 Question: do this project's candidate-construction habits (component order,

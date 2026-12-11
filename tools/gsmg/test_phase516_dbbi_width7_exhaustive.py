@@ -3,7 +3,7 @@
 function is the real correctness check (order recovery on synthetic
 plants) but costs ~19 minutes per trial due to the two-stage anneal search,
 so it is run manually and reported in the phase writeup rather than wired
-into this fast suite -- see doc/GSMG_PHASE516_DBBI_WIDTH7_UNRESTRICTED_AUDIT.md.
+into this fast suite -- see docs/GSMG_PHASE516_DBBI_WIDTH7_UNRESTRICTED_AUDIT.md.
 """
 
 import sys

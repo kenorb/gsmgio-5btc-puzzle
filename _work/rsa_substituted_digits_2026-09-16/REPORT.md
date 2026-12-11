@@ -1,122 +1,126 @@
-# RSA por caractere com os dígitos desconhecidos
+# Per-character RSA with unknown digits
 
-**Atualização posterior em 16/09/2026:** os sessenta casos limitados abaixo
-foram concluídos por enumeração exata e conferência independente: 58
-incompatíveis e dois compatíveis. O estado atual está no
-[report de conclusão](../rsa_pending_dfa_2026-09-16/REPORT.md).
-Este documento e `final_status.json` preservam os números da rodada anterior.
+**Later update on 16/09/2026:** the sixty limited cases below were
+concluded by exact enumeration and independent checking: 58 incompatible
+and two compatible. The current state is in the
+[conclusion report](../rsa_pending_dfa_2026-09-16/REPORT.md).
+This document and `final_status.json` preserve the numbers of the
+previous round.
 
-**Nenhuma senha final encontrada.** O teste de textos só com letras e
-espaços foi concluído e conferido. Para o repertório ASCII mais amplo,
-sessenta modelos continuam inconclusivos. Todos os processos desta rodada
-terminaram; não há busca em execução.
+**No final password found.** The test of texts with only letters and
+spaces was completed and checked. For the broader ASCII repertoire,
+sixty models remain inconclusive. All processes of this round finished;
+there is no search running.
 
-## Premissa removida
+## Premise removed
 
-A [rodada anterior](../rsa_color_blocks_2026-09-16/REPORT.md) mantinha
-`a=1,…,i=9`. Esta permite **qualquer bijeção** desses nove símbolos para
-os dígitos positivos e, adicionalmente, até duas letras podendo valer zero
-independentemente em cada ocorrência. A busca constrói o mapa ao percorrer
-os números; não presume os valores b=2/e=5/f=6 nesta ampliação.
+The [previous round](../rsa_color_blocks_2026-09-16/REPORT.md) kept
+`a=1,…,i=9`. This one allows **any bijection** of those nine symbols to
+the positive digits and, additionally, up to two letters allowed to be
+zero independently at each occurrence. The search builds the map while
+walking through the numbers; it does not assume the values
+b=2/e=5/f=6 in this extension.
 
-São os mesmos módulos de fatores primos RGB, acrescidos de `47·23`, e
-todas as classes invertíveis de expoentes: 26.473 pares módulo/expoente.
-DBBI/FAED, dois sentidos e decimal mínimo/preenchido dão oito configurações
-por par. Cada uma foi examinada em dois repertórios:
+They are the same RGB prime-factor moduli, plus `47·23`, and all
+invertible classes of exponents: 26,473 modulus/exponent pairs.
+DBBI/FAED, two senses and minimal/padded decimal give eight
+configurations per pair. Each was examined in two repertoires:
 
-- letras A–Z/a–z e espaço;
-- ASCII 32–126, TAB, LF e CR.
+- letters A–Z/a–z and space;
+- ASCII 32–126, TAB, LF and CR.
 
-Isso dá **423.568 decisões de existência**, cada uma abrangendo o espaço
-de bijeções e escolhas de zero. Não são 423.568 tentativas de senha.
-Mantém-se um caractere por bloco modular; blocos maiores e outros módulos
-ficam fora deste teste.
+This gives **423,568 existence decisions**, each covering the space of
+bijections and zero choices. They are not 423,568 password attempts.
+One character per modular block is kept; larger blocks and other moduli
+are outside this test.
 
-## Busca e verificações
+## Search and verifications
 
-O primeiro programa unifica relações símbolo/dígito por palavras decimais,
-memoriza estados impossíveis e usa um limite de 50.000 estados por busca.
-Estados que atingem esse limite são registrados como **inconclusivos**.
-Houve doze controles com mensagens plantadas e dezesseis casos pequenos
-conferidos por enumeração de bijeções, máscaras e separações.
+The first program unifies symbol/digit relations per decimal words,
+memoizes impossible states and uses a limit of 50,000 states per search.
+States that reach that limit are recorded as **inconclusive**.
+There were twelve controls with planted messages and sixteen small cases
+checked by enumeration of bijections, masks and segmentations.
 
-O verificador independente calcula os códigos com BigInt e procura
-palavras pelo fim do campo, usando atribuições em strings em vez do mapa
-numérico do produtor. Recifrou as testemunhas e confirmou todas as
-423.120 negativas iniciais. Também resolveu parte dos casos antes
-inconclusivos; seu limite de 500.000 estados continua explícito.
+The independent verifier computes the codes with BigInt and searches
+words from the end of the field, using string assignments instead of the
+producer's numeric map. It re-encrypted the witnesses and confirmed all
+423,120 initial negatives. It also resolved part of the previously
+inconclusive cases; its limit of 500,000 states remains explicit.
 
-As doze pendências de letras/espaços foram concluídas por uma ampliação
-do primeiro método e confirmadas pelo segundo. Os maiores casos dessa
-ampliação usaram 125.815 estados; nenhuma testemunha alfabética apareceu.
-Uma rodada adicional examinou 271 pendências ASCII. Onze negativas que
-ainda faltava conferir foram reproduzidas pelo verificador independente
-com a direção de palavras invertida.
+The twelve letters/spaces pending cases were concluded by an extension
+of the first method and confirmed by the second. The largest cases of
+that extension used 125,815 states; no alphabetic witness appeared.
+An additional round examined 271 ASCII pending cases. Eleven negatives
+that still needed checking were reproduced by the independent verifier
+with the word direction reversed.
 
-## Contradição dos blocos de dois dígitos
+## Contradiction of the two-digit blocks
 
-Para `n=74`, todos os números cifrados estão abaixo de 74. Se eles são
-preenchidos com zero até dois dígitos, cada par consecutivo de FAED é
-um bloco. Em ambos os sentidos, todas as nove letras aparecem na primeira
-posição e cada uma possui pelo menos sete letras diferentes depois dela.
+For `n=74`, all ciphertext numbers are below 74. If they are zero-padded
+to two digits, each consecutive pair of FAED is a block. In both senses,
+all nine letters appear in the first position and each one has at least
+seven different letters after it.
 
-As letras atribuídas a 8 e 9 precisam ser zeráveis quando aparecem na
-primeira posição: um número `8x` ou `9x` não cabe. Isso consome as duas
-letras zeráveis. A letra atribuída a 7 permanece 7 e só permite os números
-70–73; suas vizinhas podem ser as letras de 1, 2, 3 e as duas zeráveis.
-São no máximo cinco vizinhas, contradizendo o mínimo sete observado.
+The letters assigned to 8 and 9 must be zeroable when they appear in the
+first position: a number `8x` or `9x` does not fit. This consumes the two
+zeroable letters. The letter assigned to 7 remains 7 and only allows the
+numbers 70–73; its neighbors can be the letters of 1, 2, 3 and the two
+zeroable ones. There are at most five neighbors, contradicting the
+observed minimum of seven.
 
-Essa prova independe do expoente, do repertório de plaintext e da busca.
-Abrange 48 decisões, incluindo 24 antes inconclusivas. Outra implementação
-recalculou os pares e o limite de cinco.
-[Certificado](pair_capacity_certificate.json),
-[conferência independente](pair_capacity_verification.json).
+This proof is independent of the exponent, of the plaintext repertoire
+and of the search. It covers 48 decisions, including 24 previously
+inconclusive ones. Another implementation recomputed the pairs and the
+limit of five.
+[Certificate](pair_capacity_certificate.json),
+[independent check](pair_capacity_verification.json).
 
-## Estado consolidado
+## Consolidated state
 
-| Repertório | Excluídos e conferidos | Compatíveis | Inconclusivos |
+| Repertoire | Excluded and checked | Compatible | Inconclusive |
 |---|---:|---:|---:|
-| Letras e espaços | 211784 | 0 | 0 |
+| Letters and spaces | 211784 | 0 | 0 |
 | ASCII/TAB/LF/CR | 211666 | 58 | 60 |
 
-Não há negativas aguardando conferência independente. Os sessenta casos
-abertos e seus parâmetros estão em [final_status.json](final_status.json).
-As saídas compatíveis não são texto reconhecível e não excluem outras
-possibilidades de separação dentro do mesmo modelo.
+There are no negatives awaiting independent checking. The sixty open
+cases and their parameters are in [final_status.json](final_status.json).
+The compatible outputs are not recognizable text and do not rule out
+other segmentation possibilities within the same model.
 
-## Autenticação das testemunhas
+## Authentication of the witnesses
 
-Foram recifradas 71 testemunhas guardadas, produzindo 57 textos distintos.
-Só essas testemunhas foram usadas como candidatas; não se enumeraram todos
-os textos dos modelos compatíveis.
+The 71 saved witnesses were re-encrypted, producing 57 distinct texts.
+Only those witnesses were used as candidates; not all texts of the
+compatible models were enumerated.
 
-- 114 senhas diretas/SHA256 hexadecimal, testadas nos três blobs com
-  EVP_BytesToKey SHA256 e MD5: **684 decisões AES**.
-- Um padding aceito, com 36,71% dos bytes no repertório imprimível ampliado;
-  não é uma senha autenticada.
-- **212 escalares distintos**, derivados por SHA256 e por janelas de
-  32 bytes do corpo com padding aceito, nas duas ordens de bytes:
-  nenhum corresponde à chave pública do prêmio ou ao seu negativo.
+- 114 direct/hexadecimal-SHA256 passwords, tested against the three blobs
+  with EVP_BytesToKey SHA256 and MD5: **684 AES decisions**.
+- One accepted padding, with 36.71% of the bytes in the extended
+  printable repertoire; it is not an authenticated password.
+- **212 distinct scalars**, derived by SHA256 and by windows of
+  32 bytes of the body with accepted padding, in both byte orders:
+  none matches the prize public key or its negative.
 
-Python/PyCryptodome reproduziu todas as decisões AES e o conjunto de
-escalares; coincurve/libsecp256k1 repetiu as comparações. A senha conhecida
-da fase 3.2 recuperou o plaintext de controle, e o HASH160 da chave pública
-de referência foi recalculado.
-[Testes](candidate_auth.json), [conferência](candidate_auth_verification.json).
+Python/PyCryptodome reproduced all AES decisions and the scalar set;
+coincurve/libsecp256k1 repeated the comparisons. The known phase 3.2
+password recovered the control plaintext, and the HASH160 of the
+reference public key was recomputed.
+[Tests](candidate_auth.json), [check](candidate_auth_verification.json).
 
-## Artefatos
+## Artifacts
 
-- [Especificação](spec.json), [primeira busca](summary.json),
-  [verificação principal](verification.json).
-- [Pendências de letras concluídas](letters_followup.jsonl),
-  [rodada ASCII adicional](ascii_followup.jsonl),
-  [onze negativas adicionais conferidas](negative_followup_verification.jsonl).
-- [Estado antes da última conferência](consolidation.json) e
-  [estado final desta rodada](final_status.json).
-- [Buscador](../../solver/rsa_substituted_digits.cjs),
-  [verificador independente](../../solver/verify_rsa_substituted_digits.cjs),
-  [consolidação e autenticação](../../solver/rsa_substituted_oracles.cjs).
+- [Specification](spec.json), [first search](summary.json),
+  [main verification](verification.json).
+- [Concluded letters pending cases](letters_followup.jsonl),
+  [additional ASCII round](ascii_followup.jsonl),
+  [eleven additional negatives checked](negative_followup_verification.jsonl).
+- [State before the last check](consolidation.json) and
+  [final state of this round](final_status.json).
+- [Searcher](../../solver/rsa_substituted_digits.cjs),
+  [independent verifier](../../solver/verify_rsa_substituted_digits.cjs),
+  [consolidation and authentication](../../solver/rsa_substituted_oracles.cjs).
 
-Os produtores recusam sobrescrever registros. Os sessenta casos inconclusivos
-não devem ser descritos como rejeitados. Mesmo o fechamento de um modelo
-não excluiria outras codificações ou forneceria a senha final por si só.
+The producers refuse to overwrite records. The sixty inconclusive cases
+must not be described as rejected. Even the closing of a model would not
+rule out other encodings or by itself provide the final password.

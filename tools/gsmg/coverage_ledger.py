@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seed 4 from doc/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
+"""Seed 4 from docs/Brainstorms/2026-08-20 - Post-Phase-340 Future Search
 Portfolio.md: "content-addressed decrypt transcript and coverage ledger,"
 scoped down per the user's explicit 2026-08-20 instruction to *only* the
 minimal coverage ledger half of that idea -- no plaintext transcript

@@ -1,153 +1,153 @@
-# Somas das cores como chave decimal: todos os pesos inteiros
+# Color sums as decimal key: all integer weights
 
-16/09/2026. **Nenhuma senha final ou chave do prêmio recuperada.** Esta
-rodada cobre todos os pesos inteiros fixos de azul e amarelo numa operação
-específica: somas de linhas/colunas, usadas como chave aditiva periódica
-dígito a dígito, antes da conversão do número decimal inteiro em bytes.
+16/09/2026. **No final password or prize key recovered.** This
+round covers all the fixed integer weights of blue and yellow in one
+specific operation: row/column sums, used as a periodic additive
+key digit by digit, before the conversion of the whole decimal number into bytes.
 
-FAED não tem nenhuma saída de sete bits nesse modelo. DBBI tem 39 saídas,
-todas com controles além de TAB/LF/CR. Elas foram conferidas e submetidas
-aos blobs originais e à chave pública-alvo, sem resultado autenticado.
+FAED has no seven-bit output in this model. DBBI has 39 outputs,
+all with controls beyond TAB/LF/CR. They were checked and submitted
+to the original blobs and the target public key, with no authenticated result.
 
-## Motivação e redução finita
+## Motivation and finite reduction
 
-As fontes primárias locais dão três motivos para examinar essa composição:
-`matrixsumlist` na página, a associação de números a azul/amarelo na
-mensagem #1710 do criador, de 14/01/2020, e a confirmação de primos e
-zeragem na #8000, de 26/12/2021. Elas **não estabelecem a operação de
-adição decimal**. Os trechos estão em
+The local primary sources give three reasons to examine this composition:
+`matrixsumlist` on the page, the association of numbers with blue/yellow in
+the creator's message #1710, of 14/01/2020, and the confirmation of primes and
+zeroing in #8000, of 26/12/2021. They **do not establish the decimal
+addition operation**. The excerpts are in
 [primary_clues.json](../review_2026-09-11/primary_clues.json).
 
-Os testes de chaves decimais anteriores usavam conjuntos finitos de listas
-e pesos particulares, incluindo códigos de cores e primos selecionados.
-Aqui, não é necessário escolher um teto para os números das cores.
+The previous decimal key tests used finite sets of lists
+and particular weights, including color codes and selected primes.
+Here, there is no need to choose a ceiling for the numbers of the colors.
 
-Uma soma de linha ou coluna tem a forma
+A row or column sum has the form
 
 ```text
 S_i = B_i × p + Y_i × q + K_i × b + W_i × w
 ```
 
-`B_i`, `Y_i`, `K_i` e `W_i` contam células azuis, amarelas, pretas e brancas.
-Os números `p` e `q` são fixos por cor. Os valores de preto e branco,
-`b` e `w`, pertencem independentemente a `{0,1}`. Isso considera os bits
-originais, invertidos, todos zero ou todos um, nas células sem cor.
+`B_i`, `Y_i`, `K_i` and `W_i` count blue, yellow, black and white cells.
+The numbers `p` and `q` are fixed per color. The black and white values,
+`b` and `w`, belong independently to `{0,1}`. This considers the
+original bits, inverted, all zero or all one, in the cells without color.
 
-Se a soma é usada módulo 10, apenas `p mod 10` e `q mod 10` importam.
-Portanto, os **100 pares de restos de 0 a 9** cobrem todos os pares de
-inteiros, inclusive primos de qualquer tamanho e valores negativos.
-Não se está afirmando que números compostos sejam primos: testa-se um
-conjunto maior que inclui todos os possíveis pesos primos.
+If the sum is used mod 10, only `p mod 10` and `q mod 10` matter.
+Therefore, the **100 remainder pairs from 0 to 9** cover all the pairs of
+integers, including primes of any size and negative values.
+It is not being claimed that composite numbers are primes: a
+larger set is tested that includes all the possible prime weights.
 
-Essa redução vale para **essa operação modular**, não para concatenar as
-representações decimais das somas completas, calcular seu SHA256 ou usar
-as somas como outros tipos de chave.
+That reduction holds for **that modular operation**, not for concatenating the
+decimal representations of the full sums, computing their SHA256 or using
+the sums as other kinds of key.
 
-## Modelo completo
+## Full model
 
-Usa-se a matriz original 14×14, com 101 bits um e as posições de cores
-conferidas. Para cada combinação de quatro fundos e cem pares de restos:
+The original 14×14 matrix is used, with 101 one-bits and the checked color
+positions. For each combination of four backgrounds and one hundred remainder pairs:
 
-1. Calcular as 14 somas de linhas ou as 14 somas de colunas.
-2. Reduzir cada soma módulo 10, considerar ambas as direções da lista e
-   todos os 14 alinhamentos cíclicos.
-3. Repetir essa lista ao longo de todo DBBI ou FAED.
-4. Aplicar `P = C + K`, `P = C - K` ou `P = K - C`, dígito a dígito,
-   sempre módulo 10. Não há transporte entre casas decimais.
-5. Usar `a=1..i=9` em `C`, permitindo que qualquer **uma** das nove letras
-   também represente zero, independentemente por ocorrência.
-6. Examinar o campo inteiro original e invertido. Interpretar `P` como
-   um único número decimal e exigir que todos os bytes mínimos estejam
-   abaixo de 128. Nenhuma posição é descartada.
+1. Compute the 14 row sums or the 14 column sums.
+2. Reduce each sum mod 10, consider both directions of the list and
+   all the 14 cyclic alignments.
+3. Repeat that list along the whole DBBI or FAED.
+4. Apply `P = C + K`, `P = C - K` or `P = K - C`, digit by digit,
+   always mod 10. There is no carry between decimal places.
+5. Use `a=1..i=9` in `C`, allowing any **one** of the nine letters
+   to also represent zero, independently per occurrence.
+6. Examine the whole field original and reversed. Interpret `P` as
+   a single decimal number and require all the minimal bytes to be
+   below 128. No position is discarded.
 
-As operações iguais são reunidas na forma `P_i = s × C_i + t_i (mod 10)`,
-com `s` igual a 1 ou −1 e `t` de comprimento 14. Essa deduplicação preserva
-todos os resultados possíveis da família declarada.
+Equal operations are gathered in the form `P_i = s × C_i + t_i (mod 10)`,
+with `s` equal to 1 or −1 and `t` of length 14. That deduplication preserves
+all the possible results of the declared family.
 
-## Resultados completos
+## Full results
 
-| Medida | Total |
+| Measure | Total |
 |---|---:|
-| Construções de chave | 22.400 |
-| Chaves distintas | 22.038 |
-| Operadores distintos após reunir equivalências | 60.695 |
-| Operador × campo × sentido | 242.780 |
-| Casos incluindo as nove letras zeráveis | 2.185.020 |
-| Casos completos | 2.185.020 |
-| Nós de busca | 6.888.788 |
-| Certificados de exclusão | 4.536.865 |
-| Saídas de sete bits de FAED | 0 |
-| Saídas de sete bits de DBBI | 39 |
-| Casos interrompidos | 0 |
+| Key constructions | 22,400 |
+| Distinct keys | 22,038 |
+| Distinct operators after gathering equivalences | 60,695 |
+| Operator × field × direction | 242,780 |
+| Cases including the nine zeroable letters | 2,185,020 |
+| Complete cases | 2,185,020 |
+| Search nodes | 6,888,788 |
+| Exclusion certificates | 4,536,865 |
+| Seven-bit outputs of FAED | 0 |
+| Seven-bit outputs of DBBI | 39 |
+| Interrupted cases | 0 |
 
-As 39 saídas são bytes distintos: 18 na ordem original de DBBI e 21 na
-inversa, sempre permitindo `b=0/2`. Nenhuma consiste somente em ASCII
-imprimível e TAB/LF/CR. A melhor fração imprimível, 94,74%, ainda corresponde
-a uma sequência de símbolos desconexos com controles; não é uma mensagem.
+The 39 outputs are distinct bytes: 18 in the original order of DBBI and 21 in the
+reverse, always allowing `b=0/2`. None consists only of printable
+ASCII and TAB/LF/CR. The best printable fraction, 94.74%, still corresponds
+to a sequence of disconnected symbols with controls; it is not a message.
 
-A condição de sete bits não muda com a inversão da ordem dos bytes.
-Por isso, as 39 saídas foram consideradas nas duas ordens para os testes
-seguintes, dando **78 materiais distintos**.
+The seven-bit condition does not change with the reversal of the byte order.
+Therefore, the 39 outputs were considered in both orders for the
+following tests, giving **78 distinct materials**.
 
-## Verificação e oráculos
+## Verification and oracles
 
-O verificador independente reconstruiu matrizes numéricas explícitas,
-todas as listas e todos os operadores. O buscador usa coeficientes de
-contagens; o verificador soma as células da matriz. Os dois concordam
-sobre a família completa.
+The independent verifier rebuilt explicit numeric matrices,
+all the lists and all the operators. The searcher uses coefficients of
+counts; the verifier sums the cells of the matrix. The two agree
+on the complete family.
 
-Para cada caso, o verificador regenerou os domínios de dígitos, contou os
-inteiros de sete bits em cada intervalo excluído e conferiu que os prefixos
-de máscara não se sobrepõem e cobrem todas as atribuições. Também refez
-cada um dos 39 candidatos. **Todos os 2.185.020 casos e 4.536.865
-certificados foram conferidos, sem divergência.**
+For each case, the verifier regenerated the digit domains, counted the
+seven-bit integers in each excluded interval and checked that the mask
+prefixes do not overlap and cover all the assignments. It also redid
+each of the 39 candidates. **All the 2,185,020 cases and 4,536,865
+certificates were checked, without divergence.**
 
-Controles: 90 comparações do buscador otimizado com o algoritmo anterior,
-54 recuperações de mensagens plantadas, enumeração independente de
-65.536 inteiros pequenos e contagens em 300 larguras maiores.
+Controls: 90 comparisons of the optimized searcher with the previous
+algorithm, 54 recoveries of planted messages, independent enumeration of
+65,536 small integers and counts at 300 larger widths.
 
-Cada material foi usado diretamente e como SHA256 hexadecimal nos blobs
-SMALL, TAIL32 e COSMIC, com EVP-SHA256 e EVP-MD5:
+Each material was used directly and as hexadecimal SHA256 on the
+SMALL, TAIL32 and COSMIC blobs, with EVP-SHA256 and EVP-MD5:
 
-- **156 senhas distintas, 936 decisões AES**.
-- Dois paddings aceitos: COSMIC/MD5 e TAIL32/SHA256. Seus corpos completos
-  têm, respectivamente, 37,23% e 46,84% de bytes imprimíveis ou whitespace.
-  Não foi identificada estrutura que autentique essas aberturas.
-- **356 escalares distintos válidos**, provenientes dos SHA256 dos
-  materiais e de todas as janelas contíguas de 32 bytes, foram confrontados
-  com a chave pública do prêmio e sua negação: zero correspondências.
+- **156 distinct passwords, 936 AES decisions**.
+- Two paddings accepted: COSMIC/MD5 and TAIL32/SHA256. Their full
+  bodies have, respectively, 37.23% and 46.84% of printable or whitespace bytes.
+  No structure was identified that authenticates those openings.
+- **356 distinct valid scalars**, coming from the SHA256 of the
+  materials and from all the contiguous 32-byte windows, were checked
+  against the prize's public key and its negation: zero matches.
 
-Uma segunda implementação com PyCryptodome 3.23.0 e coincurve 21.0.0
-conferiu **todas as decisões AES**, inclusive rejeições, os dois corpos
-com padding e todos os pontos da curva. A fase 3.2 conhecida e o gerador
-secp256k1 serviram como controles positivos. A chave pública-alvo foi
-convertida independentemente para `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`.
+A second implementation with PyCryptodome 3.23.0 and coincurve 21.0.0
+checked **all the AES decisions**, including rejections, the two
+bodies with padding and all the curve points. The known phase 3.2 and the
+secp256k1 generator served as positive controls. The target public key was
+independently converted into `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`.
 
-O padding isolado não demonstra uma senha correta. Da mesma forma, a
-ausência de texto de sete bits não exclui um intermediário binário ou
-uma representação diferente.
+Isolated padding does not demonstrate a correct password. Likewise, the
+absence of seven-bit text does not rule out a binary intermediate or
+a different representation.
 
-## Alcance e reprodução
+## Scope and reproduction
 
-O resultado elimina a leitura de FAED como texto de sete bits nesta
-família, independentemente dos pesos inteiros fixos escolhidos para azul
-e amarelo. Não identifica o papel pretendido de `matrixsumlist`.
+The result eliminates the reading of FAED as seven-bit text in this
+family, regardless of the fixed integer weights chosen for blue
+and yellow. It does not identify the intended role of `matrixsumlist`.
 
-Continuam fora do alcance pesos diferentes por célula, outros pesos de
-preto/branco, alfabetos diferentes de `a=1..i=9`, mais de uma letra
-zerável, concatenação das somas completas, transporte decimal, operações
-não aditivas, outras rotas e representações finais diferentes.
+Still out of scope: different weights per cell, other black/white
+weights, alphabets other than `a=1..i=9`, more than one
+zeroable letter, concatenation of the full sums, decimal carry, non-additive
+operations, other routes and different final representations.
 
 ```powershell
 node solver/color_residue_decimal.cjs
 node solver/verify_color_residue_decimal.cjs
 ```
 
-Artefatos: [especificação](spec.json), [operadores](operators.json.gz),
-[casos e certificados](cases.jsonl.gz), [resumo](summary.json),
-[39 candidatos](candidates.json), [testes AES e escalares](oracles.json),
-[verificação estrutural](verification.json),
-[verificação com bibliotecas independentes](oracle_verification.json).
+Artifacts: [specification](spec.json), [operators](operators.json.gz),
+[cases and certificates](cases.jsonl.gz), [summary](summary.json),
+[39 candidates](candidates.json), [AES tests and scalars](oracles.json),
+[structural verification](verification.json),
+[verification with independent libraries](oracle_verification.json).
 
-Programas: [buscador](../../solver/color_residue_decimal.cjs) e
-[verificador](../../solver/verify_color_residue_decimal.cjs).
+Programs: [searcher](../../solver/color_residue_decimal.cjs) and
+[verifier](../../solver/verify_color_residue_decimal.cjs).

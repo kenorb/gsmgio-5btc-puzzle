@@ -1,111 +1,111 @@
-# Enxame de 18/09 — lacunas reproduzidas e hipóteses novas
+# Swarm of 18/09 — gaps reproduced and new hypotheses
 
-**Estado: concluída; puzzle não resolvido.** Nenhuma abertura AES, nenhum candidato e nenhuma
-chave dos dois alvos. Coordenador: Claude Code, branch `claude/enxame-2026-09-18`. O Codex Astra
-entrou como lente independente de ideação. Contrato em [`spec.json`](spec.json).
+**Status: completed; puzzle unsolved.** No AES opening, no candidate, and no
+key of the two targets. Coordinator: Claude Code, branch `claude/enxame-2026-09-18`. The Codex Astra
+joined as an independent ideation lens. Contract in [`spec.json`](spec.json).
 
-## Por que houve campanha
+## Why there was a campaign
 
-Não havia insumo novo do criador: o monitor de 17/09 mostra o site sem mudança, e os exports até
-17/09 não têm falas dele. A regra 3 admite duas outras entradas, e a campanha usou as duas:
+There was no new input from the creator: the monitor of 17/09 shows the site unchanged, and the exports up to
+17/09 have no statements from him. Rule 3 admits two other inputs, and the campaign used both:
 
-- a lacuna declarada em `ENDGAME.md` §3.13;
-- famílias ausentes da §4 com prior compatível com a regra 4.
+- the gap declared in `ENDGAME.md` §3.13;
+- families absent from §4 with prior compatible with rule 4.
 
-## Método
+## Method
 
-1. **Ideação.** Sete lentes independentes propuseram hipóteses finitas: seis do Claude e o Codex
+1. **Ideation.** Seven independent lenses proposed finite hypotheses: six from Claude and the Codex
    via `tools/codex_pair.py`.
-2. **Gate.** Um verificador adversarial por hipótese procurou cobertura prévia no repositório e
-   estimou prior e custo. Tabela completa em [`ideacao/FINDINGS.md`](ideacao/FINDINGS.md).
-3. **Teste.** Cada frente começou reproduzindo a lacuna ou o bug alegado e só então rodou a
-   enumeração, com controle positivo, nulo e contagens reconciliadas.
-4. **Revisão.** Um revisor adversarial por frente releu código e saídas e refez amostras com
-   implementação independente: biblioteca `cryptography`, `openssl` 3.5.7 CLI e `python-ecdsa`.
-   Cada `FINDINGS.md` traz a revisão anexada, e as correções do revisor prevalecem.
+2. **Gate.** One adversarial verifier per hypothesis searched for prior coverage in the repository and
+   estimated prior and cost. Full table in [`ideacao/FINDINGS.md`](ideacao/FINDINGS.md).
+3. **Test.** Each front began by reproducing the claimed gap or bug and only then ran the
+   enumeration, with positive control, null, and reconciled counts.
+4. **Review.** One adversarial reviewer per front re-read code and outputs and redid samples with
+   independent implementation: `cryptography` library, `openssl` 3.5.7 CLI, and `python-ecdsa`.
+   Each `FINDINGS.md` carries the review attached, and the reviewer's corrections prevail.
 
-As 13 hipóteses das lentes do Claude caíram no gate, todas com prior 1 ou 2 e âncora fraca nas
-fontes. Os verificadores, porém, reproduziram de passagem três lacunas de oráculo. As quatro
-hipóteses do Codex eram lacunas de implementação ou de fluxo, e todas se reproduziram.
+The 13 hypotheses of the Claude lenses fell at the gate, all with prior 1 or 2 and weak anchoring in the
+sources. The verifiers, however, incidentally reproduced three oracle gaps. The four
+Codex hypotheses were implementation or workflow gaps, and all of them reproduced.
 
-## Resultados
+## Results
 
-| Frente | Lacuna | Cobertura | Resultado | Revisão |
+| Front | Gap | Coverage | Result | Review |
 |---|---|---|---|---|
-| [`lacuna_cp273_utf16`](lacuna_cp273_utf16/FINDINGS.md) | §3.13: corpus da §3.11 sem cp273 inversa nem UTF-16 | 1.894.673 conteúdos × 6 visões; 710.313 hex64 e 3 WIF contra os dois alvos | 0 hits; 13.970 sinais, todos artefatos provados | controles no mesmo caminho |
-| [`ebcdic_decimal_inverso`](ebcdic_decimal_inverso/FINDINGS.md) | Codex I1: busca decimal→EBCDIC podava pelo repertório da direção cp273 errada (`ebcdic_decimal.cjs:11`), com falso negativo demonstrado | 33.819.184 inteiros de `dbbi` (uma letra zerável) + 13.063.864 configurações (literal e 9! bijeções) no repertório correto | 0 textos aceitos; nenhum AES a rodar | negativo confirmado |
-| [`faed_selecao_sha256`](faed_selecao_sha256/FINDINGS.md) | Codex I2: seleções de 256 bits de `faed` nunca usadas como pré-imagem de senha nem contra `17ucy` | 47.862 valores → 191.364 senhas, 1.148.184 AES; 95.723 escalares | 0 candidatos; 4.434 paddings no nível do acaso | negativo confirmado |
-| [`lista_mais_fala`](lista_mais_fala/FINDINGS.md) | Codex I3: lista numérica + fala antes de "choice", nunca compostas | 270 bases × 233 recortes e extensões: 474.120 senhas, 2.844.720 AES | 0 candidatos | negativo confirmado |
-| [`cbc_sem_padding`](cbc_sem_padding/FINDINGS.md) | §3.13: CBC sem PKCS7; Codex I4 | (A) 10.080 senhas em SMALL/TAIL32 sem unpad, 3.951.360 checagens raw32 BE/LE; (B) COSMIC por bloco sobre 1.272.149 formas × 2 KDF | 0 sinais, 0 hits | com ressalvas: o revisor refez os controles pelo caminho real |
-| [`retro_17ucy`](retro_17ucy/FINDINGS.md) | §3.11: escalares históricos comparados só com `1GSMG` | 17 fontes, 11.188.119 escalares válidos (F6 completa, brainwallets, corpus de 466.310 bases, 6 famílias `.cjs`, `prime_host`, `select256`) | 0 hits | com ressalvas de cobertura declarada |
-| [`orfaos_temp`](orfaos_temp/FINDINGS.md) | plaintexts de 17/09 que ficaram em `%TEMP%` e nenhuma re-varredura leu | 152.952 conteúdos (150.381 inéditos); 150.230.638 janelas raw32 BE+LE; 6 visões; 1.153.925 testes de brainwallet | 0 hits; 177 sinais, todos explicados | com ressalvas; o revisor refez a camada A inteira |
+| [`lacuna_cp273_utf16`](lacuna_cp273_utf16/FINDINGS.md) | §3.13: corpus of §3.11 without inverse cp273 nor UTF-16 | 1,894,673 contents × 6 views; 710,313 hex64 and 3 WIF against the two targets | 0 hits; 13,970 signals, all proven artifacts | controls on the same path |
+| [`ebcdic_decimal_inverso`](ebcdic_decimal_inverso/FINDINGS.md) | Codex I1: decimal→EBCDIC search pruned by the repertoire of the wrong cp273 direction (`ebcdic_decimal.cjs:11`), with a demonstrated false negative | 33,819,184 integers of `dbbi` (one zeroable letter) + 13,063,864 configurations (literal and 9! bijections) in the correct repertoire | 0 accepted texts; no AES to run | negative confirmed |
+| [`faed_selecao_sha256`](faed_selecao_sha256/FINDINGS.md) | Codex I2: 256-bit selections of `faed` never used as password pre-image nor against `17ucy` | 47,862 values → 191,364 passwords, 1,148,184 AES; 95,723 scalars | 0 candidates; 4,434 paddings at the chance level | negative confirmed |
+| [`lista_mais_fala`](lista_mais_fala/FINDINGS.md) | Codex I3: numeric list + statement before "choice", never composed | 270 bases × 233 cuts and extensions: 474,120 passwords, 2,844,720 AES | 0 candidates | negative confirmed |
+| [`cbc_sem_padding`](cbc_sem_padding/FINDINGS.md) | §3.13: CBC without PKCS7; Codex I4 | (A) 10,080 passwords in SMALL/TAIL32 without unpad, 3,951,360 raw32 BE/LE checks; (B) COSMIC per block over 1,272,149 forms × 2 KDF | 0 signals, 0 hits | with caveats: the reviewer redid the controls through the real path |
+| [`retro_17ucy`](retro_17ucy/FINDINGS.md) | §3.11: historical scalars compared only with `1GSMG` | 17 sources, 11,188,119 valid scalars (F6 complete, brainwallets, corpus of 466,310 bases, 6 `.cjs` families, `prime_host`, `select256`) | 0 hits | with declared-coverage caveats |
+| [`orfaos_temp`](orfaos_temp/FINDINGS.md) | plaintexts of 17/09 that stayed in `%TEMP%` and that no re-sweep read | 152,952 contents (150,381 new); 150,230,638 raw32 BE+LE windows; 6 views; 1,153,925 brainwallet tests | 0 hits; 177 signals, all explained | with caveats; the reviewer redid layer A entirely |
 
-Ao todo foram 6.577.522 decisões AES reais e cerca de 168 milhões de testes de privkey contra os
-dois alvos. São testes, não chaves distintas: há sobreposição entre frentes, declarada em cada uma.
+In total there were 6,577,522 real AES decisions and about 168 million privkey tests against the
+two targets. These are tests, not distinct keys: there is overlap between fronts, declared in each one.
 
-## Fatos novos
+## New facts
 
-1. **Correção de rótulo.** O corpus da §3.11 não é só de plaintexts AES. O `collect()` recolhe
-   todo campo `hex` de `_work/**`, o que inclui materiais de decodificadores e pré-imagens.
-2. **Bug de recoleta.** A recoleta da §3.11 separa linhas com `str.splitlines()`, que também
-   quebra em `\x85` e em U+2028/2029 dentro dos campos `head`, e os pedaços caem num `except`
-   silencioso. São 7.279 linhas em 62 arquivos e 772 conteúdos ausentes. Todos estão nos corpora
-   da §3.12/§3.13, mas não passaram pelas visões cp273 direta e UTF-16.
-3. **Lacuna irmã.** `solver/ebcdic_codepoints.cjs:7` usa o mesmo repertório da direção errada,
-   em 26.127.728 casos de leitura por códigos concatenados. Não foi refeita.
-4. **Blobs e kit conferidos de novo.** SMALL e COSMIC reconstruídos de 7 capturas HTML são
-   idênticos ao kit. A divisão do binário `enter` no SMALL é única por aritmética: só a remoção
-   integral dos 40 símbolos dá 80 B. Em 720 decifrações, o kit e o `openssl` CLI não divergiram.
-5. **Assimetria entre os alvos.** `1GSMG…` tem prefixo de vanidade de 5 caracteres, então sua
-   chave é essencialmente aleatória e só pode vir literalmente de um envelope. `17ucy…` não é de
-   vanidade: é o único alvo em que uma derivação por brainwallet é plausível, mas o gate manteve
-   prior 1 para a hipótese de que ele venha do puzzle.
+1. **Label correction.** The corpus of §3.11 is not only AES plaintexts. The `collect()` gathers
+   every `hex` field of `_work/**`, which includes decoder materials and password pre-images.
+2. **Re-collection bug.** The re-collection of §3.11 splits lines with `str.splitlines()`, which also
+   breaks on `\x85` and on U+2028/2029 inside the `head` fields, and the pieces fall into a silent
+   `except`. There are 7,279 lines in 62 files and 772 missing contents. All of them are in the
+   corpora of §3.12/§3.13, but did not go through the direct cp273 and UTF-16 views.
+3. **Sister gap.** `solver/ebcdic_codepoints.cjs:7` uses the same repertoire of the wrong direction,
+   in 26,127,728 cases of reading by concatenated codes. It was not redone.
+4. **Blobs and kit re-checked.** SMALL and COSMIC reconstructed from 7 HTML captures are
+   identical to the kit. The split of the `enter` binary in SMALL is unique by arithmetic: only the full
+   removal of the 40 symbols gives 80 B. In 720 decryptions, the kit and the `openssl` CLI never diverged.
+5. **Asymmetry between the targets.** `1GSMG…` has a vanity prefix of 5 characters, so its
+   key is essentially random and can only come literally from an envelope. `17ucy…` is not
+   vanity: it is the only target in which a brainwallet derivation is plausible, but the gate kept
+   prior 1 for the hypothesis that it comes from the puzzle.
 
-## O que continua aberto
+## What remains open
 
-Cada item é uma lacuna de cobertura, não uma pista:
+Each item is a coverage gap, not a clue:
 
-- modos de fluxo, com cerca de 14,2 bilhões de janelas (§3.13);
-- raw32 sem unpad do corpus de 1,27 M formas em SMALL/TAIL32, com cerca de 498,7 M checagens;
-- `ebcdic_codepoints.cjs` no repertório correto;
-- camadas C (330.613 campos, 1.118 deles de modos de fluxo) e D (12,75 M montagens) do corpus
-  órfão, contra `17ucy` e em LE;
-- negação (N − k) contra `17ucy` nas famílias `.cjs` e `prime_host`;
-- as 772 linhas perdidas pelo `splitlines`, nas visões cp273 direta e UTF-16;
-- GPU 16! de §5.
+- stream modes, with about 14.2 billion windows (§3.13);
+- raw32 without unpad of the corpus of 1.27 M forms in SMALL/TAIL32, with about 498.7 M checks;
+- `ebcdic_codepoints.cjs` in the correct repertoire;
+- layers C (330,613 fields, 1,118 of them from stream modes) and D (12.75 M montages) of the orphan
+  corpus, against `17ucy` and in LE;
+- negation (N − k) against `17ucy` in the `.cjs` families and `prime_host`;
+- the 772 lines lost to `splitlines`, in the direct cp273 and UTF-16 views;
+- GPU 16! of §5.
 
-As fontes das camadas C e D estão no scratchpad de uma sessão antiga em `%TEMP%` e são a única
-cópia. Se forem revisitadas, convém copiá-las para um local persistente, fora do git.
+The sources of layers C and D are in the scratchpad of an old session in `%TEMP%` and are the only
+copy. If they are revisited, it is advisable to copy them to a persistent location, outside git.
 
-## Processo: o que deu errado
+## Process: what went wrong
 
-- **Alocação excessiva de processos.** O coordenador distribuiu 20 workers entre as seis
-  frentes (3, 2, 2, 4, 4 e 5), numa máquina de 20 núcleos que também rodava os processos-pai, os
-  revisores e outros aplicativos. Cada frente respeitou o próprio limite. Os revisores de
-  `ebcdic_decimal_inverso`, `retro_17ucy` e `orfaos_temp` acusaram "violação do limite de 2",
-  mas foi um erro do coordenador: o prompt de revisão trocava `WORKERS` por 2 no texto comum.
-  Com a memória sob pressão, o pagefile chegou a 41,6 GB e o disco C: foi a 0 B livres várias
-  vezes. Uma parte do `orfaos_temp` falhou com ENOSPC e foi refeita do zero, e três partes
-  passaram do teto de 10 min da ferramenta e foram para segundo plano. Nenhum resultado se
-  perdeu. `AGENTS.md` passa a limitar o total de processos entre frentes paralelas.
-- **Controles fora do caminho real.** Em `cbc_sem_padding`, `orfaos_temp` e parte de
-  `lista_mais_fala`, os controles da frente não passavam pelo mesmo caminho da enumeração. Os
-  revisores refizeram os controles pelo caminho real, e todos passaram. A regra 3 já exige isso;
-  a revisão adversarial foi o que pegou.
-- **Report por subagente.** O harness recusa `.md` escrito por subagente, então o
-  coordenador gravou todos os `FINDINGS.md` a partir das respostas estruturadas.
+- **Excessive process allocation.** The coordinator distributed 20 workers among the six
+  fronts (3, 2, 2, 4, 4, and 5), on a 20-core machine that also ran the parent processes, the
+  reviewers, and other applications. Each front respected its own limit. The reviewers of
+  `ebcdic_decimal_inverso`, `retro_17ucy`, and `orfaos_temp` reported "violation of the limit of 2",
+  but it was a coordinator error: the review prompt swapped `WORKERS` for 2 in the common text.
+  With memory under pressure, the pagefile reached 41.6 GB and the C: disk hit 0 B free several
+  times. Part of `orfaos_temp` failed with ENOSPC and was redone from scratch, and three parts
+  exceeded the tool's 10 min ceiling and went to the background. No result was
+  lost. `AGENTS.md` now limits the total number of processes across parallel fronts.
+- **Controls outside the real path.** In `cbc_sem_padding`, `orfaos_temp`, and part of
+  `lista_mais_fala`, the front controls did not go through the same path as the enumeration. The
+  reviewers redid the controls through the real path, and all passed. Rule 3 already requires this;
+  it was the adversarial review that caught it.
+- **Report by subagent.** The harness refuses `.md` written by a subagent, so the
+  coordinator wrote all the `FINDINGS.md` from the structured responses.
 
-## Reprodução
+## Reproduction
 
-Scripts em `solver/enxame_2026_09_18/<frente>/`. O executor comum
-[`solver/enxame_2026_09_18/comum.py`](../../solver/enxame_2026_09_18/comum.py) roda o controle da
-fase 2 e um nulo de ruído no próprio `__main__`; em três nulos de 240 mil decisões AES, o z do
-número de paddings ficou em +0,68, −1,41 e +0,94. Kit `gsmg_common.py` com sha256
-`3810cbaf…1e67`, HEAD `5f12b71`. Os hashes de cada frente estão no seu `FINDINGS.md`.
+Scripts in `solver/enxame_2026_09_18/<front>/`. The common executor
+[`solver/enxame_2026_09_18/comum.py`](../../solver/enxame_2026_09_18/comum.py) runs the phase 2 control
+and a noise null in its own `__main__`; in three nulls of 240 thousand AES decisions, the z of the
+number of paddings was +0.68, −1.41, and +0.94. Kit `gsmg_common.py` with sha256
+`3810cbaf…1e67`, HEAD `5f12b71`. The hashes of each front are in its `FINDINGS.md`.
 
-## Delta proposto
+## Proposed delta
 
-- `ENDGAME.md`: nova §3.14 com as lacunas fechadas e as que continuam abertas; §3.11 e §3.13
-  remetem a ela; notas nas linhas afetadas de §4-B e §4-D.
-- `docs/RESEARCH-INDEX.md`: uma linha para este report.
-- `AGENTS.md`: limite de processos entre frentes paralelas, por causa do pagefile.
+- `ENDGAME.md`: new §3.14 with the closed gaps and the ones that remain open; §3.11 and §3.13
+  refer to it; notes on the affected lines of §4-B and §4-D.
+- `docs/RESEARCH-INDEX.md`: one line for this report.
+- `AGENTS.md`: process limit across parallel fronts, because of the pagefile.

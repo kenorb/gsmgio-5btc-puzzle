@@ -1,33 +1,33 @@
-# Telegram de 17/09: marcadores primos, matriz anotada e diferenças do coelho
+# Telegram of 17/09: prime markers, annotated matrix and rabbit differences
 
-**Nenhuma senha final ou chave do prêmio foi encontrada.** Esta rodada usou
-o export novo fornecido pelo usuário e examinou objetos que não estavam
-implementados nas campanhas locais consultadas. Não retomou a permutação
-das 16! chaves, a montagem de blocos AES ou os dicionários históricos.
+**No final password or prize key was found.** This round used
+the new export provided by the user and examined objects that were not
+implemented in the local campaigns consulted. It did not resume the permutation
+of the 16! keys, the AES block assembly or the historical dictionaries.
 
-Foram feitas **207.444 decisões AES**, todas reproduzidas em PyCryptodome.
-As 820 saídas com padding foram preservadas e não forneceram texto coerente,
-contêiner OpenSSL reconhecido ou chave do prêmio nas verificações declaradas.
-Separadamente, 6.402 modelos de chave decimal sobre FAED foram excluídos
-integralmente no repertório de sete bits. Nenhum processo ficou em execução.
+**207.444 AES decisions** were made, all reproduced in PyCryptodome.
+The 820 outputs with padding were preserved and provided no coherent text,
+recognized OpenSSL container or prize key in the declared checks.
+Separately, 6.402 decimal key models over FAED were excluded
+entirely in the seven-bit repertoire. No process remained running.
 
-## Fontes novas e atribuição
+## New sources and attribution
 
-O diretório fornecido resolve para
+The provided directory resolves to
 `Telegram Desktop\ChatExport_2026-09-17`.
-Seu `result.json` contém **1.209 mensagens**, de 04/09/2026 00:07:20 a
-17/09/2026 13:40:30, nos horários do export. Não há mensagem do identificador
-do criador `user9815232` nesse intervalo. São discussões da comunidade,
-não novas instruções confirmadas pelo criador.
+Its `result.json` contains **1.209 messages**, from 04/09/2026 00:07:20 to
+17/09/2026 13:40:30, in the export's timestamps. There is no message from the
+creator's identifier `user9815232` in that interval. These are community
+discussions, not new instructions confirmed by the creator.
 
-| Fonte | Uso nesta rodada |
+| Source | Use in this round |
 | --- | --- |
-| #71971, Doober, 15/09/2026 06:55:34, `GSMG IO ATLAS.pdf` | Segmentações de DBBI e seleções dos eventos coloridos, especialmente páginas 13 e 36–39. |
-| #71413, 10/09/2026 11:02:31 | Observação `91 + 104 = 195`, um a menos que 14². |
-| #72118, Boulayo, 17/09/2026 05:16:19 | Foto da referência do coelho, com identificação do catálogo. |
-| #71525, Varholy Viktor, 11/09/2026 14:53:58 | Alegação “wife up”: recorte por somas mostrado em fotografia, sem abertura AES; não adotada como texto autenticado. |
+| #71971, Doober, 15/09/2026 06:55:34, `GSMG IO ATLAS.pdf` | Segmentations of DBBI and selections of the colored events, especially pages 13 and 36–39. |
+| #71413, 10/09/2026 11:02:31 | Observation `91 + 104 = 195`, one less than 14². |
+| #72118, Boulayo, 17/09/2026 05:16:19 | Photo of the rabbit reference, with catalog identification. |
+| #71525, Varholy Viktor, 11/09/2026 14:53:58 | "wife up" claim: segmentation by sums shown in a photograph, without AES opening; not adopted as authenticated text. |
 
-Hashes SHA256 dos insumos locais:
+SHA256 hashes of the local inputs:
 
 ```text
 export: 5196406dafe46a6c37804bd40b894e040ede8f257e07d12497d183c864d40030
@@ -35,129 +35,129 @@ atlas:  b21dffa6be14661c0060e9a3d36fe6befd6e1ed9e48e1e971a5342dc9a8c9c14
 foto:   5483649c1a9fd5a67f85d6ff963c38077aa7e2225c56f3dd16f6dd8ba0228b87
 ```
 
-O PDF foi extraído por página e as páginas 37–38 foram renderizadas e
-inspecionadas. Conversas, PDF, fotos e extração integral permanecem locais;
-não foram copiados para arquivos destinados ao Git. O anexo `PROGRESS.md`
-de X repete o modelo de 64 tokens/16 tipos já examinado em 08/09.
+The PDF was extracted page by page and pages 37–38 were rendered and
+inspected. Chats, PDF, photos and the full extraction remain local;
+they were not copied into files destined for Git. X's `PROGRESS.md`
+attachment repeats the 64 tokens/16 types model already examined on 08/09.
 
-## 1. Segmentação por marcadores nas posições primas
+## 1. Segmentation by markers at the prime positions
 
-Regra do atlas, reproduzida sem usar seus scripts privados:
+Atlas rule, reproduced without using its private scripts:
 
-1. Numerar as posições **lógicas** a partir de 1.
-2. Em posição prima, consumir `b` ou `be` do texto físico.
-3. Nas demais posições, consumir um único símbolo.
-4. Exigir que os 91 símbolos de DBBI sejam consumidos integralmente.
+1. Number the **logical** positions starting from 1.
+2. At a prime position, consume `b` or `be` from the physical text.
+3. At the remaining positions, consume a single symbol.
+4. Require that the 91 symbols of DBBI be consumed entirely.
 
-Há exatamente duas segmentações. Uma busca recursiva e uma contagem por
-programação dinâmica concordam; ambas recuperam nove controles sintéticos.
+There are exactly two segmentations. A recursive search and a count by
+dynamic programming agree; both recover nine synthetic controls.
 
-| Posições lógicas | `b` nos primos | `be` nos primos | Símbolos fora dos primos |
+| Logical positions | `b` at the primes | `be` at the primes | Symbols outside the primes |
 | --- | --- | --- | --- |
 | 83 | 15 | 8 | 60 |
 | 84 | 16 | 7 | 61 |
 
-As segmentações diferem somente na interpretação do último `e`: sufixo do
-marcador da posição 83 ou símbolo independente na posição 84. Os resíduos são:
+The segmentations differ only in the interpretation of the last `e`: suffix of the
+marker at position 83 or independent symbol at position 84. The residues are:
 
 ```text
 83: difhccgihaeeihggegebgehhehhfafdhffcdbfcccgfeggecdcifffgigeea
 84: difhccgihaeeihggegebgehhehhfafdhffcdbfcccgfeggecdcifffgigeeae
 ```
 
-Em 20.000 embaralhamentos com as mesmas contagens de letras, nenhum admitiu
-uma segmentação completa nessa **regra fixa**. Isso merece investigação,
-mas não corrige a seleção histórica de hipóteses nem autentica uma senha.
-A regra e o encaixe 16/7 foram trazidos pelo atlas; não são descobertas
-originais desta rodada.
+In 20.000 shufflings with the same letter counts, none admitted
+a complete segmentation under this **fixed rule**. This deserves investigation,
+but it does not correct the historical selection of hypotheses nor authenticate a password.
+The rule and the 16/7 fit were brought by the atlas; they are not discoveries
+original to this round.
 
-### Ressalva sobre a suposta seleção única da figura
+### Caveat on the supposed unique selection of the figure
 
-Incluindo FEFEFE como um evento azul, há cinco correspondências entre
-os 23 marcadores e seleções ordenadas de 23 dos 25 eventos da figura.
-Sem FEFEFE, nenhuma seleção de 23 dos 24 marcadores corresponde.
-Os números omitidos abaixo são os ordinais **1-based** dos 25 eventos.
+Including FEFEFE as a blue event, there are five matches between
+the 23 markers and ordered selections of 23 of the 25 events of the figure.
+Without FEFEFE, no selection of 23 of the 24 markers matches.
+The omitted numbers below are the **1-based** ordinals of the 25 events.
 
-| Segmentação | Eventos omitidos | Bytes distintos representados |
+| Segmentation | Omitted events | Distinct bytes represented |
 | --- | --- | --- |
-| 83 | 22, 24 | **23: bytes 1–22 e 24** |
+| 83 | 22, 24 | **23: bytes 1–22 and 24** |
 | 83 | 23, 24 | 22 |
 | 83 | 24, 25 | 22 |
 | 84 | 22, 25 | **23: bytes 1–23** |
 | 84 | 23, 25 | 22 |
 
-Portanto, **“um representante por byte” não escolhe sozinho a segmentação
-84**. É necessário exigir adicionalmente os primeiros 23 bytes, descartando
-o 24º. O atlas registra o primeiro conjunto de omissões na tabela, mas não
-lhe atribui os 23 bytes distintos ao argumentar pela unicidade. A exigência
-extra continua hipotética. Ambas as alternativas entraram nos testes.
+Therefore, **"one representative per byte" does not by itself choose the segmentation
+84**. It is additionally necessary to require the first 23 bytes, discarding
+the 24th. The atlas records the first set of omissions in the table, but does not
+attribute the 23 distinct bytes to it when arguing for uniqueness. The extra
+requirement remains hypothetical. Both alternatives entered the tests.
 
-### Consequências testadas
+### Tested consequences
 
-As seis vistas declaradas foram o resíduo, os símbolos lógicos, zeragem dos
-primos lógicos, zeragem dos não primos lógicos, zeragem dos marcadores
-físicos e zeragem dos sufixos `e`. Em ambas as direções, a conversão decimal
-integral com todas as escolhas `g→0/7` deu **24 modelos completos sem saída
-de sete bits**. Uma enumeração independente conferiu 20.484 atribuições.
+The six declared views were the residue, the logical symbols, zeroing of the
+logical primes, zeroing of the logical non-primes, zeroing of the physical
+markers and zeroing of the `e` suffixes. In both directions, the full decimal
+conversion with all `g→0/7` choices gave **24 complete models with no seven-bit
+output**. An independent enumeration checked 20.484 assignments.
 
-Também foram geradas somas dos retângulos fatoráveis das novas sequências,
-listas das posições dos marcadores, coordenadas das cinco seleções e somas
-da reinserção dos primos na figura. As formas exatas estão em
-[spec.json](run1/spec.json) e no código.
+Sums of the factorable rectangles of the new sequences,
+lists of the marker positions, coordinates of the five selections and sums
+of the reinsertion of the primes into the figure were also generated. The exact forms are in
+[spec.json](run1/spec.json) and in the code.
 
-## 2. Manter o rótulo binário dentro da matriz
+## 2. Keeping the binary label inside the matrix
 
-Em vez de remover os 104 símbolos que dizem `matrixsumlist`, esta hipótese
-usa os **195 símbolos completos**: DBBI seguido do rótulo binário.
-Acrescenta um zero no início ou no final e preenche a matriz 14×14 por
-linhas, colunas ou pela espiral conhecida. São seis preenchimentos.
+Instead of removing the 104 symbols that say `matrixsumlist`, this hypothesis
+uses the **195 complete symbols**: DBBI followed by the binary label.
+It appends a zero at the beginning or the end and fills the 14×14 matrix by
+rows, columns or by the known spiral. That makes six fillings.
 
-Foram examinadas seleções pelas células 0/1/azuis/amarelas/coloridas da
-figura original e listas de somas. Essa inclusão do rótulo como dado é uma
-hipótese exploratória motivada pela #71413, não uma instrução comprovada.
-Não houve troca ou reordenação dos blocos do ciphertext AES.
+Selections by the 0/1/blue/yellow/colored cells of the
+original figure and sum lists were examined. This inclusion of the label as data is an
+exploratory hypothesis motivated by #71413, not a proven instruction.
+There was no swap or reordering of the AES ciphertext blocks.
 
-As famílias 1–2 produziram 17.003 materiais, 34.006 casos de senha e
-204.036 decisões AES: três blobs originais, EVP-SHA256 e EVP-MD5, senha
-direta ou SHA256 hexadecimal. Os 808 paddings têm no máximo 56,96% de
-bytes imprimíveis; nenhum recebeu interpretação de solução.
+Families 1–2 produced 17.003 materials, 34.006 password cases and
+204.036 AES decisions: three original blobs, EVP-SHA256 and EVP-MD5, direct
+password or SHA256 hexadecimal. The 808 paddings have at most 56,96% of
+printable bytes; none received a solution interpretation.
 
-PyCryptodome reproduziu **todas** as decisões e os corpos completos.
-Com coincurve, 786.312 escalares distintos foram comparados com o ponto
-público do prêmio e sua negação, sem correspondência. O escopo inclui
-hashes das senhas e saídas, materiais de 32 bytes/hex64 e todas as janelas
-de 32 bytes das saídas com padding, nas duas ordens.
-[Resumo](run1/summary.json) · [Conferência](run1/independent_verification.json).
+PyCryptodome reproduced **all** the decisions and the complete bodies.
+With coincurve, 786.312 distinct scalars were compared against the prize
+public point and its negation, with no match. The scope includes
+hashes of the passwords and outputs, 32-byte/hex64 materials and all the windows
+of 32 bytes of the outputs with padding, in both orders.
+[Summary](run1/summary.json) · [Verification](run1/independent_verification.json).
 
-### As novas listas como chaves para FAED
+### The new lists as keys for FAED
 
-539 listas deram 1.067 chaves distintas: concatenação decimal ou restos
-módulo 10. Nenhuma coincidiu com as chaves do gerador histórico
-`baseLists()/keysFromLists()`; isso não é uma auditoria de todos os corpus.
+539 lists gave 1.067 distinct keys: decimal concatenation or remainders
+modulo 10. None coincided with the keys of the historical generator
+`baseLists()/keysFromLists()`; this is not an audit of all the corpora.
 
-As duas ordens de FAED e as três operações `C−K`, `C+K`, `K−C` módulo 10
-deram **6.402 modelos completos**, com todas as escolhas `g→0/7`.
-Nenhum permite bytes exclusivamente de sete bits após conversão do
-inteiro decimal. Uma implementação aritmética independente conferiu os
-10.088 certificados e a cobertura integral de cada espaço de máscaras.
-Não surgiram candidatos para AES.
-[Resumo](faed_keys/summary.json) · [Conferência](faed_keys/independent_verification.json).
+The two orders of FAED and the three operations `C−K`, `C+K`, `K−C` modulo 10
+gave **6.402 complete models**, with all `g→0/7` choices.
+None allows exclusively seven-bit bytes after conversion of the
+decimal integer. An independent arithmetic implementation checked the
+10.088 certificates and the full coverage of each mask space.
+No AES candidates emerged.
+[Summary](faed_keys/summary.json) · [Verification](faed_keys/independent_verification.json).
 
-## 3. Diferenças entre o coelho e a referência
+## 3. Differences between the rabbit and the reference
 
-O catálogo identifica a imagem 541878964 como obra de **paramouse**,
-publicada em 23/12/2016. Isso confirma a identificação do anexo, mas não
-prova que esse arquivo exato tenha sido usado pelo autor do puzzle.
-[Página do catálogo](https://www.shutterstock.com/image-vector/pixelated-bunny-8-bit-pixel-art-541878964).
+The catalog identifies image 541878964 as a work by **paramouse**,
+published on 23/12/2016. This confirms the identification of the attachment, but does not
+prove that this exact file was used by the puzzle's author.
+[Catalog page](https://www.shutterstock.com/image-vector/pixelated-bunny-8-bit-pixel-art-541878964).
 
-Foi alinhada uma grade de 13×14 subcélulas, com origem `(30,32)` e passo
-15 pixels na cópia arquivada do puzzle. Na foto, a caixa medida é
-`x=64, y=69, largura=132, altura=122`. A leitura preta/branca da referência
-permaneceu igual em 27 combinações de limiar e deslocamento de amostragem.
+A grid of 13×14 subcells was aligned, with origin `(30,32)` and step
+15 pixels on the archived copy of the puzzle. In the photo, the measured box is
+`x=64, y=69, largura=132, altura=122`. The black/white reading of the reference
+remained the same across 27 combinations of threshold and sampling offset.
 
-Das 182 subcélulas, **144 têm fundo branco conhecido** na matriz original;
-38 ficam encobertas por células pretas e foram consideradas desconhecidas.
-Há **sete diferenças visíveis**, com coordenadas locais zero-based:
+Of the 182 subcells, **144 have a known white background** in the original
+matrix; 38 are covered by black cells and were considered unknown.
+There are **seven visible differences**, with zero-based local coordinates:
 
 ```text
 linha,coluna: referência → puzzle
@@ -165,24 +165,24 @@ linha,coluna: referência → puzzle
 8,12: 0 → 1    9, 8: 0 → 1    9, 9: 0 → 1    9,12: 1 → 0
 ```
 
-Logo, a diferença mencionada na cauda existe na comparação declarada,
-e há diferenças na parte inferior visível. Isso não demonstra uma
-codificação intencional. O JPEG não permite verificar se os valores RGB
-exatos de FEFEFE vieram da fonte; essa questão continua aberta.
+Therefore, the difference mentioned in the tail exists in the declared comparison,
+and there are differences in the visible lower part. This does not demonstrate an
+intentional encoding. The JPEG does not allow verifying whether the exact RGB
+values of FEFEFE came from the source; that question remains open.
 
-O XOR e a diferença com sinal, suas somas, coordenadas e leituras binárias
-produziram 284 materiais, 568 casos de senha e **3.408 decisões AES**,
-com 12 paddings e nenhum texto/contêiner identificado. PyCryptodome
-reproduziu todas as decisões; 9.226 escalares distintos também não
-corresponderam ao ponto público ou à sua negação.
-[Resumo](rabbit_delta/summary.json) · [Conferência](rabbit_delta/independent_verification.json).
+The XOR and the signed difference, their sums, coordinates and binary readings
+produced 284 materials, 568 password cases and **3.408 AES decisions**,
+with 12 paddings and no identified text/container. PyCryptodome
+reproduced all the decisions; 9.226 distinct scalars also did not
+match the public point or its negation.
+[Summary](rabbit_delta/summary.json) · [Verification](rabbit_delta/independent_verification.json).
 
-## Reprodução e limite da conclusão
+## Reproduction and limit of the conclusion
 
-Os três scripts usam apenas módulos nativos de Node e as entradas públicas
-já versionadas. As coordenadas medidas do coelho estão explícitas no
-terceiro script; repetir a **medição visual** exige os arquivos locais
-identificados pelos hashes. Escolha destinos novos:
+The three scripts use only Node native modules and the public inputs
+already versioned. The measured rabbit coordinates are explicit in the
+third script; repeating the **visual measurement** requires the local files
+identified by the hashes. Choose new destinations:
 
 ```powershell
 node solver/prime_host_delta.cjs _work/prime_host_repro/run1
@@ -190,14 +190,14 @@ node solver/prime_host_faed_keys.cjs _work/prime_host_repro/run1 _work/prime_hos
 node solver/rabbit_reference_delta.cjs _work/prime_host_repro/rabbit_delta
 ```
 
-Controles recuperaram a fase 3.2 conhecida, nove segmentações sintéticas e
-seis textos plantados nos modelos de chave decimal. As conferências
-independentes desta sessão usaram Python/PyCryptodome/coincurve por comandos
-inline; seus resultados e hashes estão preservados, mas não há novo
-programa Python de verificação versionado nesta rodada.
+Controls recovered the known phase 3.2, nine synthetic segmentations and
+six planted texts in the decimal key models. The independent
+verifications of this session used Python/PyCryptodome/coincurve via inline
+commands; their results and hashes are preserved, but there is no new
+versioned Python verification program in this round.
 
-**A operação que transforma os marcadores primos em uma senha permanece
-desconhecida.** Os negativos cobrem as representações e transformações
-explicitadas, não todas as funções dos resíduos, do coelho ou de
-`matrixsumlist`. Não demonstram impossibilidade, falta de informação
-externa ou resolução de SMALL, TAIL32 ou COSMIC.
+**The operation that transforms the prime markers into a password remains
+unknown.** The negatives cover the explicit representations and transformations,
+not all the functions of the residues, the rabbit or
+`matrixsumlist`. They do not demonstrate impossibility, lack of external
+information or the resolution of SMALL, TAIL32 or COSMIC.

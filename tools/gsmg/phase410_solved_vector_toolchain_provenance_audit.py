@@ -8,9 +8,9 @@ AES-256-CBC boundaries this puzzle chain has actually solved: Phase 2,
 Phase 3, and Phase 3.2.
 
 **Origin:** requested directly by the user as the final deliverable of
-`doc/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text
+`docs/Brainstorms/2026-08-14 - P32 New Attack Surfaces Beyond Text
 Recombination.md`'s Candidate family 7 and its duplicate,
-`doc/Brainstorms/2026-08-20 - Post-Phase-340 Future Search Portfolio.md`'s
+`docs/Brainstorms/2026-08-20 - Post-Phase-340 Future Search Portfolio.md`'s
 Seed 3. Per the backlog ledger, this is the only ungated deliverable of
 comparable scope remaining after Phase 409 closed P32 Family 5 and the
 BTCSEED/P91/Z branch was paused (Phase 408). It will not generate a new
@@ -21,7 +21,7 @@ establishes the correct provenance ranking for every future oracle run.
 written):**
 
 - inputs: Phase 2 and Phase 3 ciphertexts extracted from the authenticated
-  Wayback HTML artifact `doc/html/choiceisanillusion...html`
+  Wayback HTML artifact `docs/html/choiceisanillusion...html`
   (SHA-256 `647744a2957219a4084ede994719124e7445bab1dfdeb68258fbeff2615a8d43`,
   independently reproduced here, not assumed); the Phase 3.2 positive
   vector from the pinned project data (`data.PHASE32_BLOB_B64`/

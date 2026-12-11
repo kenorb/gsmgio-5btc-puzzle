@@ -14,7 +14,7 @@ from data import DBBI
 from phase525_dbbi_selection_a_reconstruction import enumerate_complete_parses, is_prime
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOCOL = ROOT / 'doc/Brainstorms/2026-09-20 - DBBI Prime Scaffold Conditional Diagnostic.md'
+PROTOCOL = ROOT / 'docs/Brainstorms/2026-09-20 - DBBI Prime Scaffold Conditional Diagnostic.md'
 PAIRS = tuple(itertools.combinations('abcdefghi', 2))
 REFERENCE_IC = 0.067
 

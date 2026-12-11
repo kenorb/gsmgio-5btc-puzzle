@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "_work/telegram_2026_11_04_verification"
 RESULT = Path(__file__).with_name("telegram_2026_11_04_independent_result.json")
 EXPORT_ROOT = Path("/home/loginwashere/Downloads/Telegram Desktop")
-PROTOCOL = ROOT / "doc/Brainstorms/2026-11-04 - Telegram Independent Verification Scope.md"
+PROTOCOL = ROOT / "docs/Brainstorms/2026-11-04 - Telegram Independent Verification Scope.md"
 
 
 def sha(data):
@@ -248,7 +248,7 @@ def main():
             scalar_checks[name] = {"raw_key_hits": len(cb_common.raw_key_try_open(key)),
                                    "addresses": previous.p2pkh_addresses(key)}
     report["decoded_wif_raw_key_checks"] = scalar_checks
-    solved_html = ROOT / "doc/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html"
+    solved_html = ROOT / "docs/html/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself.html"
     fields = re.findall(r"<textarea[^>]*>(.*?)</textarea>", solved_html.read_text(), flags=re.DOTALL)
     assert len(fields) == 2
     solved = {"phase2": cb_common._load_blob("".join(fields[0].split())),
