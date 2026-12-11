@@ -409,3 +409,58 @@ plaintext, the URL, the token set, the 149-digit string):
   JS-only modules (lsb's 4-mask image decoding, maze, digraph,
   weirdcrypto — need their JS read), and the menu's count caveat (~31
   modules vs the private note's "< a dozen").
+
+## 16. The menu-exhaustion run completed — the vocabulary modules read and mirrored (2026-12-10)
+
+§15's "remaining un-exhausted" list is now closed. The JS modules were read
+and their exact behavior mirrored into `scripts/verify_menu_exhaustion.py`
+(now 432 lines), the 256-symbol object was materialized, and the full battery
+re-run:
+
+- **Inputs (8)**: the 256-symbol object (materialized — see below), S570,
+  S91, the Architect scene letters (6,053-letter superset of the 1,539-letter
+  monologue, from `wordlists/gsmg/matrix_architect_scene_through_choice_words.txt`
+  with the `#` header stripped), the URL, the token set (spaced + joined),
+  the 149-digit string (verified byte-identical to
+  `AppleLamps-puzle/derived/phase32_plaintext.txt`'s line — its sha256 IS
+  planted address `18CchrjA…`'s key, so the identity-equivalent guard holds).
+- **Newly mirrored modules** (from the scwf-js sources):
+  `keymaker.js` — the keyed-alphabet generator with its four checkbox
+  variants (plain / last-instance / rev-key / rev-alpha) for every vocabulary
+  key; `base58.js` — the codec, including **base58-decode of the 256-symbol
+  object** (188 bytes → first32/last32/sha256 readings — the object's
+  23-letter alphabet is exactly Base58-valid, the runbook's prime candidate);
+  `lsb.js` — the four mask steps (1–4 bits/char) over the text inputs, each
+  bitstream read as bytes/hex/chars; `weirdcrypto.js` — the nine custom-base64
+  alphabets (Megan-35, Tripo-5, Atom-128, Gila-7, Hazz-15, Esab-46, Tigo-3fx,
+  Feron-74, Zong-22), decode on base64-shaped inputs and encode on the
+  vocabulary; `hash.js` — md5/sha1 hex forms as passwords; plus base64,
+  baudot, romannumerals and playfair (vocabulary keys) from the classical
+  menu.
+- **Not applicable / deferred**: `otp.js` ≡ the alphabetic Vigenère the
+  harness already runs both directions of; `maze.js` needs a hex-grid text
+  (no input qualifies); the Enigma simulator stays last (its key space is its
+  own, per the runbook).
+- **The 256-symbol object materialized**: `wordlists/gsmg/obj256.txt` — the
+  0-based-odd stream (2nd, 4th, …) of the verified Bifid decode of S570
+  (keyed square `DBIFHCEGAKLMNOPQRSTUVWXYZ`, full-period), with I and O
+  removed: exactly 256 symbols over 23 letters (the 0-based-even stream
+  reduces to 285 over 4 letters — the wrong parity, recorded here so nobody
+  re-derives it). Decode head `BTCSEEDDEOEM` reproduces the verified step.
+- **Result**: **17,592 decryptions** (each output as raw + sha256-hex
+  password, both KDFs, all three blobs), **76 valid paddings** (0.43% — the
+  1/256 accident band), **4,422 key tests** (sha256/raw32/first32/last32 →
+  the 13 target addresses), **0 matches**.
+- **Oracle validation** (this session, before the run): the harness's
+  EVP+padding path reproduces the Chain1 known-good (small blob, five-token
+  MD5 password → core sha256 `1449a2178eea7c0e…`), and its P2PKH path
+  reproduces `sha256("causality") → 1Jqq37KkZEt4F3Dt6qXdtyiMEFBBdawbkJ`
+  and `sha256(149-digit) → 18CchrjA3Uzfrzy4DFqao9ric6YfK4hjdc`. An injected
+  known-good (`INJECTED/causality`) correctly printed a MATCH.
+- **Assessment**: the builder tool's entire non-Enigma menu, run with its own
+  conventions over the puzzle's canonical inputs, produces no key and no
+  password for the three locks. The §2 identification stands (the fingerprint
+  match is real) but the tool's menu does not hand over the final gate — the
+  remaining live routes are the ones the leads file already ranks: the third
+  door's preimage via a non-textual rule, or the Dualite blob's password from
+  outside the menu. The Enigma simulator remains the one un-run module.
