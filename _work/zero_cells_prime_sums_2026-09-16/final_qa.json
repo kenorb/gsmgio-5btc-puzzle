@@ -30,7 +30,7 @@
     "stream_cases.jsonl": "058eee2a0fcc113009b48fb9d98f136fc6ecb1f6b80ef9a2285981c0338a5775",
     "stream_summary.json": "4cf9e9892bbce8f4983df52abca7fefa4fa8fb8bc22b7a815bf87f7d2c35b58e",
     "stream_verification.json": "523cde6f8e11db7b70da8ec0f3603b6e4b395fb179d6a81d99e8d132d9e9d116",
-    "RELATORIO.md": "993fa770e0407f8655f2890fde21ce92eb02dbbe259f3d6b4c649ed0827e0d29"
+    "REPORT.md": "993fa770e0407f8655f2890fde21ce92eb02dbbe259f3d6b4c649ed0827e0d29"
   },
   "sourceHashes": {
     "solver/zero_cells_prime_sums.cjs": "a709c4354e74f914bb2d3e01c125a6b0be50b2e208502734dc744026eaba6965",

@@ -1,6 +1,6 @@
 {
   "hypothesis": "After removing prime markers, the residue IS a concatenation of 28 matrix color sums, not a keystream to transform.",
-  "source_prior_report": "_work/symbolic_color_sums_2026-09-16/RELATORIO.md explicitly excludes 28-value lists from its scope.",
+  "source_prior_report": "_work/symbolic_color_sums_2026-09-16/REPORT.md explicitly excludes 28-value lists from its scope.",
   "prior_report_git_blob": "e9267733d5efe194979b4ec5abb33066aef6284e",
   "fields": [
     "residue L83",

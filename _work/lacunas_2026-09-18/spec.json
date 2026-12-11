@@ -29,6 +29,6 @@
  },
  "parada": "cada item termina quando o conjunto declarado foi coberto e reconciliado; hit só vira solução por proof-certificate",
  "processos": "no máximo 12 simultâneos (AGENTS.md, Ambiente)",
- "donos": {"coordenador": ["spec.json", "RELATORIO.md", "ENDGAME.md", "docs/RESEARCH-INDEX.md"],
+ "donos": {"coordenador": ["spec.json", "REPORT.md", "ENDGAME.md", "docs/RESEARCH-INDEX.md"],
            "scripts": "solver/lacunas_2026_09_18/", "saidas": "_work/lacunas_2026-09-18/<item>/"}
 }
