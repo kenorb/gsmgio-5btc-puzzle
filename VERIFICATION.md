@@ -387,3 +387,25 @@ now possible offline from the mirrored JS.
 6. OP_RETURN message battery: 160 candidates, 0 vs puzzle-owned addresses (§6).
 7. chain4 link verified locally: composed password byte-identical to the stored artifact, plaintext 1151 bytes, SHA `e4269ed5…` exact, layout 31+35×32 (§1 of the chain reproduction).
 8. Chain1/Chain2 object analysis: 79 bytes each, entropy ~6.1 bits/byte, ~30/79 ASCII-printable, no structure at other cuts, c1^c2 high-entropy — key material, not text; the 15-byte tails are consumed by the chain4 password; trail `fc0c1b02` matches no natural checksum (sha256 of half/better/concat, XOR, sum mod n).
+
+## 15. The menu-exhaustion run (2026-12-10)
+
+The identified builder tool's transform core (SCWF/rumkin conventions:
+keyed alphabet with the skip letter, Bifid full-period mangle, the
+EBCDIC table, morse/a1z26/letternumbers, railfence/columnar, xor, skip,
+baconian) implemented in `scripts/verify_menu_exhaustion.py` and run
+against 7 inputs (the 256-symbol object, S570, S91, the Architect
+plaintext, the URL, the token set, the 149-digit string):
+
+- **9,120 decryptions** (each output as raw + sha256-hex password, both
+  KDFs, three blobs), **52 valid paddings** (0.57% — the accident rate),
+  **2,248 key tests** (sha256/raw32 → the 11 puzzle-owned addresses),
+  **0 matches**.
+- Harness fix: identity-equivalent outputs are skipped — a transform that
+  returns its input on a digit-only string re-tests a KNOWN preimage
+  (digits149's sha256 IS planted address 18CchrjA's key), which produced
+  96 false "matches" in the first run before the fix.
+- Remaining un-exhausted: the Enigma simulator (its own key space), the
+  JS-only modules (lsb's 4-mask image decoding, maze, digraph,
+  weirdcrypto — need their JS read), and the menu's count caveat (~31
+  modules vs the private note's "< a dozen").
