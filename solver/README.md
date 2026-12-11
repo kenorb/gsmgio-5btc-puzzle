@@ -3,7 +3,7 @@
 A senha final e a chave do prêmio continuam sem validação (ver [`ENDGAME.md`](../ENDGAME.md)).
 Esta pasta guarda o **kit** que qualquer teste novo deve usar, os **verificadores** que sustentam
 as refutações, e as **campanhas fechadas**, mantidas como evidência reproduzível. Nada aqui é
-uma solução. Leia o relatório da campanha (`_work/<nome>/RELATORIO.md`, índice em
+uma solução. Leia o report da campanha (`_work/<nome>/REPORT.md`, índice em
 [`docs/RESEARCH-INDEX.md`](../docs/RESEARCH-INDEX.md)) antes de executar um script.
 
 ## Regras de execução
@@ -37,14 +37,14 @@ uma solução. Leia o relatório da campanha (`_work/<nome>/RELATORIO.md`, índi
 | `mitm16_dbbi_hex/` (Go) + `make_config.py` | as 16! bijeções de `dbbi` (tokens `b`/`g`) como privkey hex, MITM na curva; controle plantado |
 | `gpu_aes16_dbbi_hex/` (OpenCL) | as 16! bijeções como senha sha256-hex do SMALL; validado (`validate_result.json`), **não executado** (132 h/variante); `launch.py` retoma por checkpoint |
 | `premissas_2026_09_17/` | cifra/modo do openssl, `-kfile`/1.ª linha de arquivo, alfabeto de espectro, senhas Unicode, forense de bytes, varredura retroativa EBCDIC |
-| [`multiagente_2026_09_18/`](multiagente_2026_09_18/README.md) | auditoria do cp273 inverso e do filtro de modos de fluxo; recuperação de caudas completas; scanner BE/LE com checkpoints; complemento dos decodificadores, reinserção de primos e geometria da capa. Cobertura e limites no relatório da rodada. |
+| [`multiagente_2026_09_18/`](multiagente_2026_09_18/README.md) | auditoria do cp273 inverso e do filtro de modos de fluxo; recuperação de caudas completas; scanner BE/LE com checkpoints; complemento dos decodificadores, reinserção de primos e geometria da capa. Cobertura e limites no report da rodada. |
 | `primos_2026_09_17/`, `prime_host_*.cjs`, `rabbit_reference_delta.cjs` | segmentação de `dbbi` por primos (o lead aberto): decoders no resíduo, regra em `faed`, `matrixsumlist` estrutural, marcadores; `clean_scorer.py` |
 | `prize_nonce_bsgs/` (Go), `prize_nonce_recurrence.cjs`, `prize_signature_inputs.cjs`, `gsmg_sig_recover.py` | superfície ECC do prêmio (nonces pequenos/relacionados/recorrentes; recuperação por OP_RETURN) |
 | `verify_*.cjs` (57) | conferência independente das campanhas `.cjs` homônimas |
 
 ## 3. Campanhas fechadas (evidência; premissas ativas)
 
-Famílias sobre `dbbi`/`faed`, a matriz e as cores, todas negativas, cada uma com relatório:
+Famílias sobre `dbbi`/`faed`, a matriz e as cores, todas negativas, cada uma com report:
 
 | Prefixo | Família |
 |---|---|
@@ -81,5 +81,5 @@ assumia `BTCSEED` como âncora e dependia de torch/Ollama. Está no histórico d
 1. Hipótese em prosa, finita e falsificável; conferir a tabela §4 do `ENDGAME.md`.
 2. Script aqui (subpasta por campanha quando houver mais de um arquivo), usando o kit.
 3. Controle positivo, nulo casado (≥ 100 embaralhamentos), plaintexts com padding em hex.
-4. `_work/<nome>_<data>/RELATORIO.md` com cobertura exata e limites; linha em
+4. `_work/<nome>_<data>/REPORT.md` com cobertura exata e limites; linha em
    `docs/RESEARCH-INDEX.md`; entrada no `ENDGAME.md` só se mudar o mapa.

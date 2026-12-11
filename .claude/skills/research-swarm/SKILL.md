@@ -43,10 +43,10 @@ verificável, nunca só interpretação; material sensível ou volumoso fica for
 
 ## Síntese e entrega
 
-Quem coordena (dono do `spec.json` e do `RELATORIO.md`) compara conjuntos, parâmetros e oráculos
+Quem coordena (dono do `spec.json` e do `REPORT.md`) compara conjuntos, parâmetros e oráculos
 antes de combinar: declara concordâncias independentes, contradições e sua reprodução decisiva,
 cobertura conjunta, a lacuna precisa que permanece e as inferências que não passam pelo oráculo
-duro. Não some tentativas sobrepostas nem converta triagem em prova. Feche com relatório
+duro. Não some tentativas sobrepostas nem converta triagem em prova. Feche com report
 reproduzível: hipótese, comandos, versões de dados, controles, nulo, cobertura, resultados,
 limitações e decisão. Encaminhe uma possível solução ou alegação forte para proof-certificate;
 encaminhe um mecanismo promissor porém ainda amplo para related-problem-ladder antes de ampliar a

@@ -22,7 +22,7 @@ também testa 1GSMG, como regressão.
   - Os scripts tinham TGT próprio só de 1GSMG: `brainwallet.py:31-34`, `select256.py:49`, `cores163.py`
     e os `.cjs` (coordenada x de `target_pubkey`).
   - Cronologia: as saídas da F6 são de 20:32–22:20; o kit corrigido, de 23:18; o commit, de 23:21.
-    O relatório do operador_ensinado (§3.4) registra que só as F2 e F5 usaram dois alvos.
+    O report do operador_ensinado (§3.4) registra que só as F2 e F5 usaram dois alvos.
 - **Achado lateral:** as triplas `T3_low_completo` (777.816), `T3_verbatim_completo` (970.026) e os
   separadores (77.118) da F6 **nunca tiveram braço de chave, nem contra 1GSMG**.
   `critico_familia6.varre` só faz triagem de padding e `try_password_all`.
@@ -141,7 +141,7 @@ Parede: 498 s, Pool de 4 com um processo por fonte.
 ### Problemas apontados
 
 - Processo: retro.py roda com WORKERS = 4 (Pool de 4). A regra 3 da frente limitava a 2 processos. Isso provavelmente pesou no incidente de RAM, pagefile e disco a 0 B que a própria frente relata.
-- O controle 'oraculo_pre_0ce4185_sem_17ucy' não prova nada como teste dinâmico. A chave ks só é reconhecida pelo kit atual porque o h160 dela foi injetado no kit. O oráculo antigo não recebeu essa injeção, então check_privkey(ks) devolveria None em qualquer oráculo, com ou sem segunda vaga. A lacuna é real, mas a prova é estática: o fonte antigo compara só PRIZE_ADDR/TARGET_H160, não tem TARGET_H160S nem cita 17ucy/4bc46844. O §3.4 do RELATORIO do operador_ensinado confirma ('Os críticos das F2 e F5 usaram o oráculo de dois alvos; os demais não').
+- O controle 'oraculo_pre_0ce4185_sem_17ucy' não prova nada como teste dinâmico. A chave ks só é reconhecida pelo kit atual porque o h160 dela foi injetado no kit. O oráculo antigo não recebeu essa injeção, então check_privkey(ks) devolveria None em qualquer oráculo, com ou sem segunda vaga. A lacuna é real, mas a prova é estática: o fonte antigo compara só PRIZE_ADDR/TARGET_H160, não tem TARGET_H160S nem cita 17ucy/4bc46844. O §3.4 do REPORT do operador_ensinado confirma ('Os críticos das F2 e F5 usaram o oráculo de dois alvos; os demais não').
 - A cronologia por mtime mostra só a última modificação. Com isso não dá para excluir uma alteração anterior do oracles.py no checkout principal, antes das 20:32. Quem sustenta que a F6 rodou com o oráculo antigo é o §3.4, não o mtime.
 - Limite falso sobre cores163. O arquivo C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle\bd1a3ae7-baeb-4498-9cf8-1a8d8944473a\scratchpad\cores_parametro_163\cores163.jsonl existe (sha256 0a866583…). Ele guarda os 505 plaintexts de probe_pw, cujas janelas diretas somam exatamente 240.140, mais 1 plaintext de rawkey. O registro 'real' desse arquivo traz n_pw 21.997 e n_priv 986.874, o que confirma a reconciliação da frente. A fatia fecha sem nenhum AES.
 - Limite falso sobre select256. Os plaintexts completos existem em ...\bd1a3ae7-...\scratchpad\rerun_ext\select256_plain.jsonl: 106 registros com plain_hex (66 reais, 39 do nulo, 1 de controle). O arquivo está no manifesto da frente irmã orfaos_temp.
@@ -202,13 +202,13 @@ Detalhes que conferi à parte:
 
 Limpeza: removi os 2 .pyc que a minha execução criou em solver/operador_ensinado_2026_09_17/__pycache__. Não escrevi nada nos arquivos da frente.
 
-### Correções ao relatório
+### Correções ao report
 
 Frases do findings_md que precisam mudar, com a correção:
 
 1. "O teste do script executa esse oráculo antigo. Ele devolve None para uma chave que o kit atual reconhece quando o h160 dela é plantado na segunda vaga."
    - Problema: o teste não prova nada. O oráculo antigo não recebeu a injeção, então devolveria None para ks de qualquer forma.
-   - Correção: "a lacuna se prova pelo fonte (git show 0ce4185^:solver/oracles.py compara só PRIZE_ADDR/TARGET_H160; não há TARGET_H160S nem 17ucy) e pelo §3.4 do RELATORIO do operador_ensinado". Tirar também "Oráculo pré-0ce4185: cego para a mesma chave" da lista de controles.
+   - Correção: "a lacuna se prova pelo fonte (git show 0ce4185^:solver/oracles.py compara só PRIZE_ADDR/TARGET_H160; não há TARGET_H160S nem 17ucy) e pelo §3.4 do REPORT do operador_ensinado". Tirar também "Oráculo pré-0ce4185: cego para a mesma chave" da lista de controles.
 
 2. "Cronologia: as saídas da F6 são de 20:32–22:20; o kit corrigido, de 23:18."
    - Acrescentar que o mtime só mostra a última modificação. A prova de que a F6 usou o oráculo antigo é o §3.4.
@@ -252,4 +252,4 @@ O revisor cita um limite de 2 processos, mas esse número veio de um erro no pro
 que trocava `WORKERS` por 2 no texto comum. O limite desta frente era **4 processos**, e ela o
 respeitou. A pressão de memória e de disco durante a campanha foi causada pela alocação do
 coordenador (20 workers ao todo numa máquina de 20 núcleos), não por esta frente. Ver
-[RELATORIO.md](../RELATORIO.md), seção "Processo".
+[REPORT.md](../REPORT.md), seção "Processo".

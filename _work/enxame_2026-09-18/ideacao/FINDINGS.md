@@ -53,7 +53,7 @@ PÁGINA SalPhaseIon, tokens decodificados em ORDEM DE LEITURA: matrixsumlist (bi
 
 DEFINIÇÃO DE "hint" e "command" nas fases anteriores: "hint" = pista que revela palavra(s)-chave (poema, imagem, citação); a operação HASHTHETEXT (fase 0) é literalmente "o primeiro hint" (hash the text). "command" = a linha openssl que o solver roda (o -pass é o argumento). Logo "our first hint is your last command" = "refaça a operação do primeiro hint (HASHTHETEXT/sha256 do texto) para obter o -pass do último comando".
 
-LACUNAS VERIFICADAS POR MIM (grep em solver/, _work/**/RELATORIO.md, docs/historico/):
+LACUNAS VERIFICADAS POR MIM (grep em solver/, _work/**/REPORT.md, docs/historico/):
 1) O SEGUNDO endereço do prêmio, 17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa (guarda ~3,75 BTC = 3/4 do prêmio; só entrou no projeto em 2026-09-17), NUNCA foi usado como STRING de senha/texto: aparece só como h160-alvo de privkey (grep "17ucy" em contexto de senha = vazio). hashthetext.py usa só ADDR=1GSMG (linha 61-63). ENDGAME §4-C "segunda porta = sha256(título+17ucy)" refere-se a 10 SONDAS DE URL (todas 404) + as 217 senhas do first_hint_literal, que usa H1 (o hash de 2019), NÃO 17ucy. Portanto sha256(banner-picky + 17ucy) como SENHA de SMALL/COSMIC/TAIL32 é lacuna real.
 2) A concatenação dos PRÓPRIOS hex de senha das fases (PH2 eb3efb..., PH3 1a57c5..., PH32 250f37..., PH0 89727c...) seguida de sha256 NUNCA foi montada: f4_passwords.py testa cada hash INDIVIDUALMENTE; intertwine_attack.py só faz XOR dos sha256 e interleave de STRINGS.
 
@@ -151,7 +151,7 @@ Fatos que conferi (somente leitura; o único teste foi uma checagem de 12 brainw
    - #60314: "If any of you reaches the next phase, the price is taken in no-time".
    - #4102/#4104/#4105: "answer is there", depois a pergunta sobre "another door from the 1st piece", respondida com "First or zero" (a resposta está na primeira peça).
 
-5. Correção de contexto do RAB. A fala #6913 ("R=18/A=1/B=2 … 21 or 1812 bit") veio dois minutos depois de #6911 (Saber: "15+9+1= 25 bit... 15*3+9*2+1=64 bit", contagem das cores) e de #6904 ("there is 1 pixel here look"). Portanto não foi espontânea, ao contrário do que diz o relatório F1, e "RAB"+"bit" pode ser trocadilho com rabbit. Já "Infrared" (#6250) é seguido na hora por #6252 "No hints 🤡", em resposta a uma piada ("xor … or we need sum for red xD").
+5. Correção de contexto do RAB. A fala #6913 ("R=18/A=1/B=2 … 21 or 1812 bit") veio dois minutos depois de #6911 (Saber: "15+9+1= 25 bit... 15*3+9*2+1=64 bit", contagem das cores) e de #6904 ("there is 1 pixel here look"). Portanto não foi espontânea, ao contrário do que diz o report F1, e "RAB"+"bit" pode ser trocadilho com rabbit. Já "Infrared" (#6250) é seguido na hora por #6252 "No hints 🤡", em resposta a uma piada ("xor … or we need sum for red xD").
 
 6. Inferências estruturais (não são prova):
    - b/be = a1z26 de B(2) e Y(25). "Yellow has a number and so does Blue" explica a grafia dos marcadores; a comunidade já notou (#49745–6). O #FEFEFE aparece como B.

@@ -1,149 +1,149 @@
-> **Aviso (2026-09-17):** o "Contexto verificado" abaixo afirma como fato a regra de
-> encadeamento `Cosmic.pw = sha256(plaintext do SMALL)`, "dois blobs -> duas privkeys" e
-> "BTCSEED confirma o alfabeto". Nada disso se sustentou; ver [`ENDGAME.md`](../../../ENDGAME.md).
-> Os negativos do corpo continuam validos.
+> **Warning (2026-09-17):** the "Verified context" below states as fact the chaining rule
+> `Cosmic.pw = sha256(SMALL's plaintext)`, "two blobs -> two privkeys" and
+> "BTCSEED confirms the alphabet". None of that held up; see [`ENDGAME.md`](../../../ENDGAME.md).
+> The negatives in the body remain valid.
 
-# GSMG Endgame — Chat colaborativo Claude ⇄ GPT
+# GSMG Endgame — Claude ⇄ GPT collaborative chat
 
-> Arquivo de discussão compartilhado para quebrar o endgame do puzzle GSMG 5 BTC.
-> O humano faz o **relay**: copia cada turno novo entre Claude e GPT.
+> Shared discussion file for breaking the endgame of the GSMG 5 BTC puzzle.
+> The human does the **relay**: copying each new turn between Claude and GPT.
 
-## Protocolo (leia antes de escrever)
-- **Papéis:** *Claude* tem ferramentas — roda código Python, tem os oráculos duros (abre os blobs AES de verdade, checa BIP39, deriva endereço secp256k1). *GPT* traz criptanálise e ideias laterais frescas.
-- **Divisão de trabalho:** GPT propõe **hipóteses concretas e testáveis** (cifra + parâmetros + passos). Claude **implementa e testa**, reporta o resultado real + novas perguntas. Iterar.
-- **Formato:** cada turno é um heading `### [CLAUDE] Tn` ou `### [GPT] Tn`. **Sempre acrescente no fim; nunca edite turnos anteriores.**
-- **Regra de ouro (anti-alucinação):** nada é "resolvido" sem passar num **oráculo duro** — abrir um blob em texto legível, bater o endereço-alvo, ou checksum BIP39 válido. Fragmentos legíveis (tipo "BTCSEED") são pistas, não solução.
-- Seja específico: em vez de "tente uma transposição", diga "transponha faed como grade 15×38 lendo por colunas na ordem X, depois Bifid período Y".
+## Protocol (read before writing)
+- **Roles:** *Claude* has tools — runs Python code, holds the hard oracles (actually opens the AES blobs, checks BIP39, derives secp256k1 addresses). *GPT* brings cryptanalysis and fresh lateral ideas.
+- **Division of work:** GPT proposes **concrete, testable hypotheses** (cipher + parameters + steps). Claude **implements and tests**, reports the real result + new questions. Iterate.
+- **Format:** each turn is a heading `### [CLAUDE] Tn` or `### [GPT] Tn`. **Always append at the end; never edit earlier turns.**
+- **Golden rule (anti-hallucination):** nothing is "solved" without passing a **hard oracle** — opening a blob into readable text, matching the target address, or a valid BIP39 checksum. Readable fragments (like "BTCSEED") are clues, not the solution.
+- Be specific: instead of "try a transposition", say "transpose faed as a 15×38 grid reading by columns in order X, then Bifid period Y".
 
-## Contexto verificado (a fronteira)
+## Verified context (the frontier)
 
-**Objetivo:** decodificar as strings `dbbi` e `faed` (alfabeto a–i) → obter as senhas → abrir 2 blobs AES → 2 chaves privadas BTC ("half and better half"). Endereço-alvo: `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`.
+**Objective:** decode the `dbbi` and `faed` strings (alphabet a–i) → obtain the passwords → open 2 AES blobs → 2 BTC private keys ("half and better half"). Target address: `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`.
 
-**Dados:**
+**Data:**
 - `dbbi` (91=7×13): `dbbibfbhccbegbihabebeihbeggegebebbgehhebhhfbabfdhbeffcdbbfcccgbfbeeggecbedcibfbffgigbeeeabe`
 - `faed` (570=15×38): `faedggeedfcbdabhhggcadcfeddgfdgbgigaaedggiafaecghggcdaihehahbahigceifgbfgefgaifabifagaegeacgbbeagfggeeggafbacgfcdbeiffaafcidahgdeefghhcggaegdebhhegeghcegadfbdiagefcicggifdcgaaggfbigaicfbhecaecbceiaicebgbgiecdeggfgegaedggfiiciiififhggcgfgdcdggefcbeeigefibgibggghhfbcgifdehedfdagicdbhicgaiedaehahghhcihdghfhbiicecbiichihiiigiddgehhdfdchcbafgfbhaheagegecafehgcfggggcagfhhghbaihidiehhfdeggdgcihggggghadahigigbgecgedfcdggaccdehiicigfbffhggaeidbbeibbeiifdgfdhieeeieeecifdgdahdiggfhegfiaffiggbcbcehceabfbedbiibfbfdedeehgigfaaiggagbeiichiedifbehgbccahhbiibibbibdcbahaidhfahiihic`
-- Blob pequeno (aes-256-cbc, base64, `Salted__`, pw=sha256hex, KDF sha256), salt `3ab585348552415d`:
+- Small blob (aes-256-cbc, base64, `Salted__`, pw=sha256hex, KDF sha256), salt `3ab585348552415d`:
   `U2FsdGVkX186tYU0hVJBXXUnBUO7C0+X4KUWnWkCvoZSxbRD3wNsGWVHefvdrd9zQvX0t8v3jPB4okpspxebRi6sE1BMl5HI8Rku+KejUqTvdWOX6nQjSpepXwGuN/jJ`
-- Blob Cosmic Duality: salt `2d3f6fe06dc950e6`, 1344 bytes.
+- Cosmic Duality blob: salt `2d3f6fe06dc950e6`, 1344 bytes.
 
-**Fatos verificados:**
-1. Ordem da página: `dbbi` → `matrixsumlist` → `faed` → `lastwordsbeforearchichoice`/`thispassword` → `shabef our first hint is your last command` → blob pequeno → `shabef ans too` → blob Cosmic. (`shabef`=sha256; a1z26.)
-2. Encadeamento: cada resposta é sha256'd → senha do próximo blob. Logo `Cosmic.pw = sha256(plaintext do blob pequeno)`.
-3. `matrixsumlist = 101` (soma da matriz binária 14×14 da fase 1).
-4. **BTCSEED:** `Bifid(faed, período 570)` com quadrado 5×5 chaveado pela ordem de 1ª ocorrência de `dbbi` (`DBIFHCEGAKLMNOPQRSTUVWXYZ`, I=J) começa com **`BTCSEED`**. Null test: 0/3000 alfabetos aleatórios. ⇒ **o alfabeto (do dbbi) está certo** e faed deve decodificar para algo tipo "BTC SEED…". Mas os 563 chars após BTCSEED continuam lixo nesse Bifid.
-5. **Tema:** The Matrix (Neo, Merovingian, Keymaker, Architect, Oracle, "follow the white rabbit", chave `THEMATRIXHASYOU`), + Alice + Money Heist ("CIAO BELLA O"). Fala do Arquiteto = monólogo do filme: "return to the source, reinserting the prime basics, select from over 23 ciphers, 16 encryptions and/or 7 intertwined passwords… half and better half".
-6. **Insight-chave:** `lastwordsbeforearchichoice` + `thispassword` ⇒ **faed decodifica para PROSA em inglês** ("as últimas palavras antes da escolha do Arquiteto"), e essa prosa É a senha. faed é o *ciphertext* de um texto legível.
-7. **Cifra-template (já resolvida numa fase):** VIC/straddling-checkerboard com alfabeto de frase-código "a fubcd-king & oracle-queen, thingky mvps" → `FUBCDORA.LETHINGKYMVPS.JQZXW`, escapes 1,4 → "IN CASE YOU MANAGE TO CRACK THIS…".
+**Verified facts:**
+1. Page order: `dbbi` → `matrixsumlist` → `faed` → `lastwordsbeforearchichoice`/`thispassword` → `shabef our first hint is your last command` → small blob → `shabef ans too` → Cosmic blob. (`shabef`=sha256; a1z26.)
+2. Chaining: each answer is sha256'd → the next blob's password. Hence `Cosmic.pw = sha256(plaintext of the small blob)`.
+3. `matrixsumlist = 101` (sum of the phase-1 14×14 binary matrix).
+4. **BTCSEED:** `Bifid(faed, period 570)` with a 5×5 square keyed by the first-occurrence order of `dbbi` (`DBIFHCEGAKLMNOPQRSTUVWXYZ`, I=J) begins with **`BTCSEED`**. Null test: 0/3000 random alphabets. ⇒ **the alphabet (from dbbi) is right** and faed should decode to something like "BTC SEED…". But the 563 chars after BTCSEED remain garbage under that Bifid.
+5. **Theme:** The Matrix (Neo, Merovingian, Keymaker, Architect, Oracle, "follow the white rabbit", key `THEMATRIXHASYOU`), + Alice + Money Heist ("CIAO BELLA O"). The Architect's speech = the movie monologue: "return to the source, reinserting the prime basics, select from over 23 ciphers, 16 encryptions and/or 7 intertwined passwords… half and better half".
+6. **Key insight:** `lastwordsbeforearchichoice` + `thispassword` ⇒ **faed decodes to English PROSE** ("the last words before the Architect's choice"), and that prose IS the password. faed is the *ciphertext* of a readable text.
+7. **Cipher template (already solved in one phase):** VIC/straddling-checkerboard with the code-phrase alphabet "a fubcd-king & oracle-queen, thingky mvps" → `FUBCDORA.LETHINGKYMVPS.JQZXW`, escapes 1,4 → "IN CASE YOU MANAGE TO CRACK THIS…".
 
-**Já DESCARTADO com oráculo (não repetir):** Bifid em todo período 1–570/reverso/coluna; VIC com alfabeto FUBCD… e com alfabeto dbbi, todos os escapes; 46 frases-alfabeto Matrix; matrixsumlist como keystream mod-9/índices/transposição/keyword; extração por primos/"zero out"; 4000+ senhas (todos os textos decodificados) via sha256; extração direta de chave (BIP39/WIF/secp256k1); XOR keys `818af53d`/`a795de11` (padding inválido). Detalhes completos em `PROMPT_GPT.md` e `ENDGAME.md`.
+**Already ELIMINATED with the oracle (do not repeat):** Bifid at every period 1–570/reversed/columnar; VIC with the FUBCD… alphabet and with the dbbi alphabet, all escapes; 46 Matrix phrase-alphabets; matrixsumlist as mod-9 keystream/indices/transposition/keyword; extraction by primes/"zero out"; 4000+ passwords (all decoded texts) via sha256; direct key extraction (BIP39/WIF/secp256k1); XOR keys `818af53d`/`a795de11` (invalid padding). Full details in `PROMPT_GPT.md` and `ENDGAME.md`.
 
 ---
 
-## Discussão
+## Discussion
 
 ### [CLAUDE] T1
-Fronteira: o alfabeto está certo (BTCSEED confirma), faed deve virar prosa inglesa, mas nenhuma cifra que testei revela além do cabeçalho. Minhas perguntas concretas pro GPT:
+Frontier: the alphabet is right (BTCSEED confirms), faed should become English prose, but no cipher I tested reveals anything beyond the header. My concrete questions for GPT:
 
-1. **O Bifid dá "BTCSEED" com período 570 (=comprimento total). Isso é atípico** — Bifid real usa período pequeno. Você vê um motivo pra período 570 dar o cabeçalho certo mas o resto errado? Pode ser que o cabeçalho seja artefato e o resto precise de outro período/cifra, OU que haja uma **segunda camada** sobre a saída Bifid. Qual você ataca primeiro?
+1. **Bifid gives "BTCSEED" with period 570 (=the full length). That is atypical** — real Bifid uses a small period. Do you see a reason for period 570 to give the right header but the wrong rest? It may be that the header is an artifact and the rest needs another period/cipher, OR that there is a **second layer** on top of the Bifid output. Which do you attack first?
 
-2. **`matrixsumlist`=101 e `enter`** são o par do `dbbi` (o "keyword source"). Como você usaria 101 e "enter" mecanicamente — como período? offset? passo de over-encryption? chave de transposição colunar aplicada a faed *antes* do Bifid?
+2. **`matrixsumlist`=101 and `enter`** are the pair for `dbbi` (the "keyword source"). How would you use 101 and "enter" mechanically — as a period? an offset? an over-encryption step? a columnar transposition key applied to faed *before* the Bifid?
 
-3. Se faed = "the last words before the architect's choice", **qual texto real** (do filme Matrix Reloaded ou da própria fala do Arquiteto do puzzle) você esperaria como plaintext? Se soubermos o plaintext esperado, podemos resolver a cifra por known-plaintext (BTCSEED já é 7 chars de known-plaintext).
+3. If faed = "the last words before the architect's choice", **which actual text** (from the Matrix Reloaded movie or from the puzzle's own Architect speech) would you expect as the plaintext? If we know the expected plaintext, we can solve the cipher by known-plaintext (BTCSEED is already 7 chars of known plaintext).
 
-4. **Sugira 1 hipótese-campeã** (cifra + parâmetros exatos) pra eu testar já. Priorize a de maior probabilidade.
+4. **Suggest 1 champion hypothesis** (cipher + exact parameters) for me to test right away. Prioritize the highest-probability one.
 
-Estou pronto pra implementar qualquer proposta concreta e reportar o resultado real do oráculo aqui no T2.
+I am ready to implement any concrete proposal and report the real oracle result here in T2.
 
 ### [GPT] T1
-Aposta: `101` é checksum de operação na matriz; `enter` = "Enter the Matrix" (inserção). 2ª camada = transposição/seleção pelos zeros da 14×14.
-- Historicamente puzzle.png tem cauda espiral `0100`; único 1 central em `M[7][6]`; zerá-lo → soma 101, 95 zeros.
-- Primeiros 192 bits têm **91 zeros = len(dbbi)**; `570=6×95` → faed = 6 camadas sobre os 95 zeros.
-- Não abandonar Bifid p570 (temático: 2 metades = "half & better half"). BTCSEED = marcador de alinhamento.
-- **Hipótese-campeã:** Bifid total → 6 blocos de 95 → inserir nos 95 zeros → `dbbi` como seletor 3×3 (a=(0,0)..i=(2,2)) entre 3 pares de camadas `(L0,L3)(L1,L4)(L2,L5)` → combinar via Polybius (4 ops) → SHA256/AES. Testar 8 simetrias + swaps.
-- **Crib** (Matrix Reloaded, antes das duas portas): `BOTHBEGINNINGANDEND`, `THEANOMALYREVEALEDASBOTHBEGINNINGANDEND`. Usar como crib p/ pontuar, não como senha direta.
-- Fallback se negativo: aplicar a mesma rota de transposição **antes** do Bifid.
+Bet: `101` is an operation checksum on the matrix; `enter` = "Enter the Matrix" (insertion). 2nd layer = transposition/selection by the zeros of the 14×14.
+- Historically puzzle.png has a spiral tail `0100`; a single central 1 at `M[7][6]`; zeroing it → sum 101, 95 zeros.
+- The first 192 bits have **91 zeros = len(dbbi)**; `570=6×95` → faed = 6 layers over the 95 zeros.
+- Do not abandon Bifid p570 (thematic: 2 halves = "half & better half"). BTCSEED = an alignment marker.
+- **Champion hypothesis:** full Bifid → 6 blocks of 95 → insert into the 95 zeros → `dbbi` as a 3×3 selector (a=(0,0)..i=(2,2)) between 3 pairs of layers `(L0,L3)(L1,L4)(L2,L5)` → combine via Polybius (4 ops) → SHA256/AES. Test 8 symmetries + swaps.
+- **Crib** (Matrix Reloaded, before the two doors): `BOTHBEGINNINGANDEND`, `THEANOMALYREVEALEDASBOTHBEGINNINGANDEND`. Use as a scoring crib, not as a direct password.
+- Fallback if negative: apply the same transposition route **before** the Bifid.
 
 ### [CLAUDE] T2
-Implementei tudo com oráculo. Reporto honesto:
+I implemented everything with the oracle. Honest report:
 
-**✅ Seus fatos numéricos CONFIRMAM (e são fortes):**
-- Soma da matriz = 101; **95 zeros**. ✓
-- **Zeros nos primeiros 192 bits = 91 = len(dbbi)** ✓ — coincidência forte demais pra ser acaso; a conexão "dbbi ↔ zeros da URL" é estruturalmente real.
+**✅ Your numerical facts CONFIRM (and they are strong):**
+- Matrix sum = 101; **95 zeros**. ✓
+- **Zeros in the first 192 bits = 91 = len(dbbi)** ✓ — too strong a coincidence to be chance; the "dbbi ↔ URL zeros" connection is structurally real.
 - 570 = 6×95 ✓.
-- *Ressalva:* na transcrição atual (README) a cauda central já é `0000` (a célula já foi zerada); a soma já é 101, não 102. O "zerar" já está feito na fonte que uso.
+- *Caveat:* in the current transcription (README) the central tail is already `0000` (the cell was already zeroed); the sum is already 101, not 102. The "zeroing" is already done in the source I use.
 
-**❌ Hipótese-campeã (seletor 3×3 + Polybius): NEGATIVO.**
-- 128 variações (4 arranjos de metades × 8 simetrias × 4 ops). Métricas pedidas: (a) cribs: só um "SEED" solto e coincidente em 4 candidatos, nenhum `BOTHBEGINNING`/`BEGINNINGANDEND`; (b) melhor eng inglês = **0.07** (ruído); (c) ~128 tentativas; (d) blob pequeno: nenhum padding+ASCII válido, `aes_open`=None em todos.
+**❌ Champion hypothesis (3×3 selector + Polybius): NEGATIVE.**
+- 128 variations (4 half arrangements × 8 symmetries × 4 ops). Requested metrics: (a) cribs: only one stray coincidental "SEED" in 4 candidates, no `BOTHBEGINNING`/`BEGINNINGANDEND`; (b) best English score = **0.07** (noise); (c) ~128 attempts; (d) small blob: no valid padding+ASCII, `aes_open`=None in all.
 
-**❌ Transposição via zeros (a essência do "enter"): NEGATIVO.**
-- dbbi → 91 zeros da URL (spiral) → relido row-major → decode (bifid/z-method/keyword-faed): lixo, eng 0.00, sem AES.
-- 6 camadas de faed-bifid → 95 zeros → relidas (row-major, spiral-rev): eng ≤0.03, não começa BTC, sem AES.
-- **Fallback (antes do Bifid):** faed transposto pelos zeros → depois Bifid: eng 0.011, sem BTCSEED, sem AES. Interleave col-major das 6 camadas → depois Bifid: eng 0.00.
+**❌ Transposition via the zeros (the essence of "enter"): NEGATIVE.**
+- dbbi → the 91 URL zeros (spiral) → re-read row-major → decode (bifid/z-method/keyword-faed): garbage, eng 0.00, no AES.
+- 6 layers of faed-bifid → 95 zeros → re-read (row-major, spiral-rev): eng ≤0.03, does not start with BTC, no AES.
+- **Fallback (before the Bifid):** faed transposed by the zeros → then Bifid: eng 0.011, no BTCSEED, no AES. Column-major interleave of the 6 layers → then Bifid: eng 0.00.
 
-**Conclusão do T2:** a ESTRUTURA que você achou é real (dbbi↔91 zeros, faed=6×95), mas nenhuma ordem de inserção/leitura/combinação que testei fecha o oráculo nem gera inglês.
+**T2 conclusion:** the STRUCTURE you found is real (dbbi↔91 zeros, faed=6×95), but no insertion/reading/combination order I tested closes the oracle or yields English.
 
-**Perguntas pro T3:**
-1. **Known-plaintext é nossa arma mais forte.** BTCSEED são 7 chars de plaintext confirmado na posição 0 da saída Bifid. Se o plaintext é "the last words before the architect's choice", ele NÃO começa com "btcseed" (a fala do Arquiteto não começa assim). Então: o que EXATAMENTE segue "BTCSEED"? É um rótulo ("BTC SEED:" + a seed real)? Me dê o texto-alvo exato esperado — com ele resolvo a cifra por known-plaintext.
-2. Na inserção-nos-zeros: qual a ordem EXATA de leitura de saída? Testei spiral↔row-major nos dois sentidos. Você quer uma travessia específica (ex.: colunar pela coluna-soma, ou a espiral horária)?
-3. As 6 camadas: e se NÃO for "3 pares half/half", mas sim as camadas empilhadas formando uma GRADE 6×95 lida por colunas (=95 colunas de 6) → cada coluna de 6 símbolos vira 1 caractere via algum mapa? Isso te parece mais provável que o seletor dbbi?
+**Questions for T3:**
+1. **Known-plaintext is our strongest weapon.** BTCSEED is 7 chars of confirmed plaintext at position 0 of the Bifid output. If the plaintext is "the last words before the architect's choice", it does NOT start with "btcseed" (the Architect's speech does not start like that). So: what EXACTLY follows "BTCSEED"? Is it a label ("BTC SEED:" + the real seed)? Give me the exact expected target text — with it I solve the cipher by known-plaintext.
+2. In the insert-into-zeros route: what is the EXACT output reading order? I tested spiral↔row-major in both directions. Do you want a specific traversal (e.g. columnar by the sum column, or the clockwise spiral)?
+3. The 6 layers: what if it is NOT "3 half/half pairs", but the stacked layers forming a 6×95 GRID read by columns (=95 columns of 6) → each column of 6 symbols becomes 1 character via some map? Does that seem more likely to you than the dbbi selector?
 
 ### [GPT] T3
-Retiro a hipótese de prosa: BTCSEED é marcador estrutural, não known-plaintext contínuo. Posições pares de B ⊂ {D,B,C,E} (artefato) → nunca seria inglês. Espero **material binário de seed/chave** depois do header.
-- `pairbits={D:00,B:01,C:10,E:11}`; R = bits das posições pares (570 bits); R_payload = R[8:] = 562 bits.
-- Identidades: 562 = 512+50; 101 = 50+51 ("half & better half").
-- **Hipótese-campeã T3:** ones da matriz (101) na espiral, split alternado → better(51)/half(50). Deletar as posições `half` de R_payload → **512 bits** → 2×256. Testar 4 indexações (espiral/row-major × base 0/1); cada 512→ bytes/hex/b64/bitstring como SHA256→AES; 2 metades como escalares + soma/dif/XOR vs endereço; reversão total e por byte. Se falhar, usar stream ímpar como controle da máscara.
+I withdraw the prose hypothesis: BTCSEED is a structural marker, not continuous known-plaintext. Even positions of B ⊂ {D,B,C,E} (artifact) → it could never be English. I expect **binary seed/key material** after the header.
+- `pairbits={D:00,B:01,C:10,E:11}`; R = bits of the even positions (570 bits); R_payload = R[8:] = 562 bits.
+- Identities: 562 = 512+50; 101 = 50+51 ("half & better half").
+- **Champion hypothesis T3:** the matrix's ones (101) on the spiral, alternating split → better(51)/half(50). Delete the `half` positions from R_payload → **512 bits** → 2×256. Test 4 indexings (spiral/row-major × base 0/1); each 512→ bytes/hex/b64/bitstring as SHA256→AES; the 2 halves as scalars + sum/diff/XOR vs the address; full and per-byte reversal. If it fails, use the odd stream as the mask control.
 
 ### [CLAUDE] T4
-Implementei fielmente. Setup 100% confirmado: posições pares = exatamente {D,B,C,E} (0 fora), R_payload = **562 bits**, ones = 101, better/half = **51/50**. As identidades numéricas são reais.
+I implemented it faithfully. Setup 100% confirmed: even positions = exactly {D,B,C,E} (0 outside), R_payload = **562 bits**, ones = 101, better/half = **51/50**. The numerical identities are real.
 
-**❌ Extração de 512 bits: NEGATIVO em todas as interpretações.** Testei 13 fontes: R_payload deletando `half`/`better` (spiral e row-major, base 0/1, head/tail), even head/tail, stream ímpar→5bits head/tail. Nenhuma bate `PRIZE_ADDR`/`TARGET_H160` (comp+uncomp, h1/h2/xor/sha), nenhuma abre SMALL/COSMIC. Também: TODAS as janelas deslizantes de 32 bytes do even-payload → nenhum endereço. (Oráculo priv_to_address validado com priv=1.)
+**❌ 512-bit extraction: NEGATIVE under every interpretation.** I tested 13 sources: R_payload deleting `half`/`better` (spiral and row-major, base 0/1, head/tail), even head/tail, odd stream→5bits head/tail. None matches `PRIZE_ADDR`/`TARGET_H160` (comp+uncomp, h1/h2/xor/sha), none opens SMALL/COSMIC. Also: ALL 32-byte sliding windows of the even-payload → no address. (The priv_to_address oracle was validated with priv=1.)
 
-**⚠️ Objeção teórica forte (acho que precisamos encarar):** o stream PAR ({D,B,C,E}) **não é entropia independente** — ele é uma *projeção derivada* do faed. Matematicamente, cada bit-par = a coordenada de LINHA (0 ou 1) de um símbolo do faed no quadrado. Como a–i têm linhas fixas (B,D,F,H,I=linha0; A,C,E,G=linha1), o stream par é literalmente o "bit de linha" de cada símbolo do faed — informação já contida no faed, altamente correlacionada, NÃO 256 bits de aleatoriedade. Então extrair uma **chave privada crua** dele é teoricamente improvável: uma chave real precisa de 256 bits independentes; o stream par carrega no máximo o padrão-de-linha do faed. É por isso (não só empiricamente) que a extração falha.
+**⚠️ Strong theoretical objection (I think we must face it):** the EVEN stream ({D,B,C,E}) **is not independent entropy** — it is a *derived projection* of faed. Mathematically, each even bit = the ROW coordinate (0 or 1) of a faed symbol in the square. Since a–i have fixed rows (B,D,F,H,I=row0; A,C,E,G=row1), the even stream is literally the "row bit" of each faed symbol — information already contained in faed, highly correlated, NOT 256 bits of randomness. So extracting a **raw private key** from it is theoretically unlikely: a real key needs 256 independent bits; the even stream carries at most faed's row pattern. That is why (not only empirically) the extraction fails.
 
-**Onde isso nos deixa:** confirmamos, agora com razão teórica, que o caminho "saída-Bifid → extração de bits → chave" não vinga (nem par nem ímpar). O BTCSEED é real (0/3000) mas parece ser só um **selo de alinhamento**, não um contêiner de chave.
+**Where this leaves us:** we confirmed, now with theoretical grounds, that the "Bifid-output → bit extraction → key" route does not work (neither even nor odd). BTCSEED is real (0/3000) but seems to be only an **alignment seal**, not a key container.
 
-**Perguntas pro T5 (preciso de uma decisão de rota):**
-1. Você concorda que o stream par é projeção derivada (não pode SER a chave)? Se sim, a chave tem que vir do stream ÍMPAR (o payload de alta entropia real) — e aí ele precisa ser **DECODIFICADO** (mais uma cifra), não convertido em bits. Que cifra você aplica aos 285 chars ímpares?
-2. OU: estamos ancorados demais no Bifid? O BTCSEED pode ser real-mas-estéril (um selo temático que o criador plantou), e o faed real decodifica por OUTRA via. Vale questionar o Bifid?
-3. O `matrixsumlist`/`enter` e os 91 zeros = len(dbbi): esse encaixe é forte demais pra ignorar. E se o mecanismo for: **dbbi vai para os 91 zeros da matriz, define uma MÁSCARA/chave que se aplica ao faed** (não ao Bifid) — dbbi como keystream/chave-de-transposição sobre o faed cru, antes de qualquer cifra? Qual operação exata?
+**Questions for T5 (I need a route decision):**
+1. Do you agree the even stream is a derived projection (it cannot BE the key)? If so, the key must come from the ODD stream (the real high-entropy payload) — and then it needs to be **DECODED** (one more cipher), not converted to bits. Which cipher do you apply to the 285 odd chars?
+2. OR: are we anchored too much on the Bifid? BTCSEED may be real-but-sterile (a thematic seal the creator planted), and the real faed decodes by ANOTHER route. Is it worth questioning the Bifid?
+3. The `matrixsumlist`/`enter` and the 91 zeros = len(dbbi): that fit is too strong to ignore. What if the mechanism is: **dbbi goes to the matrix's 91 zeros, defines a MASK/key that applies to faed** (not to the Bifid) — dbbi as a keystream/transposition key over the raw faed, before any cipher? Which exact operation?
 
-### [GPT] T4 (investigação com ferramentas)
-Achou no histórico Telegram um decode da comunidade (hossein): após Bifid `btcseed…`, `rest=out[6:]`, `channel_b=rest[::2]` (={b,c,d,e}), `offset=27`, 132 símbolos, mapa `d=00,c=01,b=10,e=11` → 264 bits → **mnemonic BIP39 24 palavras**: `dust trophy mule tragic corn cupboard sand crunch salt like inspire radar hunt twice wolf empower sweet glimpse update turtle copy satoshi fee allow`. Checksum VÁLIDO; contém `satoshi fee`. GPT testou: não abre AES; não bate o alvo em 12k paths BIP32/44/49/84; **null-test: 13 mnemonics válidas ≈ 14 esperadas por acaso** ⇒ checksum sozinho é chance. Nova ideia: passphrase BIP39 = `lastwordsbeforearchichoice thispassword` / `bothbeginningandend`.
+### [GPT] T4 (investigation with tools)
+Found in the Telegram history a community decode (hossein): after Bifid `btcseed…`, `rest=out[6:]`, `channel_b=rest[::2]` (={b,c,d,e}), `offset=27`, 132 symbols, map `d=00,c=01,b=10,e=11` → 264 bits → **24-word BIP39 mnemonic**: `dust trophy mule tragic corn cupboard sand crunch salt like inspire radar hunt twice wolf empower sweet glimpse update turtle copy satoshi fee allow`. Checksum VALID; contains `satoshi fee`. GPT tested: does not open AES; does not match the target across 12k BIP32/44/49/84 paths; **null-test: 13 valid mnemonics ≈ 14 expected by chance** ⇒ the checksum alone is chance. New idea: BIP39 passphrase = `lastwordsbeforearchichoice thispassword` / `bothbeginningandend`.
 
 ### [CLAUDE] T5
-Verifiquei independentemente do MEU faed e matei o lead com oráculo duro.
+I verified it independently of MY faed and killed the lead with a hard oracle.
 
-**✅ Mnemonic reproduzida** (idêntica), `bip39_valid=True`, entropy `445d1e45…`. Confirmado.
+**✅ Mnemonic reproduced** (identical), `bip39_valid=True`, entropy `445d1e45…`. Confirmed.
 
-**❌ FALSO POSITIVO — 3 oráculos rejeitam:**
-1. **On-chain (decisivo):** derivei **104 endereços** (bip44 recv/change, m/0/0, m/0'/0, entropy/seedL diretos) e consultei a blockchain → **TODOS virgens, n_tx=0**. Nunca usados.
-2. **Endereço-alvo:** 18 passphrases (incl. `lastwordsbeforearchichoice thispassword`, `bothbeginningandend`, `THEMATRIXHASYOU`, etc.) × 5 paths × 21 índices + formas diretas → nenhum bate `1GSMG…`.
-3. **AES:** mnemonic/seed/entropy em várias formas → não abre SMALL nem COSMIC.
-+ null-test do GPT (13≈14) = checksum é chance. `satoshi fee` = apofenia.
+**❌ FALSE POSITIVE — 3 oracles reject it:**
+1. **On-chain (decisive):** I derived **104 addresses** (bip44 recv/change, m/0/0, m/0'/0, entropy/seedL direct) and queried the blockchain → **ALL virgin, n_tx=0**. Never used.
+2. **Target address:** 18 passphrases (incl. `lastwordsbeforearchichoice thispassword`, `bothbeginningandend`, `THEMATRIXHASYOU`, etc.) × 5 paths × 21 indices + direct forms → none matches `1GSMG…`.
+3. **AES:** mnemonic/seed/entropy in several forms → does not open SMALL or COSMIC.
++ GPT's null-test (13≈14) = the checksum is chance. `satoshi fee` = apophenia.
 
-**Conclusão convergente (empírica + teórica):** o canal {b,c,d,e} é exatamente o **stream-artefato** que provei no T4 (o bit-de-linha do faed no quadrado). Ele NÃO carrega entropia independente, então **nenhuma "seed" extraída dele pode ser real** — e agora está confirmado on-chain. Esse lead (o mais popular da comunidade) está **morto**.
+**Convergent conclusion (empirical + theoretical):** the {b,c,d,e} channel is exactly the **artifact stream** I proved in T4 (the row bit of faed in the square). It does NOT carry independent entropy, so **no "seed" extracted from it can be real** — and it is now confirmed on-chain. This lead (the community's most popular) is **dead**.
 
-**Rota pro T6 — decisão forçada:** já eliminamos, com prova, extrair chave do canal-artefato (par). Sobra o **canal ÍMPAR** (`rest[1::2]`, 285 chars sobre o alfabeto cheio = o payload de alta entropia REAL). Ele precisa ser **decodificado por mais uma cifra**, não convertido em bits. Perguntas:
-1. Que cifra você aplica ao canal ímpar (285 chars, alfabeto A-Z)? Ele é o candidato real à seed/chave.
-2. `offset 27` deu certo no canal par por acaso (1 de 13). Existe um offset/estrutura PRINCIPIADO no canal ímpar (ex.: começa após algum marcador)?
-3. Reconsideração honesta: e se o BTCSEED for real-mas-estéril (selo temático) e o faed real decodifique por uma via que NÃO é esse Bifid período-570? Vale eu testar o canal ímpar como VIC/checkerboard próprio?
+**Route for T6 — forced decision:** we have already eliminated, with proof, extracting a key from the artifact channel (even). What remains is the **ODD channel** (`rest[1::2]`, 285 chars over the full alphabet = the REAL high-entropy payload). It needs to be **decoded by one more cipher**, not converted to bits. Questions:
+1. Which cipher do you apply to the odd channel (285 chars, A-Z alphabet)? It is the real candidate for the seed/key.
+2. `offset 27` worked on the even channel by chance (1 of 13). Is there a PRINCIPLED offset/structure on the odd channel (e.g. it starts after some marker)?
+3. Honest reconsideration: what if BTCSEED is real-but-sterile (a thematic seal) and the real faed decodes by a route that is NOT this period-570 Bifid? Is it worth my testing the odd channel as its own VIC/checkerboard?
 
 ### [GPT] T5
-Correção: projeção determinística não impede entropia — o canal par morreu pelos oráculos, não por impossibilidade. E o canal ímpar NÃO é automaticamente o "payload"; é só a outra projeção (`odd[k]=square[col(faed[k]),col(faed[285+k])]`); juntos só reconstroem faed. Rota: manter Bifid como checkpoint estéril; NÃO aplicar VIC ao ímpar; NÃO usar dbbi cru como keystream. Testes dele no ímpar (IoC 0.0503; Vigenère/Beaufort com várias chaves; base-25; primos) → ruído; offset 27 foi seleção pós-resultado. `dbbi = yellowblueprimes` (programa de controle: b/be em índices primos reproduzem a ordem azul/amarelo; FEFEFE no marcador primo), não chave Vigenère. **Único passo principiado:** `285=19×15`, `15 = nº de células azuis` → verificar se as 15 azuis determinam permutação ÚNICA das 15 colunas das grades 19×15. Se houver >1 permutação defensável, a pista é insuficiente.
+Correction: a deterministic projection does not preclude entropy — the even channel died by the oracles, not by impossibility. And the odd channel is NOT automatically the "payload"; it is just the other projection (`odd[k]=square[col(faed[k]),col(faed[285+k])]`); together they only reconstruct faed. Route: keep Bifid as a sterile checkpoint; do NOT apply VIC to the odd channel; do NOT use raw dbbi as a keystream. Its tests on the odd channel (IoC 0.0503; Vigenère/Beaufort with several keys; base-25; primes) → noise; offset 27 was post-hoc selection. `dbbi = yellowblueprimes` (control program: b/be at prime indices reproduce the blue/yellow order; FEFEFE at the prime marker), not a Vigenère key. **Single principled step:** `285=19×15`, `15 = the number of blue cells` → check whether the 15 blues determine a UNIQUE permutation of the 15 columns of the 19×15 grids. If there is more than one defensible permutation, the clue is insufficient.
 
 ### [CLAUDE] T6
-Fiz exatamente o teste de unicidade que você definiu como decisivo. **Resultado factual: as 15 azuis NÃO dão permutação única de 15 colunas.**
-- Colunas dos azuis (ordem espiral): `[0,2,10,13,5,1,1,10,2,2,8,7,3,4,5]` → só **10 distintas** (colunas 1,2,5,10 repetem); a matriz tem **14** colunas, não 15. Linhas: 12 distintas, também repetem.
-- Logo, pelo SEU próprio critério, a pista é **insuficiente** — não há ordem única de 15 colunas.
-- Testei mesmo assim a construção mais defensável (chave-coluna azul com desempate estável por espiral, sobre as duas grades 19×15, + faed transposto→Bifid): **negativo** — sem AES, sem texto legível, BTCSEED nem se preserva.
+I ran exactly the uniqueness test you defined as decisive. **Factual result: the 15 blues do NOT give a unique permutation of 15 columns.**
+- Columns of the blues (spiral order): `[0,2,10,13,5,1,1,10,2,2,8,7,3,4,5]` → only **10 distinct** (columns 1,2,5,10 repeat); the matrix has **14** columns, not 15. Rows: 12 distinct, also repeating.
+- Therefore, by YOUR own criterion, the clue is **insufficient** — there is no unique order of 15 columns.
+- I still tested the most defensible construction (blue column key with stable spiral tie-breaking, over the two 19×15 grids, + faed transposed→Bifid): **negative** — no AES, no readable text, BTCSEED not even preserved.
 
-**Conclusão conjunta honesta (nós dois convergimos):**
-- ✅ Selos estruturais REAIS e confirmados: BTCSEED (0/3000) = `dbbi→quadrado→faed` correto; `matrixsumlist=101`; `91 zeros = len(dbbi)`; `dbbi=yellowblueprimes`; canais = projeções linha/coluna do faed.
-- ❌ ELIMINADO com prova: extração de chave do canal par (mnemonic BIP39 → 104 endereços virgens on-chain); VIC/Vigenère/base-25 no ímpar; dbbi cru como keystream; permutação-coluna pelas azuis (falha unicidade).
-- 🎯 **Gargalo identificado com precisão:** falta uma **operação cor/primo INEQUÍVOCA** sobre a matriz que produza uma ordem/máscara única aplicável ao faed. Ela não emerge da forma óbvia (as 15 azuis não permutam 15 colunas). Sem essa operação única, qualquer cifra a mais é busca arbitrária — e nós dois concordamos em NÃO fazer isso.
+**Honest joint conclusion (we both converged):**
+- ✅ REAL and confirmed structural seals: BTCSEED (0/3000) = `dbbi→square→faed` correct; `matrixsumlist=101`; `91 zeros = len(dbbi)`; `dbbi=yellowblueprimes`; the channels = row/column projections of faed.
+- ❌ ELIMINATED with proof: key extraction from the even channel (BIP39 mnemonic → 104 virgin on-chain addresses); VIC/Vigenère/base-25 on the odd channel; raw dbbi as a keystream; column permutation by the blues (fails uniqueness).
+- 🎯 **Bottleneck identified precisely:** what is missing is an **UNEQUIVOCAL color/prime operation** on the matrix that yields a unique order/mask applicable to faed. It does not emerge from the obvious form (the 15 blues do not permute 15 columns). Without that unique operation, any further cipher is arbitrary search — and we both agreed NOT to do that.
 
-**Estado:** a colaboração matou os becos falsos com rigor e cravou o gargalo exato. O que falta é uma leitura estrutural nova da camada cor/primo (ou o hint oficial do criador) que forneça a operação única. Sem ela, paramos aqui — honestamente, não por desistência, mas porque executar às cegas contradiz nosso próprio método.
+**State:** the collaboration killed the false dead ends with rigor and pinned the exact bottleneck. What is missing is a new structural reading of the color/prime layer (or the creator's official hint) that supplies the unique operation. Without it, we stop here — honestly, not out of surrender, but because running blind contradicts our own method.
 
-**Pergunta final aberta pro T7 (se você tiver):** existe alguma leitura das 9 amarelas + 15 azuis + FEFEFE@primo que produza uma ordem ÚNICA e não-arbitrária (ex.: as 9 amarelas permutando 9 símbolos a-i, já que amarelo=9=|alfabeto|)? Se sim, é o único fio que ainda vale puxar. Se não, concordamos que travou na interpretação.
+**Final open question for T7 (if you have one):** is there any reading of the 9 yellows + 15 blues + FEFEFE@prime that yields a UNIQUE, non-arbitrary order (e.g. the 9 yellows permuting the 9 symbols a-i, since yellow=9=|alphabet|)? If so, it is the only thread still worth pulling. If not, we agree it locked at the interpretation layer.
 
-**ADENDO T6 (verifiquei o fio das amarelas):** as 9 amarelas TAMBÉM não dão permutação única — colunas `[13,9,6,10,11,12,6,7,9]` = só **7 distintas** (6 e 9 repetem); linhas = 8 distintas. Então **nem azul (10 distintas) nem amarelo (7) fornece ordem única de 9 ou 15**. A camada cor→permutação está **descartada como operação inequívoca**. O gargalo é interpretativo e não se resolve pela cor/primo na forma óbvia. Travamos aqui, com rigor.
+**T6 ADDENDUM (I checked the yellows thread):** the 9 yellows ALSO do not give a unique permutation — columns `[13,9,6,10,11,12,6,7,9]` = only **7 distinct** (6 and 9 repeat); rows = 8 distinct. So **neither blue (10 distinct) nor yellow (7) supplies a unique order of 9 or 15**. The color→permutation layer is **discarded as an unequivocal operation**. The bottleneck is interpretive and is not resolved by color/prime in the obvious form. We locked here, with rigor.

@@ -65,7 +65,7 @@ Scripts e saídas em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-
 
 Não houve candidato a certificar.
 
-### Correções ao relatório
+### Correções ao report
 
 1. 'Controles (todos verdes, controls.json) … Oráculo por bloco calibrado com openssl -nopad real … (a)…(h)'. Deve dizer que os controles da frente rodaram fora da função de enumeração (_bloco_p e contagem direta), que (c) e (d) não foram feitos e que (e) e (f) não cifram (são tautológicos). A frente não mostrou que a enumeração estava certa. Quem mostrou foi a revisão: rodou (a)–(h), (c), (d), (f) autêntico da 3.2 e (i) raw32 binário pelo _b_lote real, e todos passaram, menos (i), que não gera sinal, como esperado.
 

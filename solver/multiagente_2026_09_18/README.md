@@ -1,6 +1,6 @@
 # Complementos finitos do oráculo e da pesquisa — 18/09/2026
 
-O [relatório da rodada](../../_work/multiagente_2026-09-18/RELATORIO.md) registra
+O [report da rodada](../../_work/multiagente_2026-09-18/REPORT.md) registra
 escopo, hipóteses, resultados e limites. Não há solução autenticada.
 
 | Arquivo | Responsabilidade |

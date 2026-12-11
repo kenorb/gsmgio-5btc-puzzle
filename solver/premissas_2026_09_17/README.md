@@ -1,7 +1,7 @@
 # Rodada de premissas — 2026-09-17
 
 Scripts das cinco famílias que questionaram premissas do endgame (ver
-`_work/frontier_2026-09-17/RELATORIO.md`, §4c). Todos usam o kit
+`_work/frontier_2026-09-17/REPORT.md`, §4c). Todos usam o kit
 `solver/experiments/claude_endgame_2026_09_02/gsmg_common.py` e o Python312.
 
 | Script | Família | Resultado |

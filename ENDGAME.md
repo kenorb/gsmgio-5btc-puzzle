@@ -1,12 +1,12 @@
-# Endgame do GSMG.IO 5 BTC — relatório único
+# Endgame do GSMG.IO 5 BTC — report único
 
 **Estado em 2026-09-18: a fase final não está resolvida.** Nenhum dos três blobs AES foi
 aberto de forma autenticada e o prêmio segue intacto em
 [`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`](https://mempool.space/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
 (1,25635374 BTC, 126 transações). Este documento substitui o caderno cronológico
-(`docs/historico/ENDGAME_cronologico_2026.md`) como fonte de verdade: aqui está o que é dado,
+(`docs/historico/ENDGAME_chronological_2026.md`) como fonte de verdade: aqui está o que é dado,
 o que está provado, o que foi refutado e com que cobertura, e o único lead aberto. Os relatórios
-de cada experimento estão em `_work/<experimento>/RELATORIO.md`, indexados em
+de cada experimento estão em `_work/<experimento>/REPORT.md`, indexados em
 [`docs/RESEARCH-INDEX.md`](docs/RESEARCH-INDEX.md). Regras de trabalho em [`AGENTS.md`](AGENTS.md).
 
 ## 1. Os dados (verbatim, conferidos byte a byte contra o site ao vivo)
@@ -166,7 +166,7 @@ Exports do Telegram até 2026-09-17: nenhuma fala do criador depois de 2026-09-0
     É um snapshot finito de plaintexts, prefixos e representações preservadas; não recupera
     candidatos descartados nem estende ao segundo alvo as antigas buscas baseadas na pubkey
     exposta. Cobertura e limites no
-    [relatório do oráculo duplo](_work/oraculo_duplo_2026-09-17/RELATORIO.md).
+    [report do oráculo duplo](_work/oraculo_duplo_2026-09-17/REPORT.md).
 13. **Auditoria multiagente de 18/09: cobertura ampliada, ainda sem solução.** A fase 3.2
     usa a direção inversa de cp273 em relação ao decoder textual inicialmente implementado.
     A correção reproduz os 1.539 bytes autênticos do Beaufort no offset 447; nova varredura
@@ -178,9 +178,9 @@ Exports do Telegram até 2026-09-17: nenhuma fala do criador depois de 2026-09-0
     253.179.237 janelas raw32 em cada orientação BE/LE (**506.358.474 tentativas**) contra
     os dois alvos, sem hit. A auditoria independente conferiu os 2.506 lotes, hashes de
     corpus/código e arquivo de hits vazio. O scanner Go antigo terminou por falta de memória,
-    apesar de um relatório citar a contagem calculada como execução. Separadamente, o filtro
+    apesar de um report citar a contagem calculada como execução. Separadamente, o filtro
     dos modos de fluxo podia descartar chaves binárias interiores antes da persistência:
-    esse espaço grande continua aberto. [Escopo e evidências](_work/multiagente_2026-09-18/RELATORIO.md).
+    esse espaço grande continua aberto. [Escopo e evidências](_work/multiagente_2026-09-18/REPORT.md).
 14. **Enxame de 18/09: lacunas reproduzidas fechadas, sem solução.** Sete lentes de ideação (seis
     do Claude e o Codex Astra) propuseram 17 hipóteses. As 13 do Claude caíram no gate
     adversarial com prior ≤ 2. As 4 do Codex e 3 lacunas de oráculo reproduzidas pelos
@@ -204,9 +204,9 @@ Exports do Telegram até 2026-09-17: nenhuma fala do criador depois de 2026-09-0
     - **Continua aberto:** só os modos de fluxo. O raw32 sem unpad do corpus de 1,27 M em SMALL/TAIL32
       foi fechado (498.682.408 janelas BE/LE contra os dois alvos, 0; z de padding −0,87), e os outros
       quatro abertos declarados aqui foram fechados na §3.15.
-      [Relatório](_work/lacunas_2026-09-18/RELATORIO_A1_A2.md).
+      [Report](_work/lacunas_2026-09-18/REPORT_A1_A2.md).
 
-    [Relatório, frentes e revisões](_work/enxame_2026-09-18/RELATORIO.md).
+    [Report, frentes e revisões](_work/enxame_2026-09-18/REPORT.md).
 15. **Lacunas de 18/09: as quatro baratas fechadas, sem solução.**
     - **EBCDIC por códigos decimais na direção autêntica da 3.2** (os 26.127.728 casos de 16/09, com
       os scripts históricos intactos): 45 casos segmentáveis e 58.232.392 caminhos, mas nenhum passa
@@ -220,7 +220,7 @@ Exports do Telegram até 2026-09-17: nenhuma fala do criador depois de 2026-09-0
       montagens de blocos, com as contagens de 17/09 reconciliadas): 0 em ~985 M testes BE/LE contra
       os dois alvos. O corpus órfão inteiro (A a D) está coberto contra os dois alvos.
 
-    [Relatório](_work/lacunas_2026-09-18/RELATORIO.md).
+    [Report](_work/lacunas_2026-09-18/REPORT.md).
 
 ## 4. O que foi refutado, por família
 
@@ -264,7 +264,7 @@ experimento; a revisão de §3.12 amplia apenas a cobertura dos bytes preservado
 | `matrixsumlist` como o operador que o criador demonstrou (`R=18/A=1/B=2 → 21 \| 1812`): ordinais a1z26 → soma \| lista sobre 152 objetos nomeados e a saída de `yellowblueprimes` em L83 e L84 (bits como dígitos e como binário) | 230.506 senhas, 1,38 M AES, 253 k privkeys (dois alvos) | 0 |
 | `lastwordsbeforearchichoice` literal: janelas antes das 5 ocorrências de "choice" no transcript do Arquiteto, falas, blocos cortados, com RAB e codec z | 70.340 senhas, 474 k AES, 211 k brainwallets | 0 |
 | "seven intertwined" como entrelaçamento de caracteres dos 7 operandos de nível-senha (fase 1, `causality`, junções de 227 B e 62 B, `thematrixhasyou`, URL, título+endereço): 28 conjuntos × 7! ordens × k 1–9 × inversões × caixa | ≈ 285 M AES (COSMIC inteiro), 11,6 M privkeys (dois alvos) | 0 |
-| **Diff do monólogo contra o roteiro de *Matrix Reloaded*** (duas transcrições concordantes). Desvios únicos: inserções YOU/ME/WELL/NOT/CODES/HOPEFULLY, "WE"→"I", SIXTH→LAST, ONE→YOU, MATRIX→PUZZLE, PROGRAM→BASICS, ZION→"YOUR WILL TO LIVE AND", "ENTIRE HUMAN RACE"→"ENTIRENESS OF YOURSELF SELF… CIAO BELLA O", + a súplica GSMG (HUNDRED FOURTY, WISEMAN ABOVE). Testado: palavras inseridas/duplicadas como senha; letras extras das grafias erradas (24 permutações "UIHG"); mapa ONE→YOU aplicado ao Bifid; posições das duplicadas como índices de blocos; seleções 7+16=23 blocos; fatias de 140. **Consequência que o mapa não registrava: os números 23/16/7 são do roteiro** ("select from the matrix 23 individuals — 16 female, 7 male"), não escolha do criador — ver §6. [Histórico](docs/historico/ENDGAME_cronologico_2026.md) | ≈ 120 frases canônicas nos 35 blocos, SMALL e COSMIC (raw + sha256hex), mais os testes mecânicos do diff | 0 |
+| **Diff do monólogo contra o roteiro de *Matrix Reloaded*** (duas transcrições concordantes). Desvios únicos: inserções YOU/ME/WELL/NOT/CODES/HOPEFULLY, "WE"→"I", SIXTH→LAST, ONE→YOU, MATRIX→PUZZLE, PROGRAM→BASICS, ZION→"YOUR WILL TO LIVE AND", "ENTIRE HUMAN RACE"→"ENTIRENESS OF YOURSELF SELF… CIAO BELLA O", + a súplica GSMG (HUNDRED FOURTY, WISEMAN ABOVE). Testado: palavras inseridas/duplicadas como senha; letras extras das grafias erradas (24 permutações "UIHG"); mapa ONE→YOU aplicado ao Bifid; posições das duplicadas como índices de blocos; seleções 7+16=23 blocos; fatias de 140. **Consequência que o mapa não registrava: os números 23/16/7 são do roteiro** ("select from the matrix 23 individuals — 16 female, 7 male"), não escolha do criador — ver §6. [Histórico](docs/historico/ENDGAME_chronological_2026.md) | ≈ 120 frases canônicas nos 35 blocos, SMALL e COSMIC (raw + sha256hex), mais os testes mecânicos do diff | 0 |
 | "twenty-three ciphers" como família de codecs: 65 de byte único e os multi-byte (UTF, CJK), nas duas direções, sobre plaintexts guardados, campos da página e senhas | 762 k AES, ≈ 100 M reinterpretações | 0 |
 | Dualidade (`half / better half`, yin-yang): um blob como senha do outro, metades do SMALL em torno de `enter`, cortes em todos os pontos, XOR, complemento da matriz, estrelas da capa (proxy) | 265 k senhas, 1,6 M AES | 0 |
 | Referência pessoal pela gramática das fases: 104 itens públicos do mundo do criador, aridade 1–3 (4–6 na lista curta), 7 materiais, separadores | ≈ 1,7 M candidatos, 32,6 M AES | 0 (triplas verbatim a 67,5 %) |
@@ -278,7 +278,7 @@ experimento; a revisão de §3.12 amplia apenas a cobertura dos bytes preservado
 |---|---|---|
 | A cifra é aes-256-cbc | 16 cifras/modos do `openssl enc` × corpus 1,27 M × 3 blobs × 2 KDF = 122 M, controle por cifra com o CLI real | 0 reconhecidos; filtro de modos de fluxo não cobre raw32 binário interior (§3.13); CBC sem padding: fechado — COSMIC por bloco, SMALL/TAIL32 com os 7 operandos (§3.14) e o corpus de 1,27 M em SMALL/TAIL32 sem unpad (498,7 M janelas BE/LE, 0) |
 | Os blocos do ciphertext estão publicados fora de ordem (o `enter` como marca) | 120 permutações × salt cruzado SMALL↔TAIL32 × 2 KDF × 1,27 M = 1,22 bi lógicos; oráculo por bloco agnóstico a IV/ordem/padding: 0/10,18 M pares com ≥ 2 blocos limpos | refutada; os negativos são de **senha** |
-| O método da página converte hex ímpar com **zero à esquerda** (`G.z_method` e ~40 scripts), não como o `From_Hex` do CyberChef (pares desde o início). Só diverge com hex ímpar, que texto printável nunca produz, e para bytes codificados pelo criador o zero à esquerda é o inverso exato ([relatório](_work/hex_paridade_2026-09-18/RELATORIO.md)) | leitura CyberChef nas 1.767 configurações divergentes de L83/L84/`dbbi`/`faed` × 512 zeragens: 3.296 senhas, 19.776 AES, 18,4 M janelas raw32 | 0 |
+| O método da página converte hex ímpar com **zero à esquerda** (`G.z_method` e ~40 scripts), não como o `From_Hex` do CyberChef (pares desde o início). Só diverge com hex ímpar, que texto printável nunca produz, e para bytes codificados pelo criador o zero à esquerda é o inverso exato ([report](_work/hex_paridade_2026-09-18/REPORT.md)) | leitura CyberChef nas 1.767 configurações divergentes de L83/L84/`dbbi`/`faed` × 512 zeragens: 3.296 senhas, 19.776 AES, 18,4 M janelas raw32 | 0 |
 | KDF/IV alternativos, `-K` cru, chave = passphrase XOR | | 0 |
 
 ### E. Chave direta e seleção
@@ -347,7 +347,7 @@ para bater os números que ia citar, então L84. Nada mudou a favor de L83, e L8
 uso — a maioria das campanhas varre as duas, e `prime_host_l84_2026-09-17` fixou L84 por decisão
 declarada, registrando que "a justificativa dessa escolha continua sendo uma hipótese". O ganho é de
 prioridade, não de conhecimento.
-[Nota](_work/l83_cosmic_2026-09-18/DISCRIMINANTE.md). Sobre o **primeiro**: a coincidência de que o COSMIC tem 83 blocos AES e L83 tem 83 tokens foi
+[Nota](_work/l83_cosmic_2026-09-18/DISCRIMINANT.md). Sobre o **primeiro**: a coincidência de que o COSMIC tem 83 blocos AES e L83 tem 83 tokens foi
 testada como correspondência e **não tem lastro**. Particionando os 83 blocos pelas 23 posições primas,
 as quatro estatísticas (média, variância, bits por byte, entropia) dão menor p = 0,433 contra 20.000
 partições aleatórias — 1,0 após Bonferroni. A coincidência cai de "pista" para "número" e **não
@@ -355,7 +355,7 @@ discrimina L83 de L84**. O teste só veria estrutura no ciphertext; se os marcad
 os blocos que só faz sentido depois de decifrar, nenhum teste sobre o CT o detectaria. Na mesma rodada, a
 segmentação foi **reconstruída do zero** por implementação independente: saem exatamente as duas, com
 L84 em 16 `b` + 7 `be` e resíduo idêntico byte a byte ao publicado aqui, e L83 em 15 `b` + 8 `be`.
-[Relatório](_work/l83_cosmic_2026-09-18/RELATORIO.md). Sobre o segundo, uma leitura **inversa** foi testada e fechada em 18/09: que o resíduo **seja**
+[Report](_work/l83_cosmic_2026-09-18/REPORT.md). Sobre o segundo, uma leitura **inversa** foi testada e fechada em 18/09: que o resíduo **seja**
 o objeto que o rótulo nomeia — a lista das 14 somas de linha e 14 de coluna —, em vez de ser o alvo da
 operação. Isso cobria a lacuna que `symbolic_color_sums_2026-09-16` deixou explícita ("combinar linhas e
 colunas em uma lista de 28 valores"). Os limites de peso saem dos dados, não de escolha: azul aparece em
@@ -399,8 +399,8 @@ pares `(linha, coluna)` em `faed` e na matriz (exaustivo) — 1.480 materiais, m
 tem valor 9 nas duas paridades e `dbbi` só tem 7 linhas); e saltos com bijeção arbitrária ficam em
 **amostra** (199.951 materiais, melhor −6,014), porque a soma varia de 233 a 377 e sempre cabe em 570,
 de modo que nenhuma bijeção é eliminada por comprimento.
-[Relatório](_work/residuo_saltos_2026-09-18/RELATORIO.md).
-[Relatório](_work/residuo_como_somas_2026-09-18/RELATORIO.md).
+[Report](_work/residuo_saltos_2026-09-18/REPORT.md).
+[Report](_work/residuo_como_somas_2026-09-18/REPORT.md).
 O terceiro item, **o que "zeroed out" zera, está fechado** como espaço enumerável: os 2^9 =
 512 subconjuntos de símbolos zerados (não só os de 1 e 2 do histórico), em L84 e L83, na ordem
 publicada e invertida — 2.044 leituras, 6.132 escalares — não dão chave de nenhum dos dois alvos nem
@@ -410,7 +410,7 @@ segmentação ambígua (a dica "21 ou 1812" rende só 16 leituras em L84 e 8 em 
 identidade, escore limpo −6,9 contra −3,7 do inglês) e o método literal da página
 (`Substitute`/`To_Base(16)`/`From_Hex`, com controle que reproduz `lastwordsbeforearchichoice` e
 `thispassword`), que sobre o resíduo dá 31 %/44 % de imprimíveis.
-[Relatório](_work/half_betterhalf_2026-09-18/RELATORIO.md). Compatibilidade estatística com i.i.d. em
+[Report](_work/half_betterhalf_2026-09-18/REPORT.md). Compatibilidade estatística com i.i.d. em
 60/61 símbolos não exclui informação codificada. Os negativos sustentam apenas as operações
 enumeradas; não demonstram necessidade de informação externa. A auditoria de 18/09 encontrou
 lacunas reais (§3.13), e o autor afirmou em 06/08/2023 (#9607) que os participantes já tinham
@@ -422,7 +422,7 @@ abertura de AES; não confirma esse token como parte literal da senha atual.
 Ver `AGENTS.md`, que prevalece. Em resumo: oráculo duro (privkey de um dos dois alvos, ou
 abertura AES certificada); KDF SHA256; hipótese em prosa, finita, com controle positivo e nulo
 casado (≥ 100 embaralhamentos); scorer limpo para texto; plaintexts em hex; conferir esta tabela
-antes de codar; relatório em `_work/`, script em `solver/`, linha no índice; entrada aqui só se
+antes de codar; report em `_work/`, script em `solver/`, linha no índice; entrada aqui só se
 mudar o mapa. **Campanhas novas seguem convidadas** — insumo do criador, lacuna reproduzida
 ou família ausente da §4 são motivos fortes; hipóteses criativas e métodos não testados
 também. A parada de cada campanha está no seu `spec.json`. "Cinco famílias negativas seguidas"
@@ -445,4 +445,4 @@ também. A parada de cada campanha está no seu `spec.json`. "Cinco famílias ne
 | `solver/operador_ensinado_2026_09_17/` | operador RAB, últimas palavras, sete entrelaçadas, codecs, dualidade, referência pessoal; oráculo de dois alvos e re-varreduras (`retro_dois_alvos.py`, `v4_rodada_dois_alvos.py`) |
 
 Taxonomia completa em `solver/README.md`; histórico cronológico em
-`docs/historico/ENDGAME_cronologico_2026.md`.
+`docs/historico/ENDGAME_chronological_2026.md`.

@@ -18,7 +18,7 @@ scripts in `solver/`, each with its own controls.
    lead, and the working rules. No new hypothesis without checking the table.
 2. **`README.md`** — the phase 0–3.2 solution, verbatim page transcriptions.
 3. **`docs/RESEARCH-INDEX.md`** — the index of the experiment reports
-   (`_work/<experiment>/RELATORIO.md`), each with its negative's exact coverage.
+   (`_work/<experiment>/REPORT.md`), each with its negative's exact coverage.
 4. **`solver/README.md`** — the kit, the oracles and the script taxonomy.
 5. **`docs/historico/`** — the old chronological notebook and dated notes. Contains claims
    already refuted ("canonical", "validated", "35 blocks"); for archaeology only.
@@ -39,7 +39,7 @@ scripts in `solver/`, each with its own controls.
 | `results/`, `research/`, `raw/` | hossein2002426's Salphaseion probes (TSV, reading chain, raw source) |
 | `bruteforce/`, `wordlists/` | password-testing kit and wordlists |
 | `docs/RESEARCH-INDEX.md` | index of the `_work/` reports |
-| `docs/historico/` | `ENDGAME_cronologico_2026.md`, old notes and plans |
+| `docs/historico/` | `ENDGAME_chronological_2026.md`, old notes and plans |
 | `solver/` | the kit `experiments/claude_endgame_2026_09_02/gsmg_common.py`, `oracles.py`, verifiers, closed campaigns |
 | `_work/<experiment>_<date>/` | report + final run (the `.gitignore` lets `*.md` and some `summary/spec/controls/final_qa.json` in) |
 | `_work/archive/`, `_work/gsmg_live_2026-09/` | site captures (Wayback and the revived site), original images |
@@ -103,7 +103,7 @@ Use only the one matching the work:
    for retroactive sweeping when the oracle improves.
 6. **Never pursue anyone's real identity.** "Close friends have the best chance" is a hint about
    the type of answer, not an invitation.
-7. **When closing a campaign:** `_work/<name>_<date>/RELATORIO.md` (hypothesis, exact coverage,
+7. **When closing a campaign:** `_work/<name>_<date>/REPORT.md` (hypothesis, exact coverage,
    controls, null, result, what was left out); reproducible scripts in `solver/` (the `.gitignore`
    blocks scripts inside `_work/`); a row in `docs/RESEARCH-INDEX.md`; an entry in `ENDGAME.md`
    **only** if it changes the map (new fact, closed family, an oracle correction). Negatives are
@@ -165,11 +165,11 @@ do not use it to repeat closed campaigns or inflate an enumeration without a pre
    modeling.
 7. **Organization and ownership.** Reproducible scripts live in `solver/<campaign>/<front>/`;
    the report and the final run in `_work/<campaign>_<date>/`. Each front writes only in its
-   own directories. The coordinator owns `spec.json` and `RELATORIO.md` and proposes in the
+   own directories. The coordinator owns `spec.json` and `REPORT.md` and proposes in the
    report the delta for the index and for `ENDGAME.md`. Whoever integrates the PR into
    `master` applies and reconciles that delta, and only that role edits those two global
    files. For concurrent changes to the same module, use separate worktrees or serialize the
-   editing. The campaign closes with `RELATORIO.md`, an index row and an `ENDGAME.md` delta
+   editing. The campaign closes with `REPORT.md`, an index row and an `ENDGAME.md` delta
    only if the map changed.
 
 There is no fixed quota of agents, hours or attempts. Scale only until the declared
@@ -181,7 +181,7 @@ independent hypotheses are covered; the criterion is evidence quality, not execu
    Read-only calls may run on the coordinator's worktree. `master` only receives merges via
    PR; before merging, bring `master` into the branch.
 2. **One coordinator per campaign**: whoever wrote the `spec.json` owns it and the
-   `RELATORIO.md`. The other agent returns findings and writes only in
+   `REPORT.md`. The other agent returns findings and writes only in
    `solver/<campaign>/<front>/` and `_work/<campaign>_<date>/<front>/`. The index and
    `ENDGAME.md` belong to whoever integrates the PR (swarm, item 7).
 3. **Claude calls Codex** via `python tools/codex_pair.py --prompt-file p.txt [--schema s.json]`.

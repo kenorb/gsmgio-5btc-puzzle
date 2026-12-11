@@ -9,7 +9,7 @@ e não cria/transmite transações.
 
 Campanha de 17/09/2026 concluída: **zero hits**, 592.339 conteúdos únicos,
 58.357.232 tentativas raw32, 674 hex64 e 3 WIFs válidos. Cobertura e
-limites no [relatório](../../_work/oraculo_duplo_2026-09-17/RELATORIO.md).
+limites no [report](../../_work/oraculo_duplo_2026-09-17/REPORT.md).
 
 Alvos P2PKH mainnet:
 
@@ -60,7 +60,7 @@ não aparecem no resumo ou no progresso.
 `partition.py` permite varrer antecipadamente um snapshot estável e,
 quando a coleta terminar, extrair só o complemento. Ele verifica os bytes
 comuns, rejeita sobreposição entre partes anteriores e exige que todas
-estejam contidas no corpus completo. O relatório final deve conferir
+estejam contidas no corpus completo. O report final deve conferir
 a união disjunta de todas as partes.
 
 O número de tentativas não é o número de escalares distintos: diferentes

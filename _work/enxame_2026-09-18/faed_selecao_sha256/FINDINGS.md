@@ -127,7 +127,7 @@ do braço AES.
 - O nulo casado (100 embaralhamentos) mede só a taxa de padding e não tem poder contra a hipótese: uma abertura verdadeira somaria 1 padding entre ~750. Ele calibra a taxa e não testa a hipótese. O findings não diz isso.
 - A contagem '95.724 testes de privkey' inclui u = 0, que é inválido. São 95.723 escalares válidos, cada um contra o h160 comprimido e o não comprimido dos dois alvos.
 - Cosmético: a docstring de faed_sintetico no teste.py diz que K sai em 'b9/rpad', mas ele sai em 'faed/primes_b0/b9@0' (K tem 32 B e passa por scan_bytes). O controls.json e o findings estão certos.
-- Ambiente: o C: chegou a 0 bytes livres durante a revisão (por volta das 08:40 locais) e depois voltou a ~4,9 GB. Isso não afetou os arquivos da frente, cujos hashes batem com o relatório. Outras frentes que gravavam naquele momento podem ter saída truncada e devem conferir.
+- Ambiente: o C: chegou a 0 bytes livres durante a revisão (por volta das 08:40 locais) e depois voltou a ~4,9 GB. Isso não afetou os arquivos da frente, cujos hashes batem com o report. Outras frentes que gravavam naquele momento podem ter saída truncada e devem conferir.
 
 ### Reprodução independente
 
@@ -153,7 +153,7 @@ Todos os scripts estão em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-or
 
 Nenhum candidato nem hit; não há o que certificar.
 
-### Correções ao relatório
+### Correções ao report
 
 1. "Uma recontagem independente (EVP com `hashlib`, último bloco AES-ECB com XOR manual) reproduz o conjunto exato dos 4.434 (senha, blob, kdf)." Trocar por: "Uma segunda implementação do teste de padding (EVP com hashlib e XOR manual, mas a mesma AES do pycryptodome e o mesmo gerador de U do teste.py) reproduz o conjunto. A revisão adversarial refez tudo com a biblioteca cryptography e um gerador próprio de U e obteve o mesmo conjunto dos 4.434 e os mesmos plaintexts."
 

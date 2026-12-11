@@ -1,7 +1,7 @@
 # Lead da segmentação por primos de `dbbi` — 2026-09-17
 
 Scripts da campanha sobre o resíduo da segmentação `b`/`be` nas posições lógicas primas
-(ver `_work/frontier_2026-09-17/RELATORIO.md`, §4d). Kit: `solver/experiments/claude_endgame_2026_09_02/gsmg_common.py`.
+(ver `_work/frontier_2026-09-17/REPORT.md`, §4d). Kit: `solver/experiments/claude_endgame_2026_09_02/gsmg_common.py`.
 
 | Script | Conteúdo |
 |---|---|

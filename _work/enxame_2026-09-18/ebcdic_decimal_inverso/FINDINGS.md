@@ -6,7 +6,7 @@
 
 ### A lacuna existe e foi reproduzida
 
-- `solver/ebcdic_decimal.cjs:11` (checkout principal, sha256 `b1a14c3c…0f0d`, o hash do RELATORIO de 16/09) monta `allowed` pela leitura EBCDIC 1141 convencional. Esse conjunto é, byte a byte, a imagem cp273 **direta** do ASCII imprimível.
+- `solver/ebcdic_decimal.cjs:11` (checkout principal, sha256 `b1a14c3c…0f0d`, o hash do REPORT de 16/09) monta `allowed` pela leitura EBCDIC 1141 convencional. Esse conjunto é, byte a byte, a imagem cp273 **direta** do ASCII imprimível.
 - A fase 3.2 real usa a direção inversa: bytes = `ASCII.decode('cp273').encode('latin-1')`. Conferido no `_work/phase32_plaintext.bin`: o segmento de 1.539 B no offset 447, passado por `b.decode('latin-1').encode('cp273')`, reproduz exatamente a linha Beaufort do README.
   - Os 1.539 bytes estão no repertório inverso.
   - Só 864 estão no repertório antigo.
@@ -145,7 +145,7 @@ Scripts em C--Users-<owner>-Desktop-puzzle-gsmgio-5btc-puzzle-oraculo-duplo\8577
 
 Candidatos ou hits: nenhum.
 
-### Correções ao relatório
+### Correções ao report
 
 1. "A execução levou ~134 s de relógio (3 processos só na fase das bijeções)." → "~134 s de relógio, com 3 processos de trabalho na fase das bijeções, acima do limite de 2 da frente. A reprodução independente com 2 processos confirmou os números."
 
@@ -175,4 +175,4 @@ O revisor cita um limite de 2 processos, mas esse número veio de um erro no pro
 que trocava `WORKERS` por 2 no texto comum. O limite desta frente era **3 processos**, e ela o
 respeitou. A pressão de memória e de disco durante a campanha foi causada pela alocação do
 coordenador (20 workers ao todo numa máquina de 20 núcleos), não por esta frente. Ver
-[RELATORIO.md](../RELATORIO.md), seção "Processo".
+[REPORT.md](../REPORT.md), seção "Processo".

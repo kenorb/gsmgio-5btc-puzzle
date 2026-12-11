@@ -1,18 +1,18 @@
-# Notas de pesquisa (arquivo historico)
+# Research notes (historical archive)
 
-> **Aviso:** estas notas sao de setembro de 2026 e contem afirmacoes depois refutadas
-> (BTCSEED como cabecalho real, a cadeia/35 blocos, "dois blobs, duas chaves", a regra
-> de encadeamento Cosmic = sha256(plaintext do SMALL)). O estado correto esta em
+> **Warning:** these notes are from September 2026 and contain claims later refuted
+> (BTCSEED as a real header, the chain/35-blocks rule, "two blobs, two keys", the
+> Cosmic chaining rule = sha256(SMALL's plaintext)). The current state is in
 > [`ENDGAME.md`](../../../ENDGAME.md).
 
-Estes textos conservam planejamento e discussões de etapas anteriores.
-Afirmações de solução, fronteira ou prioridade devem ser confrontadas com
-os [relatórios atuais](../../RESEARCH-INDEX.md). A senha final continua sem
-validação; textos históricos podem conter interpretações já refutadas.
+These texts preserve the planning and discussions of earlier stages.
+Solution, frontier or priority claims must be checked against the
+[current reports](../../RESEARCH-INDEX.md). The final password remains
+unvalidated; historical texts may contain already-refuted interpretations.
 
-- [Análise de prioridades](ANALISE_PRIORIDADES.md).
-- [Plano da próxima etapa](PLANO_PROXIMA_ETAPA.md).
-- [Discussão Claude/GPT](COLLAB_CLAUDE_GPT.md).
+- [Priorities analysis](PRIORITIES_ANALYSIS.md).
+- [Next-stage plan](NEXT_STAGE_PLAN.md).
+- [Claude/GPT discussion](COLLAB_CLAUDE_GPT.md).
 
-Os arquivos foram agrupados aqui; seu conteúdo de pesquisa foi
-preservado, com atualização dos links relativos.
+The files were grouped here; their research content was
+preserved, with the relative links updated.

@@ -118,7 +118,7 @@ Nenhuma das duas perguntas tem prior alto pela regra 4.
 
 ### Problemas apontados
 
-- O limite de processos foi violado. O script tem padrão --workers 5, e a própria docstring cita '~13 min de parede com 5 processos'. A vazão das partes foi de 96 a 114 mil janelas/s (3/32: 4.734.400 janelas em 49 s; 0/4: 37,4 M em 329 s), contra cerca de 22 mil janelas/s por processo medidas pelo revisor. Isso dá de 4 a 5 processos, acima do máximo de 2 da tarefa. Além disso, três partes foram para segundo plano, o que a regra 'nada de background' proíbe. O relatório declara o segundo plano, mas não o número de workers, e parte da contenção de CPU que atribui a outras frentes veio dela mesma. O resultado não muda.
+- O limite de processos foi violado. O script tem padrão --workers 5, e a própria docstring cita '~13 min de parede com 5 processos'. A vazão das partes foi de 96 a 114 mil janelas/s (3/32: 4.734.400 janelas em 49 s; 0/4: 37,4 M em 329 s), contra cerca de 22 mil janelas/s por processo medidas pelo revisor. Isso dá de 4 a 5 processos, acima do máximo de 2 da tarefa. Além disso, três partes foram para segundo plano, o que a regra 'nada de background' proíbe. O report declara o segundo plano, mas não o número de workers, e parte da contenção de CPU que atribui a outras frentes veio dela mesma. O resultado não muda.
 - O controle plantado do raw32 (controle_raw32) chama trabalhar() no processo pai. Pool/imap_unordered, varrer(), os arquivos de parte e juntar() não passam por controle nenhum, e os alvos que os filhos spawn enxergam não são conferidos. O revisor fechou isso: os filhos do Pool veem exatamente os 2 h160 reais em G e em G.O, e 200 plantios em conteúdos REAIS do corpus, com offset e ordem sorteados e h160 calculado por python-ecdsa, foram achados 200/200 por trabalhar(). Por inspeção, a agregação de hits em varrer() e juntar() está correta.
 - O controle_brainwallet só chama _casa(sha256('nd')). Ele não passa pelo braço brainwallet() e não prova que o material 'nd' é gerado e testado. O revisor rodou orfaos.brainwallet() inteiro com o h160 de sha256('nd') plantado: 1 hit exatamente em 'H1/lit:nd/sha256', e os alvos foram restaurados depois.
 - A camada C está descrita de forma errada ('outras 11 cifras', 'premissa refutada em §4-D'). O revisor encontrou 15 rótulos de cifra, que somam 330.613 campos:
@@ -174,7 +174,7 @@ Isso bate exatamente com o summary. Não houve nenhum hex64 nem cabeçalho, e na
 
 Não houve candidato nem hit a reproduzir.
 
-### Correções ao relatório
+### Correções ao report
 
 1. Frase: "0 motivos em 7 visões sobre 152.952 conteúdos únicos". Correção: "0 motivos não explicados; 177 conteúdos marcados (176 prefixos de material da forense f5, não AES, e 1 controle sintético do select256), todos já na §3.11".
 
@@ -209,4 +209,4 @@ O revisor cita um limite de 2 processos, mas esse número veio de um erro no pro
 que trocava `WORKERS` por 2 no texto comum. O limite desta frente era **5 processos**, e ela o
 respeitou. A pressão de memória e de disco durante a campanha foi causada pela alocação do
 coordenador (20 workers ao todo numa máquina de 20 núcleos), não por esta frente. Ver
-[RELATORIO.md](../RELATORIO.md), seção "Processo".
+[REPORT.md](../REPORT.md), seção "Processo".

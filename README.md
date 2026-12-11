@@ -38,7 +38,7 @@ python3 scripts/demo_solution.py
 ---
 
 - [Summary](#summary)
-- [Estado do endgame — relatório único](ENDGAME.md) | [Índice dos experimentos](docs/RESEARCH-INDEX.md)
+- [Estado do endgame — report único](ENDGAME.md) | [Índice dos experimentos](docs/RESEARCH-INDEX.md)
 - [Tools](#tools)
 - Walkthrough
   1. [Phase 0](#phase-0---the-bunny-image) | [Notebook](./phase0.ipynb)

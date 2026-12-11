@@ -1,6 +1,6 @@
 ## Taxonomia de `solver/` (407 arquivos rastreados, 3.294 KiB)
 
-**Estado da árvore no momento da auditoria:** `solver/` está intacto, mas outro processo está reorganizando docs em paralelo (`ENDGAME.md → docs/historico/ENDGAME_cronologico_2026.md`, `docs/README.md`, `docs/CODEX-NAVIGATION-GUIDE.md`, `docs/research-manifest.json` e `.claude/skills/gsmg-solver/SKILL.md` apagados no índice, `_work/*.jsonl|.ps1` soltos apagados). Referências a docs abaixo são do `HEAD`.
+**Estado da árvore no momento da auditoria:** `solver/` está intacto, mas outro processo está reorganizando docs em paralelo (`ENDGAME.md → docs/historico/ENDGAME_chronological_2026.md`, `docs/README.md`, `docs/CODEX-NAVIGATION-GUIDE.md`, `docs/research-manifest.json` e `.claude/skills/gsmg-solver/SKILL.md` apagados no índice, `_work/*.jsonl|.ps1` soltos apagados). Referências a docs abaixo são do `HEAD`.
 
 **Fatos estruturais que decidem "mover ou ficar":**
 - `solver/oracles.py` (`ROOT = dirname(dirname(__file__))` → lê `README.md`) e `solver/scorer.py` (mesmo `ROOT` → `result.json`; grava `quadgram.pkl` ao lado, ignorado) **precisam estar exatamente em `solver/<arquivo>.py`**.
@@ -9,7 +9,7 @@
 - 179/182 `.cjs` resolvem a raiz como `path.resolve(__dirname, '..')`, 94 leem `_work/prime_geometry_2026-09-11/inputs.json`, todos leem/gravam em `_work/<campanha>_<data>/`, e 47 são `require('./x.cjs')` por irmãos (`decimal_keystream_constraints.cjs` é hub de 45; `zero_decimal_constraints.cjs` de 16). O guia Codex (`HEAD:docs/CODEX-NAVIGATION-GUIDE.md`) diz explicitamente: *"Muitos scripts possuem caminhos fixos para `_work/`; não mova uma campanha apenas para limpar a raiz."*
 - **Não há jsonl/log/pkl rastreado em `solver/`.** `solver/out/`, `quadgram.pkl` e as saídas do snapshot estão ignorados (`.gitignore` do snapshot: `*`, `!*.py`, `!*.md`). O único arquivo de saída versionado é `solver/gpu_aes16_dbbi_hex/validate_result.json` (1.311 B).
 
-Proveniência (commit de adição): 264 arquivos (169 `.cjs` + 92 `.py` + docs) entraram em `ff18d8d` (2026-09-16, "organiza pesquisa"); os `.cjs` são as campanhas Codex, cada uma com `_work/<campanha>_<data>/RELATORIO.md` (69 relatórios indexados em `docs/RESEARCH-INDEX.md`). Os `.py` da raiz vieram commit a commit entre 2026-07-14 (`0dda940`, harness) e 2026-09-17.
+Proveniência (commit de adição): 264 arquivos (169 `.cjs` + 92 `.py` + docs) entraram em `ff18d8d` (2026-09-16, "organiza pesquisa"); os `.cjs` são as campanhas Codex, cada uma com `_work/<campanha>_<data>/REPORT.md` (69 relatórios indexados em `docs/RESEARCH-INDEX.md`). Os `.py` da raiz vieram commit a commit entre 2026-07-14 (`0dda940`, harness) e 2026-09-17.
 
 ---
 
@@ -42,7 +42,7 @@ Proveniência (commit de adição): 264 arquivos (169 `.cjs` + 92 `.py` + docs) 
 | **Codex `.cjs` – Operações, fluxos e transposições** (8): `dbbi_columnar_decimal.cjs`, `xor_dbbi_followup.cjs`, `xor_knownkey_constraints.cjs`, `xor_period_constraints.cjs` + `verify_{dbbi_columnar_decimal,xor_dbbi_followup,xor_knownkeys,xor_period}.cjs` | CAMPANHA FECHADA + VERIFICADORES | XOR periódico, colunar | 8 | `_work/xor_period_2026-09-15`, `_work/dbbi_columnar_2026-09-16` | idem |
 | **Codex `.cjs` sem citação por caminho em nenhum `.md`** (8): `prime_zero_threshold.cjs`, `radix127_completion_oracles.cjs`, `unbounded_zero_{codepoints,keyformats,oracles,words}.cjs`, `verify_unbounded_zero_codepoints.cjs`, `zero_decimal_constraints.cjs` | CAMPANHA FECHADA (citados só por nome-base nos relatórios; `zero_decimal_constraints` é hub ←16) | zeros/primos | 8 | — | idem |
 
-**Regra dos `.cjs` (182 = 125 buscas/oráculos + 57 `verify_*`, 1.325 KiB):** só é seguro mover **todos juntos** para outro diretório **de profundidade 1** (ex.: `codex/` na raiz do repo, nunca `solver/codex/`), porque `path.resolve(__dirname,'..')` precisa continuar sendo a raiz do repo e os `require('./x.cjs')` precisam dos irmãos. Mesmo assim ficam obsoletas 169 entradas em `docs/research-manifest.json` (HEAD), os exemplos `node solver/<x>.cjs` em 69 `_work/**/RELATORIO.md` e o `solver/README.md`. Recomendação: **ficar**.
+**Regra dos `.cjs` (182 = 125 buscas/oráculos + 57 `verify_*`, 1.325 KiB):** só é seguro mover **todos juntos** para outro diretório **de profundidade 1** (ex.: `codex/` na raiz do repo, nunca `solver/codex/`), porque `path.resolve(__dirname,'..')` precisa continuar sendo a raiz do repo e os `require('./x.cjs')` precisam dos irmãos. Mesmo assim ficam obsoletas 169 entradas em `docs/research-manifest.json` (HEAD), os exemplos `node solver/<x>.cjs` em 69 `_work/**/REPORT.md` e o `solver/README.md`. Recomendação: **ficar**.
 
 ---
 
@@ -58,7 +58,7 @@ Proveniência (commit de adição): 264 arquivos (169 `.cjs` + 92 `.py` + docs) 
 | `solver/experiments/claude_endgame_2026_09_02/bench_hc.py` | OBSOLETO (benchmark) | 617 | precisa de `quad_nl.pkl` não versionado |
 | `solver/experiments/claude_endgame_2026_09_02/bs_summary.py` | OBSOLETO | 480 | lê `blob_structure_result.json` (cwd relativo, não versionado) |
 | `solver/experiments/claude_endgame_2026_09_02/dbg_cb.py` | OBSOLETO (debug) | 1.147 | rascunho de checkerboard com README absoluto |
-| `solver/experiments/claude_endgame_2026_09_02/fetch_corpus.py` | OBSOLETO (downloader) | 1.377 | baixa Wikipedia nl/de para `corpus/` (ignorado); sem docstring nem relatório |
+| `solver/experiments/claude_endgame_2026_09_02/fetch_corpus.py` | OBSOLETO (downloader) | 1.377 | baixa Wikipedia nl/de para `corpus/` (ignorado); sem docstring nem report |
 | `solver/experiments/claude_endgame_2026_09_02/ps_sanity.py` | OBSOLETO (sanity) | 1.299 | asserts sobre `permutation_search.py` |
 | `solver/experiments/claude_endgame_2026_09_02/tg_mine.py` | OBSOLETO (grep do Telegram) | 2.208 | regexes sobre `result.json`, grava `cat_*.txt`; superado por `telegram_miner.py` |
 | `solver/experiments/claude_endgame_2026_09_02/lf_runkey.py` | OBSOLETO (duplicata) | 6.987 | **byte-idêntico** a `solver/lf_runningkey_attack.py` (`diff` = 0 linhas); a cópia da raiz é a citada no ENDGAME (commit `9ff8497`) |
