@@ -1,13 +1,13 @@
-# Morbit e Pollux diretos sobre a–i — 15/09/2026
+# Morbit and Pollux direct on a-i — 15/09/2026
 
-**Nenhuma senha final.** Hipótese: DBBI/FAED são cifras Morbit ou Pollux (ACA) aplicadas
-diretamente, sem transposição nem keystream, sobre o campo inteiro (original ou invertido), com
-os separadores simples/duplos padrão, até dois separadores nas pontas, e saída em A–Z, 0–9 e a
-pontuação declarada.
+**No final password.** Hypothesis: DBBI/FAED are Morbit or Pollux ciphers (ACA) applied
+directly, without transposition or keystream, over the whole field (original or reversed), with
+the standard single/double separators, up to two separators at the ends, and output in A-Z, 0-9
+and the declared punctuation.
 
-Controles: as tabelas Morbit e Pollux da ACA foram reproduzidas (`acaMorbit`, `acaPollux`), 18
-ida-e-volta Morbit passaram, separadores inválidos e corridas longas foram rejeitados. Hashes das
-entradas registrados em `summary.json` (`fieldHashes`).
+Controls: the ACA Morbit and Pollux tables were reproduced (`acaMorbit`, `acaPollux`), 18
+Morbit round-trips passed, invalid separators and long runs were rejected. Hashes of the
+inputs recorded in `summary.json` (`fieldHashes`).
 
-Resultado: nenhuma decodificação legível, nenhuma senha, nenhuma chave. Este report foi
-escrito em 17/09/2026 a partir do resumo, porque a rodada original não deixou report.
+Result: no readable decoding, no password, no key. This report was
+written on 17/09/2026 from the summary, because the original round left no report.

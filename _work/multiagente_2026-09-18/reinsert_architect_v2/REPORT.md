@@ -1,79 +1,78 @@
-# Listas com primos reinseridos seguidas de cláusulas
+# Lists with reinserted primes followed by clauses
 
-**Negativo no complemento finito; nenhuma abertura autenticada ou chave.**
+**Negative in the finite complement; no authenticated opening or key.**
 
-## Hipótese e novidade
+## Hypothesis and novelty
 
-A ordem `matrixsumlist lastwordsbeforearchichoice` poderia pedir uma lista
-numérica seguida de uma cláusula. As listas vêm exclusivamente das grades
-lógicas L83/L84 com o primo p reinserido nos marcadores e a1z26 nas demais
-posições: mesmos três modos, retângulos exatos, somas e serializações da
-[reinserção v2](../reinsert_primes_v2/REPORT.md).
+The order `matrixsumlist lastwordsbeforearchichoice` could call for a numeric
+list followed by a clause. The lists come exclusively from the logical grids
+L83/L84 with the prime p reinserted into the markers and a1z26 in the remaining
+positions: the same three modes, exact rectangles, sums and serializations of
+[reinsertion v2](../reinsert_primes_v2/REPORT.md).
 
-Os 336 registros de listas isoladas contêm **270 bases únicas**. O gerador
-reproduziu esse conjunto byte a byte antes de compor as senhas. Foram usadas
-somente as duas cláusulas previamente registradas:
+The 336 records of isolated lists contain **270 unique bases**. The generator
+reproduced that set byte for byte before composing the passwords. Only the two previously recorded clauses were used:
 
-- `reinsertingtheprimebasicsafterwhichyouwillberequiredto`: texto autenticado
-  da fase 3.2; escolher o trecho de REINSERTING até antes de SELECT é interpretação.
-- `sheisgoingtodieandthereisnothingyoucandotostopit`: oração no roteiro de
-  27/10/2001, página 122A/PDF 130, antes do movimento de Neo à porta. O roteiro
-  é anterior ao filme e não comprova a montagem final.
+- `reinsertingtheprimebasicsafterwhichyouwillberequiredto`: authenticated text
+  of phase 3.2; choosing the excerpt from REINSERTING up to before SELECT is interpretation.
+- `sheisgoingtodieandthereisnothingyoucandotostopit`: sentence in the script of
+  27/10/2001, page 122A/PDF 130, before Neo's movement to the door. The script
+  predates the film and does not prove the final cut.
 
-Não há separador entre a lista e a cláusula. Foram testadas as formas literal
-e SHA256 hexadecimal minúsculo, sem acrescentar prefixos ou outros recortes.
-A [auditoria de sobreposição](../reinsert_architect_evidence/REPORT.md)
-encontrou zero coincidências nas 1.080 senhas contra 14 corpora de 13 campanhas;
-isso não demonstra ausência em todo histórico não preservado.
+There is no separator between the list and the clause. The literal
+and lowercase SHA256 hexadecimal forms were tested, without adding prefixes or other cuts.
+The [overlap audit](../reinsert_architect_evidence/REPORT.md)
+found zero coincidences among the 1,080 passwords against 14 corpora from 13 campaigns;
+this does not demonstrate absence across the entire unpreserved history.
 
-## Controles e execução
+## Controls and execution
 
-Passaram fase 2/causality, checkerboard da fase 3.2.2, somas retangulares
-plantadas, conservação dos nulos e senha composta sintética que abre AES nos
-dois KDFs e revela uma chave plantada no offset 7. O oráculo isolado testa os
-dois endereços, as duas serializações P2PKH e codecs textuais. Hits reais, se
-houvesse, exigiriam confirmação por python-ecdsa antes do registro.
+Phase 2/causality, the checkerboard of phase 3.2.2, planted rectangular
+sums, conservation of the nulls and a synthetic composed password that opens AES in
+both KDFs and reveals a planted key at offset 7 passed. The isolated oracle tests
+both addresses, both P2PKH serializations and textual codecs. Real hits, if
+there were any, would require confirmation by python-ecdsa before recording.
 
-| Medida | Resultado |
+| Measure | Result |
 |---|---:|
-| Bases / materiais / senhas únicas | 270 / 540 / 1.080 |
-| Decisões AES: três blobs × SHA256/MD5 | **6.480** |
-| Plaintexts completos com padding válido | 31 |
-| Janelas raw32 big-endian desses plaintexts | 16.464 |
-| Candidatos semânticos / chaves dos alvos | **0 / 0** |
-| Nulos casados | 100 |
-| AES nos nulos | 647.808 |
-| Paddings nos nulos / candidatos semânticos | 2.515 / 0 |
+| Bases / materials / unique passwords | 270 / 540 / 1,080 |
+| AES decisions: three blobs x SHA256/MD5 | **6,480** |
+| Complete plaintexts with valid padding | 31 |
+| Raw32 big-endian windows of those plaintexts | 16,464 |
+| Semantic candidates / keys of the targets | **0 / 0** |
+| Matched nulls | 100 |
+| AES on the nulls | 647,808 |
+| Paddings on the nulls / semantic candidates | 2,515 / 0 |
 
-Os nulos embaralham os resíduos não primos de cada segmentação, preservando
-contagens e posição/tipo dos marcadores. O número de senhas únicas varia de
-1.064 a 1.080 por réplica; não há p-value global. Não se executou ECC nos nulos.
-O embaralhamento é independente por segmentação e não preserva a relação
-conjunta `resíduo84 = resíduo83 + e`.
+The nulls shuffle the non-prime residues of each segmentation, preserving
+counts and the position/type of the markers. The number of unique passwords varies from
+1,064 to 1,080 per replica; there is no global p-value. ECC was not run on the nulls.
+The shuffling is independent per segmentation and does not preserve the joint
+relation `residue84 = residue83 + e`.
 
-Todos os paddings, inclusive os nulos, foram preservados em `paddings.jsonl`.
-`passwords.jsonl` contém as senhas e proveniência. Esses arquivos ficam locais.
-O resumo não divulga chaves. [Especificação](spec.json), [controles](controls.json)
-e [resultado](summary.json) distinguem dados reais de nulos.
+All paddings, including the nulls, were preserved in `paddings.jsonl`.
+`passwords.jsonl` contains the passwords and provenance. Those files stay local.
+The summary does not disclose keys. [Specification](spec.json), [controls](controls.json)
+and [result](summary.json) distinguish real data from nulls.
 
-## Rastreabilidade e reprodução
+## Traceability and reproduction
 
-Esta execução v2 é a referência. `reinsert_architect/` teve números idênticos,
-mas v2 acrescenta hashes das dependências efetivamente importadas no checkout
-original e snapshot dos DBBI/blobs usados. As duas execuções **não são somadas**.
-A versão antiga está preservada como `reinsert_architect_v1.py`; a versão atual
-é [reinsert_architect.py](../../../solver/multiagente_2026_09_18/reinsert_architect.py).
-Os nove hashes de dependências conferiram antes/depois; o checkout original
-foi apenas lido.
-Um revisor reproduziu independentemente os 31 plaintexts a partir do snapshot
-dos blobs, conferiu as 1.080 senhas e recontou as 16.464 janelas. Os 2.546
-registros de padding real/nulo são idênticos nas duas execuções; a repetição
-não acrescentou candidatos nem cobertura.
+This v2 execution is the reference. `reinsert_architect/` had identical numbers,
+but v2 adds hashes of the dependencies actually imported in the original
+checkout and a snapshot of the DBBI/blobs used. The two executions **are not summed**.
+The old version is preserved as `reinsert_architect_v1.py`; the current version
+is [reinsert_architect.py](../../../solver/multiagente_2026_09_18/reinsert_architect.py).
+The nine dependency hashes checked before/after; the original checkout
+was only read.
+A reviewer independently reproduced the 31 plaintexts from the snapshot
+of the blobs, checked the 1,080 passwords and recounted the 16,464 windows. The 2,546
+real/null padding records are identical across the two executions; the repetition
+added no candidates nor coverage.
 
 ```powershell
 python -B solver/multiagente_2026_09_18/reinsert_architect.py --out _work/repro_reinsert_architect
 ```
 
-Use o Python 3.12 indicado em AGENTS.md e um diretório novo. O negativo cobre
-exatamente as composições declaradas. Não cobre raw32 little-endian, outras
-cláusulas, representações, KDFs ou ordens de concatenação.
+Use the Python 3.12 indicated in AGENTS.md and a new directory. The negative covers
+exactly the declared compositions. It does not cover raw32 little-endian, other
+clauses, representations, KDFs or concatenation orders.

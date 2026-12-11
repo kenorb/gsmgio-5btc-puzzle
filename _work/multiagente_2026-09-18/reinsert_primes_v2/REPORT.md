@@ -1,33 +1,33 @@
-# Reinsercao dos primos em L83/L84
+# Reinsertion of the primes into L83/L84
 
-## Hipotese
+## Hypothesis
 
-Recolocar o proprio primo p nos marcadores logicos b/be de DBBI, manter a1z26 nos nao-primos, somar todas as grades retangulares exatas e testar as listas como senhas numericas compostas com as duas clausulas internas ja decodificadas.
+Placing the prime p itself into the logical b/be markers of DBBI, keeping a1z26 on the non-primes, summing all exact rectangular grids and testing the lists as numeric passwords composed with the two internal clauses already decoded.
 
-## Diferenca para cobertura anterior
+## Difference from the previous coverage
 
-A rodada matrixsumlist estrutural testou residuos, sequencias com marcadores zerados/como bits e preenchimentos da matriz. Este teste usa p como valor numerico do marcador antes das somas.
+The structural matrixsumlist round tested residues, sequences with markers zeroed/as bits and matrix fillings. This test uses p as the numeric value of the marker before the sums.
 
-## Fontes das clausulas
+## Sources of the clauses
 
-1. `lastwordsbeforearchichoice` — README.md: segmento z #1 da pagina final, a-i,o -> decimal -> hex -> ASCII.
-2. `thispassword` — README.md: segmento z #2 da pagina final, a-i,o -> decimal -> hex -> ASCII.
+1. `lastwordsbeforearchichoice` - README.md: z segment #1 of the final page, a-i,o -> decimal -> hex -> ASCII.
+2. `thispassword` - README.md: z segment #2 of the final page, a-i,o -> decimal -> hex -> ASCII.
 
-Estas clausulas foram usadas como rotulos literais ja decodificados da pagina
-final. Nao sao "ultimas palavras" extraidas de falas reais do Arquiteto, nem
-dependem do layout editorial do monologo no README.
+These clauses were used as literal labels already decoded from the final
+page. They are not "last words" extracted from real statements by the Architect, nor
+do they depend on the editorial layout of the monologue in the README.
 
-## Escopo
+## Scope
 
-- Segmentacoes: L83 e L84.
-- Modos de marcador: ambos (`b` e `be` recebem o proprio primo), so `b` com `be=0`, so `be` com `b=0`.
-- Grades exatas: todos os retangulos fatoraveis de 83 e 84.
-- Listas: somas de linhas e colunas, diretas e reversas.
-- Serializacoes: decimal concatenado e decimal com virgulas.
-- Composicoes: material isolado; material antes/depois de cada clausula; `lastwordsbeforearchichoice + material + thispassword`.
-- Formas de senha por material: `raw` e `sha256hex` minusculo.
+- Segmentations: L83 and L84.
+- Marker modes: both (`b` and `be` receive the prime itself), only `b` with `be=0`, only `be` with `b=0`.
+- Exact grids: all factorable rectangles of 83 and 84.
+- Lists: row and column sums, direct and reversed.
+- Serializations: concatenated decimal and decimal with commas.
+- Compositions: isolated material; material before/after each clause; `lastwordsbeforearchichoice + material + thispassword`.
+- Password forms per material: `raw` and lowercase `sha256hex`.
 
-## Controles
+## Controls
 
 ```json
 {
@@ -84,7 +84,7 @@ dependem do layout editorial do monologo no README.
 }
 ```
 
-## Resultado
+## Result
 
 ```json
 {
@@ -118,58 +118,58 @@ dependem do layout editorial do monologo no README.
 }
 ```
 
-O campo `materials=2016` conta ocorrencias de superficie: grade/lista/
-serializacao/composicao. Dessas ocorrencias, `unique_material_sha256=1620`
-sao materiais textuais distintos; duplicatas surgem de grades degeneradas e
-listas simetricas que geram a mesma string.
+The field `materials=2016` counts surface occurrences: grid/list/
+serialization/composition. Of those occurrences, `unique_material_sha256=1620`
+are distinct textual materials; duplicates arise from degenerate grids and
+symmetric lists that generate the same string.
 
-### Correcao estatistica pos-rodada
+### Post-round statistical correction
 
-A execucao v2 preservada em `summary.json` reportou `expected_per_run=94.5`,
-isto e, `24192 / 256`. A expectativa historicamente correta para padding
-PKCS#7 valido e a soma geometrica:
+The preserved v2 execution in `summary.json` reported `expected_per_run=94.5`,
+that is, `24192 / 256`. The historically correct expectation for valid PKCS#7
+padding is the geometric sum:
 
 ```text
 24192 * sum(256^-k for k=1..16) = 94.87058823529412
 ```
 
-Essa correcao altera somente a estatistica esperada. Os 2.016 materiais, as
-24.192 decisoes AES reais, os 98 paddings reais, os 100 nulos e os 9.846
-plaintexts com padding preservados nao mudam. A rastreabilidade fica em
-`post_run_correction.json`: o script executado foi
-`8463ed68c6f952ebf83229ff743d4055963eeb91c112439e484b3fc9f4469a8b`; o script
-final, com a formula de expectativa corrigida e guardas `--out`, e
+That correction changes only the expected statistic. The 2,016 materials, the
+24,192 real AES decisions, the 98 real paddings, the 100 nulls and the 9,846
+plaintexts with preserved padding do not change. The traceability stays in
+`post_run_correction.json`: the executed script was
+`8463ed68c6f952ebf83229ff743d4055963eeb91c112439e484b3fc9f4469a8b`; the final
+script, with the corrected expectation formula and `--out` guards, is
 `c335e1aea6df75b8efbf9e3ce5e11831760075c4175c38057bdc69eab4b4aa9b`.
 
-### Revisao independente
+### Independent review
 
-`campaign_review` reproduziu independentemente os 98 paddings reais usando
-`raw` e `sha256hex`, confirmou 24.192 decisoes AES, 100 nulos e 9.748 paddings
-nos nulos, e verificou que os 9.846 registros de `paddings.jsonl` conferem com
-o resumo. Tambem confirmou que o script final resolve `--out` sob `_work`,
-exige destino novo e nao apaga evidencias antigas. O delta entre o hash
-executado e o hash final foi reproduzido como apenas a correcao estatistica
-`/256` -> PKCS#7.
+`campaign_review` independently reproduced the 98 real paddings using
+`raw` and `sha256hex`, confirmed 24,192 AES decisions, 100 nulls and 9,748 paddings
+on the nulls, and verified that the 9,846 records of `paddings.jsonl` match the
+summary. It also confirmed that the final script resolves `--out` under `_work`,
+requires a new destination and does not delete old evidence. The delta between the
+executed hash and the final hash was reproduced as only the statistical
+correction `/256` -> PKCS#7.
 
-`oracle_review` tambem revisou por inspecao, sem alterar nem reexecutar. Nao
-encontrou falha que invalide o negativo, mas registrou quatro limites:
+`oracle_review` also reviewed by inspection, without altering or re-running. It
+found no failure that invalidates the negative, but recorded four limits:
 
-- Proveniencia incompleta: `gsmg_common.py` importa `oracles.py` por caminho
-  fixo do checkout principal; esse modulo e o README lido por ele nao estao
-  em `spec.source_hashes`.
-- `--nulls` nao e validado antes da busca; a v2 nao foi afetada porque usou
-  exatamente 100 nulos.
-- Se algum hit de chave existisse, `semantic_hits` e `key_hits` poderiam
-  sobrepor contagem em `hard_hits`; a v2 tem ambos zero.
-- O nulo embaralha L83 e L84 separadamente. Ele conserva cada segmentacao, mas
-  nao conserva a relacao conjunta `residuo84 = residuo83 + "e"`.
+- Incomplete provenance: `gsmg_common.py` imports `oracles.py` by a fixed path
+  from the main checkout; that module and the README it reads are not
+  in `spec.source_hashes`.
+- `--nulls` is not validated before the search; v2 was not affected because it used
+  exactly 100 nulls.
+- If any key hit existed, `semantic_hits` and `key_hits` could
+  double-count in `hard_hits`; v2 has both at zero.
+- The null shuffles L83 and L84 separately. It preserves each segmentation, but
+  does not preserve the joint relation `residue84 = residue83 + "e"`.
 
-Todos os plaintexts com padding valido foram preservados em `paddings.jsonl`,
-com corpo completo em hexadecimal. Hits semanticos ou de chave ficam em
-`hard_hits.jsonl`. O nulo embaralha apenas os residuos, preservando posicoes e
-tipos dos marcadores logicos e as contagens de letras do residuo.
+All plaintexts with valid padding were preserved in `paddings.jsonl`,
+with the full body in hexadecimal. Semantic or key hits stay in
+`hard_hits.jsonl`. The null shuffles only the residues, preserving the positions and
+types of the logical markers and the letter counts of the residue.
 
-Conclusao: nenhum material desta cobertura finita produziu plaintext semantico,
-blob aninhado ou chave para os alvos do oraculo dual. Isto refuta somente a
-familia especificada acima; nao prova a familia total de `matrixsumlist` ou de
+Conclusion: no material of this finite coverage produced a semantic plaintext,
+a nested blob or a key for the targets of the dual oracle. This refutes only the
+family specified above; it does not prove the total family of `matrixsumlist` or of
 `yellowblueprimes`.

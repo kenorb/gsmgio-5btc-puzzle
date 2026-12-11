@@ -1,160 +1,160 @@
-# Rodada multiagente — recuperação de cobertura e hipóteses finitas
+# Multi-agent round — coverage recovery and finite hypotheses
 
-**Estado: concluída; puzzle não resolvido.** Trabalho restrito à worktree
-`gsmgio-5btc-puzzle-oraculo-duplo`, branch `codex/oraculo-duplo`. O checkout
-principal fornece somente fontes de leitura. Nenhuma transação foi construída.
+**Status: completed; puzzle not solved.** Work restricted to the worktree
+`gsmgio-5btc-puzzle-oraculo-duplo`, branch `codex/oraculo-duplo`. The main checkout
+provides read-only sources only. No transaction was built.
 
-## Método e critério de resultado
+## Method and result criterion
 
-Seis frentes independentes confrontaram fontes, código, corpus e negativos;
-achados foram compartilhados antes de selecionar os experimentos. Revisores
-independentes conferem controles e cobertura. Correspondência integral de chave
-com um dos dois endereços ou uma abertura AES semanticamente verificável é
-necessária; padding, escore textual e contagens previstas não constituem solve.
-`17ucy…` é destino dos halvings; sua condição de prêmio permanece não confirmada.
+Six independent fronts confronted sources, code, corpus and negatives;
+findings were shared before selecting the experiments. Independent reviewers
+check controls and coverage. A full key match with one of the two addresses or a
+semantically verifiable AES opening is required; padding, textual score and
+predicted counts do not constitute a solve.
+`17ucy...` is the destination of the halvings; its prize condition remains unconfirmed.
 
-Esta rodada não parte de uma nova fala do criador. Reabre apenas lacunas concretas
-de implementação, material recuperável e duas operações finitas identificadas
-pela crítica dos relatórios anteriores. Não conclui impossibilidade do puzzle.
+This round does not start from a new statement by the creator. It reopens only concrete
+implementation gaps, recoverable material and two finite operations identified
+by the critique of the previous reports. It does not conclude the puzzle is impossible.
 
-## Correções reproduzidas
+## Reproduced corrections
 
-1. **EBCDIC inverso.** O oráculo isolado cobria `decode(cp273)`, mas o antecedente
-   autêntico da fase 3.2 usa `ASCII.decode(cp273).encode(latin-1)`. Todos os 1.539
-   bytes do Beaufort coincidem no offset 447 do plaintext autenticado. A nova
-   visão inverte essa transformação, preserva offsets e usa delimitador para
-   caracteres não representáveis. Controles de tabela completa, hex64/WIF,
-   cortes internos e nulos passaram. [Auditoria](codecs/REPORT.md).
-2. **COSMIC com scanner interrompido.** Os binários completos estavam disponíveis,
-   mas o log Go registra falta de memória e arquivos de resultado vazios. O total
-   de janelas no report antigo era calculado previamente, não comprovação
-   de conclusão. Foram recuperados os dois binários, sem repetir as buscas AES.
-3. **Bifid com caudas descartadas.** Dois logs preservam senha, comprimento e
-   `head48`; 49.232 registros AES foram reproduzidos com prefixo e comprimento
-   exatos. As caudas entram no novo corpus. Uma linha órfã de 17 bytes foi
-   demonstrada redundante, já contida no payload 191126.
-4. **Filtro de modos de fluxo.** O código histórico rejeita binário pouco legível
-   antes de varrer raw32 interior. Controles de CTR/CFB/OFB/ChaCha20 reproduzem
-   falsos negativos. A campanha ampla não foi refeita: cobrir todas suas saídas
-   exige aproximadamente 14,2 bilhões de janelas, não apenas reexaminar os logs.
-   [Reprodução e custo](audit_stream/REPORT.md).
-5. **Decodificadores do resíduo.** O pipeline antigo enviava só top-20 por família
-   ao AES e identificava marcadores pelo conteúdo `b`/`be`, alterando também `b`
-   não primo. O complemento usa a posição lógica e testa todas as saídas, sem
-   gate linguístico; preserva o scorer limpo quando utilizado para descrição.
+1. **Reverse EBCDIC.** The isolated oracle covered `decode(cp273)`, but the authentic
+   antecedent of phase 3.2 uses `ASCII.decode(cp273).encode(latin-1)`. All 1,539
+   bytes of the Beaufort match at offset 447 of the authenticated plaintext. The new
+   view inverts that transformation, preserves offsets and uses a delimiter for
+   unrepresentable characters. Full-table controls, hex64/WIF,
+   internal cuts and nulls passed. [Audit](codecs/REPORT.md).
+2. **COSMIC with an interrupted scanner.** The complete binaries were available,
+   but the Go log records out of memory and empty result files. The total
+   number of windows in the old report was computed beforehand, not proof
+   of completion. The two binaries were recovered, without repeating the AES searches.
+3. **Bifid with discarded tails.** Two logs preserve password, length and
+   `head48`; 49,232 AES records were reproduced with exact prefix and length.
+   The tails enter the new corpus. One 17-byte orphan line was
+   shown redundant, already contained in payload 191126.
+4. **Stream-mode filter.** The historical code rejects barely-readable binary
+   before scanning interior raw32. CTR/CFB/OFB/ChaCha20 controls reproduce
+   false negatives. The broad campaign was not redone: covering all its outputs
+   requires approximately 14.2 billion windows, not merely re-examining the logs.
+   [Reproduction and cost](audit_stream/REPORT.md).
+5. **Residue decoders.** The old pipeline sent only the top-20 per family
+   to AES and identified markers by their `b`/`be` content, also altering non-prime `b`.
+   The complement uses the logical position and tests all outputs, without
+   a linguistic gate; it preserves the clean scorer when used for description.
 
-## Corpus recuperado e varreduras
+## Recovered corpus and scans
 
-O corpus novo contém **225.854 plaintexts completos**, **260.180.711 bytes** e
-**253.179.237 janelas raw32 por orientação**, sem igualdade integral com os três
-bancos do primeiro levantamento. A comparação é por SHA256 e bytes exatos.
-178.354 conteúdos vêm dos binários COSMIC e 47.500 adicionais dos logs Bifid.
-Há 231.979 origens e 6.125 repetições entre os conteúdos novos.
-Ausência de igualdade entre payloads completos não significa ausência de
-prefixos ou janelas de 32 bytes repetidos entre corpora. As contagens abaixo
-são tentativas por janela/orientação, não chaves distintas.
+The new corpus contains **225,854 complete plaintexts**, **260,180,711 bytes** and
+**253,179,237 raw32 windows per orientation**, with no full equality with the three
+banks of the first survey. The comparison is by SHA256 and exact bytes.
+178,354 contents come from the COSMIC binaries and 47,500 additional ones from the Bifid logs.
+There are 231,979 origins and 6,125 repetitions among the new contents.
+Absence of equality between complete payloads does not mean absence of
+repeated prefixes or 32-byte windows between corpora. The counts below
+are attempts per window/orientation, not distinct keys.
 
-Banco SHA256: `4637c0722090360376b20392234674689ebacc3417bc5c97f33fd6b3d433820f`.
-[Resumo da coleta](recovered/summary.json). Fontes e snapshots ficam locais.
+SHA256 bank: `4637c0722090360376b20392234674689ebacc3417bc5c97f33fd6b3d433820f`.
+[Collection summary](recovered/summary.json). Sources and snapshots stay local.
 
-O novo scanner registra apenas lotes efetivamente concluídos, reconcilia os
-totais com o SQLite imutável e verifica novamente hashes de código e corpus
-antes de declarar conclusão. Hits são confirmados com python-ecdsa e ficam em
-arquivo local; stdout contém somente contagens. Controles confirmaram chave
-plantada BE, LE e hex64, retomada idêntica e rejeição de corpus adulterado.
+The new scanner records only batches actually completed, reconciles the
+totals with the immutable SQLite and re-verifies code and corpus hashes
+before declaring completion. Hits are confirmed with python-ecdsa and stay in
+a local file; stdout contains only counts. Controls confirmed a planted key
+BE, LE and hex64, identical resumption and rejection of a tampered corpus.
 
-- Corpus anterior: revisão textual ampliada concluída em 592.339 conteúdos
-  únicos; 674 hex64 + 3 WIF já conhecidos; **nenhum candidato no novo codec e
-  nenhum hit**. Não repetiu os 58 milhões de janelas raw32 já testadas.
-- Corpus recuperado: **varredura concluída** nos 225.854 plaintexts. Foram
-  verificadas 253.179.237 janelas raw32 big-endian e o mesmo número em
-  little-endian, total de **506.358.474 tentativas**, sem chave dos dois alvos.
-  Não surgiram hex64 ou WIF adicionais. O scanner terminou com 2.506 lotes; a
-  auditoria independente reconciliou lotes, bytes, hashes, banco SQLite e
-  `hits.jsonl` vazio sem repetir ECC. [Resumo](scan_recovered/summary.json) e
-  [auditoria final](scan_recovered/final_qa.json).
-- A revisão textual separada dos 225.854 conteúdos recuperados já terminou:
-  **nenhum candidato hex64/WIF** nas visões implementadas. A triagem semântica
-  examinou 677.562 visões — bytes originais e as duas direções de cp273 — e não
-  encontrou candidatos por `G.semantic`, trechos ASCII de pelo menos 48 bytes
-  ou cabeçalhos de blobs aninhados. Isso não decodifica formatos arbitrários.
-  [Report da triagem](recovered_semantic/REPORT.md).
+- Previous corpus: extended textual review completed on 592,339 unique contents;
+  674 hex64 + 3 WIF already known; **no candidate under the new codec and
+  no hit**. It did not repeat the 58 million raw32 windows already tested.
+- Recovered corpus: **scan completed** on the 225,854 plaintexts. It
+  verified 253,179,237 raw32 big-endian windows and the same number in
+  little-endian, a total of **506,358,474 attempts**, with no key of either target.
+  No additional hex64 or WIF appeared. The scanner finished with 2,506 batches; the
+  independent audit reconciled batches, bytes, hashes, the SQLite bank and
+  the empty `hits.jsonl` without repeating ECC. [Summary](scan_recovered/summary.json) and
+  [final audit](scan_recovered/final_qa.json).
+- The separate textual review of the 225,854 recovered contents is already finished:
+  **no hex64/WIF candidate** in the implemented views. The semantic triage
+  examined 677,562 views — original bytes and both directions of cp273 — and did not
+  find candidates by `G.semantic`, ASCII runs of at least 48 bytes
+  or headers of nested blobs. This does not decode arbitrary formats.
+  [Triage report](recovered_semantic/REPORT.md).
 
-## Hipóteses pequenas
+## Small hypotheses
 
-- **Reinserção dos primos:** inserir o próprio primo nos marcadores lógicos
-  L83/L84 antes das somas de todas as grades retangulares exatas. São 2.016
-  ocorrências de material, 1.620 materiais únicos e **24.192 decisões AES**
-  efetivas, incluindo repetições, nas formas raw e SHA256-hex. Resultado:
-  98 paddings, nenhum candidato semântico ou chave. As composições usam os
-  textos literais `lastwordsbeforearchichoice` e `thispassword`, **não as falas
-  do Arquiteto**. Os 100 nulos completos deram média de 97,48 paddings e nenhum
-  candidato. [Escopo da execução v2](reinsert_primes_v2/REPORT.md).
-- **Decodificadores do resíduo:** 23.164 configurações, corrigindo a máscara e
-  retirando o filtro linguístico antes do AES. 9.068 saídas mudam; 71.599
-  materiais geram 143.198 senhas únicas e **859.188 decisões AES**. Nenhuma
-  abertura semântica ou chave em 3.420 paddings completos, 1.635.534 janelas
-  raw32 BE e 143.242 escalares derivados únicos. O nulo usa 100 réplicas de
-  uma amostra fixa de 64 configurações estratificadas, total de 178.116 AES;
-  não equivale a cem campanhas completas, não inclui ECC e não fornece
-  p-value global. Uma implementação independente reproduziu as 46.328 saídas
-  dos dois geradores e todos os 3.420 paddings.
-  [Report e limites](residue/REPORT.md).
-- Geometria da capa: o arquivo tratado como ausente já existia e tem hash
+- **Reinsertion of the primes:** inserting the prime itself into the logical markers
+  L83/L84 before the sums of all exact rectangular grids. There are 2,016
+  occurrences of material, 1,620 unique materials and **24,192 effective AES decisions**,
+  including repetitions, in the raw and SHA256-hex forms. Result:
+  98 paddings, no semantic candidate or key. The compositions use the literal texts
+  `lastwordsbeforearchichoice` and `thispassword`, **not the Architect's
+  statements**. The 100 complete nulls gave an average of 97.48 paddings and no
+  candidate. [v2 execution scope](reinsert_primes_v2/REPORT.md).
+- **Residue decoders:** 23,164 configurations, fixing the mask and
+  removing the linguistic filter before AES. 9,068 outputs change; 71,599
+  materials generate 143,198 unique passwords and **859,188 AES decisions**. No
+  semantic opening or key in 3,420 complete paddings, 1,635,534 raw32 BE windows
+  and 143,242 unique derived scalars. The null uses 100 replicas of
+  a fixed sample of 64 stratified configurations, a total of 178,116 AES;
+  it is not equivalent to a hundred complete campaigns, does not include ECC and does not provide
+  a global p-value. An independent implementation reproduced the 46,328 outputs
+  of the two generators and all 3,420 paddings.
+  [Report and limits](residue/REPORT.md).
+- Cover geometry: the file treated as missing already existed and has hash
   `3a9b0a6ecacef83e1ef9f688303105570b3dcae95fd82be75f1fcbd2f5fddd04`.
-  Os dois centros são compatíveis com olhos convencionais de yin-yang. A busca
-  pequena usa quatro limiares predefinidos, coordenadas inteiras/duas grades,
-  soma/diferença e 100 rotações rígidas como nulo. É uma hipótese de baixo prior,
-  sem evidência de que o autor tenha cifrado coordenadas nessa imagem. A execução
-  final cobriu 192 materiais, 384 senhas e **2.304 decisões AES**, produzindo
-  14 paddings e nenhum candidato semântico ou chave. Foram conferidos também
-  384 brainwallets e 6.911 janelas raw32 BE. Os nulos preservam rigidamente
-  a geometria medida; não incluem ECC e podem gerar números distintos de
-  senhas após deduplicação. [Report final](cover_final/REPORT.md).
+  The two centers are compatible with conventional yin-yang eyes. The small
+  search uses four predefined thresholds, integer coordinates/two grids,
+  sum/difference and 100 rigid rotations as null. It is a low-prior hypothesis,
+  with no evidence that the author encrypted coordinates in that image. The final
+  execution covered 192 materials, 384 passwords and **2,304 AES decisions**, producing
+  14 paddings and no semantic candidate or key. It also checked
+  384 brainwallets and 6,911 raw32 BE windows. The nulls rigidly preserve
+  the measured geometry; they do not include ECC and may generate distinct
+  password counts after deduplication. [Final report](cover_final/REPORT.md).
 
-- **Listas seguidas de cláusulas do Arquiteto:** a crítica da reinserção levou
-  a um complemento restrito de 270 bases numéricas + duas cláusulas fixas.
-  Os 540 materiais geram 1.080 senhas sem coincidências em 14 corpora comparáveis
-  de 13 campanhas. As **6.480 decisões AES** produziram 31 paddings, nenhum
-  candidato semântico ou chave em 16.464 janelas raw32 BE. Cem nulos, sem ECC,
-  deram 647.808 AES e 2.515 paddings sem candidato semântico. A primeira cláusula
-  vem da fase 3.2 e tem recorte interpretativo; a segunda é de roteiro anterior
-  ao filme. [Resultado e limites](reinsert_architect_v2/REPORT.md).
+- **Lists followed by the Architect's clauses:** the critique of the reinsertion led
+  to a restricted complement of 270 numeric bases + two fixed clauses.
+  The 540 materials generate 1,080 passwords with no coincidences in 14 comparable
+  corpora from 13 campaigns. The **6,480 AES decisions** produced 31 paddings, no
+  semantic candidate or key in 16,464 raw32 BE windows. One hundred nulls, without ECC,
+  gave 647,808 AES and 2,515 paddings with no semantic candidate. The first clause
+  comes from phase 3.2 and carries an interpretive cut; the second is from a script
+  predating the film. [Result and limits](reinsert_architect_v2/REPORT.md).
 
-As quatro campanhas acima somam **892.164 decisões AES reais**. As execuções
-preliminares de reinserção, composição e capa não são somadas novamente. Nenhuma
-dessas contagens equivale a senhas únicas entre campanhas ou inclui o grande scanner.
+The four campaigns above total **892,164 real AES decisions**. The preliminary
+reinsertion, composition and cover executions are not summed again. None of
+these counts equals unique passwords across campaigns or includes the large scanner.
 
-## Fontes: contexto que corrige inferências anteriores
+## Sources: context that corrects earlier inferences
 
-As datas e IDs abaixo referem-se à versão do export local; versões anteriores
-de mensagens editadas não estão disponíveis. Os exports não são publicados.
+The dates and IDs below refer to the version of the local export; earlier versions
+of edited messages are not available. The exports are not published.
 
-- Jrk Bgrt, 21/05/2020, #4105: “First or zero” responde à numeração da primeira
-  peça/fase zero. Não especifica origem 0/1 para indexar primos.
-- Jrk Bgrt, 26/12/2021, #8000: exige primos e caracteres a zerar; não identifica
-  os caracteres nem afirma que os próprios marcadores primos devem ser zerados.
-- Jrk Bgrt, 28/04/2025, #39237: em resposta à pergunta sobre yin-yang após AES,
-  descreve-o como a próxima fase. Favorece buscar uma abertura antes dessa etapa.
-- Jrk Bgrt, 06/08/2023, #9607: afirma que os participantes já têm a informação.
-  Negativos de famílias finitas não demonstram necessidade de insumo externo.
-- `half/better half` é usado pelo autor para si e sua parceira. O plural da fase
-  3.2 não estabelece sozinho dois endereços de prêmio.
+- Jrk Bgrt, 21/05/2020, #4105: "First or zero" answers the numbering of the first
+  piece/phase zero. It does not specify a 0/1 origin for indexing primes.
+- Jrk Bgrt, 26/12/2021, #8000: requires primes and characters to zero; it does not identify
+  the characters nor state that the prime markers themselves must be zeroed.
+- Jrk Bgrt, 28/04/2025, #39237: in response to the question about yin-yang after AES,
+  describes it as the next phase. It favors seeking an opening before that step.
+- Jrk Bgrt, 06/08/2023, #9607: states that participants already have the information.
+  Negatives of finite families do not demonstrate the need for external input.
+- `half/better half` is used by the author for himself and his partner. The plural of phase
+  3.2 does not by itself establish two prize addresses.
 
-## Frente on-chain
+## On-chain front
 
-As duas transações dos halvings foram conferidas a partir dos bytes brutos e
-respeitam a ordenação BIP69, sem OP_RETURN próprio. A inversão da posição das
-saídas acompanha seus valores. Foram verificadas 18 serializações correspondentes
-a Q, -Q, Q/2, 2Q, Q/4, 4Q, Q-G, Q+G e (2^256-1)G-Q, em duas bibliotecas; nenhuma
-produz `17ucy…`. Isso cobre essas relações apenas, não relações arbitrárias.
+The two halving transactions were checked from the raw bytes and
+respect BIP69 ordering, with no OP_RETURN of their own. The inversion of the position of the
+outputs follows their values. 18 serializations corresponding
+to Q, -Q, Q/2, 2Q, Q/4, 4Q, Q-G, Q+G and (2^256-1)G-Q were verified, in two libraries; none
+produces `17ucy...`. This covers those relations only, not arbitrary relations.
 
-## Limites
+## Limits
 
-As lacunas de modos de fluxo e CBC sem padding binário não estão fechadas.
-`Salted__` sozinho não determina KDF, número de iterações ou uso de padding.
-O custo estimado de uma campanha não é autorização para afirmar que ela rodou.
-O scanner cobre janelas de 32 bytes já preservadas, nas duas orientações; não
-reconstrói plaintexts descartados por scripts históricos, não cobre a lacuna
-grande dos modos de fluxo/CBC sem padding, nem prova que nenhuma representação
-ou KDF fora dos parâmetros declarados seja a solução.
+The gaps of stream modes and CBC without binary padding are not closed.
+`Salted__` alone does not determine the KDF, the number of iterations or the use of padding.
+The estimated cost of a campaign is not authorization to claim that it ran.
+The scanner covers 32-byte windows already preserved, in both orientations; it does not
+reconstruct plaintexts discarded by historical scripts, does not cover the large
+gap of stream modes/CBC without padding, nor prove that no representation
+or KDF outside the declared parameters is the solution.

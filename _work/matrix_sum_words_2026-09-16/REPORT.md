@@ -1,163 +1,166 @@
-# Listas de somas dos campos DBBI e FAED
+# Sum lists of the DBBI and FAED fields
 
-**16/09/2026 — nenhuma senha final encontrada.** Foi examinada uma leitura
-literal de `matrixsumlist`: colocar os próprios campos numa tabela e ler suas
-somas, com uma letra zerável. Os modelos de somas como códigos primos foram
-excluídos integralmente. Outras leituras admitem muitas saídas; as seleções
-descritas abaixo e suas normalizações não abriram os blocos.
+**16/09/2026 — no final password found.** A literal reading of `matrixsumlist`
+was examined: placing the fields themselves into a table and reading their
+sums, with one letter set to zero. The models of sums as prime codes were
+excluded in full. Other readings admit many outputs; the selections described
+below and their normalizations did not open the blocks.
 
-## Hipótese delimitada
+## Bounded hypothesis
 
-As fontes sustentam `matrixsumlist`, primos e a necessidade de zerar alguns
-caracteres. Não especificam esta fórmula. Ela é distinta das buscas que
-convertiam todo o campo decimal diretamente em um inteiro e das somas da
-imagem inicial usadas como chave.
+The sources support `matrixsumlist`, primes and the need to zero some
+characters. They do not specify this formula. It is distinct from the searches
+that converted the entire decimal field directly into an integer and from the
+sums of the initial image used as a key.
 
-1. Usar o campo completo com `a=1,...,i=9`.
-2. Escrevê-lo em cada retângulo com dimensões inteiras maiores que um, em
-   ordem de linhas ou alternando o sentido das linhas.
-3. Somar linhas ou colunas; ler a lista nas duas direções.
-4. Escolher uma das nove letras. Cada ocorrência dessa letra pode valer zero
-   ou seu valor original, independentemente. As demais permanecem positivas.
-5. Interpretar cada soma como um código ASCII imprimível/TAB/LF/CR, como
-   A1Z26 com zero=espaço, ou como `A=2,B=3,...,Z=101` com zero=espaço.
+1. Use the complete field with `a=1,...,i=9`.
+2. Write it into each rectangle with integer dimensions greater than one, in
+   row order or alternating the direction of the rows.
+3. Sum rows or columns; read the list in both directions.
+4. Choose one of the nine letters. Each occurrence of that letter may count
+   as zero or its original value, independently. The others remain positive.
+5. Interpret each sum as a printable ASCII/TAB/LF/CR code, as A1Z26 with
+   zero=space, or as `A=2,B=3,...,Z=101` with zero=space.
 
-Não há módulo, deslocamento ajustado, chave adicional, remoção de posições
-ou permutação arbitrária. Cada tabela usa todos os símbolos uma vez. Trocas
-de ordem dentro de um grupo que não alteram a soma são deduplicadas.
+There is no modulus, adjusted offset, additional key, removal of positions
+or arbitrary permutation. Each table uses every symbol once. Order swaps
+within a group that do not change the sum are deduplicated.
 
-Isso produz 12 partições distintas de DBBI e 84 de FAED: **2.592 modelos**
-de campo, partição, letra zerável e formato. As escolhas dentro de cada grupo
-são reduzidas às somas distintas que produzem. A contagem de saídas não deve
-ser confundida com a quantidade de máscaras de zeros que as representam.
+This produces 12 distinct partitions of DBBI and 84 of FAED: **2,592 models**
+of field, partition, zeroable letter and format. The choices within each group
+are reduced to the distinct sums they produce. The output count must not be
+confused with the number of zero masks that represent them.
 
-## Limites estruturais, antes de procurar palavras
+## Structural limits, before looking for words
 
-| Campo | Formato das somas | Modelos | Todos os grupos têm ao menos um código possível |
+| Field | Sum format | Models | All groups have at least one possible code |
 |---|---|---:|---:|
 | DBBI | ASCII | 108 | 54 |
 | DBBI | A1Z26 | 108 | 0 |
-| DBBI | Códigos primos | 108 | 0 |
+| DBBI | Prime codes | 108 | 0 |
 | FAED | ASCII | 756 | 156 |
 | FAED | A1Z26 | 756 | 92 |
-| FAED | Códigos primos | 756 | 0 |
+| FAED | Prime codes | 756 | 0 |
 
-Assim, **todos os 864 modelos de códigos primos falham antes de qualquer
-critério linguístico**. A1Z26 também falha para DBBI. Restam 302 modelos com
-domínios de caracteres não vazios; isso não significa que contenham mensagens.
+Thus, **all 864 prime-code models fail before any linguistic criterion**.
+A1Z26 also fails for DBBI. 302 models with non-empty character domains remain;
+this does not mean they contain messages.
 
-## Palavras e palavras concatenadas
+## Words and concatenated words
 
-Foram usados os dois vocabulários já preservados: 26.264 entradas com
-contagem mínima de um milhão e 333.296 entradas no vocabulário completo.
-Entradas alfabéticas têm até 32 letras; palavras de uma letra são apenas A/I.
+The two vocabularies already preserved were used: 26,264 entries with a
+minimum count of one million and 333,296 entries in the full vocabulary.
+Alphabetical entries have up to 32 letters; one-letter words are only A/I.
 
-Cada vocabulário foi aplicado em dois modos: sequências de letras precisam
-ser palavras completas, ou podem ser palavras concatenadas, como
-`matrixsumlist`. Dígitos e pontuação separam essas sequências; exige-se ao
-menos uma palavra. Caixa é ignorada na consulta ao corpus, mas preservada
-na saída. O corpus contém muitas siglas e abreviações.
+Each vocabulary was applied in two modes: letter sequences must be complete
+words, or they may be concatenated words, as in `matrixsumlist`. Digits and
+punctuation separate these sequences; at least one word is required. Case is
+ignored in the corpus query but preserved in the output. The corpus contains
+many acronyms and abbreviations.
 
-Os **10.368 casos** terminaram, sem limites pendentes: 9.160 falham já no
-domínio de códigos e 490 admitem uma derivação lexical. Os demais falham na
-gramática de palavras. Em cada caso compatível foi escolhido o texto que
-maximiza letras, depois minimiza outros caracteres, depois maximiza a soma
-das probabilidades unigramas. A união dessas escolhas tem **355 textos**.
+The **10,368 cases** finished, with no pending limits: 9,160 fail already at
+the code domain and 490 admit a lexical derivation. The others fail at the
+word grammar. In each compatible case the text was chosen that maximizes
+letters, then minimizes other characters, then maximizes the sum of the
+unigram probabilities. The union of these choices has **355 texts**.
 
-Nos modelos de palavras concatenadas, a contagem representa segmentações.
-Um mesmo texto pode ter mais de uma segmentação; ela não é uma contagem de
-textos distintos. Os grandes números registrados em `results.json` não são
-senhas enumeradas ou autenticadas. Uma combinação de siglas pode passar o
-filtro sem formar uma frase compreensível.
+In the concatenated-word models, the count represents segmentations.
+The same text may have more than one segmentation; it is not a count of
+distinct texts. The large numbers recorded in `results.json` are not
+enumerated or authenticated passwords. A combination of acronyms may pass the
+filter without forming a comprehensible sentence.
 
-Dois algoritmos conferem contagem e escore ótimo: um acompanha os estados
-de uma árvore de palavras, o outro percorre palavras completas. Uma terceira
-implementação Python reconstruiu as partições por coordenadas, os conjuntos
-de somas por adição de subconjuntos e os resultados por intervalos de palavras.
-Conferiu todos os casos, escores ótimos e candidatos selecionados.
+Two algorithms check the count and the optimal score: one tracks the states
+of a word tree, the other walks over complete words. A third Python
+implementation rebuilt the partitions by coordinates, the sum sets by subset
+addition and the results by word ranges. It checked all cases, optimal scores
+and selected candidates.
 
-## Seleção sem dicionário
+## Selection without a dictionary
 
-Para evitar que abreviações do corpus determinem toda a seleção, os mesmos
-2.592 modelos foram avaliados também por frequências de quatro letras. O
-perfil é o corpus geral já preservado, separado do material do Telegram.
+To keep corpus abbreviations from determining the entire selection, the same
+2,592 models were also evaluated by four-letter frequencies. The profile is
+the general corpus already preserved, kept separate from the Telegram material.
 
-O programa calcula exatamente a melhor saída por quantidade de letras e,
-em seguida, pelo escore de quadgramas das letras. Ignora caixa e caracteres
-não alfabéticos na contagem de quadgramas. Seleciona uma saída em cada um dos
-302 domínios não vazios; não autentica todas as saídas desses domínios.
+The program computes exactly the best output by letter count and then by the
+quadgram score of the letters. It ignores case and non-alphabetic characters
+in the quadgram count. It selects one output in each of the 302 non-empty
+domains; it does not authenticate all outputs of those domains.
 
-O algoritmo concordou com a enumeração literal de 1.344 strings em doze
-controles. Recuperou quatro mensagens plantadas exatamente. No quinto,
-`Read the numbers.`, recuperou `Read'the'numbers5`: as letras são as mesmas,
-mas o critério não distingue essas alternativas de pontuação. Essa limitação
-motivou conferir também as formas concatenadas descritas abaixo.
+The algorithm agreed with the literal enumeration of 1,344 strings in twelve
+controls. It recovered four planted messages exactly. In the fifth,
+`Read the numbers.`, it recovered `Read'the'numbers5`: the letters are the
+same, but the criterion does not distinguish these punctuation alternatives.
+That limitation motivated also checking the concatenated forms described
+below.
 
-Uma implementação independente percorreu as posições da direita para a
-esquerda e reproduziu todos os escores ótimos. As saídas inspecionadas do
-puzzle continuam fragmentadas; esse escore não constitui autenticação.
+An independent implementation walked the positions from right to left and
+reproduced all the optimal scores. The inspected outputs of the puzzle remain
+fragmented; that score does not constitute authentication.
 
-## Composição e autenticação
+## Composition and authentication
 
-Para os melhores textos dos dois critérios, foram usados o texto original,
-minúsculas e maiúsculas, além da lista numérica efetivamente escolhida em
-seis formatos: dígitos concatenados, vírgulas, espaços, quebras de linha,
-JSON compacto e JSON com espaços. Cada material foi testado sozinho ou
-seguido por uma das duas cláusulas anteriormente delimitadas:
+For the best texts of the two criteria, the original text, lowercase and
+uppercase were used, along with the numeric list actually chosen in six
+formats: concatenated digits, commas, spaces, line breaks, compact JSON and
+JSON with spaces. Each material was tested alone or followed by one of the two
+clauses previously bounded:
 
 ```text
 reinsertingtheprimebasicsafterwhichyouwillberequiredto
 sheisgoingtodieandthereisnothingyoucandotostopit
 ```
 
-Cada material é usado diretamente como senha ou como SHA256 hexadecimal.
-Uma rodada suplementar remove whitespace ASCII, retém só alfanuméricos ou
-só letras, nas três caixas declaradas e com as mesmas cláusulas. Senhas já
-testadas nas duas seleções foram excluídas dessa rodada suplementar.
+Each material is used directly as a password or as a SHA256 hexadecimal
+string. A supplementary round removes ASCII whitespace, keeps only
+alphanumerics or only letters, in the three declared cases and with the same
+clauses. Passwords already tested in the two selections were excluded from
+that supplementary round.
 
-| Seleção | Materiais | Senhas testadas | Decisões AES | Paddings | Escalares |
+| Selection | Materials | Passwords tested | AES decisions | Paddings | Scalars |
 |---|---:|---:|---:|---:|---:|
-| Melhor derivação lexical | 9.027 | 18.054 | 108.324 | 450 | 18.054 |
-| Melhor escore de quadgramas | 5.715 | 11.430 | 68.580 | 272 | 11.430 |
-| Formas concatenadas, só senhas novas | 7.206 | 5.940 | 35.640 | 126 | 5.940 |
+| Best lexical derivation | 9,027 | 18,054 | 108,324 | 450 | 18,054 |
+| Best quadgram score | 5,715 | 11,430 | 68,580 | 272 | 11,430 |
+| Concatenated forms, new passwords only | 7,206 | 5,940 | 35,640 | 126 | 5,940 |
 
-As primeiras duas seleções têm 96 senhas em comum. A união das três tem
-**35.328 senhas distintas**, sem resultado validado. A contagem de materiais
-da terceira linha inclui formas cujo teste foi dispensado por já existir.
+The first two selections have 96 passwords in common. The union of the three
+has **35,328 distinct passwords**, with no validated result. The material
+count of the third row includes forms whose test was skipped because it
+already existed.
 
-Os testes usam SMALL, TAIL32 e COSMIC com EVP-SHA256 e EVP-MD5. Os escalares
-são SHA256 das senhas; corpos inteiros de 32 bytes ou 64 dígitos hexadecimais
-também seriam incluídos. Não houve correspondência com a chave pública do
-prêmio nem com sua negação. A maior fração textual dos corpos com padding
-foi 54,43%; padding e fração textual não validam uma decifração.
+The tests use SMALL, TAIL32 and COSMIC with EVP-SHA256 and EVP-MD5. The
+scalars are the SHA256 of the passwords; full 32-byte bodies or 64-hex-digit
+bodies would also have been included. There was no match with the prize's
+public key nor with its negation. The largest textual fraction of the padded
+bodies was 54.43%; padding and textual fraction do not validate a decryption.
 
-PyCryptodome reproduziu todas as decisões AES, inclusive as negativas;
-coincurve reproduziu os pontos. Passaram os controles da fase 3.2, do gerador
-da curva e do HASH160 do alvo. Todas as listas, normalizações, composições e
-deduplicações foram reconstruídas independentemente.
+PyCryptodome reproduced all the AES decisions, including the negative ones;
+coincurve reproduced the points. The phase 3.2 controls, the curve generator
+and the target's HASH160 passed. All the lists, normalizations, compositions
+and deduplications were rebuilt independently.
 
-## Evidências e escopo restante
+## Evidence and remaining scope
 
-- [Especificação e partições](spec.json), [resultados lexicais](results.json),
-  [resumo](summary.json) e [355 escolhas distintas](selected.json).
-- [Materiais](materials.json), [autenticação](oracles.json) e
-  [conferência integral](verification.json).
-- [Ótimos por quadgramas e controles](quadgrams.json),
-  [materiais](quadgram_materials.json), [autenticação](quadgram_oracles.json)
-  e [conferência independente](quadgram_verification.json).
-- [Normalizações](normalized_materials.json),
-  [autenticação de senhas novas](normalized_oracles.json) e
-  [conferência](normalized_verification.json).
+- [Specification and partitions](spec.json), [lexical results](results.json),
+  [summary](summary.json) and [355 distinct choices](selected.json).
+- [Materials](materials.json), [authentication](oracles.json) and
+  [full verification](verification.json).
+- [Quadgram optima and controls](quadgrams.json),
+  [materials](quadgram_materials.json), [authentication](quadgram_oracles.json)
+  and [independent verification](quadgram_verification.json).
+- [Normalizations](normalized_materials.json),
+  [authentication of new passwords](normalized_oracles.json) and
+  [verification](normalized_verification.json).
 
-Programas: [somas e palavras](../../solver/matrix_sum_words.cjs),
-[quadgramas](../../solver/matrix_sum_quadgrams.cjs) e
-[materiais e autenticação principal](../../solver/matrix_sum_words_oracles.cjs).
-As conferências Python e autenticações suplementares foram executadas inline;
-suas entradas, parâmetros, pré-imagens e resultados estão preservados.
+Programs: [sums and words](../../solver/matrix_sum_words.cjs),
+[quadgrams](../../solver/matrix_sum_quadgrams.cjs) and
+[materials and main authentication](../../solver/matrix_sum_words_oracles.cjs).
+The Python verifications and supplementary authentications were run inline;
+their inputs, parameters, pre-images and results are preserved.
 
-A exclusão estrutural vale somente para a fórmula declarada. As buscas e
-otimizações terminaram, mas os textos compatíveis não foram todos testados
-como senhas. Não foram examinados vários símbolos zeráveis simultaneamente,
-outros mapas numéricos, tabelas irregulares ou uma cifra após as somas.
-Não há processo desta rodada em execução. `matrixsumlist`, os blocos fechados
-e a chave final continuam sem solução autenticada.
+The structural exclusion holds only for the declared formula. The searches
+and optimizations finished, but the compatible texts were not all tested as
+passwords. Multiple simultaneously zeroable symbols, other numeric maps,
+irregular tables or a cipher after the sums were not examined. There is no
+process of this round running. `matrixsumlist`, the closed blocks and the
+final key remain without an authenticated solution.

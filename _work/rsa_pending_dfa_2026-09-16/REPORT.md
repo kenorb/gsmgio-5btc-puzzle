@@ -109,7 +109,7 @@ authentication.
 node solver/rsa_pending_dfa.cjs
 node solver/verify_rsa_pending_dfa.cjs
 node solver/rsa_pending_candidates.cjs
-# candidate_verification.json registra a implementação Python independente.
+# candidate_verification.json records the independent Python implementation.
 node solver/rsa_pending_oracles.cjs
 ```
 

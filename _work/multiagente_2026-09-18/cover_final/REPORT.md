@@ -1,75 +1,75 @@
-# Capa: coordenadas das duas estrelas
+# Cover: coordinates of the two stars
 
-**Negativo na família finita declarada; nenhum avanço autenticado no puzzle.**
+**Negative in the declared finite family; no authenticated advance on the puzzle.**
 
-A imagem recuperada estava disponível e foi erroneamente tratada como ausente
-na rodada `operador_ensinado`. O endosso do criador é uma resposta ao anexo da
-capa; não demonstra uso criptográfico de coordenadas. Proveniência: semaj #8310
-e resposta de Jrk Bgrt #8311, dezembro de 2022; encaminhamento posterior #48646.
-Não há hash do arquivo original de 2022 no export, portanto a identidade daquele
-original não pode ser afirmada por comparação criptográfica. A cópia recuperada
-tem 377×499 pixels e SHA256
+The recovered image was available and was erroneously treated as missing
+in the `operador_ensinado` round. The creator's endorsement is a reply to the
+cover attachment; it does not demonstrate cryptographic use of coordinates. Provenance: semaj #8310
+and reply from Jrk Bgrt #8311, December 2022; later forward #48646.
+There is no hash of the original 2022 file in the export, so the identity of that
+original cannot be asserted by cryptographic comparison. The recovered copy
+is 377x499 pixels and has SHA256
 `3a9b0a6ecacef83e1ef9f688303105570b3dcae95fd82be75f1fcbd2f5fddd04`.
 
-## Hipótese fixada antes do AES
+## Hypothesis fixed before AES
 
-Centros da estrela branca e da amarela, coordenadas inteiras ou em uma grade
-14×14, poderiam fornecer números para senha. Testados dois sentidos de leitura
-dos pontos/eixos, bases 0/1, concatenação decimal, vírgula e espaço, coordenadas,
-somas e diferenças. Materiais entram como senha literal ou SHA256 hexadecimal.
-Nenhum limiar foi ajustado em função do resultado criptográfico.
+The centers of the white star and of the yellow one, in integer coordinates or on a
+14x14 grid, could provide numbers for a password. Two reading directions of the
+points/axes were tested, bases 0/1, decimal concatenation, comma and space, coordinates,
+sums and differences. Materials enter as a literal password or SHA256 hexadecimal string.
+No threshold was tuned against the cryptographic result.
 
-O código mede os maiores componentes de conectividade 8 em uma região fixa
-que exclui a moldura. Usa quatro limiares de luminosidade predefinidos
-(140/170/200/220) e máscaras de branco/amarelo declaradas no script. As quatro
-medidas independentes foram reproduzidas pelo orquestrador.
+The code measures the largest 8-connectivity components in a fixed region
+that excludes the frame. It uses four predefined luminosity thresholds
+(140/170/200/220) and the white/yellow masks declared in the script. The four
+independent measurements were reproduced by the orchestrator.
 
-| Limiar | Centro branco (x,y) | Centro amarelo (x,y) |
+| Threshold | White center (x,y) | Yellow center (x,y) |
 |---:|---|---|
-| 140 | 202,601881; 248,620690 | 203,006637; 349,347345 |
-| 170 | 202,884259; 248,592593 | 202,873563; 349,183908 |
-| 200 | 202,817460; 248,515873 | 203,024490; 349,746939 |
-| 220 | 202,833333; 249,200000 | 202,864865; 349,805405 |
+| 140 | 202.601881; 248.620690 | 203.006637; 349.347345 |
+| 170 | 202.884259; 248.592593 | 202.873563; 349.183908 |
+| 200 | 202.817460; 248.515873 | 203.024490; 349.746939 |
+| 220 | 202.833333; 249.200000 | 202.864865; 349.805405 |
 
-O alinhamento é quase vertical e a separação é aproximadamente o raio do disco:
-geometria esperada dos olhos de yin-yang. Não há inteiro privilegiado derivado
-independentemente. A linha da estrela amarela arredonda para 349 ou 350 conforme
-o limiar, e o modelo por extremos pode deslocar a linha branca entre células.
-As discretizações são aplicadas aos centroides originais, antes de arredondar
-pixels; isso evita criar um empate artificial em 6,5.
+The alignment is nearly vertical and the separation is approximately the radius of the disk:
+the expected geometry of yin-yang eyes. There is no privileged integer derived
+independently. The yellow star's line rounds to 349 or 350 depending on the
+threshold, and the extremes-based model may shift the white line between cells.
+The discretizations are applied to the original centroids, before rounding
+pixels; this avoids creating an artificial tie at 6.5.
 
-## Cobertura efetiva
+## Effective coverage
 
-- **192 materiais únicos**, **384 senhas únicas**, **2.304 decisões AES**:
-  SMALL, TAIL32 e COSMIC, EVP-SHA256 e EVP-MD5.
-- 14 plaintexts com padding, todos preservados integralmente; zero sinais
-  semânticos. Maior fração imprimível: 0,4430.
-- 384 hashes de senha testados como escalares e 6.911 janelas raw32 big-endian
-  dos plaintexts, contra os dois endereços e ambas serializações P2PKH: zero.
-- 100 nulos por rotação rígida conjunta dos quatro pares, preservando a geometria
-  medida e aplicando o mesmo gerador. O número de senhas distintas varia após
-  discretização; não se apresenta um p-value de populações artificialmente iguais.
-  Nulo sem ECC, com plaintexts de padding integralmente preservados.
+- **192 unique materials**, **384 unique passwords**, **2,304 AES decisions**:
+  SMALL, TAIL32 and COSMIC, EVP-SHA256 and EVP-MD5.
+- 14 plaintexts with padding, all preserved in full; zero semantic
+  signals. Largest printable fraction: 0.4430.
+- 384 password hashes tested as scalars and 6,911 raw32 big-endian windows
+  of the plaintexts, against both addresses and both P2PKH serializations: zero.
+- 100 nulls by joint rigid rotation of the four pairs, preserving the measured
+  geometry and applying the same generator. The number of distinct passwords varies after
+  discretization; a p-value of artificially equal populations is not presented.
+  Null without ECC, with padding plaintexts preserved in full.
 
-Controles: fase 2/causality; checkerboard real da 3.2.2; AES plantado pela mesma
-derivação das coordenadas; células 14×14 medidas com asserts; hashes das fontes
-e do código conferidos antes e depois. Revisor Python independente examinou o
-gerador, a rotação do nulo e a confirmação ECC dos positivos.
+Controls: phase 2/causality; the real checkerboard of 3.2.2; AES planted by the same
+derivation of the coordinates; 14x14 cells measured with asserts; hashes of the sources
+and of the code checked before and after. An independent Python reviewer examined the
+generator, the null rotation and the ECC confirmation of the positives.
 
-[Especificação](spec.json) · [Controles](controls.json) · [Resultados](summary.json).
+[Specification](spec.json) - [Controls](controls.json) - [Results](summary.json).
 
-## Reprodução e limites
+## Reproduction and limits
 
 ```
-python solver/multiagente_2026_09_18/cover_geometry.py --image CAMINHO_DA_CAPA --out _work/repro_cover
+python solver/multiagente_2026_09_18/cover_geometry.py --image COVER_PATH --out _work/repro_cover
 ```
 
-Use o Python e dependências descritos em AGENTS.md, dentro desta worktree.
-Exige diretório novo. O arquivo da capa fica local. A rodada anterior `cover/`
-produziu números idênticos; `cover_final/` acrescenta rastreabilidade completa
-e é a execução de referência. Não se somam as duas como novas tentativas.
+Use the Python and dependencies described in AGENTS.md, inside this worktree.
+It requires a new directory. The cover file stays local. The previous round `cover/`
+produced identical numbers; `cover_final/` adds full traceability
+and is the reference execution. The two are not summed as new attempts.
 
-Este negativo não exclui outras leituras da capa, nomes de estrelas ou geometrias
-arbitrárias. Sem indício de uma operação específica, não ampliaremos essa família
-apenas por haver outros parâmetros possíveis. Raw32 little-endian e ECC dos nulos
-não fazem parte deste experimento.
+This negative does not exclude other readings of the cover, star names or arbitrary
+geometries. Without a hint of a specific operation, we will not widen this family
+merely because other parameters are possible. Raw32 little-endian and the ECC of the nulls
+are not part of this experiment.

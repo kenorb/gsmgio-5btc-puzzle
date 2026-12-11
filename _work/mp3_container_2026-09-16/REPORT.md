@@ -1,74 +1,75 @@
-# Contêiner do áudio Decentraland — 2026-09-16
+# Decentraland audio container — 2026-09-16
 
-**Nenhuma senha final encontrada.** A mensagem conhecida do espectrograma é
-`HASHTHETEXT`. Esta rodada examinou metadados, limites de frames e regiões
-não alocadas ao áudio comprimido; não refez a análise visual do sinal.
+**No final password found.** The known message from the spectrogram is
+`HASHTHETEXT`. This round examined metadata, frame boundaries and regions
+not allocated to the compressed audio; it did not redo the visual analysis
+of the signal.
 
-## Fonte e reprodução
+## Source and reproduction
 
-Arquivo preservado: `../decentraland/puzzlepiece.mp3`, 212.031 bytes,
+Preserved file: `../decentraland/puzzlepiece.mp3`, 212,031 bytes,
 SHA256 `ef17a96dce37b4dd7cbf79f210c5cbaf37fcae60e5faf8004de4e0832bd0dfee`.
-É idêntico a `sounds__puzzlepiece.mp3`. O manifesto `entity.json` associa
-`sounds/puzzlepiece.mp3` ao CID `QmeRy5MjmEZ2W6J3DwhQfht5HKBKXBFpoGzSkzmjeGKiDK`.
-Não houve nova aquisição da rede nesta rodada.
+It is identical to `sounds__puzzlepiece.mp3`. The `entity.json` manifest associates
+`sounds/puzzlepiece.mp3` with the CID `QmeRy5MjmEZ2W6J3DwhQfht5HKBKXBFpoGzSkzmjeGKiDK`.
+There was no new acquisition from the network in this round.
 
-Na raiz do repositório, com Node e FFmpeg disponíveis no caminho WinGet:
+At the repository root, with Node and FFmpeg available on the WinGet path:
 
 ```powershell
 node solver/mp3_container_audit.cjs _work/mp3_container_reproduction
 ```
 
-O destino precisa ser novo. O script preserva o original e produz os
-registros completos em `audit.json`, `frames.json`, `unused_main_data.json`
-e `ffprobe.json`.
+The destination must be new. The script preserves the original and produces the
+complete records in `audit.json`, `frames.json`, `unused_main_data.json`
+and `ffprobe.json`.
 
-## Resultados
+## Results
 
-- ID3v2.2.0 ocupa os primeiros 4.096 bytes. Contém somente `TSS` e dois
-  `COM`: versão do Logic Pro X, `iTunNORM` e `iTunSMPB`. Seus bytes exatos,
-  incluindo NULs e espaços, estão em `audit.json`. Os 3.815 bytes restantes
-  do bloco ID3 são zero.
-- 199 frames MPEG-1 Layer III seguem sem lacunas até o byte 212.031.
-  Não há bytes anexados após o último frame. Todos usam 320 kbps, 44,1 kHz
-  e joint stereo. FFprobe confirmou cada posição, tamanho e duração.
-- Os bits privados do cabeçalho e de side info são zero em todos os frames,
-  assim como copyright, original e emphasis. Mode extension varia entre
-  0 e 2; os registros preservam essa variação, sem interpretá-la como texto.
-- 179 frames têm um byte de padding e 20 não têm. A sequência inteira
-  corresponde à compensação da fração `44/49` do tamanho de frame, com
-  fase 43. Esta observação não prova qual algoritmo o codificador utilizou.
-- Cada `main_data_begin` é zero. Os quatro comprimentos `part2_3_length`
-  de cada frame delimitam suas regiões de áudio. Nos 200.771 bytes de
-  payload agregado, os **121.875 bits fora dessas alocações são todos zero**,
-  distribuídos em 199 regiões. Isso também explica os zeros no final do MP3:
-  eles estão dentro do último frame, não em um arquivo anexado.
-- FFmpeg decodificou todos os frames sem erro: 229.248 amostras por canal.
-  Os valores de `iTunSMPB` são aritmeticamente consistentes:
+- ID3v2.2.0 occupies the first 4,096 bytes. It contains only `TSS` and two
+  `COM` frames: the Logic Pro X version, `iTunNORM` and `iTunSMPB`. Their exact bytes,
+  including NULs and spaces, are in `audit.json`. The remaining 3,815 bytes
+  of the ID3 block are zero.
+- 199 MPEG-1 Layer III frames follow with no gaps up to byte 212,031.
+  There are no bytes attached after the last frame. All use 320 kbps, 44.1 kHz
+  and joint stereo. FFprobe confirmed every position, size and duration.
+- The private bits of the header and of side info are zero in all frames,
+  as are copyright, original and emphasis. Mode extension varies between
+  0 and 2; the records preserve that variation, without interpreting it as text.
+- 179 frames have one padding byte and 20 have none. The entire sequence
+  corresponds to the compensation of the `44/49` frame-size fraction, with
+  phase 43. This observation does not prove which algorithm the encoder used.
+- Every `main_data_begin` is zero. The four `part2_3_length` values
+  of each frame delimit its audio regions. In the 200,771 bytes of
+  aggregated payload, the **121,875 bits outside those allocations are all zero**,
+  distributed across 199 regions. This also explains the zeros at the end of the MP3:
+  they are inside the last frame, not in an attached file.
+- FFmpeg decoded all frames without error: 229,248 samples per channel.
+  The `iTunSMPB` values are arithmetically consistent:
   `528 + 2708 + 226012 = 229248`.
-- Não aparecem as assinaturas literais `Salted__`, `U2FsdGVk`, ZIP, PNG
-  ou PDF no arquivo. Essa busca de assinaturas, isoladamente, não exclui
-  conteúdo cifrado ou outra codificação.
+- The literal signatures `Salted__`, `U2FsdGVk`, ZIP, PNG
+  or PDF do not appear in the file. That signature search, on its own, does not
+  exclude encrypted content or another encoding.
 
-Seis controles detectaram trailer acrescentado, frame truncado, padding
-ID3 alterado, bits privados alterados nos dois lugares e um bit alterado
-em área não alocada. Uma implementação independente em Python, sem
-importar o parser JavaScript, conferiu todos os offsets, tamanhos,
-comprimentos e backpointers. Uma máscara de alocação por bit confirmou
-os 121.875 zeros. Resultado em `independent_verification.json`.
+Six controls detected an appended trailer, a truncated frame, altered ID3
+padding, altered private bits in both places and a flipped bit
+in an unallocated area. An independent Python implementation, without
+importing the JavaScript parser, checked all the offsets, sizes,
+lengths and backpointers. A per-bit allocation mask confirmed
+the 121,875 zeros. Result in `independent_verification.json`.
 
-## Limites e referências
+## Limits and references
 
-O resultado não exclui esteganografia nos coeficientes, paridades ou
-transformações do sinal. Tampouco autentica como senha os valores numéricos
-dos metadados. Nenhum novo candidato fundamentado para AES foi obtido.
-A descrição histórica de Decentraland como completamente “fechada” foi
-qualificada: o que se conhece é a mensagem recuperada e os testes realizados.
+The result does not exclude steganography in the coefficients, parities or
+transformations of the signal. Nor does it authenticate the numeric values
+of the metadata as a password. No new grounded AES candidate was obtained.
+The historical description of Decentraland as completely "closed" was
+qualified: what is known is the recovered message and the tests performed.
 
-O formato ID3 foi conferido na implementação primária de
+The ID3 format was checked against the primary implementation in
 [Mutagen](https://raw.githubusercontent.com/quodlibet/mutagen/main/mutagen/id3/_tags.py).
-O layout MPEG e a fórmula de tamanho constam do
-[parser MP3 do Mutagen](https://raw.githubusercontent.com/quodlibet/mutagen/main/mutagen/mp3/__init__.py).
-A leitura de side info e do reservatório foi conferida no
+The MPEG layout and the size formula are in the
+[Mutagen MP3 parser](https://raw.githubusercontent.com/quodlibet/mutagen/main/mutagen/mp3/__init__.py).
+The side info and reservoir reading was checked against
 [minimp3](https://raw.githubusercontent.com/lieff/minimp3/master/minimp3.h),
-funções `L3_read_side_info` e `L3_restore_reservoir`. Nenhum código baixado
-foi executado.
+functions `L3_read_side_info` and `L3_restore_reservoir`. No downloaded code
+was executed.

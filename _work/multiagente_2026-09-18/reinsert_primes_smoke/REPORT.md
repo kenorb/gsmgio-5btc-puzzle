@@ -1,28 +1,28 @@
-# Reinsercao dos primos em L83/L84
+# Reinsertion of the primes into L83/L84
 
-## Hipotese
+## Hypothesis
 
-Recolocar o proprio primo p nos marcadores logicos b/be de DBBI, manter a1z26 nos nao-primos, somar todas as grades retangulares exatas e testar as listas como senhas numericas compostas com as duas clausulas internas ja decodificadas.
+Placing the prime p itself into the logical b/be markers of DBBI, keeping a1z26 on the non-primes, summing all exact rectangular grids and testing the lists as numeric passwords composed with the two internal clauses already decoded.
 
-## Diferenca para cobertura anterior
+## Difference from the previous coverage
 
-A rodada matrixsumlist estrutural testou residuos, sequencias com marcadores zerados/como bits e preenchimentos da matriz. Este teste usa p como valor numerico do marcador antes das somas.
+The structural matrixsumlist round tested residues, sequences with markers zeroed/as bits and matrix fillings. This test uses p as the numeric value of the marker before the sums.
 
-## Fontes das clausulas
+## Sources of the clauses
 
-1. `lastwordsbeforearchichoice` — README.md: segmento z #1 da pagina final, a-i,o -> decimal -> hex -> ASCII.
-2. `thispassword` — README.md: segmento z #2 da pagina final, a-i,o -> decimal -> hex -> ASCII.
+1. `lastwordsbeforearchichoice` - README.md: z segment #1 of the final page, a-i,o -> decimal -> hex -> ASCII.
+2. `thispassword` - README.md: z segment #2 of the final page, a-i,o -> decimal -> hex -> ASCII.
 
-## Escopo
+## Scope
 
-- Segmentacoes: L83 e L84.
-- Modos de marcador: ambos (`b` e `be` recebem o proprio primo), so `b` com `be=0`, so `be` com `b=0`.
-- Grades exatas: todos os retangulos fatoraveis de 83 e 84.
-- Listas: somas de linhas e colunas, diretas e reversas.
-- Serializacoes: decimal concatenado e decimal com virgulas.
-- Composicoes: material isolado; material antes/depois de cada clausula; `lastwordsbeforearchichoice + material + thispassword`.
+- Segmentations: L83 and L84.
+- Marker modes: both (`b` and `be` receive the prime itself), only `b` with `be=0`, only `be` with `b=0`.
+- Exact grids: all factorable rectangles of 83 and 84.
+- Lists: row and column sums, direct and reversed.
+- Serializations: concatenated decimal and decimal with commas.
+- Compositions: isolated material; material before/after each clause; `lastwordsbeforearchichoice + material + thispassword`.
 
-## Controles
+## Controls
 
 ```json
 {
@@ -79,7 +79,7 @@ A rodada matrixsumlist estrutural testou residuos, sequencias com marcadores zer
 }
 ```
 
-## Resultado
+## Result
 
 ```json
 {
@@ -113,7 +113,7 @@ A rodada matrixsumlist estrutural testou residuos, sequencias com marcadores zer
 }
 ```
 
-Todos os plaintexts com padding valido foram preservados em `paddings.jsonl`,
-com corpo completo em hexadecimal. Hits semanticos ou de chave ficam em
-`hard_hits.jsonl`. O nulo embaralha apenas os residuos, preservando posicoes e
-tipos dos marcadores logicos e as contagens de letras do residuo.
+All plaintexts with valid padding were preserved in `paddings.jsonl`,
+with the full body in hexadecimal. Semantic or key hits stay in
+`hard_hits.jsonl`. The null shuffles only the residues, preserving the positions and
+types of the logical markers and the letter counts of the residue.
