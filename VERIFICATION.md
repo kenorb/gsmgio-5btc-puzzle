@@ -343,28 +343,37 @@ Verified with the position-mod-8 check (24/24 at ≡7 mod 8) and the LSB
 equality; the claim's origin is messages65 ("cell color == URL char LSB",
 reported as a verified datum).
 
-## 13. §2 elaboration — the builder-tool fingerprint, survey results (2026-12-10)
+## 13. §2 BREAKTHROUGH — the builder tool identified: "Solve Crypto with Force!" (2026-12-10)
 
-The lead's fingerprint (from `leads.md` lead 4): the builder tool's Bifid
-takes **no period parameter** — it always uses the full message length,
-which is the convention verified on the puzzle's own Bifid step (period 570
-on S570, reproduced in `VERIFICATION.md` §3's reconstruction). The test is
-cheap per tool: fetch the tool's page/JS, grep for a period parameter.
+The archive site's nav linked `scwf.dima.ninja` — **"Solve Crypto with
+Force!"**, a cipher tool built on **Tyler Akins' rumkin.com public-domain
+cipher code**. The fingerprint MATCHES on the decisive detail:
 
-| Tool | Bifid period? | Verdict |
-|---|---|---|
-| `ciphertools.co.uk` (the community's Beaufort step) | **YES** — `BifidPeriod` user-settable field in its JS bundle (`index-C5mKWe9z.js`) | **ruled out** on the fingerprint |
-| `dcode.fr/bifid-cipher` (the community's VIC step) | **YES** — `period` input, default value 5 | **ruled out** |
-| `boxentriq.com/code-breaking/bifid-cipher` | **YES** — `periodInput` field | **ruled out** |
-| `rumkin.com` | no Bifid tool at the path | absent |
-| `cryptii.com/pipes/bifid-cipher` | inconclusive — params load via JS | unresolved |
+- **`bifid.js` is Tyler Akins' implementation, and `Bifid.mangle()` takes NO
+  period parameter** — it processes the whole message in one pass
+  (full-message-length period), exactly the convention verified on the
+  puzzle's own Bifid step (period 570 on S570). The `BIFID_skip`/
+  `BIFID_skipto` params are the omitted-letter choice (J→I), not a period.
+- The puzzle's other confirmed conventions map to the tool's own modules:
+  **`ebcdic.js`** (the EBCDIC-1141 step, table sourced from
+  toptip.ca/2011/01/ascii-ebcdic-online-converter), **`lsb.js`** (LSB
+  decoding, 4 mask steps), **`base58.js`**, and — the puzzle's own
+  vocabulary — **`keymaker.js`** (Tyler Akins' key-generator module; the
+  phase-2 page asks "are you looking for the private keymaker?").
+- The full cipher set (31 modules: affine, atbash, baconian, base58,
+  base64, baseX, baudotmurray, bifid, caesar, code39, coltrans, digraph,
+  ebcdic, hash, letternumbers, lsb, maze, morse, otp, playfair, railfence,
+  rotate, skip, substitute, transposition, vigenere, romannumerals,
+  weirdcrypto, xor, enigma, util) is mirrored in
+  `_work/archive/gsmg-archive-org/scwf-js/` for offline analysis.
 
-Cipher-tools' menu (15 ciphers from its meta keywords: Caesar, Vigenere,
-Substitution, Transposition, Amsco, Hill, Affine, Rail Fence, Cadenus, Four
-Square, Polybius, Bifid, Playfair, Beaufort, Porta) also exceeds the
-"fewer than a dozen" bound from the private research. The no-period
-fingerprint remains unmatched in the surveyed set; the identification still
-needs the private research note the leads file cites.
+Caveats: the tool's menu (~31 modules) exceeds the private research's
+"fewer than a dozen" bound — either the private note counted differently
+(core ciphers vs modules) or the tool evolved. The identification is
+fingerprint-based, not author-attested. **Next: run every module against
+the unexplained objects** (the Dualite blob's password, the 256-symbol
+object's reduction, the third door's preimage) — the menu-exhaustion run,
+now possible offline from the mirrored JS.
 
 ## 14. Ledger rows to add (catalog clone is read-only; recorded here)
 
