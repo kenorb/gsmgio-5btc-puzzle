@@ -28,6 +28,7 @@ this documents' individual-audit convention and has no standalone doc file.)
 
 ## First-piece (24-cell yellow/blue grid)
 
+- [GSMG_FIRST_PIECE_IMAGE](GSMG_FIRST_PIECE_IMAGE.md) — **the hub: the image's identity, structure, every code, the audit index, the open gaps**
 - [GSMG_FIRST_PIECE_PIXEL_BRAINSTORM](GSMG_FIRST_PIECE_PIXEL_BRAINSTORM.md)
 - [GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION](GSMG_FIRST_PIECE_COLOR_RECONSTRUCTION.md)
 - [GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT](GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md)

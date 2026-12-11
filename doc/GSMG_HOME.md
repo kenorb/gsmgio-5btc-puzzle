@@ -305,3 +305,4 @@ python3 tools/gsmg/generate_phase_index.py
 - **Current verified reconstruction / live frontier**: this note and the worksheet.
 - **Raw chronological findings**: [tools/gsmg/FINDINGS.md](../tools/gsmg/FINDINGS.md) — includes retired/superseded hypotheses in place; a phase being *in* FINDINGS does not mean it is still believed (e.g. Phase 217's routing was itself corrected by Phase 223 — read verdicts, not just headings).
 - **Retired hypotheses**: closed rows in the worksheet's master table, and any FINDINGS phase whose own text says "closed," "debunked," "superseded," or "withdrawn."
+- [GSMG_FIRST_PIECE_IMAGE.md](GSMG_FIRST_PIECE_IMAGE.md) — the first-piece image's dedicated record (identity, codes, audit index, gaps).
