@@ -1,0 +1,86 @@
+{
+ "index.html": {
+  "sha256": "5d104bc51b2aeb0ff560677b5acf3cfa2527631b847e4d8e8a86a4ba8192304c",
+  "bytes": 33577
+ },
+ "sections/meganigma.txt": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bytes": 0
+ },
+ "sections/base-image.txt": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "bytes": 0
+ },
+ "sections/phase1.txt": {
+  "sha256": "e7c3e7e5dd6c5682f02211072dd95a09af8f7a76422d812c23f712a4bf0431d0",
+  "bytes": 9
+ },
+ "sections/phase23.txt": {
+  "sha256": "7e511048a35b94bd7c7ee6200e834b0333c2156c742c3ee0a0b3bea20b41746f",
+  "bytes": 8591
+ },
+ "sections/phase23_blob0.b64": {
+  "sha256": "398f39ae9ed8691150d575a2ba737cebd4c9448cfd4fec75281aebd7f35634d1",
+  "bytes": 64
+ },
+ "sections/phase23_blob1.b64": {
+  "sha256": "98ecaa1fd5467e8e0d7cb55fb76f7c79e5339763f7d011222e47f51951aaf9d9",
+  "bytes": 64
+ },
+ "sections/phase32.txt": {
+  "sha256": "4bafdb4cf0294f3867adc13983ed4651c56a07852d71f643cb7e5662b14a2aa7",
+  "bytes": 4195
+ },
+ "sections/phase32_blob0.b64": {
+  "sha256": "36c634b0bb1d3f6f3ab5e5cba26ca6104c867685337772492aa2c81ff7a95cf4",
+  "bytes": 64
+ },
+ "sections/salphaseion.txt": {
+  "sha256": "329646ccd1efd86d910eb63752c04d902c4df0f6a6433202d746ad89d9e8e19b",
+  "bytes": 4004
+ },
+ "sections/salphaseion_blob0.b64": {
+  "sha256": "083bb6e5f25f5bbf1473e3bb5451006772971490d38ccac1a3d770ed74ac89f3",
+  "bytes": 64
+ },
+ "img/follow_the_white_rabbit.png": {
+  "sha256": "5e8d84b88f8f829428df5d2a8bf36c7268346f169b799ac7570b6223990d204f",
+  "bytes": 1958
+ },
+ "img/blue_ca.png": {
+  "sha256": "e59d42e85997d395d41eaad6fb64f343eadb752918bf33098093e96a8a9dd8be",
+  "bytes": 627
+ },
+ "img/blue_dig_i.png": {
+  "sha256": "a6889a2e090d32920e47124f0187d2e61979409f9bb32a09bf0c990db56d05f9",
+  "bytes": 1030
+ },
+ "img/blue_lock_lo.png": {
+  "sha256": "60b01e5bc4181ed4236df736f7f7841aa98dde1aac108d65a385f5dc7a97cc6b",
+  "bytes": 783
+ },
+ "img/puzzle.png": {
+  "sha256": "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830",
+  "bytes": 29931
+ },
+ "img/red_crypto_gic.png": {
+  "sha256": "8aad87b987ee7d8ee8c7884ba47abc022cb31753fd1a16a7e59101e50dd4a6f6",
+  "bytes": 1642
+ },
+ "img/red_n_you.png": {
+  "sha256": "89a81a1b30cc399ca77dde6ffa2b01d0807e8db9b22636d157ca9f54eaf86aeb",
+  "bytes": 863
+ },
+ "img/red_open_lock_n_ing.png": {
+  "sha256": "ea1cd545040c051a62e7695eb2dd2ad983be26849b54cd686feea12b11f3d203",
+  "bytes": 963
+ },
+ "img/red_t.png": {
+  "sha256": "86fb2eff01d3b4f25e7bd9c64c736ce0ffd0e129b8c77fab81aac5d02fd04d35",
+  "bytes": 506
+ },
+ "css/style.css": {
+  "sha256": "932bfa339d2249d09ea0037f667fb1284e8d17bca69d2e84d44b250066b06646",
+  "bytes": 12086
+ }
+}

@@ -128,6 +128,7 @@ _work/decentraland/dep_*
 # Dados públicos pequenos necessários à reprodução da rodada dos títulos.
 !/_work/prime_geometry_2026-09-11/inputs.json
 !/_work/archive/endgame/*.html
+!/_work/archive/gsmg-archive-org/**
 !/_work/title_position_masks_2026-09-16/transforms.json
 !/_work/title_position_masks_2026-09-16/padding.json
 # Material histórico/importado; os relatórios próprios apontam suas fontes.
@@ -163,3 +164,5 @@ db/*.bloom
 # and their binary sources. Far too large and too transient for Git hosting.
 _work/
 ChatExport/
+
+!/_work/archive/gsmg-archive-org/**
