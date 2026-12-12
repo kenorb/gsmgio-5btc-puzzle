@@ -63,7 +63,11 @@ Combined and SHA256 hashed for next phase.
 - Digits 1 and 4
 - Decoded message: "IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE"
 
-## SalPhaselon Phase (Partially Solved)
+## SalPhaseIon Phase (the tokens solved; the route open)
+
+*(Status 2026-12-12: the tokens decode, the small blob OPENED (Chain1), the Bifid
+step yields the 256-symbol object — the section below is the Dec-2025 snapshot;
+the current map is `docs/GSMG_SALPHASEION_CHALLENGE_SUMMARY.md`.)*
 
 ### How to Access
 SHA256(`GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`) = `89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32`
@@ -126,6 +130,10 @@ The following password patterns have been tested without success:
 
 ## Key Observations
 
+*(Status 2026-12-12: observations 1 and 4 are now structural facts — the tokens
+are the MD5-chain password material; observation 2 is resolved — the Architect
+reading is the confirmed one; observation 3 became the matrixsumlist audits.)*
+
 1. **"lastwordsbeforearchichoice"** - The password appears to be the Architect's last words before presenting the choice in Matrix Reloaded. However, standard interpretations haven't worked.
 
 2. **"archi"** might not refer to "Architect":
@@ -139,6 +147,9 @@ The following password patterns have been tested without success:
 
 ## Numerical Motifs Worth Testing
 
+*(Status 2026-12-12: the noise class — no selector, disposed in
+`docs/GSMG_GAP_ANALYSIS.md`'s appendix; not pursued.)*
+
 Several dangling hints and community comments reference recurring mathematical constants and digit patterns that have not been folded into the password search yet:
 
 - **3-6-9 pattern** – Tesla famously called these the "keys to the universe". Try treating them as a repeating passphrase (`369369...`) or as offsets when summing the SalPhaselon grid (e.g., summing every 3rd/6th/9th cell in the spiral order).
@@ -149,9 +160,17 @@ These could explain the "magical number" wording seen in puzzle chatter and may 
 
 ## Cosmic Duality Section
 
+*(Status 2026-12-12: OPENED — the seven-token XOR, no SalPhaselon-first dependency;
+`VERIFICATION.md` §3.)*
+
 A separate AES blob exists in the Cosmic Duality section below SalPhaselon. This may require solving SalPhaselon first, or could be an alternative path.
 
 ## Recommendations for Future Solvers
+
+*(Status 2026-12-12: items 1–5 are done or closed — the native Architect stream is
+the record, the Architect reading confirmed, the matrix sums quantified (101/101),
+the Decentraland MP3 recovered CID-verified, the stego audits closed negative;
+item 6 is the chain itself. The live recommendations are `PLAN.md`'s.)*
 
 1. **Research the exact Architect dialogue** - The specific wording matters
 2. **Explore alternative meanings of "archi"** - May not be "Architect"
@@ -248,6 +267,10 @@ Despite this clear instruction, SHA256 of these values does not decrypt the AES 
 4. **Deliberate obfuscation**: The puzzle creator may have included misleading clues
 
 ## Next Steps for Future Solvers
+
+*(Status 2026-12-12: all five done or closed — the MP3 recovered, the spectrogram
+work quantified, the stego audits closed, the per-platform summaries recorded, the
+on-chain record systematized. The live next steps are `PLAN.md`'s.)*
 
 1. **Visit Decentraland**: Go to coordinates -41, -17 for potential audio clues
 2. **Analyze audio spectrogram**: The hint "HASHTHETEXT" was found via audio analysis
