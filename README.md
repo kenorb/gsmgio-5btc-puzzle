@@ -158,6 +158,12 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 * password is the line all lowercase, no spaces "theflowerblossomsthroughwhatseemstobeaconcretesurface"
 * We are redirected to [http://gsmg.io/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself](http://gsmg.io/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessertiwroteitmyself)
 
+> **Creator's on-chain confirmation** — 2020-03-24, block 622767, tx
+> [`bd1b5d81b3eab6d8…`](https://mempool.space/tx/bd1b5d81b3eab6d8aff56ca673852292751cfc24c7effb3afff57ad4b971254f) paid 1,000 sat to
+> `1AD2wfwXukZ1kUAy848hTQQ72aSBZPB75r` — the address whose key is `sha256("theflowerblossomsthroughwhatseemstobeaconcretesurface")` — with the OP_RETURN
+> **"GSMG.io: are you sure?"**
+
+
 ## Phase 2 - Mr Robot
 
 [Link to notebook](./phase2.ipynb)
@@ -176,6 +182,12 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 * Putting everything together with the case hints and white space hints we get the final password as "causalitySafenetLunaHSM111100x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854B5KR"
 * sha256 of that password is the key to decrypting phase 3
 
+> **Creator's on-chain confirmation** — 2020-03-24, block 622762, tx
+> [`117e2796e6c1ab36…`](https://mempool.space/tx/117e2796e6c1ab36ea9a8111e00c02e36d1be0eb1d4faa8b3ab3bf2087b0e321) paid 1,000 sat to
+> `1Jqq37KkZEt4F3Dt6qXdtyiMEFBBdawbkJ` — the address whose key is `sha256("causality")` — with the OP_RETURN
+> **"GSMG.io: Right, this is causality"**
+
+
 
 ## Phase 3 - Free Will
 
@@ -185,6 +197,12 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 * Second riddle refers to Alice in Wonderland, the answer to the quote is "just one second", password 2 is "giveitjustonesecond"
 * Third riddle refers to the "Heisenberg Uncertainty Principle"
 * Using the case and space hints we end up with "jacquefrescogiveitjustonesecondheisenbergsuncertaintyprinciple" as a final password
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622774, tx
+> [`62dbb701ee67c3f4…`](https://mempool.space/tx/62dbb701ee67c3f4c75a9b186505c5f46c7e56ac16142bbd3abbc139124e3bc0) paid 1,000 sat to
+> `1M5ypvDbp124ZtKPbg3GJg1JqNs1x7TPoN` — the address whose key is `sha256(the 227-character phase-3 answer)` — with the OP_RETURN
+> **"GSMG.io: You are here because 227 chars were correct"**
+
 
 ## Phase 3.2 
 

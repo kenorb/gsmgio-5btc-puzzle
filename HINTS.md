@@ -15,6 +15,40 @@ not hints. The chain is the truth.
 
 ## Hint 1 — "Roses are White" (2020-01-14, Telegram)
 
+> **Creator's on-chain confirmation** — 2020-03-24, block 622767, tx
+> [`bd1b5d81b3eab6d8…`](https://mempool.space/tx/bd1b5d81b3eab6d8aff56ca673852292751cfc24c7effb3afff57ad4b971254f) paid 1,000 sat to
+> `1AD2wfwXukZ1kUAy848hTQQ72aSBZPB75r` — the address whose key is `sha256("theflowerblossomsthroughwhatseemstobeaconcretesurface")` — with the OP_RETURN
+> **"GSMG.io: are you sure?"**
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622762, tx
+> [`117e2796e6c1ab36…`](https://mempool.space/tx/117e2796e6c1ab36ea9a8111e00c02e36d1be0eb1d4faa8b3ab3bf2087b0e321) paid 1,000 sat to
+> `1Jqq37KkZEt4F3Dt6qXdtyiMEFBBdawbkJ` — the address whose key is `sha256("causality")` — with the OP_RETURN
+> **"GSMG.io: Right, this is causality"**
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622774, tx
+> [`62dbb701ee67c3f4…`](https://mempool.space/tx/62dbb701ee67c3f4c75a9b186505c5f46c7e56ac16142bbd3abbc139124e3bc0) paid 1,000 sat to
+> `1M5ypvDbp124ZtKPbg3GJg1JqNs1x7TPoN` — the address whose key is `sha256(the 227-character phase-3 answer)` — with the OP_RETURN
+> **"GSMG.io: You are here because 227 chars were correct"**
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622767, tx
+> [`2f64b8758f97eb5b…`](https://mempool.space/tx/2f64b8758f97eb5b3c30b4e9b06a408f26dc533732bc88b13077d3b2dd34ed62) paid 1,000 sat to
+> `1K23RS1y2fnuZRkhw5nUpFr5Jk5WN11Zeq` — the address whose key is `sha256("jacquefrescogiveitjustonesecondheisenbergsuncertaintyprinciple")` — with the OP_RETURN
+> **"GSMG.io: phase3.2 pass OK"**
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622766, tx
+> [`496ab2c73a15ce53…`](https://mempool.space/tx/496ab2c73a15ce530518915e27aaa6dcae98490175b4544f8a49c5b90578677d) paid 1,000 sat to
+> `18CchrjA3Uzfrzy4DFqao9ric6YfK4hjdc` — the address whose key is `sha256(the 149-digit phase-3.2 string)` — with the OP_RETURN
+> **"GSMG.io: part of the cipher"**
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622762, tx
+> [`3891dd146dce36ed…`](https://mempool.space/tx/3891dd146dce36ed7f97e5476aa3cd427ebc9a8535ce6353b72309b28e686ced) paid 1,000 sat to
+> `1GyT5WrLYpwFkuiVoPDJZa1Q6jtjbjuBff` — the address whose key is `sha256("1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe")` — the prize address itself — with the OP_RETURN
+> **"GSMG.io: do you beleive me you need it?"**
+
+*(the 2020-03-24 confirmation wave: six planted addresses, one day — the creator
+confirming on-chain every stage answer the hint window produced)*
+
+
 **Verbatim:**
 
 > Roses are White but often Red.
@@ -56,6 +90,17 @@ not hints. The chain is the truth.
 ---
 
 ## Hint 2 — The doors (2020-05-11 · 2020-08-02 · 2021-12-02)
+
+> **Creator's on-chain confirmation** — 2020-04-03, block 624209, two addresses funded
+> with the OP_RETURN **"Good job, Neo!"**: 1,000 sat to
+> [`148XH2YBmLr4oAJXQcG84FpNYoBmqnVPHQ`](https://mempool.space/tx/364de511fda4a139bc20d356a3e97ff1077987daa23818fcdf1fdca748286990)
+> (key = `sha256("gsmg.io/theseedisplanted")` raw) and 1,000 sat to
+> [`13HGhjkmKUkP8sk9k63BLmhkxRjy7uK4Rp`](https://mempool.space/tx/722fbf3507b025e7618a4b3764b7b74d67c4d02e24b18f610f8e657d6b69e4cb)
+> (key = the same string bit-reversed) — txs `364de511…` and `722fbf35…`.
+
+*(the first door — the seed URL — confirmed on-chain in both readings, raw and
+bit-reversed, ten days after the roses hint)*
+
 
 **Verbatim:**
 
