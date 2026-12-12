@@ -917,7 +917,7 @@ message #5805, 2021-02-16). Inventory of our holdings:
 - **Archived page copies**: the earliest anywhere = **2023-06-01** Wayback capture
   (4,592 B, digest `PIS4DL63U4TW`) — in `gsmg-org/_wayback/` and the clone's
   `endgame/` set (2023-06 → 2026-04, five captures, md5 `e544e210…` for 2023-06);
-  the live page (4,536 B, md5 `76a0ed24…`, 2026-12-11) in `_web/gsmg.io/`; and
+  the live page (4,536 B, md5 `76a0ed24…`, 2026-12-11) in the live-site mirror (outside this repository); and
   **Robby's 2026-06-21 save** (`_files/salph.html`, 5,308 B, md5 `04cb491d…`) — a
   THIRD variant, differing from both.
 - Community saves/tools in the Telegram export's attachment corpus (outside this repository): `live_salphaseion.txt`,
