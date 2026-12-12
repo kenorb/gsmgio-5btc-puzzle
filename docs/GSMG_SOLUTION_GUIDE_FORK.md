@@ -1,4 +1,4 @@
-# GSMG.IO 5 BTC Puzzle - Complete Solution Guide
+# GSMG.IO 5 BTC Puzzle — Solution Guide (phases 0–3.2; the fork's walkthrough)
 
 > **Note:** the title says "Complete Solution Guide", but this guide covers phases 0–3.2
 > and access to Salphaseion; the final phase (Cosmic Duality / private key) is **not

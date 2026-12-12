@@ -17,7 +17,7 @@ This repository now includes complete solution scripts that automate all known p
 - **[decrypt_phases.sh](./scripts/decrypt_phases.sh)** - OpenSSL command generator
 - **[demo_solution.py](./scripts/demo_solution.py)** - Comprehensive walkthrough demonstration
 
-📖 See [SOLUTION.md](./SOLUTION.md) for complete solution guide  
+📖 See [the solution guide](docs/GSMG_SOLUTION_GUIDE_FORK.md) (phases 0–3.2; the fork's walkthrough — the final phase is not solved)  
 ⚡ See [QUICKREF.md](./QUICKREF.md) for quick reference
 
 ### Quick Start
