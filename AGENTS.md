@@ -27,7 +27,7 @@ these carry per-directory inventories and evidence-handling rules:
 5. **`docs/history/`** — the old chronological notebook and dated notes. Contains claims
    already refuted ("canonical", "validated", "35 blocks"); for archaeology only.
 6. **`FORKS.md`** — the map of the fork merge: what each remote brought, where it lives,
-   and the trust level of each top-level document inherited from them (`SOLUTION.md`,
+   and the trust level of each top-level document inherited from them (`docs/GSMG_SOLUTION_GUIDE_FORK.md`,
    `docs/GSMG_GAP_ANALYSIS.md`, `ANALYSIS.md`, …).
 7. **`FLOWS.md`** — the phase-chain and blob-chain diagrams (mermaid), plus the two
    converted Obsidian canvases (the walkthrough board; the recognition-chain frontier).
@@ -45,7 +45,7 @@ these carry per-directory inventories and evidence-handling rules:
 | `ENDGAME.md` | the single endgame report (the state's source of truth) |
 | `AGENTS.md`, `CLAUDE.md` | this guide; the second only imports the first |
 | `FLOWS.md` | the phase-chain / blob-chain / frontier diagrams (mermaid; converted from the Obsidian canvases in `docs/`) |
-| `ANALYSIS.md`, `docs/GSMG_ENDGAME_CRYPTANALYSIS.md` (was root `FINDINGS.md`), `SOLUTION.md`, `QUICKREF.md`, `HINTS.md`, `TIMELINE.md`, `VOICE-NOTES.md` | the fork-era and working records — see `FORKS.md` for each one's provenance and trust level; `ANALYSIS.md` is the maintained current-state analysis, `FINDINGS.md` the endgame cryptanalysis (distinct from `tools/gsmg/FINDINGS.md`, the phase-ledger) |
+| `ANALYSIS.md`, `docs/GSMG_ENDGAME_CRYPTANALYSIS.md` (was root `FINDINGS.md`), `docs/GSMG_SOLUTION_GUIDE_FORK.md` (was root `SOLUTION.md`), `QUICKREF.md`, `HINTS.md`, `TIMELINE.md`, `VOICE-NOTES.md` | the fork-era and working records — see `FORKS.md` for each one's provenance and trust level; `ANALYSIS.md` is the maintained current-state analysis, `FINDINGS.md` the endgame cryptanalysis (distinct from `tools/gsmg/FINDINGS.md`, the phase-ledger) |
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
 | `docs/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `docs/GSMG_PHASE_INDEX.md` |
 | `unverified/` | unverified solutions (the upstream convention for solution PRs) |

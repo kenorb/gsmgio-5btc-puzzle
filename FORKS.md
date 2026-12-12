@@ -58,7 +58,7 @@ surveyed forks stay registered as remotes to preserve provenance:
 | `ANALYSIS.md`, `MISSING_INFO.md` | Naddiseo (Dec 2025) | dated snapshot; balance/state of the time — MISSING_INFO merged into `docs/GSMG_GAP_ANALYSIS.md` |
 | `docs/GSMG_SALPHASEION_COSMIC_CRACKING_ATTEMPTS.md` | nathansenn via agent (Nov 2025) | negative-results record — valid as history |
 | `GAP_ANALYSIS.md` → `docs/GSMG_GAP_ANALYSIS.md` | consigcody94 via agent (Dec 2025) | **contains a refuted claim** ("7 passwords SOLVED"); see the warning at its top |
-| `SOLUTION.md`, `QUICKREF.md` | loureed691 via copilot (Jan 2026) | covers phases 0–3.2 only; the "Complete Solution Guide" title overclaims — see the note at its top |
+| `SOLUTION.md` → `docs/GSMG_SOLUTION_GUIDE_FORK.md`, `QUICKREF.md` | loureed691 via copilot (Jan 2026) | covers phases 0–3.2 only; the "Complete Solution Guide" title overclaims — see the note at its top |
 | ~~`INDEX.md`, `RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`~~ | rutherles (original author), Nov 2025 | the whole early-phase Portuguese doc set was **consolidated and dropped** on 2026-12-10: `ANALISE_E_PROXIMOS_PASSOS.md`'s unique content (the original 14×14 matrix statistics) and the batch's unlisted password negatives (HASHTHETEXT combinations, small permutation sets) were merged into `ANALYSIS.md`; everything else was already covered there or in `docs/GSMG_SALPHASEION_COSMIC_CRACKING_ATTEMPTS.md`. Recoverable from git history if needed |
 
 ## Directories brought in or expanded by the forks
