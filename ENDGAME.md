@@ -27,15 +27,15 @@ elements. Nothing else: no script, comment or hidden attribute. In reading order
 
 | # | Content | Size | State |
 |---|---|---|---|
-| 1 | `dbbi` — symbols a–i | 91 = 7×13 | **not decoded** (see §6) |
+| 1 | `dbbi` — symbols a–i | 91 = 7×13 | **not decoded** as plaintext (see §6; the Bifid route yields the 256-symbol object) |
 | 2 | binary a/b (a=0, b=1, 8 bits) | 104 | = `matrixsumlist` |
-| 3 | `faed` — symbols a–i | 570 = 15×38 | **not decoded**; statistically i.i.d. |
+| 3 | `faed` — symbols a–i | 570 = 15×38 | **not decoded** as plaintext (the full-period Bifid yields the `btcseed…` stream); statistically i.i.d. |
 | 4 | `z` + a–i,o (a=1..i=9, o=0 → decimal → hex → ASCII) | | = `lastwordsbeforearchichoice` |
 | 5 | `z` + same | | = `thispassword` |
 | 6 | `z` + `shabef` (a1z26 = `sha256`) + text | | `our first hint is your last command` |
-| 7 | blob **SMALL** (`Salted__`, salt `3ab585348552415d`) | 80 B of ciphertext | closed; the a/b binary `enter` sits **inline** between the two halves of the base64 |
+| 7 | blob **SMALL** (`Salted__`, salt `3ab585348552415d`) | 80 B of ciphertext | **OPEN** (2026-12-10 → Chain1); the a/b binary `enter` sits **inline** between the two halves of the base64 |
 | 8 | `shabef ans too` | | `sha256 answer too` |
-| 9 | blob **COSMIC** (salt `2d3f6fe06dc950e6`) | 1328 B | closed |
+| 9 | blob **COSMIC** (salt `2d3f6fe06dc950e6`) | 1328 B | **OPEN** (2026-12-10 — the seven-token XOR) |
 
 There is also the blob **TAIL32** (salt `b45a5e3d827593ca`, 80 B) at the end of the phase 3.2 plaintext, after
 "Raising the stakes without extra chances of winning. A fubcd-king & oracle-queen, thingky mvps,
