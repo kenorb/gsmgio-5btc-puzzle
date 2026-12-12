@@ -10,6 +10,11 @@ material that reaches no puzzle-owned address. The VIC step is solved (a 91-char
 The unsolved surface is the interpretation/route, plus the third door and the two-keys
 combine. This document's Dec-2025 body below is superseded on those points.
 
+The Decentraland clue is now recovered CID-verified from Decentraland's Catalyst API
+(the scene, its source-map TypeScript, and the MP3 — `GSMG-CLEAN/evidence/web_archive/`
+`DEEP_RESEARCH_REPORT_2026-09-12.md`); the MP3 frames 4/15/131 anomaly is quantified but
+no second message is established.
+
 **Prize Address**: `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`
 **Current Balance**: **1.25359971 BTC** (~$130,000+ at current prices)
 **Total Received**: 8.75713469 BTC

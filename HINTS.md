@@ -1,4 +1,8 @@
-# GSMG.IO 5 BTC — the creator's hints (1–5), expanded
+# GSMG.IO 5 BTC — the creator's hints (1–6), expanded
+
+> Every hint is now ID-anchored to
+> [`GSMG-CLEAN/telegram/sourcebooks/CREATOR_MESSAGES.md`](../GSMG-CLEAN/telegram/sourcebooks/CREATOR_MESSAGES.md)
+> (493 creator messages, 2018-04 → 2026-09) — cite creator statements by those IDs.
 
 > Every hint the creator has given, grouped into five, with the verbatim
 > material, the community interpretations and their fates, the verified
@@ -13,7 +17,7 @@ not hints. The chain is the truth.
 
 ---
 
-## Hint 1 — "Roses are White" (2020-01-14, Telegram)
+## Hint 1 — "Roses are White" (2020-01-14, Telegram — creator message **#1710**)
 
 > **Creator's on-chain confirmation** — 2020-03-24, block 622767, tx
 > [`bd1b5d81b3eab6d8…`](https://mempool.space/tx/bd1b5d81b3eab6d8aff56ca673852292751cfc24c7effb3afff57ad4b971254f) paid 1,000 sat to
@@ -89,7 +93,7 @@ confirming on-chain every stage answer the hint window produced)*
 
 ---
 
-## Hint 2 — The doors (2020-05-11 · 2020-08-02 · 2021-12-02)
+## Hint 2 — The doors (2020-05-11 · 2020-08-02 · 2021-12-02 — the halving message **#3923**)
 
 > **Creator's on-chain confirmation** — 2020-04-03, block 624209, two addresses funded
 > with the OP_RETURN **"Good job, Neo!"**: 1,000 sat to
@@ -135,7 +139,7 @@ bit-reversed, ten days after the roses hint)*
 
 ---
 
-## Hint 3 — The SalPhaseIon instructions + the phase-3.2 instruction sheet
+## Hint 3 — The SalPhaseIon instructions + the phase-3.2 instruction sheet (the "unforeseen hint" **#6509** → **#5966/#5969** "the prime part"; "Hush hush" = **#6514**)
 (2021-03-01 · 2021-04-16 · 2021-05-06, and the phase-3.2 plaintext)
 
 > **Creator's on-chain confirmation** — 2020-03-24, block 622762, tx
@@ -220,7 +224,7 @@ sheet, verbatim:
 
 ---
 
-## Hint 4 — The 2023-02-23 binary + the meta-message (the phase-3.2 plaintext)
+## Hint 4 — The 2023-02-23 binary + the meta-message (the phase-3.2 plaintext — creator message **#8446**)
 
 **Verbatim (the 2023-02-23 binary, decoded):**
 
@@ -296,7 +300,7 @@ candidate wallets are the **planted addresses** (8, funded 2020-04-07 era)
 > = the point-doubling 2P of the prize pubkey: the "half and double" relation demonstrated
 > with key custody.
 
-## Hint 5 — "Are you really looking for just the btc…?" (2023-08-03 → 2026)
+## Hint 5 — "Are you really looking for just the btc…?" (2023-08-03 → 2026; the Terminal Q&A = **#8566–#8569**; the closed-system statements = **#9607**/"You have all the info", **#16624**/"Nope")
 
 **Verbatim:**
 
