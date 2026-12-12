@@ -21,6 +21,7 @@ here resolves under `tools/gsmg/` or `scripts/`.
 | `GSMG_GAP_ANALYSIS.md` | the merged fork-era gap snapshots (GAP_ANALYSIS + MISSING_INFO) with the resolution status |
 | `GSMG_SOLUTION_GUIDE_FORK.md` | the fork's phases-0–3.2 walkthrough (was the root `SOLUTION.md`) |
 | `GSMG_PUZZLE_WALKTHROUGH.canvas` / `GSMG_FRONTIER.canvas` | the two Obsidian canvases (converted into the root `FLOWS.md`; kept as the originals) |
+| `GSMG_VOICE_NOTES.md` | the creator's six voice notes transcribed (was the root `VOICE-NOTES.md`) — incl. the audio_3 room-tone verdict (the "tiny nudge" reading withdrawn) |
 | `Brainstorms/` (171 files) | dated pre-registration worksheets (`YYYY-MM-DD - <topic>.md`) — scope frozen **before** any count/oracle run; the audit docs cite them as their protocol |
 | `evidence/` | machine-readable evidence packets and frozen result JSONs (e.g. `TELEGRAM_REVIEW_2026_11_17.json`, the P32 transaction graph, the spectrogram provenance) |
 | `history/` | the old chronological notebook (`ENDGAME_chronological_2026.md`) and dated notes — **frozen**: it preserves historically incompatible conclusions and is not updated; do not edit, cite with its scope caveats |
