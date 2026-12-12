@@ -804,7 +804,9 @@ only; sample-LSB plane entropy 7.72 bits/byte with no signatures (gsmg/Salted/
 http/PNG/PK none real); no appended data (ID3v2 = 35 B, no APIC/Lyrics3/
 embedded images; the tail is frame data); frames.csv (2021) already covered
 frame-header steganalysis. Combined with the 2026-12-10 full-mix/L-R
-spectrograms: **no hidden audio channel**.
+spectrograms: no drawn/spectrogram channel — but the audio_3 envelope finding above
+keeps the sub-audible channel open (see `VOICE-NOTES.md`, moved into this folder
+2026-12-11).
 
 ## 20. The GSMG-CLEAN corpus — cross-analysis findings (2026-12-11)
 
@@ -1054,7 +1056,7 @@ faster-whisper passes):
 | `audio_2024-03-07` | 18 s | Russian rant — a solver venting about buying tokens and going broke |
 | `audio_1@31-12-2024` | 4 s | "Thank you for watching!" |
 | `audio_2@30-04-2025` | 23 s | English — a solver: stopped solving, "sharing some informations… hope you're gonna solve it" |
-| `audio_3@04-08-2026` | 48 s | **no speech** — full-band noise (smooth low-tilt decay, no formants, no carrier: top Goertzel tone 5.6 kHz at ~0.7% of RMS; two click transients ~38 s/~41 s) — a corrupted/whitened Telegram voice note, not a hidden channel |
+| `audio_3@04-08-2026` | 48 s | **no speech** — and NOT plain noise: the deeper read (`VOICE-NOTES.md`) finds a **~15.5–32 Hz amplitude-modulated pulse structure** (the envelope spectrum's dominant band 31.3–32.7 Hz; 69 threshold peaks in burst clusters 0.45–2.6 s apart) — a sub-audible keyed signal, the profile of the creator's "AI can't see this tiny nudge" statement. The demodulation is the open follow-up |
 | `audio_4@08-12-2026` | 23 s | German — a solver on going public with something |
 | `ec14602148…` | 1 s | Russian: "What needs to be done?" |
 
