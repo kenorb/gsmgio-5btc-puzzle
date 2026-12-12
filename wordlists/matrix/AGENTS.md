@@ -11,7 +11,7 @@ Matrix-language candidate lists (`../gsmg/matrix_*.txt`,
 | `the-matrix-revolutions-2003.en.srt` / `.pdf` | The Matrix Revolutions (2003) |
 
 Rules: read-only source material — the derived candidate lists live in
-`../gsmg/`; quote the films for the puzzle's quotations (the Architect
+`../gsmg/` (`architect_coded.txt`, `matrix_script_windows.txt`, …); quote the films for the puzzle's quotations (the Architect
 speech's substitutions are documented against the native stream, see
 `VERIFICATION.md` §22's achi analysis), never as password material by
 themselves.

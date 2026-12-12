@@ -13,8 +13,8 @@ subdirectories, each with its own `AGENTS.md`:
 
 - **These are generated/derived artifacts — do not hand-edit.** The curated
   tiers are built by `tools/gsmg/build_medium_curated_candidates.py` and
-  documented line-by-line in `gsmg/medium_curated_provenance.jsonl`-style
-  records (`medium_curated_provenance.txt`: candidate → sources → tier).
+  documented line-by-line in
+  `gsmg/medium_curated_provenance.txt` (JSONL: candidate → sources → tier).
   A hand edit breaks the provenance and the consumers' digests.
 - **Consumers pin exact paths and digests.** E.g. the Rabbit/CryptoJS
   backfill ran a corpus digest (`52b6c35e…`) over
