@@ -138,6 +138,13 @@ bit-reversed, ten days after the roses hint)*
 ## Hint 3 — The SalPhaseIon instructions + the phase-3.2 instruction sheet
 (2021-03-01 · 2021-04-16 · 2021-05-06, and the phase-3.2 plaintext)
 
+> **Creator's on-chain confirmation** — 2020-03-24, block 622762, tx
+> [`3891dd146dce36ed…`](https://mempool.space/tx/3891dd146dce36ed7f97e5476aa3cd427ebc9a8535ce6353b72309b28e686ced) paid 1,000 sat to
+> `1GyT5WrLYpwFkuiVoPDJZa1Q6jtjbjuBff` — the address whose key is
+> `sha256("1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe")` — the prize address itself — with the OP_RETURN
+> **"GSMG.io: do you beleive me you need it?"** — the access-hash relation in on-chain form:
+> the same string the 2021-05-06 instructions hash to reach the SalPhaseIon page.
+
 **Verbatim (the stage instructions):**
 
 > "spelling errors are not significant" (2021-03-01)
@@ -280,6 +287,14 @@ candidate wallets are the **planted addresses** (8, funded 2020-04-07 era)
    step's password (the 2026-01-01 binary format).
 
 ---
+
+> **The on-chain echo** — the creator's vanity wallet `3GSMG24…` answered the halving days
+> with the OP_RETURN **"Halving"** (2020-05-11, tx
+> [`a798905f53fdcadc…`](https://mempool.space/tx/a798905f53fdcadcbd2e2a1e61d23ba69a07e26130a78c76da4bf4d7a170f383))
+> and later **"GSMG.io neighbors, half and double"** (2021-07-18) — the 2026-12-10
+> verification showed that tx's four addresses include `1KHMK2C8uBptRz67FbrXy43yHzhZG16Hbm`
+> = the point-doubling 2P of the prize pubkey: the "half and double" relation demonstrated
+> with key custody.
 
 ## Hint 5 — "Are you really looking for just the btc…?" (2023-08-03 → 2026)
 
