@@ -48,7 +48,7 @@ working directory has one (`find . -name AGENTS.md` lists them): `docs/`,
 | `ENDGAME.md` | the single endgame report (the state's source of truth) |
 | `AGENTS.md`, `CLAUDE.md` | this guide; the second only imports the first |
 | `FLOWS.md` | the phase-chain / blob-chain / frontier diagrams (mermaid; converted from the Obsidian canvases in `docs/`) |
-| `ANALYSIS.md`, `docs/GSMG_ENDGAME_CRYPTANALYSIS.md` (was root `FINDINGS.md`), `docs/GSMG_SOLUTION_GUIDE_FORK.md` (was root `SOLUTION.md`), `QUICKREF.md`, `HINTS.md`, `TIMELINE.md`, `VOICE-NOTES.md` | the fork-era and working records — see `FORKS.md` for each one's provenance and trust level; `ANALYSIS.md` is the maintained current-state analysis, `FINDINGS.md` the endgame cryptanalysis (distinct from `tools/gsmg/FINDINGS.md`, the phase-ledger) |
+| `ANALYSIS.md`, `docs/GSMG_ENDGAME_CRYPTANALYSIS.md` (was root `FINDINGS.md`), `docs/GSMG_SOLUTION_GUIDE_FORK.md` (was root `SOLUTION.md`), `QUICKREF.md`, `HINTS.md`, `TIMELINE.md`, `docs/GSMG_VOICE_NOTES.md` (was root `VOICE-NOTES.md`) | the fork-era and working records — see `FORKS.md` for each one's provenance and trust level; `ANALYSIS.md` is the maintained current-state analysis, `FINDINGS.md` the endgame cryptanalysis (distinct from `tools/gsmg/FINDINGS.md`, the phase-ledger) |
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
 | `docs/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `docs/GSMG_PHASE_INDEX.md` |
 | `unverified/` | unverified solutions (the upstream convention for solution PRs) |

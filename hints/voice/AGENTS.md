@@ -3,11 +3,11 @@
 The six `.ogg` voice notes from the Telegram export (2024-03 → 2026-12-08).
 They are **community/creator voice messages**, not puzzle objects — the
 transcriptions below are the record. The folder-level index is
-`../AGENTS.md`; the narrative write-up is `../../VOICE-NOTES.md`.
+`../AGENTS.md`; the narrative write-up is `../../docs/GSMG_VOICE_NOTES.md`.
 
 - **Do not edit the audio.** Add a new dated file for a new note.
 - **Transcription method:** `faster-whisper` (Systran `small`, int8, CPU).
-  The earlier pass in `VOICE-NOTES.md` used `tiny`; this is the `small`
+  The earlier pass in `docs/GSMG_VOICE_NOTES.md` used `tiny`; this is the `small`
   re-pass the note called for. The model weights are fetched from
   `huggingface.co` (the LFS CDN `cdn-lfs.huggingface.co` does not resolve
   here; the `resolve` URL redirects to `us.aws.cdn.hf.co`, which does).
@@ -48,7 +48,7 @@ transcriptions below are the record. The folder-level index is
 - language: en (p=0.63) · duration: 47.8 s · segments: 0
 - transcript: **(no speech decoded)**
 - **The only note without speech.** The raw audio carries a ~15.36 Hz
-  amplitude-modulated hum; the follow-up demodulation in `VOICE-NOTES.md`
+  amplitude-modulated hum; the follow-up demodulation in `docs/GSMG_VOICE_NOTES.md`
   concluded it is a **mechanical room tone** (a fan/HVAC at ~920 rpm), not a
   keyed signal. The "tiny nudge" reading is withdrawn.
 
@@ -73,6 +73,6 @@ transcriptions below are the record. The folder-level index is
   voices; the creator (`Jrk Bgrt`) communicated in text.
 - **`audio_3` is the outlier** — the only non-speech note, and the only one
   that ever looked like a hidden signal. It is room tone (see
-  `../../VOICE-NOTES.md` for the full demodulation).
+  `../../docs/GSMG_VOICE_NOTES.md` for the full demodulation).
 - **The MP3 with the verified frame anomaly is not here** — it is the
   Decentraland `puzzlepiece.mp3`, a separate object.

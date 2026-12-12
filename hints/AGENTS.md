@@ -14,7 +14,7 @@ the **transcription index** so the text survives without OCR.
   image, because the sender and the timing are themselves evidence (creator vs
   community, the 1-minute spacing of the 2026-01-01 messages).
 - `voice/` holds the six Telegram voice notes (2024-03 → 2026-12-08),
-  transcribed in `voice/AGENTS.md` (and written up in `../VOICE-NOTES.md`).
+  transcribed in `voice/AGENTS.md` (and written up in `../docs/GSMG_VOICE_NOTES.md`).
 
 ## Transcription index
 

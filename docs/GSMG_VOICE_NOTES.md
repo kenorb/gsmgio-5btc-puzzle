@@ -93,6 +93,6 @@ in the export.
 
 **Cross-reference (2026-12-11):** the MP3 with the *verified* frame anomaly is the
 **Decentraland** `puzzlepiece.mp3` (frames 4/15/131 — quantified in the deep-research
-report, `GSMG-CLEAN/evidence/web_archive/DEEP_RESEARCH_REPORT_2026-09-12.md`), not any
+report, the deep-research report in the GSMG-CLEAN corpus — outside this repository), not any
 voice note here. The audio_3 room-tone verdict above stands; the "tiny nudge" reading
 has no surviving audio candidate.
