@@ -119,3 +119,65 @@ Reading notes:
   address, the two-keys combine, and the yin-yang/next-phase question —
   each needing a rule of the creator's from the 2020 window read on a
   non-textual object, or a fresh hint.
+
+## 3. The walkthrough board — converted from `docs/GSMG_PUZZLE_WALKTHROUGH.canvas`
+
+The chronological overview board (ported from the project's original Miro
+board; the `.canvas` original stays in `docs/`, Obsidian-editable). One
+correction applied in the conversion: the canvas predates the 2026-12-10
+openings and marks the endgame blobs "unopened" — the statuses below are the
+current record (§2).
+
+```mermaid
+flowchart TD
+    SPL["✅ the splash poster<br>gsmg.io entry: logo · QR · the prize address · the grid pattern<br>pre-Stage-1"]
+    ST1["✅ Stage 1 — the seed is planted<br>gsmg.io/theseedisplanted<br>8 rebus images: WAR+NING · LO+CRYPTO/GIC → Logic's The Warning<br>the remainder spells CAN YOU DIG IT<br>hidden POST form, dev-tools only"]
+    P23["✅ Phase 2 & 3 — riddle + ciphertext<br>the causality quote → sha256 → AES-256-CBC<br>the 7-part concatenation → sha256 1a57c572…<br>→ the 3.2 ciphertext + the giveit prefix hint"]
+    END["🔶 SalPhaseIon + Cosmic Duality — the endgame<br>the stream parses into 8 segments: dbbi 91 · matrixsumlist ·<br>faed 570 · lastwords…/thispassword · shabef… · the inline blob ·<br>enter · shabefanstoo<br>both blobs OPENED 2026-12-10 (§2) — the route to the prize open"]
+    HINTS["✅ the creator hints (post-3.2.2)<br>meta clues outside the main AES chain<br>hint 1: the Decentraland audio → split/invert/mix → HASHTHETEXT<br>hint 2: the poem → hash the text at gsmg.io/puzzle"]
+
+    SPL -->|"puzzle entry"| ST1
+    ST1 -->|"password chain"| P23
+    P23 -->|"the AES chain continues"| END
+    HINTS -.->|"post-3.2.2 meta clue — not in the AES chain"| END
+```
+
+The canvas's node detail (preserved verbatim where still current): the
+stage-1 rebus arithmetic (WAR+NING, LO+CRYPTO/GIC); the phase-2/3 password
+chain; the endgame's 8-segment parse; and the two meta hints. The canvas
+cross-links (`[[GSMG_PHASE_INDEX]]`, `[[GSMG_FACT_LEDGER]]`, `[[GSMG_HOME]]`)
+resolve in the Obsidian vault over `docs/`.
+
+## 4. The recognition-chain frontier — converted from `docs/GSMG_FRONTIER.canvas`
+
+The load-bearing recognition chain past the solved stages: each node is a
+recognition checkpoint with its verification status. Solid edges =
+mechanically verified steps; dashed = semantic/structural, not
+creator-selected. The `.canvas` original stays in `docs/`.
+
+```mermaid
+flowchart TD
+    YBP["✅ yellowblueprimes<br>the 24-cell grid → 574061 prime<br>authenticated creator macro token 1/4"]
+    MSL["✅ matrixsumlist<br>574061 → the 3x4 grid → 23, 16, 7<br>alt: the 31-char DBBI selection ncsyangcahiriasogaleafayanestve<br>→ structural checkpoint, parked Phase 236 · 7 G3 fields unbound"]
+    LWBA["✅ lastwordsbeforearchichoice<br>23, 16, 7 → the Architect film/screenplay → BOTH · ULTIMATELY · THE<br>only BOTH has mirror9 endpoints (B..H)<br>see the Architect Choice Boundary Audit"]
+    BUTHYE["🔶 BUT / HYE<br>the initials/endings of BOTH/ULTIMATELY/THE<br>fits DBBI {b,e}; the mirror predicts FAED {h,e}<br>the actual FAED best fit is {g,i} — unresolved<br>see the HYE/BYE Audit"]
+    BYE["🔶 BYE<br>partial_mirror9 of HYE, Y preserved<br>the unique dictionary word; 5/48 BUT rows<br>recognition checkpoint, parked · 90 keystrings x 4 blobs: 0 hits"]
+    CIAO["🔶 CIAO BELLA O<br>authenticated page text; Bella Ciao<br>historical precedent, not creator-selected<br>see the BYE-CIAO Provenance + CIAO Selection Coverage audits"]
+    UNK["⬜ yinyang / the DBBI+FAED joint state<br>UNKNOWN CONSUMER — no operator selected<br>the live semantic boundary, not executable<br>this is the open frontier"]
+    SHADOW["✅ the #383838 shadow layer<br>the Stage-0 footer G-checksum<br>C9 native favicon shadow → CE · contour-bound, non-spatial (Phases 239-242)<br>CLOSED: provenance only, no payload"]
+
+    YBP -->|"authenticated macro order"| MSL
+    MSL -->|"Model B, the default"| LWBA
+    LWBA -->|"sourced dialogue"| BUTHYE
+    BUTHYE -.->|"partial_mirror9, unauthenticated"| BYE
+    BYE -.->|"structural, not creator-selected"| CIAO
+    CIAO -.->|"no fixed consumer"| UNK
+    MSL -.->|"checked, unrelated"| SHADOW
+```
+
+The frontier's audit cross-links (Obsidian wikilinks in the canvas) map to
+`docs/GSMG_ARCHITECT_CHOICE_BOUNDARY_AUDIT.md`,
+`docs/GSMG_ARCHITECT_HYE_BYE_AUDIT.md`,
+`docs/GSMG_BYE_CIAO_PROVENANCE_AUDIT.md` and
+`docs/GSMG_CIAO_SELECTION_COVERAGE_AUDIT.md`; the full gate detail is in
+`docs/GSMG_HOME.md` and the strict-transition worksheet.
