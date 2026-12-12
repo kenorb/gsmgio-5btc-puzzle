@@ -5,22 +5,68 @@ generated: 2026-12-11
 
 # GSMG.IO 5 BTC Puzzle — timeline
 
-> Living working document for this puzzle's effort. The frozen record is
-> [`GSMG.io-Puzzle.md`](GSMG.io-Puzzle.md); the dated work log is the parent folder's `CHANGELOG.md`.
+> The frozen record is [`GSMG.io-Puzzle.md`](GSMG.io-Puzzle.md); the dated
+> work log of this folder's effort is the parent folder's `CHANGELOG.md`.
+> Phase numbering follows the community's README convention (Phase 0 = the
+> image; SOLUTION.md's numbering is offset by one).
 
-## Puzzle history (from the research record)
+## The phase chain — dates and resolutions
 
-- created_date: '2026-11-08 01:42'
-- updated_date: '2026-11-10 15:27'
-- GSMG.io, a Netherlands-based crypto-trading platform introduced in January 2019, funded a multi-stage web puzzle with 5 BTC on 2019-04-13 and challenged the public to solve it and keep the coins. The creator announced th
-- | Prize | 1.2563451 BTC (about $79,150 at BTC = $63,000, snapshot 2026-08-16); a further 3.7505531 BTC at the split-off address is not counted |
-- | Escrow checked | 2026-09-03: 1.25635374 BTC unspent at the prize address, and 3.75055856 BTC unspent at `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa` since 2024-04-24; the excess over the snapshot is third-party dust |
-- | What remains | the two 80-byte locks OPEN under the reproduced MD5 chain (2026-12-10): Chain1/Chain2 are 79-byte high-entropy plaintexts that compose the chain4 passw
-- | 1 | the third door: the preimage of the creator's unmessaged planted address of 2020-04-07, an exact offline oracle | seconds per family | open |
-- [GSMG.io, platform site](https://www.gsmg.io/) (2026-08-16)
-- [Escrow first-funding transaction, 5 BTC](https://mempool.space/tx/73e48ff571a7e9a4387574a50cf2fcb7b21b6ea5702c777a035664df57cbce02) (2019-04-13)
-- [First transfer to the second address, 2.5 BTC](https://mempool.space/tx/2aa9a4a90be819d5122d70c993280785a0508f163521e7b38cebb4db0b071b13) (2020-05-11)
-- [Second transfer to the second address, 1.25 BTC](https://mempool.space/tx/88cdb3cdca12b471551b1b26188508a14ca5fd8a415223ffb7c190381c9b9df3) (2024-04-24)
-- [OP_RETURN "Halving" from the creator's vanity address](https://mempool.space/tx/a798905f53fdcadcbd2e2a1e61d23ba69a07e26130a78c76da4bf4d7a170f383) (2020-05-11)
-- [Phase 2 and Phase 3 page with the creator's cipher convention, Wayback capture](https://web.archive.org/web/20201112015439/https://gsmg.io/choiceisanillusioncreatedbetweenthosewithpowerandthosewithoutaveryspecialdessert
-- [The creator's vanity wallet that funded the planted addresses](https://mempool.space/address/3GSMG24TujqfMJG1kQoBX18DzJHQLeJYMK) (2026-09-03)
+| Phase | Date live / solved | Challenge | Resolution |
+|---|---|---|---|
+| **Phase 0 — the bunny image** | 2019-04-13 (launch); solved 2019 | the 14×14 image at `gsmg.io/puzzle`: white/yellow = 0, black/blue = 1; "follow the white rabbit" | counter-clockwise spiral unwrap, 8 squares per byte → **`gsmg.io/theseedisplanted`** |
+| **Phase 1 — The Warning** | solved 2019 | hidden password form on `/theseedisplanted` (POST `/phase1verification`) | the URL + pictures are Logic's *The Warning* lyrics; the line after "Phase two" → **`theflowerblossomsthroughwhatseemstobeaconcretesurface`** → redirects to the choiceisanillusion page |
+| **Phase 2 — Mr Robot** | parts solved 2019–2020 (part 5 brute-forced; the reasoning undisclosed) | matrix quotes → an AES blob whose password has 7 parts | **`causality`** + `Safenet` + `Luna` + `HSM` + **`11110`** (JFK EO) + the Genesis-block hex + the chess FEN `B5KR/1r5B/…` → `sha256` = `1a57c572…` opens phase 3 |
+| **Phase 3 — Free Will** | solved 2020 | three riddles | The Venus Project → **`jacquefresco`**; Alice/White Rabbit → **`giveitjustonesecond`**; physics → **`heisenbergsuncertaintyprinciple`** → `sha256` = `250f3772…` opens phase 3.2 |
+| **Phase 3.2 — the locks** | blob decoded 2020; the full chain reproduced 2026-12-10 | EBCDIC 1141 → Beaufort (key `THEMATRIXHASYOU`) → the Architect speech + a VIC cipher (digits 1, 4; alphabet `fubcdora/lethingkymvpszjqwx`) | the speech's instruction text; the VIC output = *"IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE"* |
+| **Decentraland** | hint 2020-02-20; solved 2020 | a scene in Decentraland plays a sound | split L/R, invert one, remix → **`HASHTHETEXT`** (creator: the coordinates "won't help with finding the private key") |
+| **SalPhaseIon** | mentioned 2020-06-07; entry instructions 2021-05-06; page archived 2023-06-01 | `gsmg.io/89727c598b…` (access = `sha256("GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe")`) | the letter stream decodes: `matrixsumlist`, `enter`, `lastwordsbeforearchichoice`, `thispassword`; the Bifid step (square `DBIFHCEG`, period 570) → the 256-symbol object; the rest of the stream unsolved |
+| **Cosmic Duality** | the blob on the SalPhaseIon page | the large AES blob ("Dualite" in the page's own markup) | opened 2026-12-10 by the reproduced MD5 chain (the cosmic password = the raw 32-byte XOR digest of the 7 tokens) — 1,327 B of key material; provenance solver-side, nothing in it reaches an address |
+| **The two 80-byte locks** | opened 2026-12-10 | the small (SalPhaseIon) + the phase-3.2.2 blobs | **OPEN** — the #128 MD5 chain: Chain1 (pw = the five tokens raw) → Chain2 (pw = WIF(Chain1[:32])) → chain4 → cosmic; Chain1/Chain2 are 79-byte high-entropy plaintexts; **no chain value matches any puzzle-owned address** |
+| **The third door** | planted 2020-04-07; OPEN | the unmessaged planted address `1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9` — an exact offline oracle | **UNSOLVED** — reframed 2026-12-11 as the quantum-fallback gate ("solvable with a few stable qubits"); the preimage is not a text |
+| **The bunny-hunter page** | comments added ~2024-10; named "the next phase" 2025-04-28 | the live `/theseedisplanted` tiles + the choiceisanillusion comment | the eight tiles read "CAN YOU DIG IT" (a rebus, unconfirmed — `/canyoudigit` is the catch-all); the /n comment's signature verifies = the business wallet's contact block; **no new puzzle content since 2020** |
+
+## The dated record
+
+| Date | Event |
+|---|---|
+| 2019-01 | GSMG.io introduces the trading platform |
+| 2019-04-13 | the escrow funded (5 BTC) — the puzzle live |
+| 2019-04-20 | the Telegram solver group opens |
+| 2019-06-07 | bitcointalk pointer (thread 5151725) |
+| 2019-06-20 | the Logic *The Warning* connection (hint) |
+| 2019-10-11 | the eight tile filenames attested (the 2026 live tiles are creator-era) |
+| 2020-01-14 | official hint — the roses-are-red poem ("the rabbit's nest may contain a whole lot more") |
+| 2020-02-20 | official hint — Decentraland |
+| 2020-04-07 | the third-door address planted (no message) |
+| 2020-05-11 | **first halving** — 2.5 BTC moves to the second address; OP_RETURN "Halving" |
+| 2020-06-07 | first SalPhaseIon mention |
+| 2020-08-02 | first mention of another door |
+| 2021-03-01 | spelling and primes |
+| 2021-03-14 | "Salph is the last phase" |
+| 2021-04-16 | the SalPhaseIon page leak (message-id-addressable) |
+| 2021-05-06 | the SalPhaseIon entry instructions |
+| 2021-12-02 | official hint — another door |
+| 2021-12-26 | Christmas hint — "zeroed out" |
+| 2022-12-10 | the Cosmic Duality book cover |
+| 2023-01-12 | semi-official hint — a prime number is a hint |
+| 2023-02-23 | official hint — reverse the binary string |
+| 2023-08-03 / 08-06 | hints — "are you really looking for the btc…?" / "the puzzle speaks for me" |
+| 2024-04-19 | **second halving** — 1.25 BTC moves (2024-04-24) |
+| 2024-10 | the bunny-hunter comments appear in the old pages' sources |
+| 2025-04-25 | "there are two private keys to find — not one" |
+| 2025-04-28 | dbbi/faed = "side quest"; the bunny-hunter page = "the next phase"; "when yingyang is reached, 2 hours max" |
+| 2026-01-01 | New Year's hint (binary) |
+| 2026-06/07 | the hidden-laptop disclosure; "the 5 btc was never the actual prize — only a tiny fraction" |
+| 2026-07-16 | the creator's last message (silent since) |
+| 2026-09-24 | the site rebuilt (Laravel → minimal; the comments carried over) |
+| 2026-12-10 | the #128 MD5 chain reproduced — **both 80-byte locks OPEN**; the chain reaches no puzzle-owned address |
+| 2026-12-11 | the verification campaign: the tiles = "CAN YOU DIG IT" (unconfirmed rebus), the /n signature verified (the business wallet), replay batches 1–5 (~9.1M candidates), EC point aggregation (7.8M), the web-door class (3,003), the voice notes (solver voices) — **all negative** |
+
+## Where it stands
+
+The chain to the final page replays end to end under the creator's convention
+(password = lowercase hex SHA-256 of the answer). What is left: the third
+door's preimage (not a text), the "Dualite" blob's password, and the two-keys
+combine — each needs a rule of the creator's from the 2020 window read on a
+non-textual object, or a fresh hint.
