@@ -119,7 +119,7 @@ bit-reversed, ten days after the roses hint)*
 
 | Door | Address | Funded | State |
 |---|---|---|---|
-| 1 | `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` | 2019 | the prize; 1.2563451 BTC unspent |
+| 1 | `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe` | 2019 | the prize; 1.2563451 BTC unspent (2026-08-16 snapshot) |
 | 2 | `17ucy1K9ZUAaoY6JVtM932W9jUp5LXfyHa` | 2020-05-11 (the halving) | 3.7505531 BTC unspent |
 | 3 | `1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9` | 2020-04-07, no message | the quantum-fallback gate (ANALYSIS §10) |
 

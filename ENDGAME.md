@@ -12,7 +12,7 @@
 **Status as of 2026-09-18 (historical snapshot): the final phase is not solved.** None of the three AES blobs had been
 opened in an authenticated way and the prize remains intact at
 [`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`](https://mempool.space/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
-(1.25635374 BTC, 126 transactions). This document replaces the chronological notebook
+(1.25635374 BTC, 126 transactions — the 2026-09-03 check; the 2026-11-04 independent check: 125,649,674 sat = 1.25649674 BTC). This document replaces the chronological notebook
 (`docs/history/ENDGAME_chronological_2026.md`) as the source of truth: here is what is data,
 what is proven, what has been refuted and with what coverage, and the only open lead. The report
 of each experiment is in `_work/<experiment>/REPORT.md`, indexed in

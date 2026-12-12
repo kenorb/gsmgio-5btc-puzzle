@@ -183,7 +183,7 @@ The puzzle is documented up to Phase 3.2 with partial solutions for Salphaseion.
 
 ## Notes
 
-- The puzzle prize address still holds ~1.256 BTC (plus 3.75 BTC at the split-off address) as of the last check
+- The puzzle prize address still holds ~1.256 BTC (plus 3.75 BTC at the split-off address) — the fork-era check; the dated current figures are in `ENDGAME.md`
 - The creator intended this to promote blockchain technology development
 - The final message suggests the prize should fund meaningful work, not just treasure hunting
 - Some phases may require accessing the actual https://gsmg.io website for encrypted content

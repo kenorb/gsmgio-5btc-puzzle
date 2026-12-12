@@ -16,7 +16,7 @@ The Decentraland clue is now recovered CID-verified from Decentraland's Catalyst
 no second message is established.
 
 **Prize Address**: `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`
-**Current Balance**: **1.25359971 BTC** (~$130,000+ at current prices)
+**Current Balance** (2026-11-04, the last independent check): **125,649,674 sat = 1.25649674 BTC** — earlier snapshots differ by dust (1.25635374 at the 2026-09-03 check; 1.2563451 at the 2026-08-16 snapshot); `ENDGAME.md` carries the dated line
 **Total Received**: 8.75713469 BTC
 **Transactions**: 35
 
