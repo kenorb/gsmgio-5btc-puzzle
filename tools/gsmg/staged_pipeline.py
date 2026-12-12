@@ -24,6 +24,11 @@ Usage:
     python3 tools/gsmg/staged_pipeline.py --check-salph   # confirms SALPH is
         still unopened under every KDF_VARIANTS + EXTENDED_CIPHER_VARIANTS
         combo before reporting the chain as dormant, rather than assuming it
+
+NOTE (2026-12-12): the premise no longer holds — SALPH opened 2026-12-10
+(the reproduced MD5 chain, VERIFICATION.md §3). The pipeline is kept as the
+historical record of the pre-opening analysis; --check-salph now reports the
+opened state.
 """
 import argparse
 import os

@@ -1,6 +1,15 @@
 # GSMG.IO 5 BTC Endgame — single report
 
-**Status as of 2026-09-18: the final phase is not solved.** None of the three AES blobs has been
+> **Status update (2026-12-12): the three endgame AES blobs are ALL OPEN** — the
+> MD5 chain was reproduced end to end 2026-12-10 (`VERIFICATION.md` §3–§4/§15):
+> Chain1 (the five tokens raw) → Chain2 (WIF of `Chain1[:32]`) → chain4 → cosmic
+> (the seven-token XOR). The locks open; **no chain value reaches a puzzle-owned
+> address** — the remaining surface is the interpretation/route, the two-keys
+> combine and the yin-yang/next-phase question (the root `README.md`'s Summary
+> carries the current state). The 2026-09-18 snapshot below is kept as the
+> historical position; §3.2's "mirage" reading is superseded (see its note).
+
+**Status as of 2026-09-18 (historical snapshot): the final phase is not solved.** None of the three AES blobs had been
 opened in an authenticated way and the prize remains intact at
 [`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`](https://mempool.space/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
 (1.25635374 BTC, 126 transactions). This document replaces the chronological notebook
@@ -30,8 +39,8 @@ elements. Nothing else: no script, comment or hidden attribute. In reading order
 
 There is also the blob **TAIL32** (salt `b45a5e3d827593ca`, 80 B) at the end of the phase 3.2 plaintext, after
 "Raising the stakes without extra chances of winning. A fubcd-king & oracle-queen, thingky mvps,
-on a sad board but as wide as the first one seen." The creator confirmed (2023-06-10) that it is real and
-it has never been opened.
+on a sad board but as wide as the first one seen." The creator confirmed (2023-06-10) that it is real. *(Superseded 2026-12-12: it
+**opened** 2026-12-10 — Chain2 under the reproduced MD5 chain, `VERIFICATION.md` §3.)*
 
 Strings (the full transcriptions are in `README.md`, section Salphaseion):
 
@@ -49,6 +58,23 @@ spiral indices 7, 15, …, 191: the last bit of each byte of the URL (blue = 1, 
 verification frame drawn by the author. The center contains a white rabbit in pixel art
 (decoration; the "matrix of 102 ones" was a sampling error). Row sums
 `[6,10,8,7,6,6,5,4,9,9,7,8,7,9]`, column sums `[8,10,8,10,8,7,3,6,7,5,9,6,6,8]`.
+
+### The canonical figures (2026-12-12)
+
+The same quantities appear across the documents with different values — they
+reconcile as **envelope vs payload** and **CRLF vs LF** counts. These are the
+canonical numbers (the blobs from `tools/gsmg/data.py`; the plaintexts from
+the `assets/` copies):
+
+| Object | Envelope | Payload / plaintext | Notes |
+|---|---|---|---|
+| the small SalPhaseIon blob | 96 B (128 base64 chars) | 80-byte payload | salt `3ab585348552415d`; opens → Chain1 (79 B) |
+| the phase-3.2.2 blob | 96 B (128 base64 chars) | 80-byte payload | salt `b45a5e3d827593ca`; opens → Chain2 (79 B) |
+| the Cosmic Duality blob | 1,344 B (1,792 base64 chars) | 1,327-byte plaintext | the "Dualite" blob; the seven-token XOR |
+| the URLBLOB (quarantined) | 112 B (152 base64 chars) | — | a community artifact, not a puzzle blob |
+| the phase-2 plaintext | — | 648 B (CRLF) / 642 B (LF) | the chat's "1,312-char hexdump" = a 656-byte capture variant |
+| the phase-3 plaintext | — | 4,090 B (CRLF) / 4,032 B (LF) | |
+| the phase-3.2 plaintext | — | 2,422 B (CRLF) / 2,411 B (LF) | the record's "2,411 B" = the LF count |
 
 ## 2. What the creator said (Jrk Bgrt / @SoWut, Telegram)
 
@@ -105,8 +131,13 @@ Telegram exports up to 2026-09-17: no creator quote after 2026-09-01 (the export
    **SHA256** (openssl ≥ 1.1.0), not with MD5 using the known passwords. The `Salted__` header
    is compatible with a password and a salt, but does not identify digest, iterations or padding use.
    The PBKDF2 tests, EVP digests and `-K` with 9 IVs came out negative on the parameters and the
-   enumerated corpora; this does not prove the KDF of the three still-closed blobs.
-2. **The "community chain" is a mirage.** Chain1 (SMALL with the password of the five tokens), Chain2
+   enumerated corpora; this does not prove the KDF of the three blobs — which have since opened under EVP-MD5 (2026-12-10, `VERIFICATION.md` §3).
+2. **The "community chain" is a mirage.** *(Superseded 2026-12-12: the chain was
+   **reproduced** 2026-12-10 — both 80-byte locks open under EVP-MD5 with the claimed
+   hashes, end to end (`VERIFICATION.md` §3–§4); the "mirage" reading conflated two
+   claims. What stands: the chain does not reach a puzzle-owned address, and the cosmic
+   plaintext is high-entropy — the padding/entropy arguments apply to the plaintext's
+   interpretation, not to the locks' opening.)* Chain1 (SMALL with the password of the five tokens), Chain2
    (TAIL32 with the resulting WIF), `cc` (COSMIC with the XOR passphrase `a795de11…`), Chain4, the "35
    blocks", `half`/`better_half` and `BTCSEED`: all open only under EVP-**MD5**, have `0x01` padding and
    high-entropy plaintext (the false-positive signature), the Chain4 mask is constructed

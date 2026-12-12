@@ -10,7 +10,7 @@ the glob is the contract.
 
 | File | What it is | CRLF original |
 |---|---|---|
-| `blob_656_a089144531c6.txt` | the **phase-2 decrypted plaintext** (656 bytes): the keymakers preamble, the `# X 2 S H 4 Y 0 Q B 15 #` riddle with its per-glyph hint lines, and the "worst gear" closing | `assets/phase2-assets/phase2.1.txt` (CRLF) |
+| `blob_656_a089144531c6.txt` | the **phase-2 decrypted plaintext** (642 B on disk, LF; the name's 656 = the original capture's byte count): the keymakers preamble, the `# X 2 S H 4 Y 0 Q B 15 #` riddle with its per-glyph hint lines, and the "worst gear" closing | `assets/phase2-assets/phase2.1.txt` (648 B, CRLF) |
 | `blob_4096_9163a38d8c49.txt` | the **phase-3 decrypted plaintext** (4,032 bytes on disk): the three riddles (Merovingian/causality, the cheshire cat + `giveit`, Heisenberg), the *"Phase 3.2 is ciphered with aes-256-cbc base64 and a sha256 pw, yet again."* instruction, and the phase-3.2 AES blob inline | `assets/phase2-assets/phase3.txt` (CRLF) |
 
 The two pairs are **byte-identical after CR-stripping** (verified 2026-12-12)

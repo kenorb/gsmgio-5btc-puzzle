@@ -243,7 +243,7 @@ open-ended `-iter` sweep, which has no principled bound). Also added a staged
 pipeline that, given a SALPH plaintext, automatically derives and tests
 next-stage passphrase forms against COSMIC (the "derive password → open
 SALPH → hash its answer → open COSMIC" page-grammar reading) -- necessarily
-dormant since SALPH has never been opened, so validated against a synthetic
+dormant as written (SALPH has since opened — 2026-12-10, `VERIFICATION.md` §3 — so the premise is historical), validated against a synthetic
 scenario instead.
 
 Ran all 18 of this project's small, already-curated candidate lists (568
