@@ -145,7 +145,7 @@ CDX API. Findings:
 
 ## 7. Hint provenance — the #104 questions, answered from the merged corpus
 
-The merged fork material (FINDINGS.md's dated admin-message corpus + the
+The merged fork material (the endgame cryptanalysis's dated admin-message corpus — `docs/GSMG_ENDGAME_CRYPTANALYSIS.md` + the
 hints/ screenshots) settles most of #104's provenance questions:
 
 | Hint | Provenance | Date |
