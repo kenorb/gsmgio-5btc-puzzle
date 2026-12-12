@@ -58,3 +58,33 @@ chat context.
 - **Follow-up**: a proper demodulation (the exact carrier rate, the matched
   filter, the tick-count code) — the strongest "tiny nudge" candidate in the
   tree.
+
+
+## The audio_3 demodulation — carried out; the verdict is room tone (2026-12-11)
+
+The follow-up this file called for, done (`numpy`/`scipy`: Hilbert envelope,
+fine-FFT carrier extraction, lock-in matched filter, tick-count battery):
+
+- **The exact carrier: 15.3602 Hz = 48000/3125 exactly.** Real and generated-stable
+  (sliding 6 s windows hold 15.33–15.37 Hz through the quiet sections; an order of
+  magnitude above the neighbouring bins). The earlier "31.3–32.7 Hz envelope band"
+  is its second harmonic (2 × 15.36 = 30.72).
+- **The matched filter (lock-in at 15.3602 Hz, 5 Hz bandwidth):** the tone is
+  **continuous** — 637 cycles over 47.1 s, median inter-tick 65.0 ms (= the carrier
+  period), no silence gaps; its amplitude follows the file's loudness swell
+  (quiet 0–15 s → loud 16–32 s → quiet), and its **phase wanders** (σ = 2.85 rad
+  after detrending) — not a phase-coherent transmission.
+- **The tick-count code does not decode:** cluster counts are threshold-unstable
+  (mostly 1-knock clusters at every factor 1.2–2.5×); Morse at four thresholds =
+  gibberish; the tick amplitudes are a continuous distribution (no PAM levels);
+  no on-off keying (unimodal amplitude histogram); no loop periodicity
+  (long-lag correlation |r| < 0.06); the wideband-demodulated envelope holds no
+  speech (whisper: empty).
+- **The verdict:** a recorded **mechanical room hum** — e.g. a fan/HVAC at
+  ~920 rpm (blade-pass ≈ 15.33 Hz) — captured with the note, with Telegram's AGC
+  pumping the level (the swell) and the hum's slight wobble under load explaining
+  the 15.5–16.2 Hz excursions during the loud middle. The "tiny nudge" reading is
+  **withdrawn**: the signal is an artifact of the recording, not a keyed channel.
+
+The audio_3 note stays the only one without speech; no creator-voice audio exists
+in the export.

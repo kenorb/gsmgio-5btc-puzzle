@@ -1056,7 +1056,7 @@ faster-whisper passes):
 | `audio_2024-03-07` | 18 s | Russian rant — a solver venting about buying tokens and going broke |
 | `audio_1@31-12-2024` | 4 s | "Thank you for watching!" |
 | `audio_2@30-04-2025` | 23 s | English — a solver: stopped solving, "sharing some informations… hope you're gonna solve it" |
-| `audio_3@04-08-2026` | 48 s | **no speech** — and NOT plain noise: the deeper read (`VOICE-NOTES.md`) finds a **~15.5–32 Hz amplitude-modulated pulse structure** (the envelope spectrum's dominant band 31.3–32.7 Hz; 69 threshold peaks in burst clusters 0.45–2.6 s apart) — a sub-audible keyed signal, the profile of the creator's "AI can't see this tiny nudge" statement. The demodulation is the open follow-up |
+| `audio_3@04-08-2026` | 48 s | **no speech** — and NOT plain noise: the deeper read (`VOICE-NOTES.md`) finds a **~15.5–32 Hz amplitude-modulated pulse structure** (the envelope spectrum's dominant band 31.3–32.7 Hz; 69 threshold peaks in burst clusters 0.45–2.6 s apart) — a sub-audible keyed signal — **withdrawn after the demodulation** (`VOICE-NOTES.md`, 2026-12-11): the carrier is 15.3602 Hz = 48000/3125, continuous and non-coherent, the tick counts threshold-unstable, no Morse/PAM/OOK decode — a recorded mechanical room hum with AGC pumping, not a keyed channel |
 | `audio_4@08-12-2026` | 23 s | German — a solver on going public with something |
 | `ec14602148…` | 1 s | Russian: "What needs to be done?" |
 
