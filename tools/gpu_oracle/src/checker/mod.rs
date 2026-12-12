@@ -1,5 +1,5 @@
 //! Bloom + API funded-address checking, ported from
-//! ../../../key-seeker's src/checker/{mod,bloom,api,verified}.rs -- reused
+//! the key-seeker project's src/checker/{mod,bloom,api,verified}.rs -- reused
 //! rather than reimplemented so this project has one tested Bloom/API code
 //! path instead of a second one drifting alongside the Python
 //! `binary_key_material_backfill.py`/`key_shape_sweep.py` pipeline.

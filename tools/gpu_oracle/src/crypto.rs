@@ -1,5 +1,5 @@
 //! secp256k1 scalar -> P2PKH address/hash160, ported from
-//! ../../../key-seeker's src/crypto/mod.rs (same crate versions: secp256k1,
+//! the key-seeker project's src/crypto/mod.rs (same crate versions: secp256k1,
 //! ripemd, bs58) rather than reimplemented, so this project has exactly one
 //! Rust implementation of "private key -> Bitcoin address" to trust.
 //!

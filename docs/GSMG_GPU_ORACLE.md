@@ -32,7 +32,7 @@ the scale most sweeps operate at (tens of thousands to low millions of
 keystrings), but the project wanted a GPU path invested in once so future,
 larger sweeps get real speedup rather than re-deriving this each time.
 
-The sibling repo `../key-seeker` (a mature Rust+CUDA Bitcoin weak-key tool) was
+The key-seeker project (a mature Rust+CUDA Bitcoin weak-key tool, outside this repository) was
 checked for reusable pieces first. It does no AES or KDF hashing at all -- its
 only kernel is secp256k1 elliptic-curve math for a different problem
 (passphrase → private key → address, not passphrase → AES key → decrypt). What
@@ -69,7 +69,7 @@ Blowfish/Camellia/SEED), plus ECB, CFB/OFB/CTR, and AES Key-Wrap (RFC
 - **Opt-in**, not in the default table: SEED-CBC (`--seed-cbc`, Phase 326,
   4 variants, one per KDF kind, fixed 128-bit key)
 
-**Bloom/API address checking** (ported from `../../../key-seeker`, Phase 332
+**Bloom/API address checking** (ported from the key-seeker project, Phase 332
 retroactively numbered -- see `checker/`): any raw-key-shaped 32-byte chunk
 recovered by the paths above is hashed to a P2PKH address (compressed and
 uncompressed) and checked against a Bloom filter of funded/used addresses,

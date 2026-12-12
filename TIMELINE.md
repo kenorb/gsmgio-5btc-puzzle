@@ -6,7 +6,7 @@ generated: 2026-12-11
 # GSMG.IO 5 BTC Puzzle — timeline
 
 > The frozen record is [`GSMG.io-Puzzle.md`](GSMG.io-Puzzle.md); the dated
-> work log of this folder's effort is the parent folder's `CHANGELOG.md`.
+> work log of this folder's effort lives outside this repository (the hosting workspace's changelog).
 > Phase numbering follows the community's README convention (Phase 0 = the
 > image; SOLUTION.md's numbering is offset by one).
 

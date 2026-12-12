@@ -25,7 +25,7 @@ fn main() {
 
     // Bloom/API key-shape stream-cipher check (Phase 325) -- see
     // stream_key_check.rs and kernels/secp256k1_brainwallet.cu's own header
-    // comment for why this is a copied excerpt of ../../../key-seeker's
+    // comment for why this is a copied excerpt of the key-seeker project's
     // kernels/secp256k1.cu rather than a from-scratch port.
     compile_kernel(
         "kernels/secp256k1_brainwallet.cu",

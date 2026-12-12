@@ -1,4 +1,4 @@
-//! Ported from ../../../key-seeker's src/checker/verified.rs. Same
+//! Ported from the key-seeker project's src/checker/verified.rs. Same
 //! "Bloom pre-filters, API mandatorily confirms" contract the Python side's
 //! `binary_key_material_backfill.py` queue/`--verify-queue` split already
 //! enforces -- a Bloom hit alone is never treated as a real hit here either.

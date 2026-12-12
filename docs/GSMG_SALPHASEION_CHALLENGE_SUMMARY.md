@@ -19,7 +19,7 @@ contains, what decodes, what still stands, and where the audits landed.
 Sources: [`salphaseion.ipynb`](../notebooks/salphaseion.ipynb) (the original decode
 walkthrough), [`salphaseion-decode-notes-hossein.md`](salphaseion-decode-notes-hossein.md)
 (the segmentation reorganization), the three audits below,
-[`VERIFICATION.md`](../VERIFICATION.md) §3–§4/§21, and the parent folder's
+[`VERIFICATION.md`](../VERIFICATION.md) §3–§4/§21, and the hosting workspace's
 `ANALYSIS.md` §5/§12.
 
 ## 1. What SalPhaseIon is
@@ -170,7 +170,7 @@ A 2026-12 case-insensitive survey for the token in every separator spelling:
 **Bitcointalk — zero mentions**; **Reddit — five comments** (2023–2025, the
 main r/bitcoinpuzzles thread and a r/codes help thread), quoting the door
 hash and the blob (one transcription matches the authenticated reassembly
-exactly) but adding no decode. Details in the parent folder's `ANALYSIS.md`
+exactly) but adding no decode. Details in the hosting workspace's `ANALYSIS.md` (outside this repository)
 §12.
 
 ## 11. File map

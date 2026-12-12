@@ -204,7 +204,7 @@ same format as `assets/phase0-assets/puzzle.png`) is the **second layer** the ch
   construction. Also a1z26: (7,4) → G,D; spiral position 163/164.
 
 Verified with `scripts/verify_claims.py census` + the grid diff above; the
-pixel dump and the nest grid are in `_telegram/…/_files/`.
+pixel dump and the nest grid are in the Telegram export's attachment corpus (a copy outside this repository; the provenance is recorded without a usable path).
 
 ## 9. The `_files/` deep-dive — hint compilations and artifact analysis (2026-12-10)
 
@@ -748,7 +748,7 @@ Rendered check: the isolated off-colour layer drawn in page order reproduces
 the tile texts themselves (`CA`, `dig i`, `crypto gic`, `n you`, `n ing`, `t`)
 — glyph edges, no independent bitmap. Negative result; the layer carries no
 message. Analysis script inline in the session log; visual:
-`unsolved/big-prizes/gsmg/tiles_signal_layer.png` (untracked working file).
+the tiles signal-layer working image (a copy outside this repository).
 
 ## 23. S6 replay batch 4 — the three big vocabulary sweeps (2026-12-11)
 
@@ -811,7 +811,7 @@ keeps the sub-audible channel open (see `VOICE-NOTES.md`, moved into this folder
 ## 29. The GSMG-CLEAN corpus — cross-analysis findings (2026-12-11)
 
 The `GSMG-CLEAN` clone (15 structured research docs, 470 MB) adds four new primary
-corpora. Cross-checked against `_web/` (the three site mirrors), the `_telegram/`
+corpora. Cross-checked against the three site mirrors, the Telegram
 export, and the full CDX:
 
 **1. The CommunityGroup export** (`telegram/CommunityGroup_2026-09-10_result.json`):
@@ -876,7 +876,7 @@ shared digests are the catch-all (`7W7GAAYARLUT` = `/` = `/4f7a1e4e…` =
 and same-day duplicate captures. **No hidden page ever served content identical to
 a known page** — the duplicate-content shortcut is closed.
 
-**5. `_web/` cross-checks**: the 8 rebus tiles are byte-identical across all three
+**5. the site mirrors cross-checks**: the 8 rebus tiles are byte-identical across all three
 sources (GSMG-CLEAN `originals/rebus/` = the live fetches = the community archive's);
 `originals/pages/` holds live captures incl. a **14,886-byte
 `theseedisplanted.html`** (a version larger than both the 2020 capture and the live
@@ -920,7 +920,7 @@ message #5805, 2021-02-16). Inventory of our holdings:
   the live page (4,536 B, md5 `76a0ed24…`, 2026-12-11) in `_web/gsmg.io/`; and
   **Robby's 2026-06-21 save** (`_files/salph.html`, 5,308 B, md5 `04cb491d…`) — a
   THIRD variant, differing from both.
-- Community saves/tools in `_telegram/…/_files/`: `live_salphaseion.txt`,
+- Community saves/tools in the Telegram export's attachment corpus (outside this repository): `live_salphaseion.txt`,
   `salphaseion-streams.json`, `Salphaseion_Decoder.py`, `Salphaseion test tool.html`.
 
 **Not held (the two gaps):**

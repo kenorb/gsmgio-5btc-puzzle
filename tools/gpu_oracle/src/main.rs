@@ -32,7 +32,7 @@ use std::sync::Arc;
 /// A structural hit (a full dummy PKCS7 pad block, any body length that's a
 /// multiple of 32 bytes -- not just SALPH/P32TRAILING's 64-byte case) is now
 /// automatically address-derived and Bloom/API-checked inline (see
-/// `keyshape.rs`, ported from ../../key-seeker's checker module) -- no
+/// `keyshape.rs`, ported from the key-seeker project's checker module) -- no
 /// manual Python re-run needed for that case. A strong (printable) hit still needs
 /// `tools/gsmg/key_shape_sweep.py` to check whether its text is itself a
 /// key (hex64/WIF/BIP39 mnemonic); that classifier isn't duplicated here.

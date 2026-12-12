@@ -71,6 +71,6 @@ corroborates the closed disposition from the community side: **Bitcointalk
 carries zero mentions** in any spelling, and Reddit's five comments
 (2023–2025) quote the door hash and the blob — one blob transcription
 matches the authenticated reassembly exactly — without any new page variant
-or escape-pair evidence. Details: the parent folder's `ANALYSIS.md` §12.
+or escape-pair evidence. Details: the hosting workspace's `ANALYSIS.md` (outside this repository) §12.
 The stage map and current decode state:
 [GSMG_SALPHASEION_CHALLENGE_SUMMARY.md](GSMG_SALPHASEION_CHALLENGE_SUMMARY.md).

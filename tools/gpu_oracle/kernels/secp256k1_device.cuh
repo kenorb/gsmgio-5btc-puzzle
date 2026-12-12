@@ -1,7 +1,7 @@
 /*
  * secp256k1_device.cuh — device-only functions (no __global__ kernels, so
  * safe to #include from more than one .cu compilation unit), extracted from
- * ../../../key-seeker's kernels/secp256k1.cu. See
+ * the key-seeker project's kernels/secp256k1.cu. See
  * kernels/secp256k1_brainwallet.cu's header comment for why this is a
  * verbatim copy rather than a hand-port, and why only lines 1-1361 +
  * murmur3_x86_32_20/bloom_check (the field/EC/hash/bloom primitives, not the

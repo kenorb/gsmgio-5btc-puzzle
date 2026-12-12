@@ -1,4 +1,4 @@
-//! Ported verbatim from ../../../key-seeker's src/gpu/gtable.rs -- computes
+//! Ported verbatim from the key-seeker project's src/gpu/gtable.rs -- computes
 //! the same 256-entry doubling-of-G table `kernels/secp256k1_brainwallet.cu`'s
 //! `gtable_init` kernel expects (see that file's header comment for why the
 //! whole secp256k1 kernel was copied rather than hand-ported).

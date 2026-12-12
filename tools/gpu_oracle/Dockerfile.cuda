@@ -1,4 +1,4 @@
-# Adapted from ../../../key-seeker/Dockerfile.cuda (same builder/runtime split,
+# Adapted from the key-seeker project's Dockerfile.cuda (same builder/runtime split,
 # same sm_120-for-RTX-5070 default) -- see the approved plan for why this
 # tool has its own Dockerfile rather than reusing key-seeker's image: this is
 # a different crate entirely, though as of Phase 324 it does depend on

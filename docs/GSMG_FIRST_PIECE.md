@@ -121,8 +121,8 @@ u64 at 2⁶⁴ — split-count for bigger spaces).
   queue for the shifted alignments in progress). The full spaces (2⁵⁵–2⁷³)
   are infeasible; the ≤10-ink tier is minutes per alignment.
 - **Prior art (2023–2026)** — the community built the same 16×16 rabbit-nest
-  bitmap. **Where the art is:** the solver-group Telegram export — the
-  hints clone's `_telegram/GSMG Puzzle Solvers (1166734859)/` text export,
+  bitmap. **Where the art is:** the solver-group Telegram export — its text
+  pages (outside this repository),
   **`messages14.txt` line 268** (the 2023-09-20 post: the 16×16 grid + 15×15
   and 10×10 variants + "you have all the needed information") and
   **`messages53.txt` line 519** (the 2026-03-27 re-post); the dated JSON copy

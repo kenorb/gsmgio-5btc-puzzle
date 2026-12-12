@@ -79,7 +79,7 @@ knew them.
    It does not select which public artifacts suffice.
 3. **The creator returned in November.** The earlier "silent since 16 July
    2026" note (from the third-party `gsmg-5btc-research` repo, copied into
-   the parent folder's research page and this clone's timeline) is superseded
+   the hosting workspace's research page and this clone's timeline) is superseded
    by the 19 direct posts of Nov 10/13 — see the 11-17 review's complete
    creator-message index.
 4. **The hosting is third-party** ("We don't even run the server anymore…

@@ -6,7 +6,7 @@
  *
  * Field/EC/hash primitives come from secp256k1_device.cuh -- see its header
  * comment for provenance (a verbatim excerpt of
- * ../../../key-seeker/kernels/secp256k1.cu, not a hand-port).
+ * the key-seeker project's kernels/secp256k1.cu, not a hand-port).
  */
 
 #include "secp256k1_device.cuh"

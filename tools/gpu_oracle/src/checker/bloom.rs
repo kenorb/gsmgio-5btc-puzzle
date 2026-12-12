@@ -1,4 +1,4 @@
-//! Ported verbatim from ../../../key-seeker's src/checker/bloom.rs. Same
+//! Ported verbatim from the key-seeker project's src/checker/bloom.rs. Same
 //! BLMCACHE v1 file format the Python side already reads
 //! (`tools/gsmg/binary_key_material_backfill.py`'s `BloomCache`) and the
 //! same `db/addresses.hash160.bloom` file (copied from key-seeker, see

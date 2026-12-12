@@ -14,8 +14,11 @@ scripts in `solver/`, each with its own controls.
 ## Read in this order
 
 **Before working in any subdirectory, load that directory's own `AGENTS.md`** —
-these carry per-directory inventories and evidence-handling rules:
-`docs/`, `hints/`, etc.
+they carry per-directory inventories and evidence-handling rules. Every
+working directory has one (`find . -name AGENTS.md` lists them): `docs/`,
+`hints/` (+ `hints/voice/`), `assets/` and its seven stage dirs, `notebooks/`,
+`corpus/`, `unverified/`, `wordlists/` (+ its three), `bruteforce/`, `_work/`,
+`results/`, `scripts/`, `tools/`.
 
 1. **`ENDGAME.md`** — the single endgame report: verbatim data, creator hints,
    proven facts, **the table of what has already been refuted**, the only open structural

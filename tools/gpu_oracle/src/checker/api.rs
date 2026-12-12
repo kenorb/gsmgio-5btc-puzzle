@@ -1,4 +1,4 @@
-//! Ported from ../../../key-seeker's src/checker/api.rs. Same Blockstream.info
+//! Ported from the key-seeker project's src/checker/api.rs. Same Blockstream.info
 //! REST endpoint the Python `binary_key_material_backfill.verify_pending_queue`
 //! already uses (`https://blockstream.info/api/address/{address}`), same
 //! funded-txo-sum-over-spent-txo-sum "has balance" rule.
