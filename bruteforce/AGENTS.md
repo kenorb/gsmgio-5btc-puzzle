@@ -31,6 +31,14 @@ below before trusting any "hit".
 | `phase2.txt` | a **variant transcription** of the phase-2 blob — differs beyond line endings from `assets/phase2-assets/phase2_aes.txt` (909 vs 910 bytes); not canonical |
 | `phase3.2.txt` | a **variant transcription** of the phase-3.2 blob — differs beyond line endings from `assets/phase3-assets/phase3.2-aes.txt` (3,314 vs 3,316 bytes); not canonical |
 
+## The kit is incomplete
+
+The tools reference inputs that are **not in the directory**: `web_brute.py`
+reads `claves.txt` (absent) and `decrypt_aes.bat` expects `claves.txt` +
+`secret.txt` + a `resultados\` output folder (none present). The kit as
+shipped cannot run as-is — which, given the live-site warning above, is
+just as well.
+
 ## Rules
 
 - **The canonical blobs live in `assets/`** — the copies here are the fork's
