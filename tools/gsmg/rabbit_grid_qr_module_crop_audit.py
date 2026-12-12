@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is the Stage-0 14x14 grid (`follow_the_white_rabbit.png`) an enlarged crop
+"""Is the Stage-0 14x14 grid (`assets/phase0-assets/follow_the_white_rabbit.png`) an enlarged crop
 of the real embedded QR code in the footer of the same puzzle page
 (`docs/img/gsmg_puzzle_stage1.png`)?
 

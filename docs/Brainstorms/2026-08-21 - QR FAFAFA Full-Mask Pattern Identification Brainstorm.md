@@ -362,7 +362,7 @@ message. Treat this as provenance only.
 > 35 flat/lossless graphics were additionally searched for an exact two-color
 > geometry match under all eight symmetries, permitting arbitrary palette
 > remapping. The only 36 hits are the expected twelve module copies in each of
-> `puzzle.png`, its byte-identical `doc/img/gsmg_puzzle_stage1.png` copy, and a
+> `assets/phase0-assets/puzzle.png`, its byte-identical `doc/img/gsmg_puzzle_stage1.png` copy, and a
 > derived red-highlight visualization. Zero independent or palette-remapped
 > asset hits. Local branch closed negative; external/historical archives remain
 > open only if a genuinely new bundle is acquired. See FINDINGS Phase 358 and

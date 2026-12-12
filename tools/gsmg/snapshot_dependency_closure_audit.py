@@ -26,7 +26,7 @@ EXPECTED_TREE = {
     "phase2.png": "eac4447c22d18438d2425cb5a934972be8971cea",
     "phase3.png": "5339319b8840072762dc73ed8941a0396698e603",
     "photo_2020-04-26_09-24-30.jpg": "72a41fcadbab3bedb22cebe4ea2f2bb9ee4d6173",
-    "puzzle.png": "4e727182dc7cd07e5d3e6d999ed585d740ea891a",
+    "assets/phase0-assets/puzzle.png": "4e727182dc7cd07e5d3e6d999ed585d740ea891a",
     "theseedisplanted.png": "b9e050f426068914eb96c1ffc1a3466766d614f5",
 }
 

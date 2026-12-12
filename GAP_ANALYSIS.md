@@ -310,7 +310,7 @@ def extract_lsb(image_path, bits=1, channels='RGB'):
 
 # Images to analyze
 images = [
-    "puzzle.png",
+    "assets/phase0-assets/puzzle.png",
     "phase2.png",
     "phase3.png",
     "theseedisplanted.png",
@@ -329,14 +329,14 @@ for img in images:
 
 **Untested steganography approaches:**
 - [ ] LSB extraction in different bit orders (MSB first, row-wise, column-wise)
-- [ ] Alpha channel analysis in PNG files (puzzle.png is RGBA)
+- [ ] Alpha channel analysis in PNG files (assets/phase0-assets/puzzle.png is RGBA)
 - [ ] DCT coefficient analysis in JPEG (photo_2020-04-26_09-24-30.jpg)
 - [ ] Palette-based steganography in indexed images
 - [ ] Color histogram anomaly detection
 - [ ] Fourier transform frequency domain analysis
 - [ ] Blue/Yellow channel specific extraction (puzzle color scheme)
-- [ ] Knight piece in puzzle.png - check pixels around it specifically
-- [ ] QR code in puzzle.png - verify it decodes correctly, check for overlay data
+- [ ] Knight piece in assets/phase0-assets/puzzle.png - check pixels around it specifically
+- [ ] QR code in assets/phase0-assets/puzzle.png - verify it decodes correctly, check for overlay data
 - [ ] Check EXIF GPS coordinates for hidden meaning
 
 ---

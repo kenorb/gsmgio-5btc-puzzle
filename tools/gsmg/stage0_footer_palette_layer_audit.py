@@ -29,7 +29,7 @@ from remaining_structural_avenues_audit import material_family  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 IMAGE_PATH = REPO_ROOT / "doc" / "img" / "gsmg_puzzle_stage1.png"
-ROOT_COPY = REPO_ROOT / "puzzle.png"
+ROOT_COPY = REPO_ROOT / "assets/phase0-assets/puzzle.png"
 JPEG_COPY = REPO_ROOT / "doc" / "img" / "gsmg_stage0_original_telegram.jpg"
 
 EXPECTED_SHA256 = "38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830"

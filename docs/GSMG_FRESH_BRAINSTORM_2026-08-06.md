@@ -145,7 +145,7 @@ Wayback first?") caught a real gap for 4 of the 7 files.** `phase2.png`/
 never independently re-verified against Wayback (Phase 5 pulled them from
 a community fork repo) -- but re-fetching wouldn't have helped: they're
 browser screenshots of HTML pages, not served image assets, so there's
-nothing standalone for Wayback to have archived. `puzzle.png` and
+nothing standalone for Wayback to have archived. `assets/phase0-assets/puzzle.png` and
 `gsmg_rabbit_hint.png` *are* now confirmed byte-identical to genuinely
 served/mirrored copies. More usefully, the question prompted checking the
 local Wayback mirror's `img/` directory for real served assets never
@@ -180,7 +180,7 @@ naming convention, most plausibly just a personal device save timestamp.
 
 `[FRESH]` — genuinely doesn't appear anywhere in the summarized docs, which focus on
 manually-parsed pixel colors (the spiral mask) rather than generic stego tooling.
-This repo has `puzzle.png`, `phase2.png`, `phase3.png`, `SalPhaseIonCosmicDuality.png`,
+This repo has `assets/phase0-assets/puzzle.png`, `phase2.png`, `phase3.png`, `SalPhaseIonCosmicDuality.png`,
 `theseedisplanted.png`, and `photo_2020-04-26_09-24-30.jpg` sitting at the repo root.
 Cheap, standard, not yet logged as done:
 
@@ -216,7 +216,7 @@ writeup already flagged as a single fabricated "solution" recycled across
 content. CT-log enumeration found one new subdomain (`beta.gsmg.io`, plus
 `slack-invite.gsmg.io`), both now just the same expired-domain parking
 page as the root, and the one non-parking capture found on `beta.gsmg.io`
-(a `/puzzle` PNG) hashed byte-identical to the already-known `puzzle.png`.
+(a `/puzzle` PNG) hashed byte-identical to the already-known `assets/phase0-assets/puzzle.png`.
 Historical DNS TXT records aren't obtainable with the free tools
 available here (noted as a capability gap, not tested-negative).
 Wayback's original HTTP headers for the 2020 puzzle-page capture are
@@ -371,7 +371,7 @@ closed negative.** See `tools/gsmg/FINDINGS.md` Phase 157 and
 color histogram of every image in the repo (27 files, root + `docs/img/`)
 and flagged minority near-white/near-black grayscale colors — the same
 structural shape as the original FEFEFE marker. Along the way, resolved a
-mislabeling: `puzzle.png` isn't a separate image from the "rabbit hint"
+mislabeling: `assets/phase0-assets/puzzle.png` isn't a separate image from the "rabbit hint"
 grid, it *is* the full original asset (grid + rabbit silhouette + a footer
 below a red divider bar); every `gsmg_rabbit_hint*` file is a crop of it,
 which also explains away what looked like a second red-pixel anomaly (it's

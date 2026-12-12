@@ -91,7 +91,7 @@ WhoAmI, Solokov_Sats). Dense technical work interleaved with LARP collapse.
   Collapsed in-chat.
 - **Solokov_Sats** — LLM spam bot.
 - The 64-hex "Salphaseion AES password" (`26770c53…`) — unverified noise.
-- Steg claims on `follow_the_white_rabbit.png` (zsteg, bit planes, alpha) —
+- Steg claims on `assets/phase0-assets/follow_the_white_rabbit.png` (zsteg, bit planes, alpha) —
   countered and closed.
 - The 16×16 "rabbit nest" binary and the "2023-02-23 hint = the solved
   3.2.2 plaintext in easier form" theory — notable unverified leads.

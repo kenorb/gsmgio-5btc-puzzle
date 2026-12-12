@@ -18,7 +18,7 @@ topics:
 ## Desired outcome
 
 Identify the actual mechanism that produced the structured gray texture inside
-the three QR finder-pattern ("eye") white rings in `puzzle.png` /
+the three QR finder-pattern ("eye") white rings in `assets/phase0-assets/puzzle.png` /
 `doc/img/gsmg_puzzle_stage1.png`, or narrow the surviving explanations enough
 to know what evidence would settle it. Secondary goal: decide whether this is
 worth continued effort or is adequately characterized as a rendering artifact.
@@ -27,7 +27,7 @@ worth continued effort or is adequately characterized as a rendering artifact.
 
 ### Known facts
 
-- The QR code (bottom of `puzzle.png`/`gsmg_puzzle_stage1.png`, 1048×1556)
+- The QR code (bottom of `assets/phase0-assets/puzzle.png`/`gsmg_puzzle_stage1.png`, 1048×1556)
   decodes cleanly to `https://www.blockchain.com/btc/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`,
   matching the printed prize address. Standard Version 4, 33×33 modules.
 - All non-pure-black/white pixels in the whole QR region (2,162 total) sit
@@ -37,7 +37,7 @@ worth continued effort or is adequately characterized as a rendering artifact.
   differing pixels across all pairwise comparisons of their full 48×49-pixel
   regions (measured via flood-fill-verified bounding boxes, component size
   1,092 black pixels each).
-- `puzzle.png` and `doc/img/gsmg_puzzle_stage1.png` are byte-identical files
+- `assets/phase0-assets/puzzle.png` and `doc/img/gsmg_puzzle_stage1.png` are byte-identical files
   (same IDAT length, zero pixel diff) — one artifact, not two.
 - Neither file has PNG text/metadata chunks (`tEXt`/`iTXt`/`zTXt`) — no
   generator/software signature recoverable that way.

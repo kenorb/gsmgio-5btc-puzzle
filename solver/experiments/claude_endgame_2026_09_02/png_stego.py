@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""png_stego — steganálise completa de follow_the_white_rabbit.png e Puzzle_full.png.
+"""png_stego — steganálise completa de assets/phase0-assets/follow_the_white_rabbit.png e Puzzle_full.png.
 Hipótese: as PNGs carregam canal oculto (alfa / planos LSB / sub-pixel / IDAT / QR) que,
 extraído, produz texto, senha (sha256 -> blobs) ou privkey (-> endereço-prêmio).
 """
@@ -283,7 +283,7 @@ def part3():
     print(json.dumps({"n_tests": N_TESTS, "hard": HARD, "n_soft": len(SOFT)}))
 
 # ------------------------------------------------------------------ main
-ftwr = os.path.join(ARCH, "follow_the_white_rabbit.png"); full = os.path.join(ARCH, "Puzzle_full.png")
+ftwr = os.path.join(ARCH, "assets/phase0-assets/follow_the_white_rabbit.png"); full = os.path.join(ARCH, "Puzzle_full.png")
 if PART2:
     arr1 = np.array(Image.open(ftwr).convert("RGBA")); arr2 = np.array(Image.open(full).convert("RGBA")); (part3 if sys.argv[1] == "part3" else part2)(); sys.exit()
 arr1, mask1 = analyse_image(ftwr, "ftwr")

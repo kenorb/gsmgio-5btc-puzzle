@@ -201,7 +201,7 @@ for lab, idxs in (("colored_primes", pc), ("blue_primes", [i for i in pc if G.CO
 G.jsonl(LOG, {"stage": "A+mask done", "n": N, "cand": CAND, "t": round(time.time() - t0, 1)})
 
 # ------------------------------------------------------------------ PARTE B: canais da imagem
-im = Image.open(r"_work\archive\follow_the_white_rabbit.png").convert("RGB")
+im = Image.open(r"_work\archive\assets/phase0-assets/follow_the_white_rabbit.png").convert("RGB")
 px = im.load()
 from collections import Counter
 RGB = [[Counter(px[x, y] for y in range(r * 25, r * 25 + 25) for x in range(c * 25, c * 25 + 25)).most_common(1)[0][0]

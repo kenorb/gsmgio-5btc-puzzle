@@ -178,7 +178,7 @@ exactly) but adding no decode. Details in the parent folder's `ANALYSIS.md`
 | File | What it is |
 |---|---|
 | [`salphaseion.ipynb`](../notebooks/salphaseion.ipynb) | the original decode walkthrough (binary + a-i-o cells, the page screenshot attachment) |
-| [`salphaseion.png`](../salphaseion.png) / [`assets/salphaseion-assets/`](../assets/salphaseion-assets/) | the page image material |
+| [`assets/salphaseion-assets/salphaseion.png`](../salphaseion.png) / [`assets/salphaseion-assets/`](../assets/salphaseion-assets/) | the page image material |
 | [`salphaselon_aes.txt`](../assets/salphaseion-assets/salphaselon_aes.txt) / [`salphaselon_blob.txt`](../assets/salphaseion-assets/salphaselon_blob.txt) | the small blob (identical copies) |
 | [`salphaseion-decode-notes-hossein.md`](../salphaseion-decode-notes-hossein.md) | the segmentation notes + the external-mentions survey |
 | [`assets/salphaseion-assets/Salphaseion_decode_raw.txt`](../assets/salphaseion-assets/Salphaseion_decode_raw.txt) | the raw spaced stream (the community's annotated decode working file) |

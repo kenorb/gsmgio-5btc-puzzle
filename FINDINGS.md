@@ -46,7 +46,7 @@ Both decoded from the SalPhaseIon page text. The page also contains:
 
 ## The byte-boundary colour layer (verified, but redundant)
 
-The first image (`puzzle.png`) is a 14×14 binary matrix read CCW-spiral → `gsmg.io/theseedisplanted`.
+The first image (`assets/phase0-assets/puzzle.png`) is a 14×14 binary matrix read CCW-spiral → `gsmg.io/theseedisplanted`.
 It has **15 blue + 9 yellow** special squares. Verified finding: in spiral order **all 24
 special squares sit at exact multiples of 8** — i.e. the last bit of each of the 24 URL
 characters. Intentional (impossible by chance). **However** blue=1/yellow=0 simply equals
@@ -77,7 +77,7 @@ Two independent reasons make one-candidate-at-a-time search unable to converge:
   produced fragments `SENDTHE`/`BLUENET` — but a **null-model test** (38k random strings)
   shows max score identical → **apophenia**, not signal. Disproven.
 - **Image hidden layers / steganography**: no trailing data after IEND, no text chunks in
-  any PNG; only `puzzle.png` + `theseedisplanted.png` use special colours; no alternative
+  any PNG; only `assets/phase0-assets/puzzle.png` + `theseedisplanted.png` use special colours; no alternative
   matrix reading (rotations/flips/clockwise all gibberish; 4 leftover spiral bits = `0000`).
 - **Book cipher**: searched OCR of both reference books for 27 solved-phase answers —
   Cosmic Duality **0/27**, Game of Logic **1/27**. `causality`, `heisenberg`, `Safenet`,
@@ -279,7 +279,7 @@ Each step was re-implemented from the artefacts (notebooks were read, not execut
 
 | Phase | What was reproduced | Result |
 |---|---|---|
-| 0 | 14×14 grid sampled **from the pixels** of `puzzle.png` (86 black, 85 white, 15 blue, 9 yellow, 1 `#FEFEFE`; the centre cells carry the rabbit art), read as a counter-clockwise inward spiral, black/blue = 1, white/yellow = 0 | `gsmg.io/theseedisplanted`. All 24 coloured cells fall on spiral index ≡ 7 (mod 8), i.e. the last bit of each URL byte |
+| 0 | 14×14 grid sampled **from the pixels** of `assets/phase0-assets/puzzle.png` (86 black, 85 white, 15 blue, 9 yellow, 1 `#FEFEFE`; the centre cells carry the rabbit art), read as a counter-clockwise inward spiral, black/blue = 1, white/yellow = 0 | `gsmg.io/theseedisplanted`. All 24 coloured cells fall on spiral index ≡ 7 (mod 8), i.e. the last bit of each URL byte |
 | 1 | `sha256("theflowerblossoms…")` vs the hash the author posted in the chat on 2019-04-22 | equal (`5ac40783…`). The form was **not** submitted. The Phase 2 page is live and its blob equals the repo's |
 | 2 | Blob decrypts with the key **`sha256hex("causality")`** (the page says "sha-256(password)"; the raw word does not work) | Phase 2.1 riddles |
 | 2.2 → 3 | Password = `causality`+`Safenet`+`Luna`+`HSM`+**`11110`**+`0x`+hex+FEN; sha256 equals the notebook's `1a57c572…` | Phase 3 plaintext. The hex decodes to the genesis-block headline reversed |

@@ -498,7 +498,7 @@ The first encoded string doesn't decode cleanly using the same method:
 ### Remaining Avenues to Explore
 
 1. **Visit Decentraland (-41, -17)**: Get the actual audio file and analyze it
-2. **Steganography on images**: puzzle.png, phase3.png may contain hidden data
+2. **Steganography on images**: assets/phase0-assets/puzzle.png, phase3.png may contain hidden data
 3. **Blockchain transaction analysis**: Study the 35 transactions for hidden messages
 4. **Alternative cipher modes**: CTR, GCM, or other AES modes
 5. **Character encoding issues**: Try UTF-16, Latin-1, or other encodings for password

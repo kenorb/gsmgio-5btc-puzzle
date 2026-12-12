@@ -121,8 +121,8 @@ full result.
 
 ## Entry 2 — `phase0.ipynb`: Stage 0 spiral-grid decode
 
-**Exact source clue:** the 14x14 colored-square matrix (`follow_the_white_rabbit.png`,
-Stage 0's initial image; the fork's local mirror is `puzzle.png`, byte-identical
+**Exact source clue:** the 14x14 colored-square matrix (`assets/phase0-assets/follow_the_white_rabbit.png`,
+Stage 0's initial image; the fork's local mirror is `assets/phase0-assets/puzzle.png`, byte-identical
 subject matter). Both projects work from the same rendered grid.
 
 - **Fork interpretation** (`phase0.ipynb`, cells 1-6, commit `15b43fc`): reading

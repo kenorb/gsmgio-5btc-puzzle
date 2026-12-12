@@ -27,7 +27,7 @@ reimplements their core technique directly and narrowly:
   (this one *is* installed) for embedded human-readable text outside any
   recognized metadata field.
 
-Six images match Phase 5's original scope (`puzzle.png`, `phase2.png`,
+Six images match Phase 5's original scope (`assets/phase0-assets/puzzle.png`, `phase2.png`,
 `phase3.png`, `SalPhaseIonCosmicDuality.png`, `theseedisplanted.png`,
 `photo_2020-04-26_09-24-30.jpg`); `docs/img/gsmg_stage0_original_telegram.jpg`
 is added because it's the one genuinely *original* creator-posted JPEG in
@@ -46,7 +46,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 IMAGES = (
-    REPO_ROOT / "puzzle.png",
+    REPO_ROOT / "assets/phase0-assets/puzzle.png",
     REPO_ROOT / "phase2.png",
     REPO_ROOT / "phase3.png",
     REPO_ROOT / "SalPhaselonCosmicDuality.png",

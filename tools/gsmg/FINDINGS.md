@@ -183,7 +183,7 @@ solid negative of the two.
 ## Phase 5 — independent image forensic audit (2026-07-04)
 
 The fork's steganography claim ("no trailing data after IEND, no text chunks in any
-PNG") was made in the context of the *earlier*-stage images (`puzzle.png`,
+PNG") was made in the context of the *earlier*-stage images (`assets/phase0-assets/puzzle.png`,
 `theseedisplanted.png`) — never explicitly re-confirmed for the Cosmic-Duality-era
 images (`SalPhaselonCosmicDuality.png`, `phase2.png`, `phase3.png`). Rather than take
 that on faith, pulled all six puzzle images fresh from the fork repo and audited them
@@ -196,7 +196,7 @@ ancillary text/EXIF chunks, no LSB-plaintext signal (printable ratio 0.000–0.0
 consistent with noise) in any of the six images — extending the fork's claim to
 cover the Cosmic-Duality-specific images explicitly, not just the earlier ones.
 
-A color-palette comparison also confirms *why* there's nothing to find: `puzzle.png`
+A color-palette comparison also confirms *why* there's nothing to find: `assets/phase0-assets/puzzle.png`
 (the one image with a confirmed visible-encoding mechanic — blue/yellow special
 squares read via 14×14 spiral) has a small palette dominated by a few pure saturated
 colors (`(63,72,204)` blue, `(255,242,0)` yellow at 5.1%/3.1% of pixels). The three
@@ -2227,7 +2227,7 @@ creator-authored evidence pointing to a differential transform.
 ## Phase 31 -- Exact first-piece yellow/blue reconstruction (2026-07-25)
 
 Reconstructed all 24 colored objects directly from the byte-verified archived
-`follow_the_white_rabbit.png`, using the already-validated Stage-0 order
+`assets/phase0-assets/follow_the_white_rabbit.png`, using the already-validated Stage-0 order
 (top-left counter-clockwise spiral). The order was therefore fixed by the
 known plaintext `gsmg.io/theseedisplanted` before testing any numeric
 property.
@@ -10480,7 +10480,7 @@ Laravel-based subscription/trading-bot web app (`api/v1/subscriptions`,
 Phase 155's shutdown-retrospective context, not the puzzle). One capture
 (`/puzzle`, 2025-05-20) returned an actual PNG rather than the parking
 page: fetched and hash-compared -- **byte-identical** (`sha256
-38125bbd...`) to the already-known `puzzle.png` / `docs/img/
+38125bbd...`) to the already-known `assets/phase0-assets/puzzle.png` / `docs/img/
 gsmg_puzzle_stage1.png`. `slack-invite.gsmg.io` also resolves (found via
 `hostsearch`) but is likewise just the parking placeholder now; its only
 Wayback captures (2019, 2022) are a 301 redirect and static well-known
@@ -10518,7 +10518,7 @@ near-white/near-black grayscale minority colors -- the same structural shape
 as the original FEFEFE marker (a repeated-byte near-white value sitting
 inside an otherwise pure black/white/saturated palette).
 
-**First clarification, resolved by direct visual inspection:** `puzzle.png`
+**First clarification, resolved by direct visual inspection:** `assets/phase0-assets/puzzle.png`
 (root) is not a separate image from the "rabbit hint" grid -- it *is* the
 full original hosted asset: the same 14x14 blue/yellow grid with the rabbit
 silhouette, plus a footer (GSMG logo, title, QR code, prize address) below a
@@ -10533,7 +10533,7 @@ Restricting to the images that are actually flat/computer-generated graphics
 signal is diagnostic rather than noise), `#FEFEFE` is the **only** minority
 color in every single copy of the grid image at every resolution and crop
 this repo has (350x350 native: 625px / 0.51%; 1048x1048 crops: ~4,761px;
-1050x1050 annotated: 5,625px; full `puzzle.png`/`gsmg_puzzle_stage1.png`:
+1050x1050 annotated: 5,625px; full `assets/phase0-assets/puzzle.png`/`gsmg_puzzle_stage1.png`:
 5,625px; the maze-audit visualization: 10,308px). No second flat-graphic
 anomaly exists anywhere in the repo's puzzle-native image material.
 
@@ -10824,7 +10824,7 @@ the repo's already-committed image files without re-fetching from Wayback
 first. Checked what that actually means per file, not just conceded the
 point:
 
-**`puzzle.png`**: already independently verified byte-identical to a live
+**`assets/phase0-assets/puzzle.png`**: already independently verified byte-identical to a live
 fetch (Phase 156, `beta.gsmg.io/puzzle`, `sha256 38125bbd...`). Solid.
 
 **`theseedisplanted.png`, `phase2.png`, `phase3.png`,
@@ -10848,7 +10848,7 @@ files specifically.
 Wayback mirror (`gsmg-site-mirror/img/`, 394 URLs, fetched 2026-07-12) for
 genuinely served image assets never examined by any phase. Found several:
 
-- `follow_the_white_rabbit.png` -- confirmed byte-identical to
+- `assets/phase0-assets/follow_the_white_rabbit.png` -- confirmed byte-identical to
   `docs/img/gsmg_rabbit_hint.png` (already in Phase 161's sweep). Already
   covered.
 - The 8 icon files (`black_banking - war.png`, `blue_ca.png`, etc.) --
@@ -12610,7 +12610,7 @@ paraphrase, not independently recovered Telegram text.
 
 The strings do not occur textually anywhere in the repository or mined chat.
 They are nevertheless a real, exactly reproducible raster extraction from
-the lossless 1048x1556 Stage-0 PNG.  `puzzle.png` and
+the lossless 1048x1556 Stage-0 PNG.  `assets/phase0-assets/puzzle.png` and
 `docs/img/gsmg_puzzle_stage1.png` are byte-identical (SHA-256
 `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830`).
 Inside the normalized visible footer sources
@@ -13474,7 +13474,7 @@ rabbit: bbox (100,175)..(124,199), 25x25,   625 pixels
 ```
 
 Coordinates/dimensions scale by exactly three and count by nine, supporting
-the explicit RGB/location marker provenance. The repository-root `puzzle.png`
+the explicit RGB/location marker provenance. The repository-root `assets/phase0-assets/puzzle.png`
 is byte-identical to the authenticated full copy.
 
 Full report: [docs/GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md](../../docs/GSMG_FIRST_PIECE_PNG_PALETTE_PROVENANCE_AUDIT.md).
@@ -22043,7 +22043,7 @@ media file that hasn't yet been run through the same toolkit.
 ## Phase 353 -- is the 14x14 rabbit grid an enlarged crop of the page's own QR code? Negative (2026-08-21)
 
 **Question:** the Stage-0 page (`docs/img/gsmg_puzzle_stage1.png`) contains
-two black/white grid-like structures: the 14x14 `follow_the_white_rabbit.png`
+two black/white grid-like structures: the 14x14 `assets/phase0-assets/follow_the_white_rabbit.png`
 grid (spiral-decodes to `gsmg.io/theseedisplanted`, Phase-verified in
 `grid_spiral.py`) and, in the same page's footer, a real embedded QR code
 (version 4, 33x33 modules, clean decode to the visible blockchain.com prize
@@ -22055,7 +22055,7 @@ derived from the other?
 **Frozen inputs:** `docs/img/gsmg_puzzle_stage1.png` (sha256
 `38125bbd...`, same file Phase 73 pinned) and `docs/img/gsmg_rabbit_hint.png`
 (sha256 `5e8d84b8...`, byte-identical to the community-fork/mirror copy of
-`follow_the_white_rabbit.png`). The QR's real module matrix -- not a
+`assets/phase0-assets/follow_the_white_rabbit.png`). The QR's real module matrix -- not a
 freshly-generated QR -- is extracted directly from the source PNG via
 OpenCV rectification/thresholding (547 of 1,089 modules black). The grid's
 per-cell colors are taken from `grid_spiral.py`'s existing majority-color
@@ -22383,7 +22383,7 @@ plus exact byte verification; self-test now pins all twelve source-image copies.
 
 **Result:** 129 rasters received byte-exact search; 35 flat/lossless rasters
 also received full palette-remapped/symmetry search. **36 total hits in exactly
-three files:** twelve canonical module copies in `puzzle.png`, the same twelve
+three files:** twelve canonical module copies in `assets/phase0-assets/puzzle.png`, the same twelve
 in byte-identical `docs/img/gsmg_puzzle_stage1.png`, and twelve in this project's
 derived `gsmg_puzzle_stage1_383838_highlighted_red.png`, which leaves those QR
 pixels unchanged. Every hit is byte-exact `(255,255,255)/(250,250,250)` in the
@@ -22638,7 +22638,7 @@ uniform windows.
 lossless rasters also received equality-partition remap search. **144 total
 hits in exactly three files**, distributed identically in each: variant counts
 `12,3,6,12,3,12`, totaling the expected 48 patches across three finder eyes.
-The files are `puzzle.png`, byte-identical
+The files are `assets/phase0-assets/puzzle.png`, byte-identical
 `docs/img/gsmg_puzzle_stage1.png`, and the later derived
 `docs/img/gsmg_puzzle_stage1_383838_highlighted_red.png`, which preserves the
 ring bytes. Every hit is byte-exact and in its source orientation. **Zero

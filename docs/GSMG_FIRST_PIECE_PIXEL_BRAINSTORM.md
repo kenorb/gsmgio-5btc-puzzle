@@ -2,7 +2,7 @@
 
 **Date**: 2026-08-09  
 **Status**: Fully dispositioned through Phase 251
-**Objective**: Explore imaginative, structural, and cross-phase hypotheses connecting the **24 yellow/blue color pixels**, the **#FEFEFE anomaly**, and **574061** from the first image (`puzzle.png` / Stage 0) to downstream puzzle phases.
+**Objective**: Explore imaginative, structural, and cross-phase hypotheses connecting the **24 yellow/blue color pixels**, the **#FEFEFE anomaly**, and **574061** from the first image (`assets/phase0-assets/puzzle.png` / Stage 0) to downstream puzzle phases.
 
 ---
 

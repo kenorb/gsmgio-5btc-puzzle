@@ -102,7 +102,7 @@ document's own two non-excluded provenance classes exactly:
     shares an identical Adobe XMP export batch timestamp with
     `favicon_small.png` ("confirming they're from the same branding
     export batch").
-  - `docs/img/gsmg_puzzle_stage1.png` (== `puzzle.png`) -- present
+  - `docs/img/gsmg_puzzle_stage1.png` (== `assets/phase0-assets/puzzle.png`) -- present
     unchanged in this repo since 2020-04-25 (commit `c4b6a20`) and
     byte-identical to a 2025-05-20 Wayback capture of
     `beta.gsmg.io/puzzle` (FINDINGS.md, on-chain/DNS forensics phase).

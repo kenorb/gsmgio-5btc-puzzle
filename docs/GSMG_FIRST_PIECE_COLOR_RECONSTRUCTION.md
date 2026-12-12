@@ -32,7 +32,7 @@ creator's later ordered token `yellowblueprime`.
 - SHA-256:
   `5e8d84b88f8f829428df5d2a8bf36c7268346f169b799ac7570b6223990d204f`
 - The embedded grid is byte-identical to the independently mirrored
-  `follow_the_white_rabbit.png`.
+  `assets/phase0-assets/follow_the_white_rabbit.png`.
 
 The reading order was not selected for primality. It was already fixed by the
 independently verified Stage-0 solution: top-left start, counter-clockwise

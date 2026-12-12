@@ -2,7 +2,7 @@
 """Verify the structural claims gathered in the 2026-12-10 sweeps.
 
 Subcommands (default: all):
-  census    colour census of puzzle.png + spiral decode (BESCLLC counts)
+  census    colour census of assets/phase0-assets/puzzle.png + spiral decode (BESCLLC counts)
   bifid     reconstruct the Bifid output, the 256-symbol object, the 29 dropped letters
   yinyang   the five arithmetic claims (spiral colour sequence, 484/479,
             zero-5 balance, Architect offset 479 = PRIVATEKEY, Fresco, XOR)
@@ -42,7 +42,7 @@ def p2pkh(key32, compressed=True):
     while n: n, r = divmod(n, 58); s = a[r] + s
     return "1" + s
 
-def census(puzzle_png="puzzle.png"):
+def census(puzzle_png="assets/phase0-assets/puzzle.png"):
     from PIL import Image
     img = Image.open(puzzle_png).convert("RGB")
     S = img.size[0]  # the grid is the top square region

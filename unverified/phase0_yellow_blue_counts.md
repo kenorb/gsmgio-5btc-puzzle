@@ -9,7 +9,7 @@ The two numbers are the cell counts, 9 and 15, and they supply a new input to `y
 
 ## observation
 
-Sampling `puzzle.png` on the 14x14 grid gives 9 yellow cells and 15 blue, 24 in total.
+Sampling `assets/phase0-assets/puzzle.png` on the 14x14 grid gives 9 yellow cells and 15 blue, 24 in total.
 
 Under the counter-clockwise inward spiral used in Phase 0, numbering from 0, all 24 coloured cells land
 on indices congruent to 7 mod 8. Those are exactly the last bit of each of the 24 bytes.

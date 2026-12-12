@@ -23,7 +23,7 @@ surveyed forks stay registered as remotes to preserve provenance:
 | `halbgott29a` | merged | `findings-update-2026-11` — session findings, oracle validation, negatives |
 | `Naddiseo` | merged | 2026-07-12 hints, `unverified/11110.md`, `ANALYSIS.md`, `MISSING_INFO.md`, `reports/` |
 | `hossein2002426` | merged | Salphaseion probes (`results/`, `research/`, `scripts/`); their README rewrite was preserved as `salphaseion-decode-notes-hossein.md` |
-| `sebasa` | merged | Salphaseion decoding info, `spectogram.png`, `follow_the_white_rabbit.png`, `bruteforce/` kit |
+| `sebasa` | merged | Salphaseion decoding info, `assets/decentraland-assets/spectogram.png`, `assets/phase0-assets/follow_the_white_rabbit.png`, `bruteforce/` kit |
 | `consigcody94` | merged | verified-chain research doc; `GAP_ANALYSIS.md` came from one of its `claude/` branches |
 | `rutherlesprojetos-bit` | merged | password tests; the November 2025 batch of Portuguese docs (`RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`, `INDEX.md`) |
 | `nathansenn`, `loureed691`, `hethsnow`, `Bradferd247`, `giorgos3215` | contained | their content already arrived via the merges above (`docs/GSMG_SALPHASEION_COSMIC_CRACKING_ATTEMPTS.md` came from a nathansenn `claude/` branch; `SOLUTION.md`/`QUICKREF.md` from a loureed691 `copilot/` branch); no separate merge was needed |
@@ -39,7 +39,7 @@ surveyed forks stay registered as remotes to preserve provenance:
   claim survives only as a refuted record in `GAP_ANALYSIS.md` (which presents it as
   "SOLVED" — see the warning at the top of that file).
 - **Restored:** the hint-image deletions two forks made (`hints/` remains complete).
-  The follow-up cleanup also restored `puzzle.png` (the challenge's own grid/rabbit/QR
+  The follow-up cleanup also restored `assets/phase0-assets/puzzle.png` (the challenge's own grid/rabbit/QR
   image) and its README reference, which kenorb's text-inlining commit had removed.
 - **Preserved with attribution:** hossein2002426's README rewrite became
   `salphaseion-decode-notes-hossein.md` instead of replacing the aggregator README.

@@ -1,4 +1,4 @@
-# GSMG First-Piece — the image record (`puzzle.png`)
+# GSMG First-Piece — the image record (`assets/phase0-assets/puzzle.png`)
 
 The family root for the puzzle's main image: identity, structure, every
 code it hides (with the verification status), the audit index, and the open
@@ -13,7 +13,7 @@ pages — this file is the single entry point.
 | Size | 29,931 bytes |
 | SHA-256 | `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830` |
 | PNG chunks | `IHDR, sRGB, gAMA, pHYs, IDAT, IEND` — no tEXt/EXIF, no palette (color type 6, RGBA), all CRCs valid, **0 bytes after IEND** |
-| Canonical copies | the repo root `puzzle.png` (restored to the authenticated bytes 2026-12-11), the live `https://gsmg.io/puzzle` fetch (**byte-identical**, the site still serves the original), and the audit's authenticated Stage-0 copy |
+| Canonical copies | the repo root `assets/phase0-assets/puzzle.png` (restored to the authenticated bytes 2026-12-11), the live `https://gsmg.io/puzzle` fetch (**byte-identical**, the site still serves the original), and the audit's authenticated Stage-0 copy |
 | Derivatives (not canonical) | the ImgBot re-compression (22,774 B, git `e00d1f2`), the 2025-12-22 ImageMagick re-encode (carries `tEXt` date stamps) — both visually identical, neither is evidence |
 | Companion asset | the 350×350 rabbit-grid asset, SHA-256 `5e8d84b8…` (used by the first-piece reconstruction) |
 
@@ -177,7 +177,7 @@ u64 at 2⁶⁴ — split-count for bigger spaces).
 drawing's lower body ends abruptly at row ~8.6 where the black cell regions
 begin — the belly/feet continue **behind** the black cells and are hidden in
 every copy. Searched for a full-shape instance (2026-12-11): the 350×350
-`follow_the_white_rabbit.png` asset (the clean grid — carries the SAME
+`assets/phase0-assets/follow_the_white_rabbit.png` asset (the clean grid — carries the SAME
 clipped rabbit at 25 px scale, bbox x 150–229, y 150–214), the site's CDX
 (no rabbit asset besides the clean grid), the 35 app.js builds (only the
 emoji table + the `/img/follow_the_white_rabbit.png` reference — no embedded

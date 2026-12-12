@@ -88,7 +88,7 @@ Message **73787**, E, proposes concatenating:
 FFFFFFFF 000000FF 3F48CCFF FFF200FF FEFEFEFF ED1C24FF F5F5F5FF ????????
 ```
 
-All seven colors exist in the authenticated `puzzle.png`; they are precisely
+All seven colors exist in the authenticated `assets/phase0-assets/puzzle.png`; they are precisely
 its seven most frequent RGBA values. Their pixel counts are saved in the
 replay record. The whole image actually contains 453 distinct values, so
 "seven main colors" is a selection of dominant flat colors, not the complete

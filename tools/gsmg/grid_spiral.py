@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage-0 grid (follow_the_white_rabbit.png) spiral decode + blue/yellow characterization.
+"""Stage-0 grid (assets/phase0-assets/follow_the_white_rabbit.png) spiral decode + blue/yellow characterization.
 
 Verified 2026-07-13: the counterclockwise spiral from the top-left corner (README's
 documented reading order) reproduces "gsmg.io/theseedisplanted" exactly when black/blue
@@ -23,7 +23,7 @@ DEFAULT_IMG_PATH = (
     / "projects"
     / "gsmg-site-mirror"
     / "img"
-    / "follow_the_white_rabbit.png"
+    / "assets/phase0-assets/follow_the_white_rabbit.png"
 )
 
 BLACK, WHITE, BLUE, YELLOW, FEFE = (0, 0, 0), (255, 255, 255), (63, 72, 204), (255, 242, 0), (254, 254, 254)
@@ -87,7 +87,7 @@ if __name__ == "__main__":
         "--image",
         type=Path,
         default=DEFAULT_IMG_PATH,
-        help=f"path to follow_the_white_rabbit.png (default: {DEFAULT_IMG_PATH})",
+        help=f"path to assets/phase0-assets/follow_the_white_rabbit.png (default: {DEFAULT_IMG_PATH})",
     )
     args = parser.parse_args()
     grid, coords, bits, chars = decode(args.image)

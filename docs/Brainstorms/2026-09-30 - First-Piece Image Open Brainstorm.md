@@ -6,7 +6,7 @@ This is an idea notebook, not a findings phase. No new decoding, statistical tes
 
 ## Which image?
 
-I inspected the full [hosted PNG](../../puzzle.png), its [grid crop](../img/gsmg_rabbit_hint.png), and the [original Telegram JPEG](../img/gsmg_stage0_original_telegram.jpg).
+I inspected the full [hosted PNG](../../assets/phase0-assets/puzzle.png), its [grid crop](../img/gsmg_rabbit_hint.png), and the [original Telegram JPEG](../img/gsmg_stage0_original_telegram.jpg).
 
 The JPEG was attached to creator message 28507 on 2019-04-19. The later PNG has the same visible grid, rabbit, banner, QR code, and prize address. The files differ in format and resolution; that does **not** establish that the creator intentionally changed the puzzle. Pending clarification, the PNG is the “later variant” used in this notebook. A separately posted creator revision would deserve its own comparison. The `_edited.png` rabbit image in the repository is a solver drawing, not an authenticated creator revision. Sources: [Phase 137](../../tools/gsmg/findings/P00137.md), [Phase 157](../../tools/gsmg/findings/P00157.md).
 

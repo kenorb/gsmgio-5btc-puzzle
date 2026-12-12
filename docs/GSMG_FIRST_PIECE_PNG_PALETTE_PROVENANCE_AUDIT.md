@@ -52,7 +52,7 @@ Their dimensions and hashes are:
 | Full Stage-0 PNG | 1048×1556 | `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830` |
 | Rabbit asset | 350×350 | `5e8d84b88f8f829428df5d2a8bf36c7268346f169b799ac7570b6223990d204f` |
 
-The repository-root `puzzle.png` is byte-for-byte identical to the full
+The repository-root `assets/phase0-assets/puzzle.png` is byte-for-byte identical to the full
 Stage-0 copy.
 
 ## Consequence for palette indexing

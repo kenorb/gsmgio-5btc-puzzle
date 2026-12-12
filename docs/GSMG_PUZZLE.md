@@ -157,7 +157,7 @@ returned this raw PNG for directly — but the mirror fetch failed on it
 `puzzle/index.html`/`puzzle/stage5.html` from the *uppercase* `/Puzzle` Vue-rendered
 sub-pages — can't have a file and a directory with the same name). So
 `localhost:8080/puzzle/` only ever shows the Vue-app shell, which embeds just the small
-350×350 `follow_the_white_rabbit.png` (grid only, no red bar/QR/branding) — not the
+350×350 `assets/phase0-assets/follow_the_white_rabbit.png` (grid only, no red bar/QR/branding) — not the
 real server-generated image. Copied the genuine asset in from the community fork's own
 repo checkout (`gsmgio-5btc-puzzle/puzzle.png`, verified identical dimensions/content)
 to `puzzle_raw.png` so it's actually viewable locally.
@@ -181,7 +181,7 @@ misleading `.html` name.
 
 **Update (2026-08-24, post-Phase-329 restoration) — the `/Puzzle` behavior above is now
 stale.** Live-checked case sensitivity on the restored domain: the exact lowercase
-`gsmg.io/puzzle` still returns the raw PNG directly (byte-identical to `puzzle.png` in
+`gsmg.io/puzzle` still returns the raw PNG directly (byte-identical to `assets/phase0-assets/puzzle.png` in
 this repo, unchanged since 2020), but every other casing (`/Puzzle`, `/PUZZLE`, `/PuZzLe`)
 now serves real static HTML — a "GSMG MEGANIGMA || 5 BTC" card embedding
 `img/follow_the_white_rabbit.png` — not the generic Vue-app shell this section describes.
@@ -191,7 +191,7 @@ re-verified stable across two fetches). Not the same content the July mirror cap
 this route (`gsmg-site-mirror/puzzle/index.html`, the generic shell, SHA-256
 `e27e53ddafb4f2b585f12b21fbe5c9ecfb39a2f484d8cc147e83fffc1beac5bb`) — this is
 post-restoration-only content, previously unsaved anywhere in this repo. No new puzzle
-fact: it names the same already-known `follow_the_white_rabbit.png` asset and title this
+fact: it names the same already-known `assets/phase0-assets/follow_the_white_rabbit.png` asset and title this
 project already tracks, just via a real static page instead of a client-rendered shell.
 
 ---
@@ -454,7 +454,7 @@ oracle. **0 hits either way.**
 
 **Update (2026-07-04, same day): independent image forensic audit also came back
 clean.** The fork's "no steganography" claim was only ever made about the earlier-
-stage images (`puzzle.png`, `theseedisplanted.png`) — never explicitly re-checked for
+stage images (`assets/phase0-assets/puzzle.png`, `theseedisplanted.png`) — never explicitly re-checked for
 the Cosmic-Duality-era ones. Pulled all six puzzle images fresh and audited them
 directly: full PNG chunk walk + CRC check, trailing-bytes-after-IEND, text/EXIF
 chunk dump, and R-channel LSB check. Clean across the board — no hidden data
@@ -462,7 +462,7 @@ anywhere. Turns out `SalPhaselonCosmicDuality.png`, `phase2.png`, and `phase3.pn
 are literal **browser screenshots of the puzzle's own webpages** (URL bar visible in
 each) — there's nothing encoded in them to find, because everything they show is
 already plaintext, already transcribed. This also explains why their color palettes
-looked nothing like `puzzle.png`'s (which genuinely does use a small set of pure
+looked nothing like `assets/phase0-assets/puzzle.png`'s (which genuinely does use a small set of pure
 blue/yellow pixels for its spiral-read binary counter — confirmed by contrast).
 
 **Update (2026-07-04, continued): checked for genuine recent progress and read every
@@ -1020,7 +1020,7 @@ content-extracted this way — a possible next step if this angle is revisited.
 **Update (2026-07-12, continued): "yin-yang = the puzzle looping back to phase 0"
 hypothesis — the real connection already exists and is already tested; the specific
 untested sub-idea (a hidden 3rd color channel) doesn't hold up on inspection.**
-`follow_the_white_rabbit.png`'s black/white channel decodes to `theseedisplanted`
+`assets/phase0-assets/follow_the_white_rabbit.png`'s black/white channel decodes to `theseedisplanted`
 (phase 1's URL). Its blue/yellow squares are commonly *associated* with the keyword
 `yellowblueprime` (first of the four chained keywords ending in `...yinyang...`), and a
 community member independently stated the parallel ("since theseedisplanted was solved
@@ -1042,7 +1042,7 @@ the full 677,810-test sweep. All negative regardless.
 
 **Update (2026-07-13): exact characterization of the blue/yellow diagonal placement —
 confirmed precisely, but the fine-grained selection rule stays unresolved.** Extracted
-the actual 14×14 color grid from `follow_the_white_rabbit.png` and confirmed: **all 24
+the actual 14×14 color grid from `assets/phase0-assets/follow_the_white_rabbit.png` and confirmed: **all 24
 blue/yellow cells satisfy `(row − col) ≡ 3 (mod 4)`, with zero exceptions** — one
 specific diagonal family out of 4 possible, more precise than any existing chat
 reference (closest: a 2024-11-14 message tracing a spiral-step-7 path that "hits yellow
@@ -1163,7 +1163,7 @@ resolved. The literal string `fefe` is already in `chat_mined_words.txt`, part o
 nearly every curated sweep run this session — already tested against both targets,
 negative.
 
-**Update (2026-07-12, continued): the full `puzzle.png` (grid + red bar + QR code +
+**Update (2026-07-12, continued): the full `assets/phase0-assets/puzzle.png` (grid + red bar + QR code +
 branding, 1048×1556 — the actual `gsmg.io/puzzle` raw image, recovered from the
 community fork's repo and copied into the local mirror as `puzzle_raw.png`) — the red
 bar and the QR code, both checked, both clean.**

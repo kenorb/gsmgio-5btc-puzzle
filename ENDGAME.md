@@ -40,7 +40,7 @@ dbbi = dbbibfbhccbegbihabebeihbeggegebebbgehhebhhfbabfdhbeffcdbbfcccgbfbeeggecbe
 faed = faedggeedfcbdabhhggcadcfeddgfdgbgigaaedggiafaecghggcd… (570)
 ```
 
-**Phase 0 matrix** (`follow_the_white_rabbit.png`, 14×14, 350 px; the `/puzzle` page is the PNG
+**Phase 0 matrix** (`assets/phase0-assets/follow_the_white_rabbit.png`, 14×14, 350 px; the `/puzzle` page is the PNG
 1048×1556 with the matrix, a red band, the logo, the address QR and the banner text): 101 ones;
 read in counterclockwise spiral from (0,0) it gives `gsmg.io/theseedisplanted`. Exactly five
 colors: black, white, blue `#3F48CC` (15 cells), yellow `#FFF200` (9) and **one whole cell**

@@ -198,7 +198,7 @@ or showing a successful authenticated transition.
 
 The substantive files are accounted for:
 
-- `puzzle.png` has SHA-256
+- `assets/phase0-assets/puzzle.png` has SHA-256
   `38125bbdf1ea58b9b30b075bc6bf71e4089d04bba37098317e47097e2f2a1830`,
   byte-identical to `docs/img/gsmg_puzzle_stage1.png`;
 - `Cosmic (1).txt` is Denis's 280,718-character OCR with errors, already known

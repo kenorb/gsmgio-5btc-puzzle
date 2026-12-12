@@ -964,7 +964,7 @@ value**.
 
 ### The image has four colours, not two
 
-Sampling `puzzle.png` at the 14×14 cell centres (the file is 1048×1556, so the
+Sampling `assets/phase0-assets/puzzle.png` at the 14×14 cell centres (the file is 1048×1556, so the
 grid is the top square region — sampling the whole image gets the caption too):
 
     BLACK  x87     WHITE  x85     BLUE  x15     YELLOW  x9

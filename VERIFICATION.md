@@ -9,7 +9,7 @@ oracle used is the catalog's certified `tools/oracle.py` (selftest passed
 
 Claim: yellow=9, blue=15 → primes≤9 sum 17, primes≤15 sum 41 → `(-41,-17)`.
 
-- Colour census (centre-sampled 14×14 cell centres of `puzzle.png`,
+- Colour census (centre-sampled 14×14 cell centres of `assets/phase0-assets/puzzle.png`,
   1048×1556, top square region): **BLACK 87 / WHITE 85 / BLUE 15 / YELLOW 9**
   — exact match to BESCLLC's counts. (The #106 majority-colour audit's
   86/86 differs only on the rabbit-overlap cell, row 8 col 7 1-based.)
@@ -44,7 +44,7 @@ Yellow-sum coincidence is the strongest single fact; whether it is design or
 the ~1/1539 look-elsewhere effect of a fitted reading is exactly the
 author's fitted-vs-authenticated distinction. Their associated claim of a
 **second door branching from the first image** (creator stated 5×, pointing
-at `follow_the_white_rabbit.png`) is the actionable part.
+at `assets/phase0-assets/follow_the_white_rabbit.png`) is the actionable part.
 
 ## 3. The #128 MD5 chain — REPRODUCED END TO END; both 80-byte locks OPEN
 
@@ -182,16 +182,16 @@ verified constructions is a fresh, cheap family.
 
 ## 8. The two-grid structure — the rabbit overlay decoded (2026-12-10)
 
-`follow_the_white_rabbit.png` (350×350 = **14×14 grid of 25-px cells**, the
-same format as `puzzle.png`) is the **second layer** the chat theorized
+`assets/phase0-assets/follow_the_white_rabbit.png` (350×350 = **14×14 grid of 25-px cells**, the
+same format as `assets/phase0-assets/puzzle.png`) is the **second layer** the chat theorized
 ("colors and url can be created separately", transcript #81900):
 
 - Cell census: K86 / W85 / **B15 / Y9** (the same colour signal as
-  `puzzle.png`) + **one off-white cell (254,254,254) at (7,4)**.
+  `assets/phase0-assets/puzzle.png`) + **one off-white cell (254,254,254) at (7,4)**.
 - The spiral decode (down-first, K/B=1, W/Y=0) gives the **same URL**
   (`gsmg.io/theseedisplanted`) — but the tail differs: **`0000` here vs
-  `0100` in puzzle.png**.
-- The grids differ in exactly **2 cells**: (7,6) — puzzle.png BLACK →
+  `0100` in assets/phase0-assets/puzzle.png**.
+- The grids differ in exactly **2 cells**: (7,6) — assets/phase0-assets/puzzle.png BLACK →
   rabbit.png WHITE (the rabbit drawing covers it), and (7,4) — WHITE →
   off-white (the marker).
 - **The rabbit block (2×2 at rows 6–7 × cols 6–7) sits exactly on the URL's
@@ -228,7 +228,7 @@ creator's own compiled hint files:
   interleaved (a comparison document for the phase 3.2.1 text).
 - **`moretest.py`** — the letters→primes mapping (a→2 … i→23, o→47); tested
   as a prime-digit reading of S570/S91/obj256: 36 pairs, 0 matches.
-- **`puzzle.xcf`** — Ash's GIMP layered edit of `puzzle.png` (Nov 2024);
+- **`puzzle.xcf`** — Ash's GIMP layered edit of `assets/phase0-assets/puzzle.png` (Nov 2024);
   **`blueyellow.cpp`** — barrystyle's bit arrays of the yellow/blue cells;
   **`tune_91.midi`** — the S91-as-melody lead (S570's non-melodic verdict,
   AppleLamps v54, does not automatically extend to S91); **`4E`/`4E.zlib`/
@@ -1011,7 +1011,7 @@ the entangled sub-routes (F5's prime-residual toolchain) and any NEW vocabulary
 the mirrored JS:
 
 - **lsb.js 4-mask image decoding**: masks 1/2/3 over RGBA planes of every
-  puzzle image (Puzzle_full, follow_the_white_rabbit, the archive puzzle.png,
+  puzzle image (Puzzle_full, follow_the_white_rabbit, the archive assets/phase0-assets/puzzle.png,
   the eight tiles) — only the uniform-region noise class (mask-3 "printable"
   reads are the tile colours themselves: white = 0xff, red-base = 0x43).
   Independently confirms the concurrent session's 396-form pass (research-page

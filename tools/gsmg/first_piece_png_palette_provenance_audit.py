@@ -17,7 +17,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FULL_IMAGE = REPO_ROOT / "doc" / "img" / "gsmg_puzzle_stage1.png"
-ROOT_COPY = REPO_ROOT / "puzzle.png"
+ROOT_COPY = REPO_ROOT / "assets/phase0-assets/puzzle.png"
 RABBIT_IMAGE = REPO_ROOT / "doc" / "img" / "gsmg_rabbit_hint.png"
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
