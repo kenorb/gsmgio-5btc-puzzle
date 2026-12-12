@@ -1,6 +1,10 @@
 # Unverified Solutions
 
-This folder contains a list of currently unverified, or unverifiable, solutions to sections of the puzzle. If you have one, please add a new file to this repository and then link it in this readme. Maybe we can keep track of approaches that don't work, or that have potential. Please use .md, .ipynb, and/or a separate subfolder.
+This folder contains a list of currently unverified, or unverifiable, solutions to sections of the puzzle. If you have one, please add a new file to this repository and then link it in this readme.
+
+> **Intake rules:** see [`AGENTS.md`](AGENTS.md) in this directory — new entries state their
+> verification status, the table below is the status of record, and an entry that verifies
+> against the escrow or the certified oracle graduates into the audited record (`docs/`). Maybe we can keep track of approaches that don't work, or that have potential. Please use .md, .ipynb, and/or a separate subfolder.
 
 
 | Solution Name | Phase | Link | Description |
