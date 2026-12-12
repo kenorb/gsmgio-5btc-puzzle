@@ -1065,3 +1065,117 @@ English); no hint content. The "tiny nudge" modality hunt: the voice notes are
 now transcribed and mined like any text — **no creator-voice audio exists in
 the export** (consistent with §5's finding that the creator never posted an
 attachment).
+
+## 33. The GSMG-CLEAN sync — the third door RETRACTED, and the corpus adjudicated (2026-12-11)
+
+The `GSMG-CLEAN` clone (15 research docs, 470 MB) was read end to end and synced
+against this repository. One adjudication outranks everything else in it.
+
+### 33a. RETRACTED: `1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9` is NOT a puzzle door
+
+The address we have treated as "the third door" — the top open lead, "an exact
+offline oracle", creator-planted 2020-04-07 — is the **tip address of a
+kangaroo/vanitygen tool**:
+
+- The tool's own banner, posted in chat 2025-08-13 (transcript line 131895):
+  `[# Pollard-kangaroo PrivKey Recovery Tool #] … [# Tips: 1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9 #]`
+  ("based on engine of VanitySearch 1.15").
+- **Source-verified**: `keyjoke/vs-kangaroo-hybrid` `main.cpp` line 455 prints
+  `[# Tips: 1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9 #]` — the repo is a fork chain
+  (Telariust/vs-kangaroo ← JeanLucPons/VanitySearch).
+- A 2024 chat line says it plainly: "1NULY7… donation to vanitygen repo".
+- GSMG-CLEAN 05 §4 concurs: "#5241 is Saber's post; #47068/#56452 identify a
+  kangaroo-tool tip address."
+
+**Consequence**: the 2020-04-07 funding from the creator's vanity wallet was the
+creator **tipping the tool author** — consistent with the creator using
+VanitySearch-family tooling for the `1GSMG1` vanity prefix. There is no puzzle
+preimage to find; the "exact offline oracle" lead dissolves. The following are
+retracted or reframed: the research page's lead 1, `BLOCKCHAIN.md` §8's "third
+door" framing, `planted-addresses.csv`'s `open` row, and every "third door"
+reference in the timelines. The remaining open surface after this retraction:
+the interpretation/route from the opened plaintexts, the two-keys combine, and
+the yin-yang/next-phase question.
+
+### 33b. The other GSMG-CLEAN adjudications and gaps filled
+
+- **The SalPhaseIon layout, exact** (01 §6): `[0:91]` DBBI · `[91:195]`
+  matrixsumlist · `[195:765]` FAED · `z` · `[766:829]` lastwords · `z` ·
+  `[830:859]` thispassword · `z` · `[860:895]` shabef+ourfirsthintisyourlastcommand ·
+  `[895:959]` b64 line 1 · `[959:999]` enter · `[999:1063]` b64 line 2 ·
+  `[1063:1075]` shabefanstoo. **The `z` at position 895 belongs to the
+  ciphertext**; the circulated 127-char copy that drops it can never decrypt.
+  Textarea 2 is ONE cosmic blob (1,792 b64 chars) — "14 blobs" is wrong.
+- **The locked-envelope table** (01 §8): Terminal salt `b45a5e3d…` (96/80 B, sha
+  `291dfd6f…`), SalPhaseIon short `3ab58534…` (sha `9e2831e1…`), Cosmic
+  `2d3f6fe0…` (1,344/1,328 B, sha `b1895055…`). **The Terminal envelope was in
+  chat 2020-05-09 13:44 UTC — ~30 hours before block 630,000** — so its key
+  cannot come from the halving block. Creator #8569 (2023-06-10): "Correct."
+  (Terminal not decrypted), "No." (not where the salph hint is), "Can't say"
+  (X2SH).
+- **The poster census** (01 §1): black 86, white 85, blue 15, yellow 9,
+  `#fefefe` 1; the `#fefefe` cell = spiral index 163, holding bit 3 of byte 20
+  (the `n` of "planted"; flipping gives `pla~ted`); the coloured cells sit on
+  bit 7 of their characters (blue = odd code); the low bits spell `F73D92`;
+  the QR is a stock encoding of the blockchain.com address URL (all
+  Reed-Solomon syndromes 0, no stego); the 4 centre cells (spiral 192–195) are
+  surplus; the rabbit covers 7 cells.
+- **The Architect text, exact** (01 §5a): 1,539 letters; `PRIVATEKEY` at
+  [479, 1238] (letters-only indexing; 480 in the 1,544-char form — always use
+  letters-only); the speech contains **no `CHOICE`** (the film has five) — so
+  "last words before archi choice" cannot point at a literal CHOICE; the
+  change list (One→YOU, source→SOURCE CODES, program→PRIME BASICS, the 23/16/7
+  re-key, added HOPEFULLY/ACTUAL PRIVATE KEY/BRUTE FORCING/WISE MAN
+  ABOVE/HUNDRED FOURTY/CIAO BELLA; UNBALANCED EQUATION is in the film).
+- **The checkerboard key tail is assumed** (01 §5b): the 149 digits never use
+  cell 10 or cells 44–49 — the `. / J Q Z X W` tail is unproven (both `.` and
+  `/` decode identically).
+- **The L5 lead** (03 §2): DBBI's `bg` tokenisation (64 tokens / 16 codes) has
+  the shape of a sha256 hex digest's repeat pattern — if DBBI *is* a
+  substituted digest, the correct answer checks itself against DBBI with no
+  envelope (chance ≈ 2⁻¹⁰⁰ per candidate; the exact gate is 2⁻²¹¹·⁷). The
+  backcheck over every string ever tried (16.8 M strings, 1.1 × 10⁹ digest
+  checks, 8/8 controls) gave **0 matches** — a real null for exactly those
+  strings.
+- **The "unforeseen hint" identified** (09 §1): #5966/#5969 (2021-03-01) —
+  "You are at the prime part already???" / "Oh wait, shouldn't have said that.
+  That might have been a hint 🤔." — with #6514 "Hush hush" pointing back to
+  the colour poem #1710. Corroborated by #8446's stream order
+  (yellowblueprimes → matrixsumlist) and #8000/#8330.
+- **The straddle wordplay** (12 §2): "Raising the stakes without extra chances
+  of winning" = a poker **straddle** — the wordplay that names the straddling
+  checkerboard, which actually decodes the adjacent 149 digits. The older
+  "never consumed by anything" claim is too strong.
+- **The closed-system statements** (15): #9607 (2023-08-06, replying to "is
+  there another URL… otherwise brute force?"): **"No need. You have all the
+  info."**; #16624 (2023-11-24): internet still required? **"Nope."** —
+  personal biography, new URLs, missing media and new hints are ruled out as
+  required inputs.
+- **The Dutch-lens corrections** (07): "price" = *prijs* = **prize** (throughout);
+  "the better half" = his **partner** (the marker address may still enjoy the
+  double meaning); the NOTES/music reading **weakened** (#66962 was a joke echo
+  of his own "NOTE:"); "bunny" = *proefkonijn* (test rabbit — the bot's testing
+  tier vocabulary); the Dutch forwards translated (the "welcome puzzle solved
+  within 2 hours" confirms the April-2019 start).
+- **The π(84)=23 correction** (14 M1): "23 prime cells" in DBBI's 84-cell parse
+  is arithmetic (π(84) = 23), not independent evidence — only the 16 b / 7 be
+  split and the parse's existence (0/20,000 shuffle controls) are evidence.
+- **The printable-filter pitfall** (01 §5, 11 §1): the phase-3.2 plaintext is
+  only ~60% printable — any sweep with a printable/ASCII gate would have
+  DISCARDED the correct result. The community's `aesdecodemultiprocessing v5.py`
+  bails on a non-printable first block: a real historical blind spot.
+- **The structural key-format audit** (15): 38,615 retained outputs → 463,290
+  unique valid scalars (raw32 both endians, hex64, base64-to-32, WIF-shaped,
+  198 explicit half checks) — 0 valid WIFs, 0 marker/prize matches: keys are
+  not already present in the recovered outputs.
+- **The dead-end ledger** (04): the scoped null tables (millions of trials per
+  family, with the weaker-null caveats — pre-Add.21 gates, the Base58Check bug,
+  printable/English/hex64/top-5 filters) are the reference for what has
+  actually been tried.
+- **The site-state facts** (01 §10): unknown paths return a 9-byte `Hello :-)`
+  404 (not a door); the 2026-09-12 root read "The lights are off. / Nine years
+  of chaos ended. One mystery remains. / Follow the white rabbit →"; Wayback
+  captures of made-up paths after July 2026 are placeholders.
+- **The next-move prediction** (01 §9): the halving pattern (blocks 630,001 →
+  840,725) suggests the next move around block 1,050,000 (~2028) — a guess
+  from the pattern.
