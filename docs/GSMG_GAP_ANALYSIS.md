@@ -1,4 +1,13 @@
-# GSMG.IO 5 BTC Puzzle - Comprehensive Gap Analysis
+# GSMG.IO 5 BTC Puzzle — Gap Analysis (merged)
+
+> **Provenance (2026-12-12):** this document merges two fork-era snapshots —
+> **GAP_ANALYSIS.md** (consigcody94 via agent, Dec 2025; the larger analysis,
+> kept verbatim below) and **MISSING_INFO.md** (Naddiseo, Dec 2025; its
+> unique items are in the appendix). Both predate the 2026-12-10/11
+> openings; the correction banners and the resolution status below carry the
+> current state. **The endgame state's source of truth is `ENDGAME.md`**;
+> the negatives ledger is the catalog's `analysis/tested.md`; the fork map
+> is `FORKS.md`.
 
 > **⚠️ Correction (2026-12-10):** the "SalPhaselon 7 Passwords (SOLVED)" section below and
 > the "Derived Key" `a795de11…` are **not a result**. The test recorded in
@@ -12,6 +21,25 @@
 > the seven-token XOR — `VERIFICATION.md` §3/§15/§32). The remaining gap is the
 > interpretation/route: how (any of) the opened plaintexts reaches a puzzle-owned address.
 > The VIC step is also solved (a 91-char plaintext; DBBI − VIC contains YOUWON).
+
+## Resolution status (2026-12-12)
+
+- **All three endgame AES blobs OPEN** (the reproduced MD5 chain —
+  `VERIFICATION.md` §3/§15/§32): the small SalPhaseIon blob = Chain1, the
+  phase-3.2.2 blob = Chain2, Cosmic = the seven-token XOR. The VIC step is
+  solved (the 91-char plaintext; DBBI − VIC contains YOUWON).
+- **No chain value reaches a puzzle-owned address** — the checkpoint keys
+  are solver-funded; the prize is untouched. The remaining gap is the
+  interpretation/route (the two-keys combine; the yin-yang/next-phase
+  question).
+- **GAP_ANALYSIS's "approaches NOT yet attempted" are largely since
+  attempted and closed** — see `ENDGAME.md`'s refuted table and the
+  catalog's `analysis/tested.md` (~400 M candidates across 17 families;
+  the EC aggregation, the KDF matrices, the LSB/stego audits, the XOR/combine
+  constructions, the app.js/site-source closure). The sections below are
+  the Dec 2025 plan, kept for the record.
+- **MISSING_INFO's items**: disposed item-by-item in the appendix at the
+  end of this document.
 
 **Analysis Date:** December 2025
 **Current Prize:** 2.5 BTC (was 5 BTC, halved May 2020)
@@ -590,3 +618,28 @@ The puzzle has been solved up to and including **Cosmic Duality decryption**, bu
 The most promising immediate avenue is analyzing the 1327-byte Cosmic Duality output, as it's the current "frontier" of the puzzle. The X 2 S H 4 Y 0 Q B 15 formula also remains partially unsolved and may be key to the next step.
 
 **Estimated remaining work:** Significant - potentially weeks to months of cryptanalysis.
+
+---
+
+## Appendix — MISSING_INFO.md's additional items (Naddiseo, Dec 2025; merged 2026-12-12)
+
+The absorbed MISSING_INFO.md catalog overlapped the sections above; these
+items were unique to it, with their status as of the merge:
+
+| Item | Status 2026-12-12 |
+|---|---|
+| The "Cosmic Duality blob discrepancy" (README vs the page image) | **resolved** — the image shows a corrupted transcription; the canonical bytes are `tools/gsmg/data.py`'s `COSMIC_BLOB_B64`. The corrupted copies are preserved in `assets/salphaseion-assets/cosmic_duality_{aes,blob}.txt` as fork history |
+| The colored letters in the SalPhaseIon grid | superseded by the 2026-12-11 tiles work: the eight tiles assemble to CAN YOU DIG IT; the off-colour layer is a sub-pixel antialiasing artifact (`VERIFICATION.md` §19/§21) |
+| *"_green_ came _back_"* (the phase-3 hint's underscore notation) | **still open** — no documented resolution; unexplained notation |
+| HASHTHETEXT — which text / which hash / where | the answer is established (the Decentraland audio); its uses appear in the recorded constructions; the creator: the coordinates *"won't help with finding the private key"* |
+| *"23 Ciphers, 16 Encryptions, 7 Passwords"* — the undocumented remainder | re-keyed: the achi analysis maps them to the Matrix's 23 individuals / 16 female / 7 male (`VERIFICATION.md` §22) — the numbers are the film's, not a cipher inventory |
+| The roses hint's "Yellow has a number and so does Blue" | the colour census: Blue 15 / Yellow 9; the prime-weighting gives 484/479 with three zeroing variants — underdetermined; the `yellowblueprimes` macro token is the authenticated fragment |
+| *"half and better half"* — split/multisig? | the prize is legacy P2PKH (not multisig); the creator-voice statement: **two private keys**; the derived checkpoint keys are solver-funded — the combine remains open |
+| The chess move (Rc6) — the only non-mate move? | verified as a right move in-thread (*"Rc6 is a right move… but not a solution of this stage"*) |
+| The 3-6-9 / 137 / π numerical motifs | the noise class — no selector, untested beyond spot hashes; not pursued |
+| The phase-3.2.1 "AES blob" with UNKNOWN password | **OPEN** — it is the phase-3.2.2 blob (Chain2 under the reproduced MD5 chain) |
+
+The MISSING_INFO summary table's HIGH priorities resolve as: the 3.2.2 blob
+OPEN; the blob discrepancy resolved; the tokens' blob-level usage known; the
+remaining ciphers re-keyed; the split mechanism = the two-keys combine
+(open). Its MEDIUM/LOW items are disposed above.
