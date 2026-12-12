@@ -1179,3 +1179,56 @@ the yin-yang/next-phase question.
 - **The next-move prediction** (01 §9): the halving pattern (blocks 630,001 →
   840,725) suggests the next move around block 1,050,000 (~2028) — a guess
   from the pattern.
+
+## 34. The DEEP_RESEARCH_REPORT adjudication + the creator-message catalog (2026-12-11)
+
+Two GSMG-CLEAN sources synced: `evidence/web_archive/DEEP_RESEARCH_REPORT_2026-09-12.md`
+(the web-archive deep research) and `telegram/sourcebooks/CREATOR_MESSAGES.md` (the
+complete creator-message catalog — 493 ID-anchored messages from both exports,
+2018-04 → 2026-09; the citation source for every creator statement in these records).
+
+### 34a. What the deep-research report establishes (stronger than our prior records)
+
+- **The Decentraland clue is recovered from a primary, content-addressed source**: the
+  Catalyst API returns the scene deployed at parcel −41,−17 on **2020-02-20T15:12:16Z**
+  (entity `QmRK2YoLei9wrxLvHUKisywobxEvczTicXepPxKLKzN51v`, owner
+  `0x5D801b2B…`, title "GSMG.io Puzzle piece"); all four objects (the entity JSON,
+  `bin/game.js`, `scene.json`, `sounds/puzzlepiece.mp3`) **recompute their advertised
+  CIDv0 hashes exactly** — stronger than any community mirror.
+- **The scene's original TypeScript is recovered from the inline source map**
+  (`01_01_game.ts`): a cube at (8,1,8), the AudioClip, a click-to-play-once handler,
+  nine boxes arranged as a question mark, the text "GSMG.IO / 5 BTC PUZZLE CHALLENGE".
+- **The deployment is tied to the creator**: his parcel screenshot (message #1743) has
+  a Unix time **19 min 41.8 s after** the Catalyst deployment; #1837 "Only −41,−17
+  matters".
+- **The MP3 frame anomaly is quantified and separated from interpretation**: frames
+  **4, 15, 131** are the three internal frames with header `fffbe240` and mode
+  extension 0, and the three highest L−R energies (0.0150/0.0182/0.0188 vs the next
+  ordinary 0.0077); a pinned 2021 community script independently isolates the same
+  three frames. **No second message is established** — the (4,15)/(131=32nd prime/S=32)
+  numeric pattern is a multiple-comparison-prone test lead only. The side-channel
+  periodicity (the strongest L−R lag 684 samples = 64.47 Hz, r = 0.936) characterizes
+  the engineered carrier of the visible spectrogram.
+- **The URL census is the largest**: 2,994 Wayback capture rows → 831 exact URL
+  strings across eight hosts; urlscan adds nine; **Certificate Transparency adds three
+  historical hosts** (`api.gsmg.io`, `api-staging.gsmg.io`, `openpgpkey.gsmg.io` — no
+  A/CNAME, no archived paths); 843 observed-or-inferred candidates total. On a fresh
+  GET test of the supplied 403 URLs: 19 × 200, 384 × 404 — and historical 200s include
+  arbitrary-path Vue fallbacks, so **a 200 capture is not proof a named page existed**.
+- **Only four routes have recovered puzzle-bearing evidence**: `/puzzle`,
+  `/theseedisplanted`, the choiceisanillusion route, the `89727c…` route;
+  `/phase1verification` is the verified POST target (its archived GET is the generic
+  shell).
+- The misinformation controls: genuine puzzle bodies distinguished from generic-shell
+  and parked-domain captures; the inventory is provenance-qualified.
+
+### 34b. The creator-message catalog (the ID anchors)
+
+`CREATOR_MESSAGES.md` anchors every creator statement used in these records:
+Hint 1's poem = **#1710**; the halving/second-door message = **#3923** (2020-05-11);
+the SalPhaseIon hints = **#6491/#6509/#6514** (2021-03-14/15) with the unforeseen
+"prime part" at **#5966/#5969** (2021-03-01); the 2023-02-23 binary = **#8446**; the
+Terminal Q&A = **#8566–#8569** (2023-06-10); the closed-system statements =
+**#9607** (2023-08-06, "No need. You have all the info.") and **#16624** (2023-11-24,
+"Nope."); the July 2026 session = #66549–#66976; the Decentraland screenshot = **#1743**
+and "Only −41,−17 matters" = **#1837**. Cite creator statements by these IDs.
