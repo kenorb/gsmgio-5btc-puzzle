@@ -19571,7 +19571,7 @@ Phase 79/111); `cb_common.py`'s `KDF_VARIANTS` + AES portion of
 `EXTENDED_CIPHER_VARIANTS` (4 KDF kinds x 3 AES key sizes = 12 variants); the
 4 tracked blobs (SALPH/COSMIC/P32TRAILING/URLBLOB).
 
-**Method:** Checked the sibling `../key-seeker` repo (a mature Rust+CUDA
+**Method:** Checked the key-seeker project (a mature Rust+CUDA tool, outside this repository)
 Bitcoin weak-key tool) for reusable GPU infrastructure -- it has no AES/KDF
 code at all (only secp256k1 EC math for a different problem), but its
 host-side Rust/CUDA scaffolding (cudarc wiring, build.rs nvcc pattern,
