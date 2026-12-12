@@ -15,6 +15,12 @@ here resolves under `tools/gsmg/` or `scripts/`.
 | `RESEARCH-INDEX.md` | the index of experiments — one row per `_work/<experiment>/REPORT.md`, with each report's exact coverage; being listed does not mean the whole family is excluded |
 | `ENDGAME.md` (root) | the single endgame report; this directory holds its per-question detail |
 | `GSMG_TELEGRAM_SUMMARY.md` / `GSMG_BITCOINTALK_SUMMARY.md` / `GSMG_REDDIT_SUMMARY.md` | the per-platform community-record maps (export chain, thread census, claims registers, negatives) |
+| `GSMG_SALPHASEION_CHALLENGE_SUMMARY.md` / `GSMG_SALPHASEION_COMPLETION_PLAN.md` | the SalPhaseIon stage map and the open-parts/completion plan (with the probe scripts) |
+| `GSMG_SALPHASEION_CHAIN_ROUTE_2026_07_12.md` | hossein2002426's reproducible dbbi/faed triangle route (a route claim, not a key) |
+| `GSMG_ENDGAME_CRYPTANALYSIS.md` | the endgame cryptanalysis (was the root `FINDINGS.md`) — distinct from `tools/gsmg/FINDINGS.md`, the phase-ledger |
+| `GSMG_GAP_ANALYSIS.md` | the merged fork-era gap snapshots (GAP_ANALYSIS + MISSING_INFO) with the resolution status |
+| `GSMG_SOLUTION_GUIDE_FORK.md` | the fork's phases-0–3.2 walkthrough (was the root `SOLUTION.md`) |
+| `GSMG_PUZZLE_WALKTHROUGH.canvas` / `GSMG_FRONTIER.canvas` | the two Obsidian canvases (converted into the root `FLOWS.md`; kept as the originals) |
 | `Brainstorms/` (171 files) | dated pre-registration worksheets (`YYYY-MM-DD - <topic>.md`) — scope frozen **before** any count/oracle run; the audit docs cite them as their protocol |
 | `evidence/` | machine-readable evidence packets and frozen result JSONs (e.g. `TELEGRAM_REVIEW_2026_11_17.json`, the P32 transaction graph, the spectrogram provenance) |
 | `history/` | the old chronological notebook (`ENDGAME_chronological_2026.md`) and dated notes — **frozen**: it preserves historically incompatible conclusions and is not updated; do not edit, cite with its scope caveats |
