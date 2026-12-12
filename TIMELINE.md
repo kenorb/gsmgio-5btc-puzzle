@@ -6,7 +6,7 @@ generated: 2026-12-11
 # GSMG.IO 5 BTC Puzzle — timeline
 
 > Living working document for this puzzle's effort. The frozen record is
-> [`GSMG.io-Puzzle.md`](GSMG.io-Puzzle.md); this file is the history + work log.
+> [`GSMG.io-Puzzle.md`](GSMG.io-Puzzle.md); the dated work log is the parent folder's `CHANGELOG.md`.
 
 ## Puzzle history (from the research record)
 
