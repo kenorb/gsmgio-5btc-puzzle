@@ -1,6 +1,6 @@
 ---
 source: GSMG.io-Puzzle.md
-generated: 2026-12-11
+generated: 2026-12-11 (last revised 2026-12-12)
 ---
 
 # GSMG.IO 5 BTC Puzzle — timeline
