@@ -660,14 +660,14 @@ a corrupted retelling and are **not** what the verified decryption produces. Fir
 
 | Stage | Result | Walkthrough |
 |---|---|---|
-| Phase 0 | the 14×14 pixel rabbit → `gsmg.io/theseedisplanted` | [phase0.ipynb](phase0.ipynb) |
-| Phase 1 | Logic's *The Warning* → `theflowerblossomsthroughwhatseemstobeaconcretesurface` | [phase1.ipynb](phase1.ipynb) |
-| Phase 2 | the 7 parts (`causality`+`Safenet`+`Luna`+`HSM`+`11110`+genesis hex+chess FEN) → `1a57c572…` | [phase2.ipynb](phase2.ipynb) |
-| Phase 3 | `jacquefresco`+`giveitjustonesecond`+`heisenbergsuncertaintyprinciple` → `250f3772…` | [phase3.ipynb](phase3.ipynb) |
-| Phase 3.2 text | EBCDIC 1141 → Beaufort(`THEMATRIXHASYOU`) → the Architect monologue (1,539 letters, with a systematic substitution map) | [phase3.2.ipynb](phase3.2.ipynb) |
-| Phase 3.2 numbers | the straddling checkerboard → the 91-letter INCASE… message; the VIC plaintext (91 chars; DBBI−VIC contains YOUWON) | [phase3.2.ipynb](phase3.2.ipynb) |
-| Decentraland | L−R audio → `HASHTHETEXT` (CID-verified scene + source map recovered) | [decentraland.ipynb](decentraland.ipynb) |
-| SalPhaseIon | access `89727c…`; the tokens decoded; the Bifid step (`DBIFHCEG`, period 570) → the 256-symbol object | [salphaseion.ipynb](salphaseion.ipynb) |
+| Phase 0 | the 14×14 pixel rabbit → `gsmg.io/theseedisplanted` | [phase0.ipynb](notebooks/phase0.ipynb) |
+| Phase 1 | Logic's *The Warning* → `theflowerblossomsthroughwhatseemstobeaconcretesurface` | [phase1.ipynb](notebooks/phase1.ipynb) |
+| Phase 2 | the 7 parts (`causality`+`Safenet`+`Luna`+`HSM`+`11110`+genesis hex+chess FEN) → `1a57c572…` | [phase2.ipynb](notebooks/phase2.ipynb) |
+| Phase 3 | `jacquefresco`+`giveitjustonesecond`+`heisenbergsuncertaintyprinciple` → `250f3772…` | [phase3.ipynb](notebooks/phase3.ipynb) |
+| Phase 3.2 text | EBCDIC 1141 → Beaufort(`THEMATRIXHASYOU`) → the Architect monologue (1,539 letters, with a systematic substitution map) | [phase3.2.ipynb](notebooks/phase3.2.ipynb) |
+| Phase 3.2 numbers | the straddling checkerboard → the 91-letter INCASE… message; the VIC plaintext (91 chars; DBBI−VIC contains YOUWON) | [phase3.2.ipynb](notebooks/phase3.2.ipynb) |
+| Decentraland | L−R audio → `HASHTHETEXT` (CID-verified scene + source map recovered) | [decentraland.ipynb](notebooks/decentraland.ipynb) |
+| SalPhaseIon | access `89727c…`; the tokens decoded; the Bifid step (`DBIFHCEG`, period 570) → the 256-symbol object | [salphaseion.ipynb](notebooks/salphaseion.ipynb) |
 | **The three endgame AES blobs** | **ALL OPEN** (the reproduced MD5 chain): Chain1 (the five tokens raw) → Chain2 (WIF(Chain1[:32])) → cosmic (the seven-token XOR) — 79/79/1,327 B | [`scripts/verify_chain.py`](scripts/verify_chain.py) · [`VERIFICATION.md`](VERIFICATION.md) §3/§15 |
 
 **Not resolved — the actual remaining surface:**
