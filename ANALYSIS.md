@@ -11,9 +11,9 @@ The unsolved surface is the interpretation/route and the two-keys combine (the "
 door" lead was RETRACTED 2026-12-11 — `1NULY7…` is a tool tip address). This document's Dec-2025 body below is superseded on those points.
 
 The Decentraland clue is now recovered CID-verified from Decentraland's Catalyst API
-(the scene, its source-map TypeScript, and the MP3 — `GSMG-CLEAN/evidence/web_archive/`
-`DEEP_RESEARCH_REPORT_2026-09-12.md`); the MP3 frames 4/15/131 anomaly is quantified but
-no second message is established.
+(the scene, its source-map TypeScript, and the MP3 — the deep-research report in the
+GSMG-CLEAN corpus, outside this repository); the MP3 frames 4/15/131 anomaly is
+quantified but no second message is established.
 
 **Prize Address**: `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`
 **Current Balance** (2026-11-04, the last independent check): **125,649,674 sat = 1.25649674 BTC** — earlier snapshots differ by dust (1.25635374 at the 2026-09-03 check; 1.2563451 at the 2026-08-16 snapshot); `ENDGAME.md` carries the dated line
@@ -86,13 +86,15 @@ Using `a=1, b=2, ... i=9, o=0`, then converting to base 16 (hex) to ASCII:
 - `sha b e f our first hint is your last command` - indicates SHA256 encryption, with first hint being the final key
 - `shabefanstoo` - possibly "SHA256 answer too" or similar
 
-### Unsolved AES Blob
+### The SalPhaseIon AES blob
 ```
 U2FsdGVkX186tYU0hVJBXXUnBUO7C0+X4KUWnWkCvoZSxbRD3wNsGWVHefvdrd9z
 QvX0t8v3jPB4okpspxebRi6sE1BMl5HI8Rku+KejUqTvdWOX6nQjSpepXwGuN/jJ
 ```
 
 This is AES-256-CBC encrypted, base64 encoded, with salt (indicated by `Salted__` prefix when decoded).
+*(Superseded 2026-12-12: the blob **opened** 2026-12-10 — Chain1 under the reproduced MD5
+chain, `VERIFICATION.md` §3; the "unsolved" framing below is the Dec-2025 snapshot.)*
 
 ## Password Attempts
 
@@ -273,6 +275,11 @@ A detailed analysis in [GitHub Issue #56](https://github.com/puzzlehunt/gsmgio-5
 - Use as EVP_BytesToKey input with salt for AES-256-CBC decryption
 - Result: 1327-byte binary containing Matrix-themed narrative
 
+*(Status 2026-12-12: the XOR construction was **reproduced** 2026-12-10 — it is the cosmic
+password of the MD5 chain (`VERIFICATION.md` §3). It opens the blob; the 1,327-byte
+plaintext is high-entropy and reaches no puzzle-owned address — the "theory" is a
+confirmed chain step, not a solution.)*
+
 ### "Half and Better Half" Discovery
 
 The decrypted message states: *"IN CASE YOU MANAGE TO CRACK THIS THE PRIVATE KEYS BELONG TO HALF AND BETTER HALF AND THEY ALSO NEED FUNDS TO LIVE."*
@@ -376,6 +383,10 @@ Active discussion threads:
 - BitcoinTalk: topic=5532424 (2024-2025 discussions)
 - BitcoinTalk: topic=5151725 (original thread)
 
+*(The full per-platform census — every thread, the claims registers, the negatives — is in
+`docs/GSMG_TELEGRAM_SUMMARY.md`, `docs/GSMG_BITCOINTALK_SUMMARY.md` and
+`docs/GSMG_REDDIT_SUMMARY.md`.)*
+
 ### Puzzle Status Summary
 
 | Phase | Status | Key |
@@ -387,9 +398,10 @@ Active discussion threads:
 | Phase 3.2 (Jacque Fresco) | ✅ Solved | `jacquefrescogiveitjustonesecondheisenbergsuncertaintyprinciple` |
 | Phase 3.2.1 (Beaufort) | ✅ Solved | `THEMATRIXHASYOU` |
 | Phase 3.2.2 (VIC Cipher) | ✅ Solved | `FUBCDORA.LETHINGKYMVPS.JQZXW` |
-| SalPhaselon (abba blocks) | ✅ Partially Solved | `matrixsumlist`, `enter`, etc. |
-| SalPhaselon (AES blob) | ❌ Unsolved | Unknown |
-| Cosmic Duality | ❌ Unsolved | Requires SalPhaselon key? |
+| SalPhaselon (abba blocks) | ✅ Solved | `matrixsumlist`, `enter`, `lastwordsbeforearchichoice`, `thispassword` |
+| SalPhaselon (AES blob) | ✅ **OPEN** (2026-12-10) | Chain1 — the five tokens raw, EVP-MD5 (`VERIFICATION.md` §3) |
+| Cosmic Duality | ✅ **OPEN** (2026-12-10) | the seven-token XOR → 1,327 B (`VERIFICATION.md` §3) |
+| **The route to the prize** | ❌ Open | the interpretation/route from the opened plaintexts; the two-keys combine; the yin-yang/next phase |
 
 ## EXTENSIVE PASSWORD TESTING SESSION (November 26, 2025)
 
@@ -495,14 +507,14 @@ The first encoded string doesn't decode cleanly using the same method:
 4. **Multi-Step Process**: May need to decrypt SalPhaselon to get Cosmic Duality password, or vice versa
 5. **Non-Standard Derivation**: The password derivation may use a custom method not tested
 
-### Remaining Avenues to Explore
+### Remaining Avenues to Explore (the Dec-2025 list; status 2026-12-12)
 
-1. **Visit Decentraland (-41, -17)**: Get the actual audio file and analyze it
-2. **Steganography on images**: assets/phase0-assets/puzzle.png, phase3.png may contain hidden data
-3. **Blockchain transaction analysis**: Study the 35 transactions for hidden messages
-4. **Alternative cipher modes**: CTR, GCM, or other AES modes
-5. **Character encoding issues**: Try UTF-16, Latin-1, or other encodings for password
-6. **Community insights**: Monitor Reddit r/bitcoinpuzzles and BitcoinTalk for new theories
+1. **Visit Decentraland (-41, -17)** — **done**: the MP3 recovered CID-verified (the deep-research report); the HASHTHETEXT reading established.
+2. **Steganography on images** — **closed negative** (the image-stego audits; the tiles' off-colour layer = antialiasing).
+3. **Blockchain transaction analysis** — done (the on-chain record; the planted-address CSV).
+4. **Alternative cipher modes** — covered by the audits' cipher matrices (CBC/ECB/stream/key-wrap).
+5. **Character encoding issues** — covered (the Unicode/encoding families in the negatives ledger).
+6. **Community insights** — done: the per-platform summaries (`docs/GSMG_TELEGRAM_SUMMARY.md`, `…_BITCOINTALK_…`, `…_REDDIT_…`).
 
 ### Test Scripts Created
 

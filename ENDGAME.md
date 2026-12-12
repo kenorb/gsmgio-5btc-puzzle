@@ -87,7 +87,7 @@ the `assets/` copies):
 | 2021-12-26 | "prime numbers … definitely required to proceed. … some characters need to be 'zeroed out'" | primes = §6; "zeroed out" still without an operation |
 | 2023-01-09 | "At least prime number is very important to get any further." | same |
 | 2023-02-23 | inverted binary: `yellowblueprimes matrixsumlist lastwordsbeforearchichoice yinyang wewontgiveawaythepassword itsinfrontofyoureyesbutyourenotseeingit verylaststepisatruegiveawaypromised` | the roadmap |
-| 2023-06-10 | TAIL32 "Correct" (never opened), "No" (it is not the SalPhaseIon hint) | |
+| 2023-06-10 | TAIL32 "Correct" (opened 2026-12-10 → Chain2), "No" (it is not the SalPhaseIon hint) | |
 | 2023-08-06 / 2025-04-28 | "Once you hit a 'ying yang', you'll be able to solve it the same day"; "when yingyang is reached, 2 hours max" | yinyang is a step, not the password |
 | 2024-01-26 | "Regular Bitcoin Private key" | target = Bitcoin private key; the quote does not determine a binary, textual or intermediate representation |
 | 2022-12-11 | ".... That is very specific" about the **cover** of the book *Cosmic Duality* (yin-yang of star fields, one white star and one yellow) | the "page 39" was a community addition |
@@ -267,7 +267,7 @@ experiment; the review of §3.12 only widens the coverage of the preserved bytes
 |---|---|---|
 | Issue #108: "two typos in the SMALL blob" (2026-08) | the page **already** has `J`@18 and `s`@51 and the salt `3ab58534…` that the issue calls corrected | refuted with character precision |
 | Issue #111: FirstHalf/BetterHalf of a 2432 B `gros` | 2432 is the size of the **ciphertext** of phase 3.2; no blob yields a plaintext of that size | irreproducible |
-| Issues #110/#99: 12 addresses extracted from the cosmic | they operate on the mirage chain | no value |
+| Issues #110/#99: 12 addresses extracted from the cosmic | they operate on the reproduced chain (the plaintext is high-entropy) | no value |
 | "YOUWON" (`(dbbi − M91) mod 26`) | look-elsewhere ≈ 3%; 216 AES + privkey | coincidence ("Pfff. Coincidence.") |
 | Chain "23/16/7/&8/Hb_m!%D" (Codex, 2026) | ≥ 15 equivalent artifacts in the enumerated space | noise |
 | *Looking Forward* (the "Bingo" of 2026-03-03) | password (5.77 M AES), running key (7.05 M), book cipher, 16 engravings, scan pages | 0 |
@@ -461,7 +461,7 @@ is a management heuristic, not a scientific conclusion.
 |---|---|
 | `solver/experiments/claude_endgame_2026_09_02/gsmg_common.py` | kit: data, oracles, decoders with self-test |
 | `solver/verify_community_claims_2026_09.py` | issues #108/#111/#110/#99 |
-| `solver/final_chain.py` | reproduction of the mirage chain (for audit, not solution) |
+| `solver/final_chain.py` | reproduction of the MD5 chain (for audit, not solution) |
 | `solver/ct_montage_attack.py`, `ct_blockscan_oracle.py`, `ct_montage_corpus_collect.py` | ciphertext montage × corpus; block-by-block oracle |
 | `solver/mitm16_dbbi_hex/` (Go) + `make_config.py` | 16! bijections of `dbbi` as privkey |
 | `solver/gpu_aes16_dbbi_hex/` (OpenCL) | 16! bijections as password (ready, not run) |
