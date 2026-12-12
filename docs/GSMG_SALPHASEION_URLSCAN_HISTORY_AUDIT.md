@@ -63,3 +63,14 @@ A capture whose main-document resource hash is not one of the five pinned
 Wayback variants, or a genuinely external creator/primary source that selects
 between `{g,i}` and `{h,e}`. More capture dates carrying these same hashes do
 not reopen the branch.
+
+## Related surveys (2026-12)
+
+A case-insensitive forum sweep for the token in every separator spelling
+corroborates the closed disposition from the community side: **Bitcointalk
+carries zero mentions** in any spelling, and Reddit's five comments
+(2023–2025) quote the door hash and the blob — one blob transcription
+matches the authenticated reassembly exactly — without any new page variant
+or escape-pair evidence. Details: the parent folder's `ANALYSIS.md` §12.
+The stage map and current decode state:
+[GSMG_SALPHASEION_CHALLENGE_SUMMARY.md](GSMG_SALPHASEION_CHALLENGE_SUMMARY.md).

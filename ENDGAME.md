@@ -4,7 +4,7 @@
 opened in an authenticated way and the prize remains intact at
 [`1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`](https://mempool.space/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
 (1.25635374 BTC, 126 transactions). This document replaces the chronological notebook
-(`docs/historico/ENDGAME_chronological_2026.md`) as the source of truth: here is what is data,
+(`docs/history/ENDGAME_chronological_2026.md`) as the source of truth: here is what is data,
 what is proven, what has been refuted and with what coverage, and the only open lead. The report
 of each experiment is in `_work/<experiment>/REPORT.md`, indexed in
 [`docs/RESEARCH-INDEX.md`](docs/RESEARCH-INDEX.md). Working rules in [`AGENTS.md`](AGENTS.md).
@@ -262,7 +262,7 @@ experiment; the review of §3.12 only widens the coverage of the preserved bytes
 | `matrixsumlist` as the operator the creator demonstrated (`R=18/A=1/B=2 → 21 \| 1812`): a1z26 ordinals → sum \| list over 152 named objects and the output of `yellowblueprimes` at L83 and L84 (bits as digits and as binary) | 230,506 passwords, 1.38 M AES, 253 k privkeys (both targets) | 0 |
 | `lastwordsbeforearchichoice` literal: windows before the 5 occurrences of "choice" in the Architect transcript, quotes, cut blocks, with RAB and z codec | 70,340 passwords, 474 k AES, 211 k brainwallets | 0 |
 | "seven intertwined" as character intertwining of the 7 password-level operands (phase 1, `causality`, 227 B and 62 B junctions, `thematrixhasyou`, URL, title+address): 28 sets × 7! orders × k 1–9 × inversions × case | ≈ 285 M AES (whole COSMIC), 11.6 M privkeys (both targets) | 0 |
-| **Diff of the monologue against the *Matrix Reloaded* script** (two concordant transcriptions). Unique deviations: insertions YOU/ME/WELL/NOT/CODES/HOPEFULLY, "WE"→"I", SIXTH→LAST, ONE→YOU, MATRIX→PUZZLE, PROGRAM→BASICS, ZION→"YOUR WILL TO LIVE AND", "ENTIRE HUMAN RACE"→"ENTIRENESS OF YOURSELF SELF… CIAO BELLA O", + the GSMG plea (HUNDRED FOURTY, WISEMAN ABOVE). Tested: inserted/duplicated words as password; extra letters of the misspellings (24 permutations "UIHG"); ONE→YOU map applied to the Bifid; positions of the duplicated words as block indices; selections 7+16=23 blocks; slices of 140. **Consequence the map did not record: the numbers 23/16/7 are from the script** ("select from the matrix 23 individuals — 16 female, 7 male"), not the creator's choice — see §6. [History](docs/historico/ENDGAME_chronological_2026.md) | ≈ 120 canonical phrases on the 35 blocks, SMALL and COSMIC (raw + sha256hex), plus the mechanical tests of the diff | 0 |
+| **Diff of the monologue against the *Matrix Reloaded* script** (two concordant transcriptions). Unique deviations: insertions YOU/ME/WELL/NOT/CODES/HOPEFULLY, "WE"→"I", SIXTH→LAST, ONE→YOU, MATRIX→PUZZLE, PROGRAM→BASICS, ZION→"YOUR WILL TO LIVE AND", "ENTIRE HUMAN RACE"→"ENTIRENESS OF YOURSELF SELF… CIAO BELLA O", + the GSMG plea (HUNDRED FOURTY, WISEMAN ABOVE). Tested: inserted/duplicated words as password; extra letters of the misspellings (24 permutations "UIHG"); ONE→YOU map applied to the Bifid; positions of the duplicated words as block indices; selections 7+16=23 blocks; slices of 140. **Consequence the map did not record: the numbers 23/16/7 are from the script** ("select from the matrix 23 individuals — 16 female, 7 male"), not the creator's choice — see §6. [History](docs/history/ENDGAME_chronological_2026.md) | ≈ 120 canonical phrases on the 35 blocks, SMALL and COSMIC (raw + sha256hex), plus the mechanical tests of the diff | 0 |
 | "twenty-three ciphers" as a codec family: 65 single-byte and the multi-byte ones (UTF, CJK), in both directions, over stored plaintexts, page fields and passwords | 762 k AES, ≈ 100 M reinterpretations | 0 |
 | Duality (`half / better half`, yin-yang): one blob as the other's password, halves of SMALL around `enter`, cuts at all points, XOR, matrix complement, cover stars (proxy) | 265 k passwords, 1.6 M AES | 0 |
 | Personal reference by the grammar of the phases: 104 public items of the creator's world, arity 1–3 (4–6 on the short list), 7 materials, separators | ≈ 1.7 M candidates, 32.6 M AES | 0 (verbatim triples at 67.5%) |
@@ -441,7 +441,7 @@ is a management heuristic, not a scientific conclusion.
 | `solver/operador_ensinado_2026_09_17/` | RAB operator, last words, seven intertwined, codecs, duality, personal reference; two-target oracle and re-scans (`retro_dois_alvos.py`, `v4_rodada_dois_alvos.py`) |
 
 Full taxonomy in `solver/README.md`; chronological history in
-`docs/historico/ENDGAME_chronological_2026.md`.
+`docs/history/ENDGAME_chronological_2026.md`.
 
 ---
 

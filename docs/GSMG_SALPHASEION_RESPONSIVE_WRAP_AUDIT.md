@@ -130,3 +130,11 @@ primary evidence with which to select one of its variable renderings.
 python3 tools/gsmg/salphaseion_responsive_wrap_audit.py --self-test
 python3 -m unittest tools/gsmg/test_recent_audits.py
 ```
+
+## Related
+
+The stage map and current decode state:
+[GSMG_SALPHASEION_CHALLENGE_SUMMARY.md](GSMG_SALPHASEION_CHALLENGE_SUMMARY.md).
+The 2026-12 forum sweep (Bitcointalk zero token mentions; five Reddit
+comments) produced no viewport, column-count or resize evidence — the
+reopen conditions above remain unmet from the community side as well.

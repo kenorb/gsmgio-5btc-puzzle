@@ -1,5 +1,17 @@
 # Reproducible SalPhaseIon breakthrough: `AFFECT THIS B` -> `HILL ONE / ASK H'S KEY` -> `SPACE` -> `COMPS` -> `WITVEEN`
 
+> **Provenance (2026-12-12):** authored by **hossein2002426** (2026-07-12) and
+> arrived with that fork's Salphaseion probe layout (`raw/` + `research/` +
+> `results/` — the same layout `salphaseion-decode-notes-hossein.md` §6
+> describes; the raw decode source now lives at
+> `salphaseion-assets/Salphaseion_decode_raw.txt`). Status per its own first
+> section: a reproducible public-data **route** through dbbi/faed with
+> consecutive English controls and extensive bounded negatives — **not a
+> private-key claim**, and every scalar below was checked against the prize
+> public key with no match. Read alongside
+> [`GSMG_SALPHASEION_COMPLETION_PLAN.md`](GSMG_SALPHASEION_COMPLETION_PLAN.md),
+> which tests the route's post-`btcseed` frontier.
+
 ## Status first
 
 This is **not a solved/private-key claim**. I do not have the private key yet.

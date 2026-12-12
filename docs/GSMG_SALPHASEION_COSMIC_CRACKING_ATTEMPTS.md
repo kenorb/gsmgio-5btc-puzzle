@@ -1,5 +1,18 @@
 # SalPhaselon/Cosmic Duality Cracking Attempts
 
+> **Provenance and status (2026-12-12):** this record arrived with the
+> `nathansenn` fork (Nov 2025, agent-authored) and is kept as **history** —
+> an early-era attempt log from before this repository's certified oracle and
+> negatives ledger. Its password counts (500+/1000+/3000+/4000+) are the
+> author's own tallies without per-candidate witnesses; its "garbage"
+> verdicts include the 1/256 padding false-positive class it did not yet
+> control for; and several of its open questions have since been answered
+> (the small SalPhaseIon blob and Cosmic Duality both OPEN under the
+> reproduced MD5 chain — see `VERIFICATION.md` §3/§15 — and the "91
+> characters before matrixsumlist" is the DBBI head plus the 78-symbol
+> segment, not one 91-char block). Do not cite its negatives as ledger rows;
+> the ledger lives in the catalog's `analysis/tested.md`.
+
 This document summarizes systematic attempts to crack the AES-encrypted blobs in the SalPhaselon and Cosmic Duality phases.
 
 ## Key Observations

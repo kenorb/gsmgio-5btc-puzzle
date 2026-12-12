@@ -42,3 +42,11 @@ The page-order relation from Phase 218 remains valid, but cannot be upgraded
 into a decoder selector using rendered alignment, color, DOM grouping, or
 source formatting. The next search must move to a different authenticated
 artifact rather than mine browser-dependent wrapping.
+
+## Related
+
+The stage map and current decode state:
+[GSMG_SALPHASEION_CHALLENGE_SUMMARY.md](GSMG_SALPHASEION_CHALLENGE_SUMMARY.md).
+The 2025 community readings of the token ("Sal Phase I on" = "Phase 1"; the
+"work-around" branch hypothesis) are token-name/structure readings — none
+derives from the presentation layer this audit bounds, and none reopens it.

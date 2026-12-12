@@ -38,7 +38,7 @@ python3 scripts/demo_solution.py
 ---
 
 - [Summary](#summary)
-- [Estado do endgame — report único](ENDGAME.md) | [Índice dos experimentos](docs/RESEARCH-INDEX.md)
+- [Endgame status — single report](ENDGAME.md) | [Index of experiments](docs/RESEARCH-INDEX.md) | [Phase flows](FLOWS.md) | [Bitcointalk record](docs/GSMG_BITCOINTALK_SUMMARY.md) | [Reddit record](docs/GSMG_REDDIT_SUMMARY.md)
 - [Tools](#tools)
 - Walkthrough
   1. [Phase 0](#phase-0---the-bunny-image) | [Notebook](./phase0.ipynb)
@@ -298,6 +298,9 @@ The creator gave a hint on the Telegram group on 2020-01-14:
 
 ![Roses are red](hints/2020-01-14-roses-are-red.png)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 03:38 AM:
+> "Roses are White but often Red. / Yellow has a number and so does Blue. / Go back to the first puzzle piece without further ado. / It might have shown you only one door, beware that the rabbits nest may contain a whole lot more. / Hush hush." — followed by `Good luck 👍` (03:38 AM).
+
 ```
 Roses are White but often Red.
 Yellow has a number and so does Blue.
@@ -316,6 +319,8 @@ The creator gave a second hint: a screenshot from within [decentraland](https://
 
 ![Decentraland hint](hints/decentraland-tg.png)
 
+> **Transcription** — a screenshot from inside Decentraland, dated `February 20, 2020` (08:31 AM). The scene shows the floating text **"GSMG.IO 5 BTC PUZZLE CHALLENGE"** and a giant question-mark built from white cubes; the minimap labels the parcel **"GSMG.io Puzzle piece — -41,-17"**. Overlay text: "Decentraland: Type /help for info about controls" / "Press enter and start talking...".
+
 See how it's solved [here](./decentraland.ipynb)
 
 ## 2020-04-08
@@ -323,6 +328,9 @@ See how it's solved [here](./decentraland.ipynb)
 Not an official hint, and could be Jrk trolling
 
 ![Humph. Hope, it is the quintessential human delusion, simultaneously the source of your greatest strength, and your greatest weakness.](hints/2020-04-08.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 02:33 PM:
+> "Humph. Hope, it is the quintessential human delusion, simultaneously the source of your greatest strength, and your greatest weakness." — followed by "(not a hint btw, just fooling around)" (02:33 PM).
 
 > Humph. Hope, it is the quintessential human delusion, simultaneously the source of your greatest strength, and your greatest weakness.
 
@@ -337,11 +345,17 @@ Let's see what bitcoin is worth the next halving and who knows what you'll find 
 
 ![Alt text](hints/2020-05-11.png)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 02:31 PM:
+> "Let's see what bitcoin is worth the next halving and who knows what you'll find after opening the 2nd door. The price is in half, but what does it mean 🤔."
+
 ## 2020-06-07
 
 The first public mention of SalPhaseIon (in the `#Crypto_Puzzles` discord channel)
 
 ![Alt text](hints/2020-06-07-salph-discord.png)
+
+> **Transcription** — Discord `#Crypto_Puzzles`, `VrsN`, 07/06/2020 09:53:
+> "SalPhaselon. Anybody there by now? We're stuck for over 2 months now. Just combine the last 2 hints and understand what the first door is, then you know what to look for."
 
 ## 2020-08-02
 
@@ -349,11 +363,19 @@ Another mention of the extra door
 
 ![Alt text](hints/2020-08-02.png)
 
+> **Transcription** — Telegram:
+> `senape` (10:46 AM): "I know, but they said that the second half will probably be used for another puzzle"
+> `Jrk Bgrt` (admin, 10:54 AM): "Or the same puzzle, or just not at all 🤷‍♀️."
+> `Jrk Bgrt` (10:56 AM): "Really nobody managed to find the extra door, didn't expect that after the earlier pace of cracking things."
+
 ## 2021-01-21
 
 Jrk hinting that people have reached the final stage. It can be seen from the Telegram chat, and discord chat - in retrospect - that some groups may have reached the final stage in late 2020, but did not publicly declare it. This is the first time it was confirmed someone had reached it.
 
 ![Alt text](hints/2021-01-21.png)
+
+> **Transcription** — Telegram, `January 21, 2021`, `Jrk Bgrt` (admin), 04:35 AM:
+> "Not to give any hints but a few might not require the internet anymore."
 
 ## 2021-02-12
 
@@ -361,7 +383,8 @@ The first mention of SalPhaseIon in Telegram
 
 ![Alt text](hints/2021-02-12-salph-mention.png)
 
-
+> **Transcription** — Telegram, `February 12, 2021`, `Deleted Account` (edited 09:43 PM):
+> "summary: / #..# wasnt used. / 2nd way from start wasnt founded (shared). / blobs in mp3 didnt recovered. / \"salphaselon\" is unknown from where was taken and didnt confirmed. / more?"
 
 ## 2021-03-01
 
@@ -369,15 +392,22 @@ We get confirmation that spelling errors are not significant.
 
 ![Alt text](hints/2021-03-01-spelling-hint.png)
 
+> **Transcription** — Telegram, `March 1, 2021`. A member posts a (partly redacted) image reading "…RED FO…" and writes: "someone from england or america is here? this is old talk, now is FORTY but hundred FOUR = 104 is the fefefe square fefefe is 101 010" (03:15 AM), then "if you know how the array is indexed ofc" (03:16 AM). `Jrk Bgrt` (admin, 04:33 AM) replies to `Janusz Baran`: "Ancient spelling 😄. One of the many many typos."
+
 And we find out that there is a "prime part"
 
 ![Alt text](hints/2021-03-01-primes.png)
+
+> **Transcription** — Telegram, `Janusz Baran` (04:33 AM): "o thx you for answer :D" / "this is a hint !" / "just say which primes 2,3,5,7 we need use" / ":D" / "and will be fine :D". `Jrk Bgrt` (admin, 04:34 AM): "You are at the prime part already???". `Janusz Baran`: "there are too many combinations :(" / "yes". `Jrk Bgrt` (admin, 04:35 AM): "Oh wait, shouldn't have said that. That might have been a hint 😄."
 
 ## 2021-03-14
 
 More confirmation of salphaseion being the last phase.
 
 ![Alt text](hints/2021-03-14.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 03:45 AM (replying to `Zil`):
+> "I don't check the website logs. There aren't any tracking scripts either. People somehow now how to reach me on telegram and PM me, that's how I know :-). Although I can't prove it, we don't monitor the puzzlers progress in any way. I just read the chat and when I notice the address is empty I'll know how they did it. After the first stage was cracked within no-time I was afraid the entire puzzle would have been solved not too long after that. When people progress in salphation it might be cracked pretty soon. Breaking salphation, should be giving the feeling of the phase's name. Won't be easy but I've noticed how clever most of you are so I assume it will be cracked at some point, probably before next halving."
 
 ## 2021-04-01
 
@@ -391,17 +421,26 @@ Telegram message seems to debunk this.
 ```
 ![Alt text](<hints/2021-04-01-april fool.png>)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 07:29 AM:
+> "R=18 / A=1 / B=2" — then "Could also be 21 or 1812 bit 🧐. Sometimes I'm glad I don't have to solve this puzzle myself."
+
 ## 2021-04-16
 
 The contents of SalphaseIon leak to telegram
 
 ![Alt text](hints/2021-04-16-salph.png)
 
+> **Transcription** — Telegram, 03:38 AM, a solver posts the SalPhaseIon page contents:
+> "Hii / Nvm ive reched SalPhaselon! / This is the correct formatting if anyone wants to verify inthe future for the SalPhaselon part / You can even try a stab at it!" — followed by the long encoded stream (the `dbbi…` letter block, the `…shabefourfirsthintisyourlastcommand` marker, the `U2FsdGVkX186tYU0hVJBXXUnBUO7C0+X4KUWnWkCvoZSxbRD3wNsGWVHefvdrd9z…` AES blob, and the trailing `…shabefanstoo`).
+
 ## 2021-05-06
 
 The instructions for salph are finally revealed "hash the text on the image"
 
 ![Alt text](<hints/2021-05-06-salph instructions.png>)
+
+> **Transcription** — Telegram, `Deleted Account`, 06:47 PM:
+> "SHA-256(GSMGIO5BTCPUZZLECHALLENGE1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)"
 
 ### Discussion
 It is revealed that the way to get to salphaseion is by taking all the text on the initial image - including the bitcoin address - and then taking a hash of hte result will give you the url needed to enter salphaseion.
@@ -438,11 +477,17 @@ R
 
 ![The 2021-12-02 hint — Jrk Bgrt: "There is / Another / D / O / O / R"](hints/2021-12-02-another-door-hint.png)
 
+> **Transcription** — Telegram, `December 2, 2021`, `Jrk Bgrt` (admin), 08:41 PM (replying to `Deleted Account`: "give a hint, pls, with the first day of winter 2021-2022 :) omikron colla…"):
+> "There is / Another / D / O / O / R"
+
 ## 2021-12-26 Christmas Hint
 
 Another Official Hint
 
 ![Alt text](hints/2021-12-25-hint.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 01:18 PM:
+> "The previous \"there is another door hint\" is still a thing. We're not sure if anyone has found another door so far, and we can't check that... We've seen prime numbers being mentioned; well, that is definitely an aspect which is required to proceed. Furthermore, along the way, some characters need to be 'zeroed out'.. Best of luck and happy holidays! 🥂"
 
 ## 2022-12-10
 
@@ -450,9 +495,13 @@ Picture of a book called Cosmic Duality
 
 ![Alt text](hints/2022-12-10-cosmic.png)
 
+> **Transcription** — Telegram, `December 10, 2022`, `barrystyle` (04:09 PM) posts `image_2022-12-11_07-09-14.png` (143.0 KB). `December 11, 2022`, `Jrk Bgrt` (admin, 08:30 AM): "... That is very specific". `barrystyle` (08:32 AM): "i googled a phrase which would be assumed to be part of a hint.. is about as vague as one can get given the pure amount of possibilities.." / "unless you've an awful tell" / "LOL". `Jrk Bgrt` (admin, 08:33 AM): "If the puzzle is solved you'll see how scary specific that is 😂".
+
 Book cover:
 
 ![Alt text](hints/cosmic-duality-book.png)
+
+> **Transcription** — the book cover reads **"MYSTERIES OF THE UNKNOWN"** (series line) and the title **"Cosmic Duality"**, over an image of a yin-yang formed by two galaxies.
 
 ## 2023-01-09
 
@@ -460,12 +509,17 @@ Confirmation that prime number is important
 
 ![Alt text](hints/2023-01-09-prime-number.png)
 
+> **Transcription** — Telegram, `January 9`, `Jrk Bgrt` (admin), 03:10 AM:
+> "At least prime number is very important to get any further."
+
 ## 2023-01-12 - Hint
 
 The theory of everything is a hint
 
 ![Alt text](<hints/2023-01-12-theory of everything.png>)
 
+> **Transcription** — Telegram, 04:09 AM:
+> "Focussing on the theory of everything is also still a valid path to reaching the private key."
 
 ## 2023-02-23 - Official Hint
 
@@ -478,6 +532,7 @@ not seeing it very last step is a true give away promised
 
 ![Alt text](hints/2023-02-23.png)
 
+> **Transcription** — Telegram, `February 23`, `Jrk Bgrt` (admin), 04:20 PM: a 33-line binary block (161 bytes, 5 groups of 8 bits per line), beginning `00100110 10100110 11000110 10010110 10110110` and ending `11110110 11110110 00110110 00110110 10100110 / 10011110`. Read with the byte order reversed and each byte bit-reversed, it decodes to the text quoted above.
 
 ## 2023-08-03 Hint
 
@@ -485,9 +540,15 @@ not seeing it very last step is a true give away promised
 
 ![Alt text](hints/2023-08-03-1.png)
 
+> **Transcription** — Telegram, `August 3`, `Jrk Bgrt` (admin), 01:50 PM (replying to `Zil`: "@SoWut please shine us some 'light'"):
+> "Ok ok ok ok. I can't hold this one any longer." — then (01:51 PM) "Are you really looking for just the btc...?"
+
 "the hardest part is done."
 
 ![Alt text](hints/2023-08-03-2.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 02:33 PM (replying to `Sid2408`: "But you can confirm if there is indeed a 3rd door that is yet to be foun..."):
+> "I saw that you guys got really really far already." — then (02:34 PM) "Actually, the hardest part is done."
 
 ### Discussion
 It can be noted that the "..." we see in puzzles shows up, and might be replaced with "key". The whole sentence can be reinterpreted as meaning "Look for the key"
@@ -497,25 +558,47 @@ It can be noted that the "..." we see in puzzles shows up, and might be replaced
 
 ![Alt text](hints/2023-08-06-1.png)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 04:42 AM:
+> "This may sound at little dramatic but if I suddenly can't answer you guys anymore, it was nice knowing you all ❤️." — (04:43 AM) "Oh, and be careful of what you get yourselves into. 😉". `E` (04:44 AM): "???". `Jrk Bgrt` (admin, 04:44 AM): "I'll not explain why." / "The puzzle talks for me.". `E` (04:44 AM): "???". `Jrk Bgrt` (admin, 04:45 AM): "And don't worry, I'll just be here in the meanwhile 😉."
+
 ![Alt text](hints/2023-08-06-2.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 06:05 AM (replying to `Sid2408`: "Do you wish for puzzle to get solved or you would want it to stay as it..."):
+> "I wish only for that the puzzle provided some exciting pieces of information. That others have learned something new and that for some it is simply entertaining. I hope that the person who connects the last pieces for the 'main price' will thus get its hands on the private key and hold or spend it wisely, but mostly enjoy it. And lastly, I hope to witness the day that the last scene of mr. Robot becomes a reality."
 
 ![Alt text](hints/2023-08-06-3.png)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 06:49 AM (replying to `Zil`: "unless Jrk thinks we already know something, which we do not"):
+> "Something was solved rather... remarkable.". `RdfBbx 🧑‍🚀` (06:51 AM): "Has anyone passed the salvation part?". `Jrk Bgrt` (admin, 06:53 AM): "Partly.". `ArchOptic` (06:55 AM): "Don't give away too much. Especially if someone is close!". `Jrk Bgrt` (admin, 06:56 AM): "I won't!". `Jrk Bgrt` (07:00 AM): "Ok, although I somehow feel the need to have my eyes at this chat all for sudden it's time for me to shut up again and see my little ones play in an obstacle parc here on France. Ciao!"
+
 ![Alt text](hints/2023-08-06-4.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 06:12 AM:
+> "Probably the last hint: / Once you hit a \"ying yang\", you'll be able to solve it the same day."
 
 ## 2024-04-10
 
 ![alt text](hints/2024-04-10.png)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 12:21 PM:
+> "1357 blocks to go"
+
 ## 2024-04-19 Second halving
 
 ![alt text](hints/2024-04-19-1.png)
 
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 06:10 PM:
+> "Happy halving everyone!" — then (06:15 PM) "For those that still haven't solved the puzzle. There are few prizes to win besides the banter in this chat. A private key, some 'obscure' intel, or what I hope most of you have discovered by now, the most obvious reason to make sure you hold on to Bitcoin 😉."
+
 ![alt text](hints/2024-04-19-2.png)
+
+> **Transcription** — Telegram, `gnomad` (06:29 PM): "you were right". `Jrk Bgrt` (admin, 06:29 PM): "16$ fee. Damn." / "Well, anyway, see you in 4 years! Good luck you all.". `Jrk Bgrt` (06:31 PM): "Me? No. Don't know that guy."
 
 ## 2026-01-01 New Year's Hint
 
 ![new years hint](hints/2026-01-01-new-year-hint.png)
+
+> **Transcription** — Telegram, `Jrk Bgrt` (admin), 08:15–08:19 PM: five messages containing only "…" (the last edited 08:19 PM), then a binary block (33 lines, 5 groups of 8 bits per line) beginning `01001000 01100001 01110000 01110000 01111001 00100000 01101110 01100101 01110111 …` and ending `… 01101100 01101001 01101110 01100101 00101110`. Reactions: ❤️ 10 · 🔥 2 · 👍 2 · 😂 2.
 
 ### Decode
 
@@ -543,8 +626,7 @@ The following follows the same formatting as previous openssl base64-encoded AES
 Final Phase: Cosmic Duality AES Decryption
 *(⚠️ the token list below is a corrupted retelling — `sha256`/`theone` are wrong; the verified
 recipe is `matrixsumlist, enter, lastwordsbeforearchichoice, thispassword, matrixsumlist,
-yourlastcommand, secondanswer` — see `VERIFICATION.md` §3/§29. The "redacted readable plaintext"
-quotes are not what the verified decryption produces.)*
+yourlastcommand, secondanswer` — see `VERIFICATION.md` §3/§29.)*
 The 7 tokens form the password for the AES blob (Base64 "Salted__" header in cosmic_duality.txt):
 
 matrixsumlist
@@ -561,17 +643,15 @@ Compute SHA-256 hash of each token (32 bytes each).
 Sequentially XOR the hashes: key_1 XOR key_2 XOR ... XOR key_7 = 32-byte pre-key.
 Apply EVP_BytesToKey(pre-key + 8-byte salt) to generate AES-256 key/IV.
 
-Decrypted Output (Partial, 1327 bytes; SHA-256: 4f7a1e4efe4bf6c5581e32505c019657cb7b030e90232d33f011aca6a5e9c081):
+Decrypted Output (1327 bytes; SHA-256: 4f7a1e4efe4bf6c5581e32505c019657cb7b030e90232d33f011aca6a5e9c081):
 
-"THE [redacted] SUM OF ALL CHOICES CONVERGING HERE"
-"THE [redacted] ARCHITECTS CHOICE WAS NEVER YOURS"
-"[redacted] FAILED..."
-"HALF AND BETTER HALF NEED FUNDS TO LIVE"
-"WHEN [redacted] BACK WITH [redacted] RETURNED"
-"FINAL CHOICE AND ITS YOURS TO MAKE"
-"Interesting. Most interesting… [redacted] you uncovered in Phase Three."
-BTC addresses: 1Hxxxxxx (balance: 0 BTC), 1Bxxxxxx (balance: 0 BTC).
-"Complete the [redacted]th attempt. The f[redacted]. If in doubt, ask the architect… or not?"
+The plaintext is **high-entropy binary** — no readable English, no header, no nested
+`Salted__` blob (reproduced by `scripts/verify_chain.py`: 38.9 % printable bytes, the
+longest printable run is 7 characters). The "readable" quotes that used to sit here were
+a corrupted retelling and are **not** what the verified decryption produces. First 128 bytes:
+
+> 44d19415009a2929a83b2f4e0da7b180d12f8b341cb879dd769ade1f8d399d40
+> ae27695b880aa5701df9abd8c96387cd9205a339dbf3fc5a1c6d0a8e6793438
 
 
 ## Summary (2026-12-12)

@@ -19,7 +19,7 @@ No downloaded Python, HTML, or document-contained code was executed.
 - [Scope frozen before supplemental oracle results](Brainstorms/2026-11-04%20-%20Telegram%20Independent%20Verification%20Scope.md).
 - [Verifier](../tools/gsmg/telegram_2026_11_04_independent_verify.py) and
   [machine-readable result](../tools/gsmg/telegram_2026_11_04_independent_result.json).
-- [Previous review, with corrections](GSMG_TELEGRAM_UPDATE_REVIEW_2026_11_04.md).
+- [Previous review, with corrections](GSMG_TELEGRAM_UPDATE_REVIEW_2026_11_17.md) — merged 2026-12-12 into the November 4–17 review as its Part 1.
 
 The result retains attachment hashes, message IDs, full overlap-field changes,
 the supplemental registry/results, structural witnesses, PDF-entry index, and

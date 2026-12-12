@@ -13,6 +13,10 @@ scripts in `solver/`, each with its own controls.
 
 ## Read in this order
 
+**Before working in any subdirectory, load that directory's own `AGENTS.md`** —
+these carry per-directory inventories and evidence-handling rules:
+`docs/`, `hints/`, etc.
+
 1. **`ENDGAME.md`** — the single endgame report: verbatim data, creator hints,
    proven facts, **the table of what has already been refuted**, the only open structural
    lead, and the working rules. No new hypothesis without checking the table.
@@ -20,7 +24,7 @@ scripts in `solver/`, each with its own controls.
 3. **`docs/RESEARCH-INDEX.md`** — the index of the experiment reports
    (`_work/<experiment>/REPORT.md`), each with its negative's exact coverage.
 4. **`solver/README.md`** — the kit, the oracles and the script taxonomy.
-5. **`docs/historico/`** — the old chronological notebook and dated notes. Contains claims
+5. **`docs/history/`** — the old chronological notebook and dated notes. Contains claims
    already refuted ("canonical", "validated", "35 blocks"); for archaeology only.
 6. **`FORKS.md`** — the map of the fork merge: what each remote brought, where it lives,
    and the trust level of each top-level document inherited from them (`SOLUTION.md`,
@@ -36,10 +40,11 @@ scripts in `solver/`, each with its own controls.
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
 | `docs/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `docs/GSMG_PHASE_INDEX.md` |
 | `unverified/` | unverified solutions (the upstream convention for solution PRs) |
-| `results/`, `research/`, `raw/` | hossein2002426's Salphaseion probes (TSV, reading chain, raw source) |
+| `results/`, `scripts/` | hossein2002426's Salphaseion probes (TSV, probe script); the reading chain moved to `docs/GSMG_SALPHASEION_CHAIN_ROUTE_2026_07_12.md` and the raw decode source to `salphaseion-assets/` |
 | `bruteforce/`, `wordlists/` | password-testing kit and wordlists |
+| `phase1-assets/` … `salphaseion-assets/`, `decentraland-assets/` | per-stage evidence (page screenshots, blobs, the Decentraland audio) — each with its own `AGENTS.md` inventory and rules |
 | `docs/RESEARCH-INDEX.md` | index of the `_work/` reports |
-| `docs/historico/` | `ENDGAME_chronological_2026.md`, old notes and plans |
+| `docs/history/` | `ENDGAME_chronological_2026.md`, old notes and plans |
 | `solver/` | the kit `experiments/claude_endgame_2026_09_02/gsmg_common.py`, `oracles.py`, verifiers, closed campaigns |
 | `_work/<experiment>_<date>/` | report + final run (the `.gitignore` lets `*.md` and some `summary/spec/controls/final_qa.json` in) |
 | `_work/archive/`, `_work/gsmg_live_2026-09/` | site captures (Wayback and the revived site), original images |
@@ -177,6 +182,11 @@ independent hypotheses are covered; the criterion is evidence quality, not execu
 
 ## Paired work (Claude Code ↔ Codex CLI)
 
+The operating protocol — the `tools/codex_pair.py` wrapper, resumption rules
+and the Claude-side invocation details — lives in
+[`CLAUDE.md`](CLAUDE.md) (it is Claude Code's operating manual). The rules
+that bind both agents here:
+
 1. **Parallel writing requires an own branch/worktree** (`claude/<campaign>`, `codex/<campaign>`).
    Read-only calls may run on the coordinator's worktree. `master` only receives merges via
    PR; before merging, bring `master` into the branch.
@@ -184,27 +194,7 @@ independent hypotheses are covered; the criterion is evidence quality, not execu
    `REPORT.md`. The other agent returns findings and writes only in
    `solver/<campaign>/<front>/` and `_work/<campaign>_<date>/<front>/`. The index and
    `ENDGAME.md` belong to whoever integrates the PR (swarm, item 7).
-3. **Claude calls Codex** via `python tools/codex_pair.py --prompt-file p.txt [--schema s.json]`.
-   By default the wrapper uses `gpt-6-astra` with effort max, `-s read-only` and
-   `approval_policy=never`. It ignores the global config, so as not to load foreign MCPs, and keeps
-   `windows.sandbox="elevated"`, without which Codex cannot read files. On Windows it
-   calls `node codex.js` directly, without going through `cmd.exe`. The prompt goes over stdin. Each
-   run gets a fresh folder in `_work/codex_pair/<stamp>_<uuid>/`, outside git, with
-   `response.json`, `events.jsonl`, `stderr.txt` and `meta.json`. The `response.json` is checked
-   against the schema by `jsonschema`, and `meta.json` stores `thread_id`, exit code, duration, HEAD
-   and error. The timeout kills the process tree. `--write` requires `--cwd` with the front's
-   directory (or Codex's worktree) and accepts `--add-dir` for its extra directories.
-4. **Resumption** only with `--resume <thread_id>` in UUID form. Never use `--last`, which may pick
-   another front's session. A per-thread lock refuses two simultaneous calls to the same
-   session. Independent review starts on a new thread.
-5. **In the prompt to Codex, cite the skill's path**, e.g. "follow
-   `.agents/skills/proof-certificate/SKILL.md`". Its global catalog blows the context
-   budget and drops the descriptions, so the description-based automatic choice is not reliable.
-6. **Codex calls Claude** only when Codex coordinates and runs outside `codex_pair`. The command is
-   `claude -p --permission-mode plan --allowedTools "Read,Grep,Glob" --output-format json
-   "<prompt>" > _work/<campaign>_<date>/<front>/claude_<stamp>.json`. The plan mode blocks
-   edits and, with it, the global commit/PR/merge authorization from `~/.claude/CLAUDE.md`.
-7. **What is exchanged is evidence**: facts, inferences, commands, artifacts, coverage and limits,
+3. **What is exchanged is evidence**: facts, inferences, commands, artifacts, coverage and limits,
    in the `FINDINGS.md` format. An agent's response is input; the coordinator reproduces whatever
    is decisive before publishing. Transcripts stay local; what gets published goes in the report.
 

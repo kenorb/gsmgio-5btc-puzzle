@@ -1,8 +1,150 @@
-# Telegram export review — November 17, 2026
+# Telegram export review — November 4–17, 2026
 
-There are substantive new creator statements, but this export does **not establish a new public endgame opening**. The most useful change is his explicit confirmation that the final key can be derived from published material. Several participants claim further progress; none provides a complete, independently reproducible path from an original puzzle artifact to a new authenticated endpoint.
+> **Merged 2026-12-12:** this document now covers both November windows. The
+> standalone November 4 review was absorbed here as Part 1 and the file
+> retired; its content is unchanged apart from headings. The November 4
+> independent verification remains a separate document and its corrections
+> apply to Part 1 below.
 
-Evidence: [machine-readable review](evidence/TELEGRAM_REVIEW_2026_11_17.json), [read-only reproducer](../tools/gsmg/telegram_2026_11_17_review.py). Previous baseline: [November 4 independent verification](GSMG_TELEGRAM_INDEPENDENT_VERIFICATION_2026_11_04.md).
+Two windows reviewed together. **Part 1 (November 4 export):** no new
+creator-account post or independently verified decryption; the registered
+21-string candidate set and posted WIF/address checks were negative — a
+bounded check, not an exhaustive test of every concrete string or
+interpretation in the window. Disclosed short-chain constructions reproduce
+without independent validation; undisclosed openings remain unverifiable.
+**Part 2 (November 17 export):** substantive new creator statements — the
+pivot window — but no new public endgame opening. The most useful change is
+the creator's explicit confirmation that the final key can be derived from
+published material. Several participants claim further progress; none
+provides a complete, independently reproducible path from an original puzzle
+artifact to a new authenticated endpoint.
+
+Evidence: [machine-readable review](evidence/TELEGRAM_REVIEW_2026_11_17.json),
+[read-only reproducer](../tools/gsmg/telegram_2026_11_17_review.py),
+[November 4 checker](../tools/gsmg/telegram_2026_11_04_claims_check.py) +
+[result](../tools/gsmg/telegram_2026_11_04_claims_result.json). Previous
+baseline: [the October 7 review](GSMG_TELEGRAM_UPDATE_REVIEW_2026_10_07.md).
+Independent verification of the November 4 window:
+[verification and additions](GSMG_TELEGRAM_INDEPENDENT_VERIFICATION_2026_11_04.md)
+— source comparison, additional literal/password tests, attachment audit, and
+corrections to the strength of Part 1's original conclusions.
+
+---
+
+# Part 1 — the November 4 window
+
+## Coverage and source
+
+Source: `~/Downloads/Telegram Desktop/ChatExport_2026-11-04/result.json`
+(SHA-256 `eaf63cfe31a48bb243b2f85683408b84686a91c56f8f6de952215b1a0bb6a0b3`), group
+`GSMG Puzzle Solvers` / `1166734859`.
+
+- 2,828 rows, ids 75556-78805. New since the 2026-10-07 export (max id 75648): 2,777 rows, observed ids
+  75651-78805, 2026-10-07 13:17 to 2026-11-04 10:58. That is 136 service events and 2,641 messages:
+  2,379 text, 112 photos, 19 files, 5 audio, 7 videos, 67 animations, 52 stickers.
+- The 51 overlapping messages have unchanged text. Five message objects have changes in
+  other fields; the independent verification records those separately.
+- **Zero posts from the creator account `user9815232`.** The only creator text in the window is a
+  re-posted screenshot of an old message (photo 76545, 2023-04-15: "It can be solved … not planning
+  to release any new hints soon").
+- All new message text was read in full. All 112 photos were inspected on contact sheets. Text
+  attachments were read without executing them. The extract and sheets are in `_work/telegram_2026_11_04/`.
+
+## Exact checks
+
+Script: `tools/gsmg/telegram_2026_11_04_claims_check.py`; result:
+`telegram_2026_11_04_claims_result.json`. String forms and oracles are the same as the 10-07 check:
+raw / SHA-256 digest / hex lower and upper / double SHA, each with no newline, LF and CRLF. The oracles
+are CBC with all KDF variants, stream, ECB, key wrap, raw key, and the prize and halving addresses,
+over all blobs. That gives 315 materials and **0 hits on every oracle**.
+
+| Msg | Poster | Material | Result |
+|---|---|---|---|
+| 76101 | CS | `THEPRIVATEKEYSBELONGSTOHALFINNEYE` (upper, lower) | 0 |
+| 75884 | Ekodama | `yellowblueprimes·matrixsumlist·yinyang·z·lastwordsbeforearchichoice·z·thispassword·z` (with and without `z`) | 0 |
+| 76100 | Tommy Walker | `yellowblueprimesmatrixsumlistlastwordsbeforearchichoiceyinyang` | 0 |
+| 78611/78613 | B58, Alex | `giveityinyang`, `giveityingyang`, `Giveityingyang` | 0 |
+| 78422-78425 | Draikoon | `yangyangjin`, `YangYangJin`, `chandlerguolovesyangyangjin`, `Chandler Guo loves YangYang Jin` (block 420000 coinbase text) | 0 |
+| 78513 | Andrey | `cryptoio`, `crypto.io` | 0 |
+| 78517 | Draikoon | `protect ironic magic me, sight. which still 4 due` (spaced, compact) | 0 |
+| 77848-77850 | Draikoon | *derived* from his recipe: `secondanswerenterthispassword`, `secondanswerthispassword` (`secondanswer` alone was already tested) | 0 |
+| 75911 | Alex | `obellaciao`, `abcdefghio` | 0 |
+| 76188 | Mohamad | `MSG` | 0 |
+
+Keys and addresses, checked against the prize (`1GSMG1…`) and halving (`17ucy1…`) addresses:
+
+| Msg | Material | Result |
+|---|---|---|
+| 77069 / 77076 | `5J79uwWz…Wv4A8ak4wU` "the level 3 password" | not a valid WIF (50 chars, one short; the 51-char form with `z` is below) |
+| 77071 | the same with a trailing `z` | valid WIF → `1BBp2cx…`/`15ERKFB…`; not a target |
+| 77646 | `5J79uWwZ…` variant | not a valid WIF |
+| 77253 | `Ky1xCg4y…mb2M` | valid WIF → `1HUy7Ue…`/`1BPMLzH…`; not a target |
+| 76360 | `5K2byJMs…8AT` (from the "zoo … winner" mnemonic) | valid WIF → `1GKJzHQ…`/`14zJ3RH…`; not a target |
+| 77617/77618 | two 25-byte hex strings | bad checksums, version bytes 0xa0/0xba; not addresses |
+
+Tommy Walker's 77646 claim that the prize balance is 0 is false. On 2026-11-04 mempool.space and
+blockstream.info both show 125,649,674 sat, with the 1.253243 BTC output from 2024-04-24 unspent.
+
+## Claims checked against existing records
+
+- **Draikoon, "Cosmic solved", with the plaintext being Neo's closing phone speech from *The Matrix***
+  (77759-77861, 78073). No password was disclosed, so there is nothing to replay. A correct
+  decryption of COSMIC would give about 1,327 bytes. The quoted speech is 356 bytes. He says the rest
+  is "another cipher… onion style", "rot13, then base64, then Caesar", but shows none of it. His
+  recipe hint (`secondanswer` as the last words, then `enter`, then `thispassword`) was replayed
+  above: 0.
+- **J (78605), "reproducible solve of the SalPhaseIon AES, prints a prime number of bytes."**
+  No length, password, output, or validation is disclosed. Under the 80-byte AES-CBC/PKCS#7
+  model, the prime plaintext lengths are 67, 71, 73, and 79; only 79 corresponds to a
+  one-byte pad. The message therefore cannot be identified with the known 79-byte false
+  positive. Pawel (76033) separately reports 36 padding-valid outputs from 3,340
+  combinations × 2 KDFs, against about 26 expected by chance; that does not test J's claim.
+  (The independent verification corrects the strength of this dismissal — see its
+  "Important correction" section.)
+- **`cosmic_decrypted_verified.bin` (76420) and the 39/12-address lists (#110 construction).**
+  1,327 bytes, entropy 7.87 bits/byte, 39% printable. That is random, i.e. the same 1-byte-pad
+  false positive already recorded in the Naddiseo review. Naddiseo says this directly in 76464-76470.
+  `CosmicDuality.txt` (76458) is byte-identical to our `COSMIC_BLOB_B64`.
+- **`live_salphaseion.txt` (75840).** It contains our `DBBI` (91) and `FAED` (570) exactly, and its
+  blob halves agree. Nothing new.
+- **Marc's chain "prize → 79 B → WIF → inner → 79 B" (76032, 76822).** His own passphrase gives
+  random 79 B, and he concedes (76034) that it is not the real password. Unchanged from the 10-07 note.
+- **QR finder-pattern "third door" (Belgvr 75848, Boulayo 77161, 3.14 77184 bit grid).** Already on
+  record in `GSMG_PUZZLE.md`, under the finder-pattern dark-gray pixels and edge lines, and in the
+  2026-08-21 `#FAFAFA` brainstorm. 3.14 reports the three eyes are identical. No new operand.
+- **`gsmg.io/robots.txt` ASCII rabbit (76148, 76845, 78804)** and the "rabbits face opposite ways"
+  remark (78804/78805). The file is already recorded in P00329. It has no extra paths.
+- **DBBI ↔ URL LSB parity (Pawel 76036, Heisenberg 76145/76225, Kacper 78308).** This is the known
+  identity: the prime-index markers equal the URL character LSBs, which equal the poster colours. Two
+  posters disagree on whether marker 21 is an inserted or a flipped bit (the 83- vs 84-token parse),
+  and RB (76354) cannot reproduce either. Pawel's split of the remaining payload b's into 19|16|23
+  was found after the fact, and he gives it about 0.3% himself. Neither is new structure.
+- **Pawel's FAED statistics (76019-76028).** `g` occurs 107 times against about 57 for each other
+  letter. Pair statistics show no difference between alignments. A Bifid on the DBBI key forces every
+  second letter into {b,c,d,e}. All of this agrees with our FAED generator work (Phases 548-550).
+- **Numerology without a selector:** the 255/256 words up to "TO SELECT" (Boulayo 76039, recounted by
+  Pawel). Pawel tested 1-bit-per-word readings against both addresses and blobs: null. Also: the 24
+  primes summing to 479/484 with "privatekey" at index 479 (Marc 75874); 23/16/7 as host/path lengths
+  (Marc 76294); `faed[j]+faed[j+285] mod 9` containing "fefefe" (Boulayo 76945, about 4% by chance);
+  BEER/NSTEP in a FAED grid (76832); "DIE" from DBBI letters 1/4/21. None of these is pursued.
+- **Undisclosed or unsupported "progress":** "DBBI is decrypted" (RaMA2vandama 78136), "at yin yang"
+  (B58 78381, 78619), and "solved, prize swept to 17ucy" (christo 78045). The last is false: the prize
+  output is unspent. None of these gave anything checkable.
+- **Off-topic:** two other puzzles (ZDEN "HALV" crypto.haluska.sk, "Securing wealth in poetry"), a
+  Binance/EIP-7702 incident, a spam/doxxing troll, and an invite link to a splinter group (77201).
+
+## Part 1 bottom line
+
+No verified advance was found in this window. The unresolved steps include what
+`matrixsumlist` does to DBBI/FAED, and the 3.2.2 / SalPhaseIon-small / COSMIC passwords.
+Draikoon's COSMIC claim and J's promised follow-up become testable with exact input bytes,
+password/KDF, output, and independent validation. Until then, classify them as unverified
+rather than assigning them to a particular padding artifact. These negatives do not
+exhaust the closed-system search.
+
+---
+
+# Part 2 — the November 17 window
 
 ## Scope and handling
 
@@ -19,19 +161,19 @@ Text was extracted for contextual review. All 72 photo records were inspected on
 
 ## What the creator actually said
 
-**Published material is sufficient.** On November 10, Avenium asked, [80695](https://t.me/c/1166734859/80695): “Can the final key be derived using only what you have published?” The creator replied directly, [80698](https://t.me/c/1166734859/80698): **“Yes”**, then posted [80701](https://t.me/c/1166734859/80701): “Everything is on zeh interweps”.
+**Published material is sufficient.** On November 10, Avenium asked, [80695](https://t.me/c/1166734859/80695): "Can the final key be derived using only what you have published?" The creator replied directly, [80698](https://t.me/c/1166734859/80698): **"Yes"**, then posted [80701](https://t.me/c/1166734859/80701): "Everything is on zeh interweps".
 
-This is stronger than participants' guesses about the hidden laptop or close friends. It argues against treating a private personal secret as a required missing ingredient. It does not specify which public artifacts are sufficient, establish a particular DBBI/FAED model, or promise that everything is literally in one text. Participant 80767 paraphrases him as “all in the text”; that narrower wording is not what he said. The old no-internet-needed remark was forwarded by X at 80702, not newly posted by the creator.
+This is stronger than participants' guesses about the hidden laptop or close friends. It argues against treating a private personal secret as a required missing ingredient. It does not specify which public artifacts are sufficient, establish a particular DBBI/FAED model, or promise that everything is literally in one text. Participant 80767 paraphrases him as "all in the text"; that narrower wording is not what he said. The old no-internet-needed remark was forwarded by X at 80702, not newly posted by the creator.
 
-**The missing nudge remains unidentified.** He posted [80667](https://t.me/c/1166734859/80667), “Or AI is missing something.” On November 13 he posted [81819](https://t.me/c/1166734859/81819): “I'm just enjoying the fact that AI can't see this tiny nudge it needs to progress 😂.” There is no reply selecting FEFEFE, BTCSEED, a cipher, or a participant's output as that nudge. The phrase could refer to an earlier clue; it does not announce new encrypted material.
+**The missing nudge remains unidentified.** He posted [80667](https://t.me/c/1166734859/80667), "Or AI is missing something." On November 13 he posted [81819](https://t.me/c/1166734859/81819): "I'm just enjoying the fact that AI can't see this tiny nudge it needs to progress 😂." There is no reply selecting FEFEFE, BTCSEED, a cipher, or a participant's output as that nudge. The phrase could refer to an earlier clue; it does not announce new encrypted material.
 
-**Spelling is newly conspicuous, but not confirmed as an extraction rule.** In response to discussion of Architect misspellings, he replied [81813](https://t.me/c/1166734859/81813), **“Im not dislexjsic at all.”** The reply target, 81796, concerns spelling errors. Draikoon then asks if the typos are intentional (81814); the creator does not answer that question. The misspelling is worth preserving exactly, alongside “phun” and “zeh interweps.” Treat a typo-channel interpretation as a hypothesis, not an endorsed method.
+**Spelling is newly conspicuous, but not confirmed as an extraction rule.** In response to discussion of Architect misspellings, he replied [81813](https://t.me/c/1166734859/81813), **"Im not dislexjsic at all."** The reply target, 81796, concerns spelling errors. Draikoon then asks if the typos are intentional (81814); the creator does not answer that question. The misspelling is worth preserving exactly, alongside "phun" and "zeh interweps." Treat a typo-channel interpretation as a hypothesis, not an endorsed method.
 
-**“42” is a real new creator reply.** At [81838](https://t.me/c/1166734859/81838), November 13 22:13:40, he replies “42” to a request for a clue an AI would miss, potentially indicating where two pieces belong (81836). His intended use is not supplied. Participants propose binary `00101010`, BIP42, 84/2, reversed 24, Hitchhiker's Guide, and “terminal 2”. None is confirmed. It is not evidence that any one of these is the next phase.
+**"42" is a real new creator reply.** At [81838](https://t.me/c/1166734859/81838), November 13 22:13:40, he replies "42" to a request for a clue an AI would miss, potentially indicating where two pieces belong (81836). His intended use is not supplied. Participants propose binary `00101010`, BIP42, 84/2, reversed 24, Hitchhiker's Guide, and "terminal 2". None is confirmed. It is not evidence that any one of these is the next phase.
 
-**Hosting provenance is now explicit.** At [81658](https://t.me/c/1166734859/81658), replying to a question about hacking his server, he says: “We don't even run the server anymore. Someone else took that burden 😉. Ask K1ng.” At [81766](https://t.me/c/1166734859/81766): “Noh, the puzzle itself is still there. The community archived it ❤️”. Therefore a current homepage animation or new server behavior cannot be promoted to creator-authored evidence without historical corroboration. These messages do not establish a domain-transfer date or that every archived page is corrupted.
+**Hosting provenance is now explicit.** At [81658](https://t.me/c/1166734859/81658), replying to a question about hacking his server, he says: "We don't even run the server anymore. Someone else took that burden 😉. Ask K1ng." At [81766](https://t.me/c/1166734859/81766): "Noh, the puzzle itself is still there. The community archived it ❤️". Therefore a current homepage animation or new server behavior cannot be promoted to creator-authored evidence without historical corroboration. These messages do not establish a domain-transfer date or that every archived page is corrupted.
 
-**Two easily overread exchanges.** His 80738 health/family update is followed by “It is”, “Well”, and then “For those spamming me to send them money that is ;-)” (80740–80743). Isolating “It is” as confirmation of a puzzle hint loses the immediate qualification. At [80785](https://t.me/c/1166734859/80785), responding specifically to whether reading Alice would help, he says it might not help with the puzzle but could help in life. This does not endorse Carroll ciphers. “For many the puzzle is not solvable” (81669) replies conversationally to claims of unsolvability; it supplies no technical impossibility claim or chosen solver identity.
+**Two easily overread exchanges.** His 80738 health/family update is followed by "It is", "Well", and then "For those spamming me to send them money that is ;-)". Isolating "It is" as confirmation of a puzzle hint loses the immediate qualification. At [80785](https://t.me/c/1166734859/80785), responding specifically to whether reading Alice would help, he says it might not help with the puzzle but could help in life. This does not endorse Carroll ciphers. "For many the puzzle is not solvable" (81669) replies conversationally to claims of unsolvability; it supplies no technical impossibility claim or chosen solver identity.
 
 Questions about required brute force, whether the original route alone suffices, whether the trailing Phase 3.2 blob must open first, and whether FEFEFE's value or position matters receive no explicit answer in this export.
 
@@ -44,19 +186,19 @@ Questions about required brute force, whether the original route alone suffices,
 | [80626](https://t.me/c/1166734859/80626), 82388 | Carroll/Dodgson key-vowel, matrix, alphabet, and telegraph ciphers; Dodgson condensation. | Named techniques, but no complete keyed input/output or selected parameters. Creator's Alice reply is not a confirmation. |
 | [80930](https://t.me/c/1166734859/80930)–80936 | DBBI as 23 prime hosts / `16 b + 7 be`, residual sum 341, column sums yielding `HILLFEXMGSGQ`, then Hill cipher. | Poster reports nothing opened. The request for exact dimensions and columns is not answered with a recipe. This overlaps existing prime-host investigations; it is not a new successful opening. |
 | [81616](https://t.me/c/1166734859/81616)–81629 | Read the first image in both spiral directions; expand the object to 14×15 or 15×15 including surrounding material. | No exact expanded grid or successful output is supplied. A proposed construction, not a new artifact. |
-| [81703](https://t.me/c/1166734859/81703)–81707 | Homepage's five cursor flashes / “carrier anomaly” as a steganographic carrier clue. | The November 4 audit already established those wrapper markers predate this export and were present in the preserved August community capture. The creator's hosting clarification further limits their evidentiary value. |
+| [81703](https://t.me/c/1166734859/81703)–81707 | Homepage's five cursor flashes / "carrier anomaly" as a steganographic carrier clue. | The November 4 audit already established those wrapper markers predate this export and were present in the preserved August community capture. The creator's hosting clarification further limits their evidentiary value. |
 | [82304](https://t.me/c/1166734859/82304) | 104 prime-indexed FAED symbols equal the bit length of `matrixsumlist`; 24 prime-indexed DBBI symbols equal the colored-cell count. | Counts 104 and 24 independently reproduce. Equality of lengths supplies no alignment, mapping, or message. |
 | [82363](https://t.me/c/1166734859/82363) | Brainwallet search for `1NULY7DhzuNvSDtPkFzNo6oRTZQWBqXNE9` as a third door. | This address is already in the July baseline and September review. No preimage found; no newly authenticated door. |
 | [82425](https://t.me/c/1166734859/82425)–82432 | Interpret 42 as Lorenz SZ42; DBBI×FAED gives short word fragments. | No full parameters/output; poster concedes being stuck and trying anything. Short fragments do not validate a decode. |
 
-The PEX bitstream merits a precise distinction. Message 79804 really contains 87 bits: one flag, three 7-bit ASCII letters spelling `PEX`, and a 65-bit tail. That subdivision is internally consistent. The objection in 79805 incorrectly refers to “other 84” bits; it also compares a 29-bit sequence with a claimed three-bits-per-pair construction. Neither objection alone disproves the latter construction. The real gap is that no reproducible mapping from the original FAED stream to those 87 bits is given. Likewise, a repeatable Bifid transformation does not establish that its input was derived rather than chosen.
+The PEX bitstream merits a precise distinction. Message 79804 really contains 87 bits: one flag, three 7-bit ASCII letters spelling `PEX`, and a 65-bit tail. That subdivision is internally consistent. The objection in 79805 incorrectly refers to "other 84" bits; it also compares a 29-bit sequence with a claimed three-bits-per-pair construction. Neither objection alone disproves the latter construction. The real gap is that no reproducible mapping from the original FAED stream to those 87 bits is given. Likewise, a repeatable Bifid transformation does not establish that its input was derived rather than chosen.
 
 ## Did anybody go further?
 
 - **Good Job Oleg:** claims DBBI and part of FAED are solved (79733–79734), gives the partial LOGIN/PEX recipe, later claims the creator proved he was on the right track (81879–81880), and predicts transactions within a week (82031). There is no creator-authored public confirmation or disclosed DM evidence in this export. The export ends November 17, before a full week has elapsed after the November 14 prediction. Its expiry cannot be assessed here.
-- **Lexane:** claims multiple successive riddle stages, a path involving pi's last digit and “another door”, a `PARK` marker, and a further stage after taking a risk (79499, 80836, 81011, 81409–81425). No exact inputs, transformations, or new puzzle artifact are supplied. Worth preserving as an undisclosed claim; it cannot be independently accepted or rejected from the description alone.
+- **Lexane:** claims multiple successive riddle stages, a path involving pi's last digit and "another door", a `PARK` marker, and a further stage after taking a risk (79499, 80836, 81011, 81409–81425). No exact inputs, transformations, or new puzzle artifact are supplied. Worth preserving as an undisclosed claim; it cannot be independently accepted or rejected from the description alone.
 - **Bx:** reports a paper-based setup linking many hints, two valid private keys, and FEFEFE/Y/U zeroing (81212–81228, 81493, 81643–81670, 81700–81710). No target-address match or reproducible rule is supplied. Valid private keys alone are not evidence of solving this puzzle.
-- **NovelSec, Pierre/Raphael, Harshad, Johnny:** numerous “90%”, yin-yang, breakthrough, or design-understanding claims, but no disclosed new authenticated result. The screenshot at 81414 labels the puzzle complete without plaintext/KDF/key evidence. Screenshot 81564 displays validation of the *target address's own checksum*, not proof the redacted candidate derives that address.
+- **NovelSec, Pierre/Raphael, Harshad, Johnny:** numerous "90%", yin-yang, breakthrough, or design-understanding claims, but no disclosed new authenticated result. The screenshot at 81414 labels the puzzle complete without plaintext/KDF/key evidence. Screenshot 81564 displays validation of the *target address's own checksum*, not proof the redacted candidate derives that address.
 - **J's promised November 3 SalPhaseIon recipe:** no messages from the same account (`user5677911315`) in this export. The most concrete undisclosed claim from the previous review remains undisclosed. Do not substitute someone else's padding experiment for a test of J's unknown recipe.
 
 No public text in the reviewed export establishes an intended yin-yang stage, a new website door, an authenticated SalPhaseIon/Cosmic plaintext, or a matching final private key. This does not prove nobody made private progress.
@@ -69,7 +211,7 @@ Fresh AES decryption of the canonical solved Phase 3.2 envelope, followed by the
 
 `matrix_formula.py` is 8,643 opaque binary bytes with 33 NUL bytes, despite its name and MIME label. It is not ordinary readable Python source. It was hashed and not executed. `matrix_plates_scan.py` is readable source for Matrix plate/password candidate generation, imports an absent companion `matrix_permutation_scan`, and provides no result artifact. `salt_audit.py` inventories local envelopes; finding an unmatched salt does not establish a new original puzzle blob. Neither script was run.
 
-`BLUEPRINT-DEEP-2026-11-07.md` is a solver's analysis, not creator evidence. Its claims that the real endpoint requires an offline/social secret and that everything computable is exhausted are unsupported; the later direct published-material answer argues against the former. It again assumes a derived 15-byte tail is `sha256(X)[:15]` without an authored relationship. That assumption does not become an independent checksum by repetition. A finite `<3` word-family test also cannot close every meaning of a historical “tiny hint”.
+`BLUEPRINT-DEEP-2026-11-07.md` is a solver's analysis, not creator evidence. Its claims that the real endpoint requires an offline/social secret and that everything computable is exhausted are unsupported; the later direct published-material answer argues against the former. It again assumes a derived 15-byte tail is `sha256(X)[:15]` without an authored relationship. That assumption does not become an independent checksum by repetition. A finite `<3` word-family test also cannot close every meaning of a historical "tiny hint".
 
 A small, explicitly bounded check tested seven exact strings (`NEVERFAIL`, `LOGIN`, `LOGINMXESGNCEG`, `USE PEX`, `USEPEX`, `PEX`, and screenshot 81414's `HASHTHETEXT-2019-COSMIC-DUALITY`) as raw and SHA-256-hex passwords, each under EVP-MD5 and EVP-SHA-256, against the three original unsolved envelopes: **84 attempts**. There were no meaningful openings. `SHA256(PEX)` under EVP-SHA-256 produces a one-byte padding match for Cosmic, leaving 1,327 bytes only 39.49% printable. That is a padding match, not a demonstrated plaintext or a PEX confirmation. No case repairs, newline variants, other KDFs, or other ciphers were tested; these negatives do not disprove an undisclosed multi-step recipe.
 
@@ -90,21 +232,21 @@ Reproduce the local checks with `python3 tools/gsmg/telegram_2026_11_17_review.p
 | Date | IDs | Contents / subject |
 | --- | --- | --- |
 | Nov 10 | 80667 | AI missing something |
-| Nov 10 | 80673 | Greeting; “phun” |
-| Nov 10 | 80682 | “Well well well”, reply to Thunder's personal-state comment |
-| Nov 10 | 80698 | “Yes”, direct reply to published-material sufficiency |
-| Nov 10 | 80701 | “Everything is on zeh interweps” |
+| Nov 10 | 80673 | Greeting; "phun" |
+| Nov 10 | 80682 | "Well well well", reply to Thunder's personal-state comment |
+| Nov 10 | 80698 | "Yes", direct reply to published-material sufficiency |
+| Nov 10 | 80701 | "Everything is on zeh interweps" |
 | Nov 10 | 80710 | Salute emoji; no explicit reply target |
 | Nov 10 | 80738 | Health/family update and requests for money |
-| Nov 10 | 80740, 80741, 80743 | “It is” / “Well” / qualification about money requests |
+| Nov 10 | 80740, 80741, 80743 | "It is" / "Well" / qualification about money requests |
 | Nov 10 | 80761 | Greeting, direct reply to request for hello |
 | Nov 10 | 80785 | Alice-reading answer |
 | Nov 13 | 81658 | Third-party hosting; ask K1ng |
 | Nov 13 | 81664 | Afternoon greeting |
-| Nov 13 | 81669 | “For many the puzzle is not solvable.” |
+| Nov 13 | 81669 | "For many the puzzle is not solvable." |
 | Nov 13 | 81766 | Puzzle preserved in community archive |
-| Nov 13 | 81813 | “Im not dislexjsic at all.” |
+| Nov 13 | 81813 | "Im not dislexjsic at all." |
 | Nov 13 | 81819 | AI missing a tiny nudge |
-| Nov 13 | 81838 | “42”, direct reply to clue request |
+| Nov 13 | 81838 | "42", direct reply to clue request |
 
 The evidence JSON preserves all 19 complete message objects, including original strings and available reply IDs.

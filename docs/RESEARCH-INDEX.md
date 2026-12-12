@@ -5,7 +5,7 @@ Reports in `_work/<experiment>/REPORT.md`; updated on 18/09/2026.
 being listed here does not mean the whole family is excluded. The consolidation of what each
 family excluded is in [`ENDGAME.md`](../ENDGAME.md), section 4; the working rules in
 [`AGENTS.md`](../AGENTS.md); the chronological history in
-[`docs/historico/`](historico/ENDGAME_chronological_2026.md); the running of the scripts in
+[`docs/history/`](history/ENDGAME_chronological_2026.md); the running of the scripts in
 [`solver/README.md`](../solver/README.md). Raw data may be local: the `.gitignore`
 keeps in git only the reports and the final runs.
 

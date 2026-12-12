@@ -2,7 +2,7 @@
 
 > **⚠️ Correction (2026-12-10):** the "SalPhaselon 7 Passwords (SOLVED)" section below and
 > the "Derived Key" `a795de11…` are **not a result**. The test recorded in
-> `CRACKING_ATTEMPTS.md` shows that the seven-token XOR key produces *garbage*, and
+> `docs/GSMG_SALPHASEION_COSMIC_CRACKING_ATTEMPTS.md` shows that the seven-token XOR key produces *garbage*, and
 > `ENDGAME.md` §4.C classifies `a795de11`/`818af53d` as padding noise. The real endgame
 > state is in `ENDGAME.md` (source of truth); the fork map is in `FORKS.md`. The rest of
 > this document is a Dec 2025 snapshot.

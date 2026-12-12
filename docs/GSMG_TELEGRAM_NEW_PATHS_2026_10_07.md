@@ -38,6 +38,15 @@ Extraction, overlap differences, media inventory and results are retained in
 [_work/telegram_2026_10_07](../_work/telegram_2026_10_07/summary.json).
 The existing analysis files were retained.
 
+> **Merged-repository note (2026-12-12):** `_work/` is gitignored — the
+> telegram extract directories cited in these reviews
+> (`_work/telegram_2026_09_28/`, `_work/telegram_2026_10_07/`,
+> `_work/telegram_2026_11_04*/`) exist in the original reviewer's local
+> environment and are **not part of the merged repository**. The committed
+> evidence for this window is the scripts under `tools/gsmg/` and the result
+> JSONs beside them; the `_work` links below resolve only in that original
+> environment.
+
 ## 1. DBBI mirrors: reproducible, substantially explained by the scaffold
 
 Flo Sku's 74731/75455 diagrams duplicate the seven-row, thirteen-column DBBI

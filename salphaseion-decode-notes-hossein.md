@@ -21,7 +21,7 @@ Main goals:
 Raw source is kept here:
 
 ```text
-raw/Salphaseion_decode_raw.txt
+salphaseion-assets/Salphaseion_decode_raw.txt
 ```
 
 ---
@@ -188,6 +188,10 @@ openssl enc -aes-256-cbc -d -a -md md5 \
   -in aesblob.txt \
   -pass pass:<constructed-password>
 ```
+
+> The blob itself is in-tree as `salphaselon_aes.txt` (= `salphaselon_blob.txt`,
+> the 96-byte `U2FsdGVkX1…` block, salt `3ab585348552415d`); the full spaced
+> page text is `salphaseion-assets/Salphaseion_decode_raw.txt`.
 
 > Note: exact long decrypted hex values are kept in the raw notes, not repeated here.
 
@@ -359,10 +363,11 @@ secondanswer
 ## 6. Suggested GitHub file layout
 
 ```text
-salphaseion/
+salphaseion-assets/
+├── Salphaseion_decode_raw.txt
+├── SalPhaselonCosmicDuality.png
+salphaseion/ (root)
 ├── README.md
-├── raw/
-│   └── Salphaseion_decode_raw.txt
 ├── scripts/
 │   └── salphaseion_unresolved_probe.py
 └── results/
@@ -409,3 +414,47 @@ Part 10 -> secondanswer
 ```
 
 The safest next research focus is Part 4, because its `btcseed` prefix looks intentional and operational.
+
+---
+
+## 10. External mentions of the token (survey added 2026-12)
+
+A case-insensitive survey for the token in every separator spelling
+(`sal[\s._-]?phase[\s._-]?ion`) across the puzzle's public forums. Result:
+the SalPhaseIon discussion has lived entirely on Telegram, Discord, Reddit
+and GitHub.
+
+- **Bitcointalk: zero mentions** — the token never appears on that forum in
+  any spelling.
+- **Reddit: five comments** — four in r/bitcoinpuzzles' main thread
+  ("GSMG.io 5 BTC puzzle"), two in a r/codes help thread. The ones that bear
+  on these notes' open questions:
+
+  - **u/Capable_Leather_9237 (2025-03-29, main thread)** — a hint-sheet
+    claiming image-LSB steganography ("BMP / EXE / GZIP signatures + the
+    token `N82BIV`") with `SHA256(N82BIV)`-style password constructions
+    against the blobs. **Tested and negative** — catalogued in
+    `content/attempts.js` as `web-n82biv-lsb-passphrase` ("keys none of the
+    blobs"; the three-signatures-at-once reading is the textbook LSB
+    false-positive). Do not re-run this family.
+  - **u/legendarykaiouji (2025-08-14, main thread)** — the structural
+    hypothesis that "the Salphaseion section is a work around for those that
+    couldn't continue from phase3.2", i.e. SalPhaseIon as an alternate
+    branch rather than the main line. Unverified, no creator attribution;
+    adjacent to the open provenance question of whether any stage sits
+    between 3.2 and SalPhaseIon. The same comment quotes a phrase found in
+    no mirror or corpus — *"The rabbit hole goes deeper than you think. Keep
+    searching, explorer."* — whose normalized forms were run through the
+    certified oracle (selftest OK): 9 candidates, all NO MATCH.
+  - **u/Fun-Educator-5014 (2025-07-30)** — reads "Sal Phase I on" as
+    "Phase 1" and asserts the section is undecrypted: wrong on the confirmed
+    decodes above (parts 3/5/6/7/8), consistent with these notes on parts 2
+    and 4.
+
+Relevance to §8's open questions: none of the mentions decodes anything new;
+their value is (a) the negative on the N82BIV family (already ledgered),
+(b) the work-around hypothesis as a framing to keep in mind when deciding
+whether parts 2/4 are main-line components or branch material, and (c) the
+observation that the token's public footprint outside the puzzle venues is
+near-zero — new public mentions are likely to surface in the same two
+threads.

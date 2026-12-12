@@ -11,8 +11,11 @@ Source: `~/Downloads/Telegram Desktop/ChatExport_2026-10-07/result.json`
 `GSMG Puzzle Solvers` / `1166734859`.
 
 - 1,517 rows, ids 73817-75648. New since the 2026-09-28 export (max id 73868): 1,481 rows, ids
-  73869-75648, 2026-09-28 17:12 to 2026-10-07 10:27. That is 39 service events, 1,384 text
-  messages, 42 photos, 4 files, 27 stickers and 24 animations.
+  73869-75648, 2026-09-28 17:12 to 2026-10-07 10:27. That is 39 service events, 1,345 text
+  messages, 42 photos, 4 files, 27 stickers and 24 animations. [2026-12-12 correction: the
+  original read "1,384" text messages — a digit transposition; the type list must sum to the
+  1,442 messages that with the 39 service events make the 1,481 new rows, as the structural
+  audit of the same export records.]
 - No overlapping message changed text.
 - **Zero posts from the creator account `user9815232`.** A solver's claim that the creator "posted 7
   days ago" (75484) is not reflected in this group.
