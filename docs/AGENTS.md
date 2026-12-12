@@ -10,7 +10,7 @@ here resolves under `tools/gsmg/` or `scripts/`.
 
 | Path | What it is |
 |---|---|
-| `GSMG_*.md` (238) | the document family. **91 are phase-numbered** (`GSMG_PHASE<N>_<TOPIC>.md`) — one per audited question, numbered in discovery order; the rest are topic audits, registries and summaries without a phase number |
+| `GSMG_*.md` (~240) | the document family. **91 are phase-numbered** (`GSMG_PHASE<N>_<TOPIC>.md`) — one per audited question, numbered in discovery order; the rest are topic audits, registries and summaries without a phase number. The count drifts by design — `ls docs/GSMG_*.md | wc -l` is the truth |
 | `GSMG_PHASE547…`-style frontmatter | phase docs carry YAML frontmatter: `type: audit`, `phase`, `date`, `status` (open/closed), `result` (negative/positive), `disposition`, `evidence_level`, `topics`, `related_phases`, `script`, `aliases` |
 | `RESEARCH-INDEX.md` | the index of experiments — one row per `_work/<experiment>/REPORT.md`, with each report's exact coverage; being listed does not mean the whole family is excluded |
 | `ENDGAME.md` (root) | the single endgame report; this directory holds its per-question detail |

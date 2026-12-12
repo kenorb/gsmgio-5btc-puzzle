@@ -29,6 +29,13 @@ these carry per-directory inventories and evidence-handling rules:
 6. **`FORKS.md`** — the map of the fork merge: what each remote brought, where it lives,
    and the trust level of each top-level document inherited from them (`SOLUTION.md`,
    `docs/GSMG_GAP_ANALYSIS.md`, `ANALYSIS.md`, …).
+7. **`FLOWS.md`** — the phase-chain and blob-chain diagrams (mermaid), plus the two
+   converted Obsidian canvases (the walkthrough board; the recognition-chain frontier).
+8. **The platform summaries** — `docs/GSMG_TELEGRAM_SUMMARY.md`,
+   `docs/GSMG_BITCOINTALK_SUMMARY.md`, `docs/GSMG_REDDIT_SUMMARY.md` — the community
+   record per venue (the export chain, the thread censuses, the claims registers).
+9. **`notebooks/`** — the per-stage walkthrough notebooks (moved from the root; run
+   from that directory — their data paths are `../assets/…`).
 
 ## Layout
 
@@ -37,6 +44,8 @@ these carry per-directory inventories and evidence-handling rules:
 | `README.md` | phases 0–3.2: hint → reasoning → password/command → result |
 | `ENDGAME.md` | the single endgame report (the state's source of truth) |
 | `AGENTS.md`, `CLAUDE.md` | this guide; the second only imports the first |
+| `FLOWS.md` | the phase-chain / blob-chain / frontier diagrams (mermaid; converted from the Obsidian canvases in `docs/`) |
+| `ANALYSIS.md`, `FINDINGS.md`, `SOLUTION.md`, `QUICKREF.md`, `HINTS.md`, `TIMELINE.md`, `VOICE-NOTES.md` | the fork-era and working records — see `FORKS.md` for each one's provenance and trust level; `ANALYSIS.md` is the maintained current-state analysis, `FINDINGS.md` the endgame cryptanalysis (distinct from `tools/gsmg/FINDINGS.md`, the phase-ledger) |
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
 | `docs/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `docs/GSMG_PHASE_INDEX.md` |
 | `unverified/` | unverified solutions (the upstream convention for solution PRs) |
