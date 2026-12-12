@@ -2,9 +2,13 @@
 
 This document contains comprehensive analysis of the puzzle's current state and attempted solutions.
 
-## Puzzle Status (Updated November 2025)
+## Puzzle Status (Updated December 2026)
 
-The puzzle remains **UNSOLVED**.
+The puzzle remains **UNSOLVED** — but the three endgame AES blobs now OPEN (2026-12-10,
+the reproduced MD5 chain: `VERIFICATION.md` §3/§15); their plaintexts are high-entropy key
+material that reaches no puzzle-owned address. The VIC step is solved (a 91-char plaintext).
+The unsolved surface is the interpretation/route, plus the third door and the two-keys
+combine. This document's Dec-2025 body below is superseded on those points.
 
 **Prize Address**: `1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe`
 **Current Balance**: **1.25359971 BTC** (~$130,000+ at current prices)

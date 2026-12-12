@@ -61,6 +61,13 @@ openssl enc -aes-256-cbc -d -a -in phase3.2.txt \
   -pass pass:250f37726d6862939f723edc4f993fde9d33c6004aab4f2203d9ee489d61ce4c
 ```
 
+## Endgame Passwords (the opened blobs, 2026-12-10)
+
+- **Chain1** (the small SalPhaseIon blob): password = `matrixsumlistenterlastwordsbeforearchichoicethispasswordmatrixsumlist` (the five tokens raw), EVP-**MD5** → 79 B
+- **Chain2** (the phase 3.2.2 blob): password = base58check-WIF(Chain1[:32]) — uncompressed WIF, no 0x01 — EVP-MD5 → 79 B
+- **Cosmic blob**: password = the XOR of the SHA-256 digests of the seven tokens (`matrixsumlist`, `enter`, `lastwordsbeforearchichoice`, `thispassword`, `matrixsumlist`, `yourlastcommand`, `secondanswer`), EVP-MD5 → 1,327 B
+- Full chain + negatives: `VERIFICATION.md` §3/§15/§32
+
 ## Cipher Keys
 
 ### Beaufort Cipher (Phase 3.2.1)

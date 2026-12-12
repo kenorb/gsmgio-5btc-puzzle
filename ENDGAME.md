@@ -442,3 +442,11 @@ is a management heuristic, not a scientific conclusion.
 
 Full taxonomy in `solver/README.md`; chronological history in
 `docs/historico/ENDGAME_chronological_2026.md`.
+
+---
+
+**2026-12-11 pointer:** the creator's 2026 statements have grown substantially since
+§2 above (the CommunityGroup corpus, the July/September 2026 sessions: "the 5 btc was never
+the actual prize — only a tiny fraction", the hidden-laptop hint, "some already found it and
+understood not to risk it"). The current statement catalog lives in the Telegram export's
+`ANALYSIS.md` §5 and `VERIFICATION.md` §29.

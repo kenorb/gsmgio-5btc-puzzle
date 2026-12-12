@@ -7,6 +7,12 @@
 > state is in `ENDGAME.md` (source of truth); the fork map is in `FORKS.md`. The rest of
 > this document is a Dec 2025 snapshot.
 
+> **⚠️ Status update (2026-12-11):** the three AES blobs named in the priorities below are
+> all OPEN (the SalPhaseIon blob = Chain1, the phase 3.2.2 blob = Chain2, the cosmic blob =
+> the seven-token XOR — `VERIFICATION.md` §3/§15/§32). The remaining gap is the
+> interpretation/route: how (any of) the opened plaintexts reaches a puzzle-owned address.
+> The VIC step is also solved (a 91-char plaintext; DBBI − VIC contains YOUWON).
+
 **Analysis Date:** December 2025
 **Current Prize:** 2.5 BTC (was 5 BTC, halved May 2020)
 **Status:** UNSOLVED
@@ -523,7 +529,7 @@ except:
 
 ## Recommended Next Steps
 
-### Priority 1: Analyze Cosmic Duality Output
+### Priority 1: Analyze Cosmic Duality Output (the blob is OPEN — VERIFICATION.md §3; the interpretation remains)
 ```python
 # The 1327-byte output needs:
 # 1. Structure analysis (look for magic bytes)
@@ -537,7 +543,7 @@ except:
 - Determine H (puzzle answer × -1)
 - Apply formula to get X
 
-### Priority 3: Decrypt SalPhaselon AES Blob
+### Priority 3: Decrypt SalPhaselon AES Blob (DONE 2026-12-10 — Chain1, VERIFICATION.md §3)
 - Try variations of the 7 passwords
 - Try Cosmic Duality output as password
 

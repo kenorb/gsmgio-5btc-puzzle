@@ -62,6 +62,10 @@ generated: 2026-12-11
 | 2026-09-24 | the site rebuilt (Laravel → minimal; the comments carried over) |
 | 2026-12-10 | the #128 MD5 chain reproduced — **both 80-byte locks OPEN**; the chain reaches no puzzle-owned address |
 | 2026-12-11 | the verification campaign: the tiles = "CAN YOU DIG IT" (unconfirmed rebus), the /n signature verified (the business wallet), replay batches 1–5 (~9.1M candidates), EC point aggregation (7.8M), the web-door class (3,003), the voice notes (solver voices) — **all negative** |
+| 2026-12-11 | the eight live tiles assembled — the bar-width order reads "CAN YOU DIG IT" (the day-one phrase); the URL test failed the negative control: every path serves the identical catch-all (the funds portal) — the rebus stays unconfirmed; the live distinct-page map recorded |
+| 2026-12-11 | the GSMG-CLEAN corpus cross-analysis: the CommunityGroup export (52,913 msgs, 2018→2026) holds 5,421 creator messages — "Chaos pixels", the stage-1 hash + "256 gl" posted by the creator, the slack music-channel hint, "Surebutwewontgiveitaway" as creator-hex, "Only 4 chars", the 10-6-2017 platform origin; the creator's final sessions: "the 5 btc was never the actual prize — only a tiny fraction", "some already found it and understood not to risk it", the hidden-laptop hint, "solvable with a few stable qubits"; the full-CDX digest analysis (385/403 unique — no hidden-page duplicates) |
+| 2026-12-11 | the SalPhaseIon material inventory (a community request): the page content survives via the 2021-04-16 leak (#7360/#7363); the disclosure screenshots are in hints/; the #5805 Discord-post photo is missing from the public export; the earliest archived page = 2023-06-01; three page variants md5-compared |
+| 2026-12-11 | `achi_cleaned.txt` word-diffed against the canonical Architect speech — the systematic substitution map (matrix→puzzle, One→you, architect→me; the 23/16/7 = the Matrix's 23/16/7 re-keyed); the doublings = Neo-deletion artifacts → the deleted material is the dropped-letters pool; README + phase3.2.ipynb status updated in place |
 
 ## Where it stands
 

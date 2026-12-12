@@ -365,3 +365,10 @@ agrees with the author's "interpretive" framing and with the README warning. The
 facts, in order: (1) what "last words" refers to and where the indexes come from in the 2026 claim
 (the full text of the Architect scene was not available offline); (2) the meaning of "our first hint is your last
 command"; (3) a scoring function for keyed transposition / over-encryption of `dbbi`.
+
+## Session 4 (2026-12-11) — pointer
+
+The 2026-12-10/11 verification campaign (the MD5 chain reproduced — both 80-byte locks and
+the cosmic blob OPEN; the SCWF builder-tool identification and the full menu exhaustion; the
+Architect substitution map; ~9.1M replay candidates negative) is recorded in
+`VERIFICATION.md` §3/§15–§31. The dbbi/faed structural conclusions above stand.

@@ -249,10 +249,8 @@ a–i,o → decimal → hex → ASCII) and leaves `dbbi` and `faed` without a kn
 
 ## The state in one sentence
 
-The only new structural fact is the reproduced fitting of the `b`/`be` markers into the
-prime logical positions of `dbbi`. That the author built it that way (the `yellowblueprimes`
-step) is inference with strong statistical evidence. The residue is compatible with i.i.d. and
-the enumerated operations over it gave zero, which does not rule out encoded information.
-**Creative hypotheses, new methods and untested combinations remain invited**;
-new creator input or a reproduced coverage gap are strong reasons to open
-a front; see `ENDGAME.md` §6.
+Every decryption in the chain is now OPEN (phases 0–3.2, the SalPhaseIon tokens, all
+three endgame AES blobs — `VERIFICATION.md` §3/§15); what remains unsolved is the
+interpretation/route from the opened plaintexts to a puzzle-owned address, the third
+door's preimage, and the two-keys combine — each needing a rule of the creator's from
+the 2020 window read on a non-textual object, or a fresh hint.

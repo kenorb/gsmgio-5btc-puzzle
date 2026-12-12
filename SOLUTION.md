@@ -9,7 +9,7 @@ This document provides a complete solution guide for the GSMG.IO 5 BTC puzzle ch
 
 ## Overview
 
-The GSMG.IO 5 BTC puzzle is a multi-phase cryptographic challenge with a prize of 5 BTC (reduced to 2.5 BTC after Bitcoin halving on May 11, 2020).
+The GSMG.IO 5 BTC puzzle is a multi-phase cryptographic challenge with a prize of 5 BTC (halved to 2.5 BTC on 2020-05-11 and to 1.25 BTC on 2024-04-20; ~1.256 BTC remains).
 
 - **Prize Address**: [1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe](https://www.blockchain.com/btc/address/1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe)
 - **Puzzle URL**: https://gsmg.io/puzzle
@@ -122,7 +122,11 @@ openssl enc -aes-256-cbc -d -a -in phase3.2.txt -pass pass:250f37726d6862939f723
 - Segment 1: `lastwordsbeforearchichoice`
 - Segment 2: `thispassword`
 
-**Final decryption**: Still partially unsolved - involves 23 ciphers, 16 encryptions, and 7 intertwined passwords
+**Endgame status (2026-12-11)**: the SalPhaseIon tokens are decoded (`matrixsumlist`, `enter`,
+`lastwordsbeforearchichoice`, `thispassword`, `yourlastcommand`, `secondanswer`); all three AES
+blobs OPEN under the reproduced MD5 chain (`VERIFICATION.md` §3/§15/§29); the "23 ciphers,
+16 encryptions, 7 passwords" line is the Matrix's "23 individuals, 16 female, 7 male" re-keyed
+(§31). What remains unsolved is the route from the opened plaintexts to the prize.
 
 ## Additional Hints
 
@@ -179,7 +183,7 @@ The puzzle is documented up to Phase 3.2 with partial solutions for Salphaseion.
 
 ## Notes
 
-- The puzzle prize address still contains 2.5 BTC as of the last check
+- The puzzle prize address still holds ~1.256 BTC (plus 3.75 BTC at the split-off address) as of the last check
 - The creator intended this to promote blockchain technology development
 - The final message suggests the prize should fund meaningful work, not just treasure hunting
 - Some phases may require accessing the actual https://gsmg.io website for encrypted content

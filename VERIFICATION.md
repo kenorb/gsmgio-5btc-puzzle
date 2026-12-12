@@ -497,7 +497,7 @@ KDFs):
   #128 claimant's stored artifact — its source blob is not in the four-blob set, so
   its blocks stay out of the combine pool.
 
-## 17. The multisig reading of "two private keys" — closed for the chain pool (2026-12-11)
+## 32. The multisig reading of "two private keys" — closed for the chain pool (2026-12-11)
 
 The creator's "there are two private keys to find - not one" (2025-04-25) read as a
 multisig construction, tested with the `cbm` multisig scanner (`src/cbm`):
@@ -808,7 +808,7 @@ spectrograms: no drawn/spectrogram channel — but the audio_3 envelope finding 
 keeps the sub-audible channel open (see `VOICE-NOTES.md`, moved into this folder
 2026-12-11).
 
-## 20. The GSMG-CLEAN corpus — cross-analysis findings (2026-12-11)
+## 29. The GSMG-CLEAN corpus — cross-analysis findings (2026-12-11)
 
 The `GSMG-CLEAN` clone (15 structured research docs, 470 MB) adds four new primary
 corpora. Cross-checked against `_web/` (the three site mirrors), the `_telegram/`
@@ -893,7 +893,7 @@ sources (GSMG-CLEAN `originals/rebus/` = the live fetches = the community archiv
 5. Diff GSMG-CLEAN's 14,886-byte `theseedisplanted.html` against the 2020 capture
    and the live 832 B.
 
-## 21. The SalPhaseIon material inventory — what survives from 2020–2021 (2026-12-11)
+## 30. The SalPhaseIon material inventory — what survives from 2020–2021 (2026-12-11)
 
 Prompted by a community request (a solver asking for the SalPhaselon page as it
 appeared June 2020 – January 2021, and the original Discord post discussed at
@@ -938,7 +938,7 @@ endgame_20230601; live 2026-12-11 `76a0ed24…` (−56 B drift); Robby's 2026-06
 save `04cb491d…` (+772 B — browser-added markup or a different page state).
 Un-diffed; a small follow-up.
 
-## 22. `achi_cleaned.txt` — the Architect substitution map (2026-12-11)
+## 31. `achi_cleaned.txt` — the Architect substitution map (2026-12-11)
 
 `_files/achi_cleaned.txt` (posted by Harshad Panchal, 2026-12-08) is the phase-3.2
 plaintext (the EBCDIC→Beaufort output) in cleaned form. Word-diffed against the
