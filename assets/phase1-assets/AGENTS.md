@@ -10,6 +10,7 @@ on-chain 2020-03-24 ("GSMG.io: are you sure?").
 | `phase1-source.png` | the phase-1 page's source view (the hidden form / `phase1verification` POST target) |
 | `theseedisplanted.png` | the `/theseedisplanted` page image |
 | `warning-logic.png` | the Logic's *The Warning* identification evidence |
+| `tiles/` (8 PNGs) | the `/theseedisplanted` fragment tiles — `black_banking_war.png`, `blue_ca.png`, `blue_dig_i.png`, `blue_lock_lo.png`, `red_crypto_gic.png`, `red_n_you.png`, `red_open_lock_n_ing.png`, `red_t.png` — the canonical copies (consolidated 2026-12-12 from three byte-identical sets: the untracked live fetch, the archive's top level, and the preserved fetch dir). The preserved live fetch (with the assembled composites and the live HTML) stays at `_work/archive/live-theseedisplanted-2026-12-10/` |
 
 Rules: read-only; screenshots are community captures, not
 creator-authenticated artifacts; recompute any hash before relying on bytes;
