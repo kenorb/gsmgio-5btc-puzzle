@@ -26,7 +26,7 @@ Three facts shape the plan:
 1. **The classical-compute track is exhausted as a search problem.** ~400 M
    candidates across 17 families, the replay batches, the EC aggregation, the
    cipher matrices — all negative with witnesses (`ENDGAME.md` §4, the
-   catalog's `analysis/tested.md`). More of the same buys nothing; only a new
+   catalog's tested.md negatives ledger). More of the same buys nothing; only a new
    *rule* or a new *artifact* changes the space.
 2. **The remaining surface is creator-rule-gated.** The 2020-window rules
    ("Yellow has a number and so does Blue", "primes", "some characters need
