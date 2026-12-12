@@ -189,7 +189,7 @@ openssl enc -aes-256-cbc -d -a -md md5 \
   -pass pass:<constructed-password>
 ```
 
-> The blob itself is in-tree as `salphaselon_aes.txt` (= `salphaselon_blob.txt`,
+> The blob itself is in-tree as `assets/salphaseion-assets/salphaselon_aes.txt` (= `assets/salphaseion-assets/salphaselon_blob.txt`,
 > the 96-byte `U2FsdGVkX1…` block, salt `3ab585348552415d`); the full spaced
 > page text is `assets/salphaseion-assets/Salphaseion_decode_raw.txt`.
 

@@ -187,7 +187,7 @@ def test_passwords_from_findings():
 
     for pwd in passwords:
         for digest in ["", "-md md5", "-md sha256"]:
-            cmd = f'openssl enc -aes-256-cbc -d -a {digest} -in salphaselon_blob.txt -pass "pass:{pwd}" 2>/dev/null'
+            cmd = f'openssl enc -aes-256-cbc -d -a {digest} -in assets/salphaseion-assets/salphaselon_blob.txt -pass "pass:{pwd}" 2>/dev/null'
             result = subprocess.run(cmd, shell=True, capture_output=True)
             if result.returncode == 0:
                 output = result.stdout

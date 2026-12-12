@@ -12,6 +12,7 @@ the repository root's `VERIFICATION.md` §3–§4).
 | `beaufort1.png`, `beaufort-success.png` | the Beaufort decode attempts and the working decode |
 | `phase3.2-screenshot-utf8.png` | the UTF-8 rendering of the decoded text |
 | `in-case.png` | the VIC plaintext (*"IN CASE YOU MANAGE TO CRACK THIS…"*) evidence |
+| `phase3.2.2.txt` | the phase-3.2 decoded plaintext (the Architect speech) with the trailing 3.2.2 blob inline — contains the canonical `P32_TRAILING_BLOB_B64` bytes; a transcription variant of the canonical plaintext |
 | `wake-up-neo.png` | the *"Wake up, Neo…"* stage reference |
 | `google-1.png` | the search trail |
 

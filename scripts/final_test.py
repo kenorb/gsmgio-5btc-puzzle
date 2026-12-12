@@ -10,7 +10,7 @@ import itertools
 def sha256(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
-def test_password(password, blob_file="salphaselon_blob.txt"):
+def test_password(password, blob_file="assets/salphaseion-assets/assets/salphaseion-assets/salphaselon_blob.txt"):
     """Test password with multiple digest options"""
     for digest in ["", "-md md5", "-md sha256", "-md sha1", "-md sha512"]:
         cmd = f'openssl enc -aes-256-cbc -d -a {digest} -in {blob_file} -pass "pass:{password}" 2>/dev/null'

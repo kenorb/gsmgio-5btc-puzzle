@@ -3,7 +3,7 @@
 # GSMG.IO Puzzle Password Tester
 # Tests passwords against the SalPhaselon AES blob
 
-BLOB_FILE="salphaselon_blob.txt"
+BLOB_FILE="assets/salphaseion-assets/assets/salphaseion-assets/salphaselon_blob.txt"
 RESULTS_FILE="password_test_results.txt"
 
 # Function to test a password

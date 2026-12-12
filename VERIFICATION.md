@@ -48,7 +48,7 @@ at `follow_the_white_rabbit.png`) is the actionable part.
 
 ## 3. The #128 MD5 chain — REPRODUCED END TO END; both 80-byte locks OPEN
 
-Reproduced locally from primary blobs (`salphaselon_blob.txt`; the phase 3.2
+Reproduced locally from primary blobs (`assets/salphaseion-assets/salphaselon_blob.txt`; the phase 3.2
 trailing blob; `AppleLamps-puzle/fresh-start/ciphertexts/salphaseion_cosmic.b64`):
 
 | Step | Construction | Result |
@@ -136,7 +136,7 @@ CDX API. Findings:
 - **The small blob's authoritative transcription is verified from the page
   itself**: the token run (starting at token 895) spells the blob as single
   characters with the 40-char `abba`-marker run inside it; removing the
-  marker, the first 128 chars match `salphaselon_blob.txt` exactly. The
+  marker, the first 128 chars match `assets/salphaseion-assets/salphaselon_blob.txt` exactly. The
   circulating `KeJUq`/`Kejuq` variants are corruptions; `KejUq` is correct.
 - Capture digests show the page's content evolution: 2023-06 (`PIS4DL63…`),
   2023-11, 2024-11, 2025-10/11 (`SEC427LC…`), 2026-04, then 2026-09 onward

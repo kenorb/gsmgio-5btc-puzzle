@@ -9,7 +9,7 @@ import hashlib
 import itertools
 from typing import Optional, Tuple
 
-BLOB_FILE = "salphaselon_blob.txt"
+BLOB_FILE = "assets/salphaseion-assets/assets/salphaseion-assets/salphaselon_blob.txt"
 
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()

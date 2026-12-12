@@ -28,7 +28,7 @@ echo ""
 
 # Testar SalPhaselon
 echo "[1/2] Tentando descriptografar SalPhaselon..."
-RESULT_SAL=$(openssl enc -aes-256-cbc -d -a -in salphaselon_aes.txt -pass pass:$HASH 2>&1)
+RESULT_SAL=$(openssl enc -aes-256-cbc -d -a -in assets/salphaseion-assets/salphaselon_aes.txt -pass pass:$HASH 2>&1)
 EXIT_CODE_SAL=$?
 
 if [ $EXIT_CODE_SAL -eq 0 ] && ! echo "$RESULT_SAL" | grep -q "bad decrypt"; then
@@ -40,7 +40,7 @@ if [ $EXIT_CODE_SAL -eq 0 ] && ! echo "$RESULT_SAL" | grep -q "bad decrypt"; the
     
     # Se SalPhaselon funcionou, testar Cosmic Duality
     echo "[2/2] Tentando descriptografar Cosmic Duality..."
-    RESULT_COS=$(openssl enc -aes-256-cbc -d -a -in cosmic_duality_aes.txt -pass pass:$HASH 2>&1)
+    RESULT_COS=$(openssl enc -aes-256-cbc -d -a -in assets/salphaseion-assets/cosmic_duality_aes.txt -pass pass:$HASH 2>&1)
     EXIT_CODE_COS=$?
     
     if [ $EXIT_CODE_COS -eq 0 ] && ! echo "$RESULT_COS" | grep -q "bad decrypt"; then
@@ -60,7 +60,7 @@ else
     
     # Também testar diretamente no Cosmic Duality
     echo "[2/2] Tentando descriptografar Cosmic Duality..."
-    RESULT_COS=$(openssl enc -aes-256-cbc -d -a -in cosmic_duality_aes.txt -pass pass:$HASH 2>&1)
+    RESULT_COS=$(openssl enc -aes-256-cbc -d -a -in assets/salphaseion-assets/cosmic_duality_aes.txt -pass pass:$HASH 2>&1)
     EXIT_CODE_COS=$?
     
     if [ $EXIT_CODE_COS -eq 0 ] && ! echo "$RESULT_COS" | grep -q "bad decrypt"; then

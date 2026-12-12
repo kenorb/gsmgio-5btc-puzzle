@@ -31,7 +31,7 @@ def sha256(text):
 
 def test_password(password):
     """Test password"""
-    cmd = f'openssl enc -aes-256-cbc -d -a -in salphaselon_blob.txt -pass "pass:{password}" 2>/dev/null'
+    cmd = f'openssl enc -aes-256-cbc -d -a -in assets/salphaseion-assets/salphaselon_blob.txt -pass "pass:{password}" 2>/dev/null'
     result = subprocess.run(cmd, shell=True, capture_output=True)
     if result.returncode == 0 and len(result.stdout) > 0:
         output = result.stdout
