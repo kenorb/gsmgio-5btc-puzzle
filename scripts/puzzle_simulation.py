@@ -120,7 +120,7 @@ def try_openssl_decrypt(blob: str, password: str) -> Tuple[str, bool, str]:
 
 def main() -> None:
     start_time = time.perf_counter()
-    report_dir = Path("reports")
+    report_dir = Path("results")  # the run-output home (was reports/, retired 2026-12-12)
     report_dir.mkdir(exist_ok=True)
     report_path = report_dir / "puzzle_simulation.html"
 
