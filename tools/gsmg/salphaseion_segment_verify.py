@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RAW = REPO / "salphaseion-assets" / "Salphaseion_decode_raw.txt"
+RAW = REPO / "assets" / "salphaseion-assets" / "Salphaseion_decode_raw.txt"
 
 EXPECTED_LEN = 1075
 

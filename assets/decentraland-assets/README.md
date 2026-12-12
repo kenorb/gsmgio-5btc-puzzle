@@ -25,5 +25,5 @@ until independently calibrated.
 Verify the checked-in artifact from the repository root:
 
 ```sh
-sha256sum -c decentraland-assets/SHA256SUMS
+sha256sum -c assets/decentraland-assets/SHA256SUMS
 ```

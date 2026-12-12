@@ -2,8 +2,8 @@
 
 Read-only source material for the SalPhaseIon stage. The stage map, decode
 status and open parts live in
-[`docs/GSMG_SALPHASEION_CHALLENGE_SUMMARY.md`](../docs/GSMG_SALPHASEION_CHALLENGE_SUMMARY.md)
-and [`docs/GSMG_SALPHASEION_COMPLETION_PLAN.md`](../docs/GSMG_SALPHASEION_COMPLETION_PLAN.md).
+[`docs/GSMG_SALPHASEION_CHALLENGE_SUMMARY.md`](../../docs/GSMG_SALPHASEION_CHALLENGE_SUMMARY.md)
+and [`docs/GSMG_SALPHASEION_COMPLETION_PLAN.md`](../../docs/GSMG_SALPHASEION_COMPLETION_PLAN.md).
 
 | File | What it is |
 |---|---|

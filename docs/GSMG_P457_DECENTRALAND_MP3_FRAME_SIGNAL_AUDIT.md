@@ -28,14 +28,14 @@ dropped MP3 thread.
 
 ### Audio
 
-The checked-in [canonical MP3](../decentraland-assets/puzzlepiece.mp3) is
+The checked-in [canonical MP3](../assets/decentraland-assets/puzzlepiece.mp3) is
 212,031 bytes with SHA-256
 `ef17a96dce37b4dd7cbf79f210c5cbaf37fcae60e5faf8004de4e0832bd0dfee`.
 It came from Decentraland content ID
 `QmeRy5MjmEZ2W6J3DwhQfht5HKBKXBFpoGzSkzmjeGKiDK` and is byte-identical to
 `test.mp3` in the public `lelicopter/mp3hacker` repository. Its local
-provenance and checksum are recorded in `decentraland-assets/README.md` and
-`decentraland-assets/SHA256SUMS`.
+provenance and checksum are recorded in `assets/decentraland-assets/README.md` and
+`assets/decentraland-assets/SHA256SUMS`.
 
 ### Telegram history
 
@@ -173,7 +173,7 @@ candidate is generated, and no oracle or decryption is invoked.
 
 Artifacts:
 
-- `decentraland-assets/puzzlepiece.mp3` and `SHA256SUMS`;
+- `assets/decentraland-assets/puzzlepiece.mp3` and `SHA256SUMS`;
 - `docs/evidence/GSMG_HASHTHETEXT_SPECTROGRAM.png` and its provenance note;
 - `tools/gsmg/phase457_mp3_frame_signal_audit.py`;
 - `tools/gsmg/test_phase457_mp3_frame_signal_audit.py`; and

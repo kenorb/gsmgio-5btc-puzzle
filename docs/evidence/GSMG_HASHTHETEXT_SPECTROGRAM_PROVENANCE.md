@@ -21,7 +21,7 @@ Interpreting those values as hexadecimal ASCII yields `HASHTHETEXT`.
 | Artifact | Bytes | Dimensions | SHA-256 |
 |---|---:|---:|---|
 | `GSMG_HASHTHETEXT_SPECTROGRAM.png` | 316,725 | 1128×428 RGBA | `b52b5b13bfab50079d726658ace9f0e5f99ae449cb8b3a228db8f06d7790a3c9` |
-| `decentraland-assets/puzzlepiece.mp3` | 212,031 | stereo, 44.1 kHz | `ef17a96dce37b4dd7cbf79f210c5cbaf37fcae60e5faf8004de4e0832bd0dfee` |
+| `assets/decentraland-assets/puzzlepiece.mp3` | 212,031 | stereo, 44.1 kHz | `ef17a96dce37b4dd7cbf79f210c5cbaf37fcae60e5faf8004de4e0832bd0dfee` |
 
 The PNG is an extracted upstream notebook output, not a newly styled or
 manually annotated reconstruction. Phase 457 independently authenticated and

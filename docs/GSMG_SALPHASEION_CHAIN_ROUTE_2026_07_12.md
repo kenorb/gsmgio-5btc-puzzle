@@ -4,7 +4,7 @@
 > arrived with that fork's Salphaseion probe layout (`raw/` + `research/` +
 > `results/` — the same layout `salphaseion-decode-notes-hossein.md` §6
 > describes; the raw decode source now lives at
-> `salphaseion-assets/Salphaseion_decode_raw.txt`). Status per its own first
+> `assets/salphaseion-assets/Salphaseion_decode_raw.txt`). Status per its own first
 > section: a reproducible public-data **route** through dbbi/faed with
 > consecutive English controls and extensive bounded negatives — **not a
 > private-key claim**, and every scalar below was checked against the prize

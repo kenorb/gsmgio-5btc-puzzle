@@ -141,7 +141,7 @@ def attachments(directory, messages):
     soup = "".join((files / "live_salphaseion.txt").read_text().split())
     assert soup[:91] == DBBI and soup[195:765] == FAED and len(soup) == 1075
     assert base64.b64decode(soup[895:959] + soup[999:1063]) == base64.b64decode(SALPHASEION_BLOB_B64)
-    audio_equal = (files / "puzzlepiece.mp3").read_bytes() == (ROOT / "decentraland-assets/puzzlepiece.mp3").read_bytes()
+    audio_equal = (files / "puzzlepiece.mp3").read_bytes() == (ROOT / "assets/decentraland-assets/puzzlepiece.mp3").read_bytes()
     old_book = EXPORT_ROOT / "ChatExport_2026-10-07/files/vdoc.pub_cosmic-duality.pdf"
     book_equal = (files / "cosmic-duality_compress.pdf").read_bytes() == old_book.read_bytes()
     # Reconstruct the attachment's address recipe independently, without importing it.

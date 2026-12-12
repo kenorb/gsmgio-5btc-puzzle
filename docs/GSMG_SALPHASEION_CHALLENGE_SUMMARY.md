@@ -178,10 +178,10 @@ exactly) but adding no decode. Details in the parent folder's `ANALYSIS.md`
 | File | What it is |
 |---|---|
 | [`salphaseion.ipynb`](../salphaseion.ipynb) | the original decode walkthrough (binary + a-i-o cells, the page screenshot attachment) |
-| [`salphaseion.png`](../salphaseion.png) / [`salphaseion-assets/`](../salphaseion-assets/) | the page image material |
+| [`salphaseion.png`](../salphaseion.png) / [`assets/salphaseion-assets/`](../assets/salphaseion-assets/) | the page image material |
 | [`salphaselon_aes.txt`](../salphaselon_aes.txt) / [`salphaselon_blob.txt`](../salphaselon_blob.txt) | the small blob (identical copies) |
 | [`salphaseion-decode-notes-hossein.md`](../salphaseion-decode-notes-hossein.md) | the segmentation notes + the external-mentions survey |
-| [`salphaseion-assets/Salphaseion_decode_raw.txt`](../salphaseion-assets/Salphaseion_decode_raw.txt) | the raw spaced stream (the community's annotated decode working file) |
+| [`assets/salphaseion-assets/Salphaseion_decode_raw.txt`](../assets/salphaseion-assets/Salphaseion_decode_raw.txt) | the raw spaced stream (the community's annotated decode working file) |
 | [`scripts/salphaseion_unresolved_probe.py`](../scripts/salphaseion_unresolved_probe.py) + `results/` | the unresolved-section probe and its outputs |
 | the three audits (§8) | presentation / responsive-wrap / archive-capture verdicts |
 | [`GSMG_SALPHASEION_COMPLETION_PLAN.md`](GSMG_SALPHASEION_COMPLETION_PLAN.md) | the open-parts map, the tree's clues, the probe scripts and the completion path |

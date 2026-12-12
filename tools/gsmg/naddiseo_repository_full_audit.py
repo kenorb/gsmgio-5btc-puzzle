@@ -296,9 +296,9 @@ def deterministic_replays(repo: Path) -> dict:
     replay = {"phase0": repr(phase0), "salphaseion": salph}
     if shutil.which("openssl"):
         specs = [
-            ("phase2-assets/phase2_aes.txt", "phase2-assets/phase2.1.txt", "eb3efb5151e6255994711fe8f2264427ceeebf88109e1d7fad5b0a8b6d07e5bf"),
-            ("phase2-assets/phase3_aes.txt", "phase2-assets/phase3.txt", "1a57c572caf3cf722e41f5f9cf99ffacff06728a43032dd44c481c77d2ec30d5"),
-            ("phase3-assets/phase3.2-aes.txt", "phase3-assets/phase3.2.txt", "250f37726d6862939f723edc4f993fde9d33c6004aab4f2203d9ee489d61ce4c"),
+            ("assets/phase2-assets/phase2_aes.txt", "assets/phase2-assets/phase2.1.txt", "eb3efb5151e6255994711fe8f2264427ceeebf88109e1d7fad5b0a8b6d07e5bf"),
+            ("assets/phase2-assets/phase3_aes.txt", "assets/phase2-assets/phase3.txt", "1a57c572caf3cf722e41f5f9cf99ffacff06728a43032dd44c481c77d2ec30d5"),
+            ("assets/phase3-assets/phase3.2-aes.txt", "assets/phase3-assets/phase3.2.txt", "250f37726d6862939f723edc4f993fde9d33c6004aab4f2203d9ee489d61ce4c"),
         ]
         aes = []
         for encrypted, plaintext, password_hash in specs:
@@ -313,7 +313,7 @@ def deterministic_replays(repo: Path) -> dict:
 
 
 def audio_audit(repo: Path) -> dict:
-    path = "decentraland-assets/puzzlepiece.mp3"
+    path = "assets/decentraland-assets/puzzlepiece.mp3"
     result = {"path": path, "sha256": sha256((repo / path).read_bytes())}
     if not shutil.which("ffprobe"):
         result["stream_probe"] = "not run: ffprobe unavailable"

@@ -40,9 +40,9 @@ these carry per-directory inventories and evidence-handling rules:
 | `FORKS.md` | map of the fork merge: remotes, resolution decisions and trust level of the top-level documents |
 | `docs/` | ~200 endgame audit pages (`GSMG_*.md`, MOCs, `Brainstorms/`); per-phase index in `docs/GSMG_PHASE_INDEX.md` |
 | `unverified/` | unverified solutions (the upstream convention for solution PRs) |
-| `results/`, `scripts/` | hossein2002426's Salphaseion probes (TSV, probe script); the reading chain moved to `docs/GSMG_SALPHASEION_CHAIN_ROUTE_2026_07_12.md` and the raw decode source to `salphaseion-assets/` |
+| `results/`, `scripts/` | hossein2002426's Salphaseion probes (TSV, probe script); the reading chain moved to `docs/GSMG_SALPHASEION_CHAIN_ROUTE_2026_07_12.md` and the raw decode source to `assets/salphaseion-assets/` |
 | `bruteforce/`, `wordlists/` | password-testing kit and wordlists |
-| `phase1-assets/` … `salphaseion-assets/`, `decentraland-assets/` | per-stage evidence (page screenshots, blobs, the Decentraland audio) — each with its own `AGENTS.md` inventory and rules |
+| `assets/phase1-assets/` … `assets/salphaseion-assets/`, `assets/decentraland-assets/` | per-stage evidence (page screenshots, blobs, the Decentraland audio) — each with its own `AGENTS.md` inventory and rules |
 | `docs/RESEARCH-INDEX.md` | index of the `_work/` reports |
 | `docs/history/` | `ENDGAME_chronological_2026.md`, old notes and plans |
 | `solver/` | the kit `experiments/claude_endgame_2026_09_02/gsmg_common.py`, `oracles.py`, verifiers, closed campaigns |
