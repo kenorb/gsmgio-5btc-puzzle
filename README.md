@@ -193,28 +193,25 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 * First blob is raw bytes that needs to be decoded with IBM EBCDIC 1141
 * The resulting string is enciphered with a beaufort cipher (hinted at with "a beautiful strategic position")
 * The key for the cipher is hinted at with "why am I here", a quote from the matrix, the next line being the key "thematrixhasyou".
-* This reveals a long block of text that is yet to be solved
+* This reveals the Architect monologue: the speech with systematic word
+  substitutions (matrix→puzzle, One→you, architect→me, sixth→last,
+  program→basics, Zion→will-to-live; "23 ciphers / 16 encryptions / 7 passwords"
+  is the Matrix's "23 individuals, 16 female, 7 male" re-keyed). The creator's
+  own lines are spliced in ("take the private key youve earned it", "worth
+  hundred fourty of the investment", "youll never finish the last task").
 * The numbers are enciphered with a VIC Cipher. The numbers are hinted at earlier with "one for one, four for one", use number 1 and 4.
 * The alphabet is given below the numbers "fubcd oracle thingky mvps" which must be modified to remove the second "c" and replaced with either "." or "/", after which, the missing alphabet can be added to give "fubcdora/lethingkymvpszjqwx."
-* The resulting output has yet to be solved
-
-> **Status update (2026-12-11, kenorb aggregator branch):** all three "yet to be
-> solved" items above have progressed:
-> 1. The long text block IS decoded — it is the Architect monologue with systematic
->    word substitutions (matrix→puzzle, One→you, architect→me, sixth→last,
->    program→basics, Zion→will-to-live; the "23 ciphers / 16 encryptions / 7
->    passwords" is the Matrix's "23 individuals, 16 female, 7 male" re-keyed). See
->    `VERIFICATION.md` §22.
-> 2. The VIC step is solved: the VIC plaintext is 91 characters, and
->    `DBBI − VIC (mod 26)` contains `YOUWON` at zero-based offset 21 (community
->    message 23912, 2024-04-07; `tools/gsmg/findings/P00074.md`/`P00075.md`).
-> 3. The phase 3.2.2 AES blob is OPENED: password = base58check-WIF(Chain1[:32]),
->    where Chain1 = the small SalPhaseIon blob under the five raw tokens
->    (`matrixsumlistenterlastwordsbeforearchichoicethispasswordmatrixsumlist`,
->    EVP-MD5); plaintext = 79 bytes of high-entropy key material
->    (`VERIFICATION.md` §3/§15).
-> What remains unsolved is the INTERPRETATION: the VIC plaintext's role, the
-> 149-digit string, and how any of it reaches the prize.
+* The VIC plaintext is 91 characters; `DBBI − VIC (mod 26)` contains `YOUWON` at
+  zero-based offset 21 (community message 23912, 2024-04-07;
+  `tools/gsmg/findings/P00074.md`/`P00075.md`).
+* At the end of the plaintext sits an 80-byte AES blob ("phase 3.2.2"). It is
+  opened: password = base58check-WIF(Chain1[:32]), where Chain1 = the small
+  SalPhaseIon blob under the five raw tokens
+  (`matrixsumlistenterlastwordsbeforearchichoicethispasswordmatrixsumlist`,
+  EVP-MD5); plaintext = 79 bytes of high-entropy key material
+  (`VERIFICATION.md` §3/§15).
+* Unsolved: the interpretation — the VIC plaintext's role, the 149-digit string,
+  and how any of it reaches the prize.
 
 ## Decentraland
 
@@ -247,11 +244,11 @@ To solve decentraland hint:
 
 ## Cosmic Duality
 
-This stage is currently unsolved. (Status update 2026-12-11: the cosmic blob itself
-OPENS — password = the XOR of the seven SalPhaseIon token digests, EVP-MD5 → 1,327
-bytes, `VERIFICATION.md` §3 — but its plaintext reduces to the half/better-half
-checkpoint keys, which match no puzzle-owned address. "Unsolved" here means: no
-prize-bearing reading yet.)
+The cosmic blob opens: password = the XOR of the seven SalPhaseIon token digests
+(`matrixsumlist`, `enter`, `lastwordsbeforearchichoice`, `thispassword`,
+`matrixsumlist`, `yourlastcommand`, `secondanswer`), EVP-MD5 → 1,327 bytes
+(`VERIFICATION.md` §3). Its plaintext reduces to the half/better-half checkpoint
+keys, which match no puzzle-owned address — no prize-bearing reading yet.
 
 # Further Hints and 2020-present Timeline
 
