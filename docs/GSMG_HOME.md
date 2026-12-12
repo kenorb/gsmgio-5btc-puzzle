@@ -97,7 +97,7 @@ Default working model (Phase 236,
   -> UNKNOWN CONSUMER          <- live frontier
 ```
 
-See also [[GSMG Frontier.canvas|the Frontier canvas]] for a visual map of
+See also [[GSMG_FRONTIER.canvas|the Frontier canvas]] for a visual map of
 this chain.
 
 Strongest new recognition branch (Phases 461/464; not a replacement for the
