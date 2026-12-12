@@ -148,6 +148,14 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 * 8 squares per byte, ascii
 * result is "gsmg.io/theseedisplanted"
 
+> **Creator's on-chain confirmation** — 2020-04-03, block 624209, two addresses funded
+> with the OP_RETURN **"Good job, Neo!"**: 1,000 sat to
+> [`148XH2YBmLr4oAJXQcG84FpNYoBmqnVPHQ`](https://mempool.space/tx/364de511fda4a139bc20d356a3e97ff1077987daa23818fcdf1fdca748286990)
+> (key = `sha256("gsmg.io/theseedisplanted")` raw) and 1,000 sat to
+> [`13HGhjkmKUkP8sk9k63BLmhkxRjy7uK4Rp`](https://mempool.space/tx/722fbf3507b025e7618a4b3764b7b74d67c4d02e24b18f610f8e657d6b69e4cb)
+> (key = the same string bit-reversed) — txs `364de511…` and `722fbf35…`.
+
+
 ## Phase 1 - The Warning
 
 [Link to notebook](./phase1.ipynb)
@@ -228,6 +236,18 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
   (`matrixsumlistenterlastwordsbeforearchichoicethispasswordmatrixsumlist`,
   EVP-MD5); plaintext = 79 bytes of high-entropy key material
   (`VERIFICATION.md` §3/§15).
+> **Creator's on-chain confirmation** — 2020-03-24, block 622767, tx
+> [`2f64b8758f97eb5b…`](https://mempool.space/tx/2f64b8758f97eb5b3c30b4e9b06a408f26dc533732bc88b13077d3b2dd34ed62) paid 1,000 sat to
+> `1K23RS1y2fnuZRkhw5nUpFr5Jk5WN11Zeq` — the address whose key is
+> `sha256("jacquefrescogiveitjustonesecondheisenbergsuncertaintyprinciple")` — with the OP_RETURN
+> **"GSMG.io: phase3.2 pass OK"**
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622766, tx
+> [`496ab2c73a15ce53…`](https://mempool.space/tx/496ab2c73a15ce530518915e27aaa6dcae98490175b4544f8a49c5b90578677d) paid 1,000 sat to
+> `18CchrjA3Uzfrzy4DFqao9ric6YfK4hjdc` — the address whose key is
+> `sha256(the 149-digit phase-3.2 string)` — with the OP_RETURN
+> **"GSMG.io: part of the cipher"**
+
 * Unsolved: the interpretation — the VIC plaintext's role, the 149-digit string,
   and how any of it reaches the prize.
 
@@ -394,6 +414,12 @@ It is revealed that the way to get to salphaseion is by taking all the text on t
 ```
 
 And so [https://gsmg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32](https://gsmg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0152f6a32) is the link to SalPhaseIon
+
+> **Creator's on-chain confirmation** — 2020-03-24, block 622762, tx
+> [`3891dd146dce36ed…`](https://mempool.space/tx/3891dd146dce36ed7f97e5476aa3cd427ebc9a8535ce6353b72309b28e686ced) paid 1,000 sat to
+> `1GyT5WrLYpwFkuiVoPDJZa1Q6jtjbjuBff` — the address whose key is
+> `sha256("1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe")` — the prize address itself — with the OP_RETURN
+> **"GSMG.io: do you beleive me you need it?"**
 
 See how to [solve it here](./salphaseion.ipynb)
 
