@@ -428,14 +428,15 @@ See how to [solve it here](./salphaseion.ipynb)
 Another Official hint
 
 ```
-There is another 
+There is
+Another
 D
 O
 O
 R
+```
 
-
-![Alt text](hints/2021-12-02-another-door-hint.png)
+![The 2021-12-02 hint — Jrk Bgrt: "There is / Another / D / O / O / R"](hints/2021-12-02-another-door-hint.png)
 
 ## 2021-12-26 Christmas Hint
 
@@ -540,6 +541,10 @@ The following follows the same formatting as previous openssl base64-encoded AES
 > Q v X 0 t 8 v 3 j P B 4 o k p s p x e b R i 6 s E 1 B M l 5 H I 8 R k u + K e j U q T v d W O X 6 n Q j S p e p X w G u N / j J
 
 Final Phase: Cosmic Duality AES Decryption
+*(⚠️ the token list below is a corrupted retelling — `sha256`/`theone` are wrong; the verified
+recipe is `matrixsumlist, enter, lastwordsbeforearchichoice, thispassword, matrixsumlist,
+yourlastcommand, secondanswer` — see `VERIFICATION.md` §3/§29. The "redacted readable plaintext"
+quotes are not what the verified decryption produces.)*
 The 7 tokens form the password for the AES blob (Base64 "Salted__" header in cosmic_duality.txt):
 
 matrixsumlist
@@ -567,3 +572,37 @@ Decrypted Output (Partial, 1327 bytes; SHA-256: 4f7a1e4efe4bf6c5581e32505c019657
 "Interesting. Most interesting… [redacted] you uncovered in Phase Three."
 BTC addresses: 1Hxxxxxx (balance: 0 BTC), 1Bxxxxxx (balance: 0 BTC).
 "Complete the [redacted]th attempt. The f[redacted]. If in doubt, ask the architect… or not?"
+
+
+## Summary (2026-12-12)
+
+**Resolved — every decryption in the chain:**
+
+| Stage | Result | Walkthrough |
+|---|---|---|
+| Phase 0 | the 14×14 pixel rabbit → `gsmg.io/theseedisplanted` | [phase0.ipynb](phase0.ipynb) |
+| Phase 1 | Logic's *The Warning* → `theflowerblossomsthroughwhatseemstobeaconcretesurface` | [phase1.ipynb](phase1.ipynb) |
+| Phase 2 | the 7 parts (`causality`+`Safenet`+`Luna`+`HSM`+`11110`+genesis hex+chess FEN) → `1a57c572…` | [phase2.ipynb](phase2.ipynb) |
+| Phase 3 | `jacquefresco`+`giveitjustonesecond`+`heisenbergsuncertaintyprinciple` → `250f3772…` | [phase3.ipynb](phase3.ipynb) |
+| Phase 3.2 text | EBCDIC 1141 → Beaufort(`THEMATRIXHASYOU`) → the Architect monologue (1,539 letters, with a systematic substitution map) | [phase3.2.ipynb](phase3.2.ipynb) |
+| Phase 3.2 numbers | the straddling checkerboard → the 91-letter INCASE… message; the VIC plaintext (91 chars; DBBI−VIC contains YOUWON) | [phase3.2.ipynb](phase3.2.ipynb) |
+| Decentraland | L−R audio → `HASHTHETEXT` (CID-verified scene + source map recovered) | [decentraland.ipynb](decentraland.ipynb) |
+| SalPhaseIon | access `89727c…`; the tokens decoded; the Bifid step (`DBIFHCEG`, period 570) → the 256-symbol object | [salphaseion.ipynb](salphaseion.ipynb) |
+| **The three endgame AES blobs** | **ALL OPEN** (the reproduced MD5 chain): Chain1 (the five tokens raw) → Chain2 (WIF(Chain1[:32])) → cosmic (the seven-token XOR) — 79/79/1,327 B | [`scripts/verify_chain.py`](scripts/verify_chain.py) · [`VERIFICATION.md`](VERIFICATION.md) §3/§15 |
+
+**Not resolved — the actual remaining surface:**
+
+1. **The interpretation/route** — the opened plaintexts are high-entropy key material matching
+   no puzzle-owned address (2,802 pairs + 16 combines + ~9.1M replay candidates: 0). The missing
+   piece is the *operation* connecting them.
+2. **The two-keys combine** — the creator: two private keys, both findable by solving.
+3. **The yin-yang / next phase** — creator-named ("2 hours max" once reached).
+4. **dbbi/faed** — the creator-named *"side quest"*: still unread (the L5 digest-shape lead,
+   the Bifid "btcseed", the Hill leads — all null so far).
+
+**Retracted (no longer open):** the "third door" (`1NULY7…` = the vs-kangaroo-hybrid tool's
+tip address, source-verified), the urlblob (solver-made), the audio_3 "tiny nudge" (room
+tone), the tiles' off-colour layer (antialiasing), the pad-1 fluke class.
+
+**Where the current record lives:** `VERIFICATION.md` (§1–§34), `TIMELINE.md`,
+`ENDGAME.md`, and the per-stage notebooks.
