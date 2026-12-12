@@ -1,0 +1,34 @@
+# GSMG first-piece rabbit — the 16x16 block grid, THE COMMUNITY'S VERSION (2023-09-20)
+# Source: the solver-group Telegram export, "Deleted Account", 2023-09-20 —
+#   _telegram/GSMG Puzzle Solvers (1166734859)/messages14.txt line 268
+#   (dated JSON copy: _5BTC/GSMG-CLEAN/telegram/ChatExport_2026-09-13_result.json #15118;
+#    re-posted 2026-03-27 by Cereal Killer, messages53.txt line 519)
+# The poster also gave 15x15 and 10x10 variants ("the last 4 0s") and said
+#   "you have all the needed information".
+# Semantics: the image's pixel colors per block (black/blue = 1, white/yellow = 0)
+#   — the black cells read as 1s, NO unknowns (the community's all-known reading).
+# vs our base alignment (rabbit_key_pattern_256.txt v1): identical except
+#   col 15 = 1 in rows 0-4 (the sky; ours 0) and rows 10-15 = 1s (the black
+#   cells; ours ?). 256/256 known; no unknowns.
+# key hex: 05010a810a810a8110812070240b24052007183107ff0fff0fff07ff07ff07ff
+# grid (rows 0-15, cols 0-15):
+0000010100000001
+0000101010000001
+0000101010000001
+0000101010000001
+0001000010000001
+0010000001110000
+0010010000001011
+0010010000000101
+0010000000000111
+0001100000110001
+0000011111111111
+0000111111111111
+0000111111111111
+0000011111111111
+0000011111111111
+0000011111111111
+# exrex pattern (literal — no unknowns):
+0000010100000001000010101000000100001010100000010000101010000001000100001000000100100000011100000010010000001011001001000000010100100000000001110001100000110001000001111111111100001111111111110000111111111111000001111111111100000111111111110000011111111111
+# key tests (2026-12-12, our oracle: raw32 + sha256 x as-read/inverted/bit-reversed-per-byte/reversed-string):
+#   all negative vs 1GSMG1JC9.../17ucy1K9.../1NULY7Dh... (matches the community's own btckeygen negative, 2026-03-27)

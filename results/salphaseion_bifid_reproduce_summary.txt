@@ -1,0 +1,24 @@
+FAED 570 -> full-period Bifid (square dbifhcegaklmnopqrstuvwxyz) -> 570-char plaintext
+btcseed prefix: True  sha256 15d62c8228c1a30f...
+corpus artifact match (first 120): True
+alphabet: abcdefghiklmnopqrstuvwxyz
+z positions: [97]
+post-btcseed rest: 563 = odd 282 + even 281 (hossein's notes say 282/282 - corrected)
+IC: 0.0941 (English ~0.067, random ~0.038) - structured, not prose
+census top: [('c', 96), ('d', 87), ('e', 78), ('b', 66), ('s', 26), ('n', 26), ('g', 20), ('m', 18)]
+
+battery: 96 rows; top by vocab/printable:
+  s02-bifid/dec/p4                   printable=1.0   vocab=['code'] sha8=88ce6b3eeeda
+  bifid-again/dec/p2                 printable=1.0   vocab=[] sha8=a4ac8061acc7
+  bifid-again/enc/p2                 printable=1.0   vocab=[] sha8=a4ac8061acc7
+  bifid-again/dec/p5                 printable=1.0   vocab=[] sha8=7056215d0663
+  bifid-again/enc/p5                 printable=1.0   vocab=[] sha8=797d8d88458b
+  bifid-again/dec/p10                printable=1.0   vocab=[] sha8=5f4d8dd62d17
+  bifid-again/enc/p10                printable=1.0   vocab=[] sha8=2d25522ef326
+  bifid-again/dec/p25                printable=1.0   vocab=[] sha8=c9122a162f42
+  bifid-again/enc/p25                printable=1.0   vocab=[] sha8=61ec78b57723
+  bifid-again/dec/p50                printable=1.0   vocab=[] sha8=75a8ac6b1912
+  bifid-again/enc/p50                printable=1.0   vocab=[] sha8=88b7f430b9e8
+  vig-dec/matrixsumlist              printable=1.0   vocab=[] sha8=d20c17a3e4bb
+
+vocabulary words present in the raw output: ['seed']
