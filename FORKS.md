@@ -22,7 +22,7 @@ surveyed forks stay registered as remotes to preserve provenance:
 | `devjotaduo` | merged | 145 commits, incl. the observation that 23/16/7 come from the *Matrix Reloaded* script |
 | `halbgott29a` | merged | `findings-update-2026-11` — session findings, oracle validation, negatives |
 | `Naddiseo` | merged | 2026-07-12 hints, `unverified/11110.md`, `ANALYSIS.md`, `MISSING_INFO.md`, `reports/` |
-| `hossein2002426` | merged | Salphaseion probes (`results/`, `research/`, `scripts/`); their README rewrite was preserved as `salphaseion-decode-notes-hossein.md` |
+| `hossein2002426` | merged | Salphaseion probes (`results/`, `research/`, `scripts/`); their README rewrite was preserved as `docs/salphaseion-decode-notes-hossein.md` |
 | `sebasa` | merged | Salphaseion decoding info, `assets/decentraland-assets/spectogram.png`, `assets/phase0-assets/follow_the_white_rabbit.png`, `bruteforce/` kit |
 | `consigcody94` | merged | verified-chain research doc; `GAP_ANALYSIS.md` came from one of its `claude/` branches |
 | `rutherlesprojetos-bit` | merged | password tests; the November 2025 batch of Portuguese docs (`RESUMO_FINAL.md`, `SOLUCAO_PENDENTE.md`, `RECOMENDACOES.md`, `ANALISE_E_PROXIMOS_PASSOS.md`, `INDEX.md`) |
@@ -42,7 +42,7 @@ surveyed forks stay registered as remotes to preserve provenance:
   The follow-up cleanup also restored `assets/phase0-assets/puzzle.png` (the challenge's own grid/rabbit/QR
   image) and its README reference, which kenorb's text-inlining commit had removed.
 - **Preserved with attribution:** hossein2002426's README rewrite became
-  `salphaseion-decode-notes-hossein.md` instead of replacing the aggregator README.
+  `docs/salphaseion-decode-notes-hossein.md` instead of replacing the aggregator README.
 - **No collisions:** where a fork's files collided with local ones (BESCLLC's
   `solver/`), the fork's material was kept in its own subdirectory
   (`solver/bescllc/`).

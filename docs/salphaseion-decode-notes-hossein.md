@@ -21,7 +21,7 @@ Main goals:
 Raw source is kept here:
 
 ```text
-assets/salphaseion-assets/Salphaseion_decode_raw.txt
+../assets/salphaseion-assets/Salphaseion_decode_raw.txt
 ```
 
 ---
@@ -189,9 +189,9 @@ openssl enc -aes-256-cbc -d -a -md md5 \
   -pass pass:<constructed-password>
 ```
 
-> The blob itself is in-tree as `assets/salphaseion-assets/salphaselon_aes.txt` (= `assets/salphaseion-assets/salphaselon_blob.txt`,
+> The blob itself is in-tree as `../assets/salphaseion-assets/salphaselon_aes.txt` (= `../assets/salphaseion-assets/salphaselon_blob.txt`,
 > the 96-byte `U2FsdGVkX1…` block, salt `3ab585348552415d`); the full spaced
-> page text is `assets/salphaseion-assets/Salphaseion_decode_raw.txt`.
+> page text is `../assets/salphaseion-assets/Salphaseion_decode_raw.txt`.
 
 > Note: exact long decrypted hex values are kept in the raw notes, not repeated here.
 
@@ -363,7 +363,7 @@ secondanswer
 ## 6. Suggested GitHub file layout
 
 ```text
-assets/salphaseion-assets/
+../assets/salphaseion-assets/
 ├── Salphaseion_decode_raw.txt
 ├── SalPhaselonCosmicDuality.png
 salphaseion/ (root)
@@ -382,7 +382,7 @@ salphaseion/ (root)
 Run the controlled unresolved-section probe:
 
 ```bash
-python3 scripts/salphaseion_unresolved_probe.py
+python3 ../scripts/salphaseion_unresolved_probe.py
 ```
 
 Expected current result:

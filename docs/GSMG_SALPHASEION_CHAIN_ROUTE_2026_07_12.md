@@ -2,7 +2,7 @@
 
 > **Provenance (2026-12-12):** authored by **hossein2002426** (2026-07-12) and
 > arrived with that fork's Salphaseion probe layout (`raw/` + `research/` +
-> `results/` — the same layout `salphaseion-decode-notes-hossein.md` §6
+> `results/` — the same layout `docs/salphaseion-decode-notes-hossein.md` §6
 > describes; the raw decode source now lives at
 > `assets/salphaseion-assets/Salphaseion_decode_raw.txt`). Status per its own first
 > section: a reproducible public-data **route** through dbbi/faed with

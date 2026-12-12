@@ -17,7 +17,7 @@ aliases:
 One-page map of the SalPhaseIon challenge: what the door is, what the page
 contains, what decodes, what still stands, and where the audits landed.
 Sources: [`salphaseion.ipynb`](../notebooks/salphaseion.ipynb) (the original decode
-walkthrough), [`salphaseion-decode-notes-hossein.md`](../salphaseion-decode-notes-hossein.md)
+walkthrough), [`salphaseion-decode-notes-hossein.md`](salphaseion-decode-notes-hossein.md)
 (the segmentation reorganization), the three audits below,
 [`VERIFICATION.md`](../VERIFICATION.md) §3–§4/§21, and the parent folder's
 `ANALYSIS.md` §5/§12.
@@ -180,7 +180,7 @@ exactly) but adding no decode. Details in the parent folder's `ANALYSIS.md`
 | [`salphaseion.ipynb`](../notebooks/salphaseion.ipynb) | the original decode walkthrough (binary + a-i-o cells, the page screenshot attachment) |
 | [`assets/salphaseion-assets/salphaseion.png`](../salphaseion.png) / [`assets/salphaseion-assets/`](../assets/salphaseion-assets/) | the page image material |
 | [`salphaselon_aes.txt`](../assets/salphaseion-assets/salphaselon_aes.txt) / [`salphaselon_blob.txt`](../assets/salphaseion-assets/salphaselon_blob.txt) | the small blob (identical copies) |
-| [`salphaseion-decode-notes-hossein.md`](../salphaseion-decode-notes-hossein.md) | the segmentation notes + the external-mentions survey |
+| [`salphaseion-decode-notes-hossein.md`](salphaseion-decode-notes-hossein.md) | the segmentation notes + the external-mentions survey |
 | [`assets/salphaseion-assets/Salphaseion_decode_raw.txt`](../assets/salphaseion-assets/Salphaseion_decode_raw.txt) | the raw spaced stream (the community's annotated decode working file) |
 | [`scripts/salphaseion_unresolved_probe.py`](../scripts/salphaseion_unresolved_probe.py) + `results/` | the unresolved-section probe and its outputs |
 | the three audits (§8) | presentation / responsive-wrap / archive-capture verdicts |
