@@ -41,15 +41,15 @@ python3 scripts/demo_solution.py
 - [Endgame status — single report](ENDGAME.md) | [Index of experiments](docs/RESEARCH-INDEX.md) | [Phase flows](FLOWS.md) | [Bitcointalk record](docs/GSMG_BITCOINTALK_SUMMARY.md) | [Reddit record](docs/GSMG_REDDIT_SUMMARY.md)
 - [Tools](#tools)
 - Walkthrough
-  1. [Phase 0](#phase-0---the-bunny-image) | [Notebook](./phase0.ipynb)
-  2. [Phase 1](#phase-1---the-warning) | [Notebook](./phase1.ipynb)
-  3. [Phase 2](#phase-2---mr-robot) | [Notebook](./phase2.ipynb)
+  1. [Phase 0](#phase-0---the-bunny-image) | [Notebook](notebooks/phase0.ipynb)
+  2. [Phase 1](#phase-1---the-warning) | [Notebook](notebooks/phase1.ipynb)
+  3. [Phase 2](#phase-2---mr-robot) | [Notebook](notebooks/phase2.ipynb)
      * [Phase 2.1](#phase-21)
      * [Phase 2.2](#phase-22)
-  4. [Phase 3](#phase-3---free-will) | [Notebook](./phase3.ipynb)
-  5. [Phase 3.2](#phase-32) | [Notebook](./phase3.2.ipynb)
-  6. [Decentraland and the path to SalPhaseIon](#salphaseion) | [Notebook](./decentraland.ipynb)
-  7. [SalPhaseIon](#salphaseion) | [Notebook](./salphaseion.ipynb)
+  4. [Phase 3](#phase-3---free-will) | [Notebook](notebooks/phase3.ipynb)
+  5. [Phase 3.2](#phase-32) | [Notebook](notebooks/phase3.2.ipynb)
+  6. [Decentraland and the path to SalPhaseIon](#salphaseion) | [Notebook](notebooks/decentraland.ipynb)
+  7. [SalPhaseIon](#salphaseion) | [Notebook](notebooks/salphaseion.ipynb)
   8. [Cosmic Duality](#cosmic-duality)
 - [Further Hints and 2020-present Timeline](#further-hints-and-2020-present-timeline)
   1. [2020-01-14](#2020-01-14-hint): Official Hint - Roses are Red Poem
@@ -102,7 +102,7 @@ Useful OpenSSL flags:
 
 ## Phase 0 - The Bunny Image
 
-[Link to notebook](./phase0.ipynb)
+[Link to notebook](notebooks/phase0.ipynb)
 
 * white/yellow square = 0, black/blue square = 1
 
@@ -158,7 +158,7 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 
 ## Phase 1 - The Warning
 
-[Link to notebook](./phase1.ipynb)
+[Link to notebook](notebooks/phase1.ipynb)
 
 * Post a password on a hidden form to "https://gsmg.io/phase1verification"
 * The URL and pictures form lyrics from the song "The Warning" by _Logic_
@@ -174,7 +174,7 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 
 ## Phase 2 - Mr Robot
 
-[Link to notebook](./phase2.ipynb)
+[Link to notebook](notebooks/phase2.ipynb)
 
 ### Phase 2.1
 
@@ -199,7 +199,7 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 
 ## Phase 3 - Free Will
 
-[Link to notebook](./phase3.ipynb)
+[Link to notebook](notebooks/phase3.ipynb)
 
 * First riddle refers to The Venus Project and the "thinker" is "Jacque Fresco"
 * Second riddle refers to Alice in Wonderland, the answer to the quote is "just one second", password 2 is "giveitjustonesecond"
@@ -214,7 +214,7 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 
 ## Phase 3.2 
 
-[Link to notebook](./phase3.2.ipynb)
+[Link to notebook](notebooks/phase3.2.ipynb)
 
 * First blob is raw bytes that needs to be decoded with IBM EBCDIC 1141
 * The resulting string is enciphered with a beaufort cipher (hinted at with "a beautiful strategic position")
@@ -253,7 +253,7 @@ White = 0 Black = 1 Yellow = 2 Blue = 3
 
 ## Decentraland
 
-[Link to notebook](./decentraland.ipynb)
+[Link to notebook](notebooks/decentraland.ipynb)
 
 The decentraland hint along with the [2020 hint](#2020-01-14-hint) were the path leading to [SalPhaseIon](#salphaseion)
 
@@ -268,7 +268,7 @@ To solve decentraland hint:
 
 ## SalPhaseIon
 
-[Link to notebook](./salphaseion.ipynb)
+[Link to notebook](notebooks/salphaseion.ipynb)
 
 * split the string into part based upon like encoded strings
 * decode the abba string using a=0, b=1, convert binary to ascii string to give "matrixsumlist"
@@ -321,7 +321,7 @@ The creator gave a second hint: a screenshot from within [decentraland](https://
 
 > **Transcription** — a screenshot from inside Decentraland, dated `February 20, 2020` (08:31 AM). The scene shows the floating text **"GSMG.IO 5 BTC PUZZLE CHALLENGE"** and a giant question-mark built from white cubes; the minimap labels the parcel **"GSMG.io Puzzle piece — -41,-17"**. Overlay text: "Decentraland: Type /help for info about controls" / "Press enter and start talking...".
 
-See how it's solved [here](./decentraland.ipynb)
+See how it's solved [here](notebooks/decentraland.ipynb)
 
 ## 2020-04-08
 
@@ -460,7 +460,7 @@ And so [https://gsmg.io/89727c598b9cd1cf8873f27cb7057f050645ddb6a7a157a110239ac0
 > `sha256("1GSMG1JC9wtdSwfwApgj2xcmJPAwx7prBe")` — the prize address itself — with the OP_RETURN
 > **"GSMG.io: do you beleive me you need it?"**
 
-See how to [solve it here](./salphaseion.ipynb)
+See how to [solve it here](notebooks/salphaseion.ipynb)
 
 ## 2021-12-02 Hint
 
