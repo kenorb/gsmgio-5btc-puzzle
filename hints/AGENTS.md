@@ -55,6 +55,10 @@ the **transcription index** so the text survives without OCR.
 | `2026-07-12-official-hint.png` | 2026-07-12 | Telegram, `Jrk Bgrt` (Admin), 06:51 PM | "My close friends have the best chance of solving it (a few tried). But they don't have the skills some of you do." — then "NOTE: that is a hint." |
 | `2026-07-12-other-msg.png` | 2026-07-12 | Telegram, `Jrk Bgrt` (Admin), 07:08–07:10 PM (replying to `Σ...`: "You know what. @SoWut this isn't a request for a hint but I don't thin...") | "Oh... and before I fall asleep. I want to assume it is quite clear I held quite a secret in my head which I seriously wanted to share with the planet... for those who can understand what I meant..." — then (07:10 PM) "The \"5\" btc was never the actual prize. That was only a tiny fraction." |
 
+> **Verified 2026-12-12:** the index covers every media file in the directory
+> (34 indexed = 34 files, none missing, none unindexed); `voice/` holds the six
+> `.ogg` notes + its own `AGENTS.md`, as stated above.
+
 ## Notes on reading the images
 
 - **Sender matters.** `Jrk Bgrt` (admin) is the creator; `Deleted Account`,
